@@ -225,6 +225,18 @@ async def prompt_snapshot(
         )
     )
     if trace is None:
+        # Отчёт под ответом хранится дольше снимка: отличаем истёкший срок от отсутствия записи.
+        message = await session.scalar(
+            select(Message).where(
+                Message.user_id == user_id,
+                Message.conversation_id == conversation_id,
+                Message.id == message_id,
+                Message.role == "assistant",
+            )
+        )
+        report = (message.details.get("decision_report") or {}) if message else {}
+        if (report.get("prompt_trace") or {}).get("available"):
+            raise HTTPException(404, "Снимок промпта удалён: срок его хранения истёк")
         raise HTTPException(404, "Снимок промпта для этого ответа не сохранён")
     try:
         return await anyio.to_thread.run_sync(read_snapshot, trace.compressed, trace.sha256)

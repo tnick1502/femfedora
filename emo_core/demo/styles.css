@@ -237,20 +237,36 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px 
 .starters{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 
 .feedback{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0 4px;font-size:14px;color:var(--ink-2)}
-.feedback span{margin-right:4px}
+.feedback>span{margin-right:4px}
+.feedback__chips{display:flex;flex-wrap:wrap;gap:8px}
+.feedback .chip .icon{display:none;width:16px;height:16px}
+#chat:has(.composer[data-voice]) .feedback{display:none}
+.offline{margin:8px 0 0;padding:7px 12px;border-radius:10px;background:var(--lamp-soft);border:1px solid var(--lamp-line);color:var(--ink);font-size:13px;max-width:none}
 .composer{display:flex;align-items:flex-end;gap:8px;margin-top:8px;padding:7px 7px 7px 18px;border:1px solid var(--line-strong);border-radius:24px;background:var(--raised)}
-.voice-record{flex:none;touch-action:none;user-select:none;-webkit-user-select:none}
-.voice-record[aria-pressed=true]{color:#b42d42;background:var(--surface)}
+main .composer button.icon-btn{flex:none;width:42px;height:42px;border-radius:50%}
+.voice-record{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.voice-record[aria-disabled=true]{opacity:.45}
+main .composer .voice-record[aria-pressed=true],main .composer .voice-record[aria-pressed=true]:hover{color:var(--danger);background:var(--danger-soft)}
 .voice-draft{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:42px}
 .voice-draft .icon-btn{flex:none}
 .voice-draft .send{margin-left:auto}
 .composer[data-voice=recording] #message,.composer[data-voice=ready] #message,.composer[data-voice=recording] #text-send,.composer[data-voice=ready] #text-send{display:none}
 .voice-time{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink-2)}
-.voice-wave{display:flex;align-items:center;justify-content:center;gap:4px;flex:1;height:26px;color:#b42d42}
+.voice-time[data-ending]{color:var(--danger);font-weight:600}
+.voice-wave{display:flex;align-items:center;justify-content:center;gap:4px;flex:1;min-width:0;height:26px;color:var(--danger)}
 .voice-wave i{display:block;width:3px;height:8px;border-radius:3px;background:currentColor;animation:voice-pulse .9s ease-in-out infinite alternate}
 .voice-wave i:nth-child(2n){animation-delay:-.25s;height:18px}.voice-wave i:nth-child(3n){animation-delay:-.6s;height:12px}
 @keyframes voice-pulse{to{transform:scaleY(.35);opacity:.5}}
-.voice-progress{flex:1;min-width:28px;height:5px;accent-color:var(--lamp-ink)}
+.voice-progress{appearance:none;flex:1;min-width:28px;height:5px;border:0;border-radius:3px;overflow:hidden;background:var(--line)}
+.voice-progress::-webkit-progress-bar{background:var(--line)}
+.voice-progress::-webkit-progress-value{background:var(--primary);border-radius:3px}
+.voice-progress::-moz-progress-bar{background:var(--primary)}
+/* Статус записи: скрыт для глаз, пока голос не используется; во время записи встаёт на место подсказки под полем. */
+.voice-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.composer[data-voice]~.voice-status{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;margin:8px 4px 0;font-size:12.5px;color:var(--ink-2);max-width:none}
+.composer[data-voice]~.composer-note{display:none}
+.msg__voice{display:inline-flex;align-items:center;gap:4px}
+.msg__voice .icon{width:13px;height:13px}
 @media(prefers-reduced-motion:reduce){.voice-wave i{animation:none}}
 .composer:focus-within{border-color:var(--focus);box-shadow:0 0 0 3px var(--focus-ring)}
 .composer textarea{flex:1;min-width:0;margin:0;padding:9px 0;border:0;border-radius:0;background:transparent;resize:none;max-height:38vh;line-height:1.45;box-shadow:none}
@@ -261,26 +277,69 @@ main button.send .icon{stroke-width:2.1}
 .composer-note{margin:8px 4px 0;font-size:12.5px;color:var(--ink-3);max-width:none}
 .composer-note+.hint{margin:4px 4px 0}
 
-/* Отчёт обработки (служебный режим) */
+/* Отчёт обработки (служебный режим): сводка сверху, подробности — раскрывающимися разделами */
 .decision-report{margin-top:12px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font:400 13.5px/1.55 var(--font-ui);color:var(--ink-2)}
 .msg--safety .decision-report{background:var(--raised)}
-.decision-report>summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:9px 0;font-size:13px;color:var(--ink-3);list-style:none}
-.decision-report>summary::-webkit-details-marker{display:none}
-.decision-report>summary::after{content:"показать";margin-left:auto;text-decoration:underline;text-underline-offset:3px}
-.decision-report[open]>summary::after{content:"скрыть"}
-.decision-report[open]{padding-bottom:12px}
+.decision-report summary{list-style:none}
+.decision-report summary::-webkit-details-marker{display:none}
+.decision-report>summary{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-height:44px;padding:8px 24px 8px 0;font-size:13px;color:var(--ink-3)}
+.decision-report>summary::after{content:"";position:absolute;right:4px;top:16px;width:8px;height:8px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+.decision-report[open]>summary::after{top:20px;transform:rotate(-135deg)}
+.decision-report[open]{padding-bottom:4px}
+.report-title{color:var(--ink-2);font-weight:500}
+.report-flags{display:contents}
+.report-time{margin-left:auto;font-variant-numeric:tabular-nums}
 .route{display:inline-block;padding:2px 9px;border-radius:999px;border:1px solid var(--line-strong);color:var(--ink);font-size:12.5px}
+.route--normal{padding-left:0;padding-right:0;border-color:transparent;color:var(--ink-3)}
 .route--recommend_professional{background:var(--lamp-soft);border-color:var(--lamp-line)}
 .route--urgent{background:var(--danger-soft);border-color:var(--danger)}
-.decision-report .report-models{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
-.decision-report h4{margin:18px 0 6px;color:var(--ink)}
+.report-facts{display:grid;margin:0 0 4px;border-top:1px solid var(--line)}
+.report-facts>div{display:grid;grid-template-columns:5.8em minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.report-block .report-facts>div:last-child{border-bottom:0}
+.report-facts dt{color:var(--ink-3);font-size:12.5px;line-height:1.7}
+.report-facts dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
+.report-facts code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+.decision-report h4{margin:14px 0 4px;font-size:13.5px;color:var(--ink)}
 .decision-report p{margin:6px 0;max-width:none}
+.report-why{margin:0 0 12px;padding-left:18px}
+.report-why li{padding:1px 0}
+.report-block{border-top:1px solid var(--line)}
+.report-block>summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 0}
+.report-block>summary::before{content:"";flex:none;width:6px;height:6px;margin:0 3px 0 1px;border-right:1.6px solid var(--ink-3);border-bottom:1.6px solid var(--ink-3);transform:rotate(-45deg);transition:transform .15s}
+.report-block[open]>summary::before{transform:rotate(45deg)}
+.report-block[open]{padding-bottom:12px}
+.report-block__title{flex:none;color:var(--ink);font-weight:600;font-size:13.5px}
+.report-block__note{min-width:0;margin-left:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-3);font-size:12.5px}
+.report-block__note--bad{color:var(--danger)}
+.report-block .report-block:last-child{padding-bottom:0}
+.decision-report .meters{max-width:none;margin:10px 0 6px}
+.decision-report .meter--score{grid-template-columns:7.4em minmax(0,1fr) 2.8em;gap:10px}
+.prompt-part{margin:10px 0}
+.prompt-part__head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.prompt-part__head strong{color:var(--ink);font-weight:600}
+.prompt-part pre{margin:6px 0 0}
 .decision-report .table-wrap{max-height:300px}
-.decision-report th,.decision-report td{padding:6px 10px 6px 0;font-size:13px;word-break:break-word}
-.decision-timeline{margin:0;padding-left:20px}
-.decision-timeline>li{padding:7px 0}
-.decision-timeline strong{color:var(--ink);font-weight:600}
+.decision-report th,.decision-report td{padding:6px 10px 6px 0;font-size:13px;overflow-wrap:anywhere}
+.decision-report th{white-space:nowrap}
+.decision-timeline{list-style:none;margin:0;padding:0}
+.decision-timeline>li{position:relative;padding:8px 0 8px 18px;border-top:1px solid var(--line)}
+.decision-timeline>li::before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--line-strong)}
+.decision-timeline>li[data-tone=ok]::before{background:var(--good)}
+.decision-timeline>li[data-tone=bad]::before{background:var(--danger)}
+.decision-timeline p{margin:2px 0}
+.decision-timeline details>summary{display:inline-block;padding:4px 0;font-size:12.5px;color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.decision-timeline details[open]>summary{margin-bottom:4px}
+.stage-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.stage-head strong{color:var(--ink);font-weight:600}
+.stage-status{font-size:12.5px;color:var(--ink-3)}
+li[data-tone=bad] .stage-status{color:var(--danger)}
+.stage-time{margin-left:auto;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .msg:has(.decision-report[open]){max-width:100%}
+.status-list{list-style:none;display:grid;gap:6px;margin:12px 0;padding:0;font-size:13.5px;color:var(--ink-2)}
+.status-list li{display:grid;grid-template-columns:8px auto minmax(0,1fr);align-items:baseline;gap:8px}
+.status-list li::before{content:"";align-self:center;width:8px;height:8px;border-radius:50%;background:var(--line-strong)}
+.status-list li[data-tone=ok]::before{background:var(--good)}
+.status-list strong{color:var(--ink);font-weight:600}
 
 /* ---------- Самочувствие ---------- */
 .scale{padding:6px 0 22px}
@@ -365,6 +424,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .safety-notice{margin:18px 0;padding:16px 18px;border:1px solid var(--lamp-line);border-radius:14px;background:var(--lamp-soft);color:var(--ink);line-height:1.6;max-width:none}
 #questionnaire-form .model-controls{position:sticky;bottom:calc(var(--bottom) + 10px);z-index:3;padding:12px 0;background:var(--surface);border-top:1px solid var(--line)}
 .model-controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.narrow-only{display:none}
 .attempt-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .attempt-links button{min-height:36px;padding:7px 13px;font-size:13.5px}
 .score-total{font:600 34px/1.1 var(--font-ui);color:var(--ink);margin:6px 0 14px}
@@ -372,6 +432,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 #questionnaire-result>details{margin:16px 0}
 
 /* ---------- Настройки ---------- */
+.switch+.hint{margin-top:14px}
 .preview{margin-top:22px;padding-top:6px;border-top:1px solid var(--line)}
 .preview button{margin-top:12px}
 .preview__out{margin-top:14px;font-size:15px;line-height:1.7}
@@ -416,7 +477,7 @@ dialog h2{font-size:26px;line-height:1.15;margin:0 36px 12px 0}
   .profile{padding:0}
   .profile select{width:auto;max-width:118px;font-size:14px;padding:7px 28px 7px 10px}
   .rail__tools{gap:0}
-  .icon-btn{width:34px;height:34px}
+  .icon-btn{width:38px;height:38px}
   #nav{position:fixed;left:0;right:0;bottom:0;z-index:40;flex-direction:row;align-items:stretch;justify-content:space-around;gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--surface)}
   #nav button{flex:1 1 auto;width:auto;flex-direction:column;justify-content:center;gap:3px;min-width:0;padding:6px 4px;font-size:11px;text-align:center;border-radius:12px}
   #nav button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -439,6 +500,28 @@ dialog h2{font-size:26px;line-height:1.15;margin:0 36px 12px 0}
   #new-chat{padding:10px;min-width:42px}
   .msg--emo{padding-left:22px}
   .msg--emo::before{left:1px}
+  /* Отчёт занимает всю ширину экрана, а не колонку реплики */
+  .msg--emo .decision-report{margin-left:-22px}
+  .msg--safety .decision-report,.msg--template .decision-report{margin-left:-28px;margin-right:-4px}
+  pre{max-height:46vh}
+  /* Заголовок отчёта: название и время в одной строке, отметки внимания — под ними */
+  .decision-report>summary .report-title{flex:1 1 auto}
+  .decision-report>summary .report-time{order:1;margin-left:0}
+  .report-flags{display:flex;flex-wrap:wrap;gap:6px;order:2;flex-basis:100%}
+  .report-flags:has(.route--normal:only-child){display:none}
+  /* Оценка разговора — одна строка кнопок вместо двух рядов */
+  .feedback{display:block;padding:2px 0 0;font-size:12.5px;color:var(--ink-3)}
+  .feedback__chips{flex-wrap:nowrap;gap:6px;margin-top:4px}
+  main .feedback button.chip{min-height:40px;padding:6px 11px;font-size:13.5px;white-space:nowrap}
+  main .feedback button.chip--quiet{margin-left:auto;padding:6px 10px}
+  .feedback .chip--quiet span{display:none}
+  .feedback .chip .icon{display:block}
+  /* Уведомление не закрывает поле ввода и клавиатуру */
+  #notice{top:calc(var(--top) + 10px);bottom:auto}
+  /* Экранная клавиатура: всё место — сообщениям и полю ввода */
+  body.kb #nav,body.kb .composer-note,body.kb .feedback{display:none}
+  body.kb .view{padding-bottom:24px}
+  body.kb .view--chat{height:calc(var(--vvh,100dvh) - var(--top));padding-bottom:8px}
 }
 @media (max-width:860px){
   .rail__foot{min-width:0;flex:1 1 auto;justify-content:flex-end}
@@ -451,7 +534,7 @@ dialog h2{font-size:26px;line-height:1.15;margin:0 36px 12px 0}
   .brand{gap:8px;padding:0 4px}
   .brand__name{display:none}
   .rail__foot{gap:4px}
-  .icon-btn{width:32px;height:32px}
+  .icon-btn{width:36px;height:36px}
   #nav{padding-left:2px;padding-right:2px}
   #nav button{padding:6px 1px;font-size:10.5px}
   main{padding:0 12px}
@@ -461,6 +544,14 @@ dialog h2{font-size:26px;line-height:1.15;margin:0 36px 12px 0}
   .entry{grid-template-columns:32px minmax(0,1fr);gap:10px}
   .entry__mark{width:32px;height:32px}
   .page-head h1{font-size:28px}
+}
+@media (max-width:560px){
+  /* Кнопки опросника — одна компактная строка, чтобы закреплённая панель не закрывала вопрос */
+  .wide-only{display:none}
+  .narrow-only{display:inline}
+  #questionnaire-form .model-controls{gap:8px;padding:8px 0}
+  #questionnaire-form .model-controls button{padding:10px 14px;font-size:14.5px}
+  #questionnaire-form .model-controls button[type=submit]{flex:1 1 auto}
 }
 @media (max-width:420px){
   .sos span{display:none}

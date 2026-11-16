@@ -164,3 +164,20 @@ def test_snapshot_size_limit_is_explicit_and_integrity_checked(monkeypatch):
     manifest, packed = recorder.freeze()
     assert not manifest["available"] and packed is None
     assert manifest["reason"] == "prompt_snapshot_size_limit"
+
+
+async def test_expired_snapshot_is_reported_as_expired_not_as_never_saved(client, auth, sessions):
+    """Отчёт под ответом переживает снимок: после срока хранения причина названа точно."""
+    cid = await conversation(client, auth)
+    answer = (await send(client, auth, cid, "Мне тревожно")).json()["assistant_message"]
+    path = f"{P}/conversations/{cid}/messages/{answer['id']}/prompt"
+    assert (await client.get(path, headers=auth["anna"])).status_code == 200
+    async with sessions() as session, session.begin():
+        trace = await session.get(PromptTrace, UUID(answer["id"]))
+        trace.created_at = utcnow() - timedelta(days=60)
+    expired = await client.get(path, headers=auth["anna"])
+    assert expired.status_code == 404 and "срок" in expired.json()["detail"]
+    missing = await client.get(
+        f"{P}/conversations/{cid}/messages/{uuid4()}/prompt", headers=auth["anna"]
+    )
+    assert missing.status_code == 404 and "не сохранён" in missing.json()["detail"]

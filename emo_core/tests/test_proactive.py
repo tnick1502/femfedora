@@ -134,6 +134,70 @@ async def test_priority_and_push_outbox(client, auth, sessions, config):
     assert (await worker.run_once(NOW))["sent"] == 0
 
 
+async def test_agreed_followup_is_not_delayed_by_the_chat_it_was_agreed_in(
+    client, auth, sessions, config
+):
+    """Реплика до договорённости не откладывает согласованный контакт, реплика после — да."""
+    cid = await prepare(client, auth, sessions)
+    worker = ProactiveMessagingEngine(config, sessions)
+
+    def reply(at):
+        return Message(
+            user_id=DEMO_USERS["anna"],
+            conversation_id=cid,
+            role="user",
+            origin="user_input",
+            content="Синтетическая реплика",
+            created_at=at,
+        )
+
+    async with sessions() as s, s.begin():
+        s.add(reply(NOW - timedelta(hours=3)))
+        await worker.enqueue(
+            s,
+            user_id=DEMO_USERS["anna"],
+            conversation_id=cid,
+            job_type="agreed_followup",
+            deduplication_key="agreed-after-chat",
+            scheduled_for=NOW,
+            created_at=NOW - timedelta(hours=2),
+            details={"explicit_consent": True},
+        )
+    # Недельный вопрос по-прежнему подавлен недавней активностью; уходит только согласованный.
+    assert (await worker.run_once(NOW))["sent"] == 1
+    async with sessions() as s:
+        sent = await s.scalar(select(Message).where(Message.origin == "proactive"))
+        assert sent.details["job_type"] == "agreed_followup"
+
+
+async def test_agreed_followup_waits_when_user_wrote_after_agreeing(client, auth, sessions, config):
+    """Активность после постановки задания подавляет контакт по общему правилу."""
+    cid = await prepare(client, auth, sessions)
+    worker = ProactiveMessagingEngine(config, sessions)
+    async with sessions() as s, s.begin():
+        await worker.enqueue(
+            s,
+            user_id=DEMO_USERS["anna"],
+            conversation_id=cid,
+            job_type="agreed_followup",
+            deduplication_key="agreed-before-chat",
+            scheduled_for=NOW,
+            created_at=NOW - timedelta(hours=5),
+            details={"explicit_consent": True},
+        )
+        s.add(
+            Message(
+                user_id=DEMO_USERS["anna"],
+                conversation_id=cid,
+                role="user",
+                origin="user_input",
+                content="Синтетическая реплика",
+                created_at=NOW - timedelta(hours=1),
+            )
+        )
+    assert (await worker.run_once(NOW))["sent"] == 0
+
+
 async def test_gap_and_rate_limits(client, auth, sessions, config):
     """Проверяет минимальный интервал и ограничения числа инициативных сообщений."""
     cid = await prepare(client, auth, sessions)

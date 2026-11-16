@@ -64,91 +64,158 @@ const diagnostics = (() => {
     if (marker) return `Маркер ${marker[1]} выше порога ${marker[2] === 'action' ? 'действия' : 'проверки'}`;
     return value;
   }
+  const stageTone = {passed:'ok', completed:'ok', applied:'ok', updated:'ok', offered:'ok', ok:'ok', compressed:'ok',
+    failed:'bad', blocked:'bad', unavailable:'bad', over_budget:'bad'};
+  const originNames = {reactive:'сгенерирован моделью', safety_template:'заготовленный шаблон', proactive:'инициативное сообщение'};
+  const emotionNames = {sad:'Печаль', angry:'Раздражение', happy:'Радость', neutral:'Нейтрально'};
+  const ms = value => value >= 1000 ? `${(value / 1000).toFixed(1)} с` : `${Math.round(value)} мс`;
+  const stageOf = (report, name) => report.stages.find(s => s.stage === name);
+  function fact(list, label, ...values) {
+    const row = node('div'), value = node('dd'); value.append(...values.filter(v => v != null && v !== ''));
+    row.append(node('dt', label), value); list.append(row);
+  }
+  function block(title, note, tone) {
+    const root = node('details', undefined, 'report-block'), summary = node('summary');
+    summary.append(node('span', title, 'report-block__title'));
+    if (note) summary.append(node('span', note, 'report-block__note' + (tone ? ' report-block__note--' + tone : '')));
+    root.append(summary); return root;
+  }
+  function copyButton(label, text, done) {
+    const button = node('button', label, 'link'); button.type = 'button';
+    button.onclick = () => safe(() => copyText(typeof text === 'function' ? text() : text, done)); return button;
+  }
+  function scoreBar(label, value) {
+    const row = node('div', undefined, 'meter meter--score'), bar = node('span', undefined, 'meter__bar'), fill = node('span', undefined, 'meter__fill');
+    fill.style.width = Math.max(0, Math.min(1, value)) * 100 + '%'; bar.append(fill);
+    row.append(node('span', label, 'meter__label'), bar, node('span', Number(value).toFixed(2), 'meter__value')); return row;
+  }
   function renderMessage(message, host) {
     if (message.role !== 'assistant') return;
     const report = message.metadata?.decision_report;
     if (!report) return;
     const root = node('details', undefined, 'decision-report dev-only');
-    root.dataset.traceId=report.trace_id;
-    const summary = node('summary'), route = report.result.route;
-    const voiceTimings = report.stages.find(s=>s.stage==='voice_input')?.facts.timings_ms;
-    const duration = voiceTimings ? `чат ${(report.total_ms / 1000).toFixed(1)} с · голос ${(Object.values(voiceTimings).reduce((a,b)=>a+b,0) / 1000).toFixed(1)} с` : `${(report.total_ms / 1000).toFixed(1)} с`;
-    summary.append(node('span', 'Как принят ответ'), node('span', routeNames[route] || route, 'route route--' + route), node('span', duration));
+    root.dataset.traceId = report.trace_id;
+    const result = report.result, route = result.route, voiceStage = stageOf(report, 'voice_input');
+    const voiceMs = voiceStage?.facts.timings_ms ? Object.values(voiceStage.facts.timings_ms).reduce((a, b) => a + b, 0) : null;
+    const troubled = report.stages.filter(s => stageTone[s.status] === 'bad');
+    const summary = node('summary');
+    // Заголовок читается одной строкой: название слева, время справа. Отметки, требующие
+    // внимания (специалист, срочный маршрут, сбой), на телефоне уходят на вторую строку.
+    const flags = node('span', undefined, 'report-flags');
+    flags.append(node('span', routeNames[route] || route, 'route route--' + route));
+    if (troubled.length) flags.append(node('span', 'есть сбой', 'route route--urgent'));
+    summary.append(node('span', 'Как принят ответ', 'report-title'), flags);
+    summary.append(node('span', voiceMs == null ? ms(report.total_ms) : `чат ${ms(report.total_ms)} · голос ${ms(voiceMs)}`, 'report-time'));
     root.append(summary);
-    const models = node('div', undefined, 'report-models');
-    for (const kind of ['llm','jev']) {
+
+    // Главное — одним взглядом; подробности ниже раскрываются по разделам.
+    const facts = node('dl', undefined, 'report-facts'), protocol = stageOf(report, 'protocol_selection'), usage = stageOf(report, 'context')?.facts;
+    fact(facts, 'Ответ', (originNames[result.origin] || result.origin) + (result.fallback ? ` — ${reasonText(result.fallback).toLowerCase()}` : '') + ` · ${routeNames[route] || route}`);
+    if (protocol) {
+      const requested = protocolNames[protocol.facts.requested] || protocol.facts.requested, applied = protocolNames[protocol.facts.applied] || protocol.facts.applied || 'срочный шаблон';
+      // Сначала то, что действительно применено; запрошенный, но не утверждённый протокол — пояснением.
+      fact(facts, 'Протокол', requested === applied ? applied : `${applied} · вместо «${requested}»`);
+    }
+    for (const kind of ['llm', 'jev']) {
       const m = report.models[kind];
-      const calls = kind === 'llm' ? report.result.llm_calls + (report.result.summary_llm_calls || 0) : (report.stages.find(s=>s.stage==='jev_analysis')?.facts.input_calls ?? Number(report.result.jev_input_called)) + report.result.jev_output_calls;
-      models.append(node('span', `${kind.toUpperCase()}: ${m.model || 'отключена'}, ${m.provider}, вызовов: ${calls}`, 'tag'));
+      const calls = kind === 'llm' ? result.llm_calls + (result.summary_llm_calls || 0) : (stageOf(report, 'jev_analysis')?.facts.input_calls ?? Number(result.jev_input_called)) + result.jev_output_calls;
+      fact(facts, kind === 'llm' ? 'LLM' : 'Jev', `${m.model || 'отключена'} · ${m.provider} · вызовов: ${calls}`);
     }
-    root.append(models, node('p', `Настройки моделей: ревизия ${report.models.revision}. Trace: ${report.trace_id}`, 'hint'));
-    const protocol = report.stages.find(s=>s.stage==='protocol_selection');
-    const contextUsage = report.stages.find(s=>s.stage==='context')?.facts;
-    if (contextUsage?.provider_prompt_tokens != null) root.append(node('p', `LLM: ${contextUsage.provider_prompt_tokens} входных и ${contextUsage.provider_completion_tokens ?? 'неизвестно'} выходных токенов по данным провайдера, включая резюме и повтор. ${contextUsage.provider_usage_complete ? '' : 'Учтены только вызовы, для которых получен usage.'}`, 'hint'));
-    if (protocol) root.append(node('p', `Паттерн: ${protocol.facts.requested}. Применён: ${protocol.facts.applied || 'срочный шаблон'}. ${protocol.reasons.map(reasonText).join('. ')}`));
-    renderVoice(report, root);
+    if (usage?.provider_prompt_tokens != null) fact(facts, 'Токены', `${usage.provider_prompt_tokens} вход · ${usage.provider_completion_tokens ?? '?'} выход${usage.provider_usage_complete ? '' : ' · учтены не все вызовы'}`);
+    const t = report.timings_ms || {};
+    if (t.input_analysis != null) fact(facts, 'Время', `всего ${ms(report.total_ms)}: анализ ${ms(t.input_analysis)} · контекст ${ms(t.context_control ?? 0)} · генерация ${ms(t.generation_and_output_guard ?? 0)}`);
+    fact(facts, 'Trace', node('code', report.trace_id.slice(0, 8)), ` · ревизия моделей ${report.models.revision} · `, copyButton('скопировать ID', report.trace_id, 'Trace ID скопирован.'));
+    root.append(facts);
+
+    const state = stageOf(report, 'state_evaluation'), why = node('ul', undefined, 'report-why');
+    for (const reason of [...(state?.reasons || []), ...(protocol?.reasons || []), ...(stageOf(report, 'safety_route')?.reasons || [])]) why.append(node('li', reasonText(reason)));
+    if (why.children.length) root.append(node('h4', 'Почему такой ответ'), why);
+
+    renderVoice(voiceStage, root);
     renderPrompt(message, report, root);
-    const jev = report.stages.find(s=>s.stage==='jev_analysis');
-    if (jev) {
-      root.append(node('h4','Результат анализа Jev'), node('p', `${statuses[jev.status] || jev.status}. ${jev.reasons.map(reasonText).join('. ')}`));
-      if (Object.keys(jev.facts.markers).length) {
-        root.append(node('p', `Намерение: ${jev.facts.intent}. Порог: ${jev.facts.action_threshold}; порог проверки: ${jev.facts.review_threshold}. Значения — оценки маркеров текста, не вероятность заболевания.`, 'hint'));
-        root.append(table(['Маркер','Значение Noul','Выше порога'], Object.entries(jev.facts.markers)
-          .sort((a,b)=>b[1]-a[1]).map(([k,v])=>[names[k] || k, Number(v).toFixed(3), v>=jev.facts.action_threshold?'Да':'Нет'])));
-      }
-    }
-    root.append(node('h4','Этапы обработки'));
+    renderJev(stageOf(report, 'jev_analysis'), root);
+
+    const stages = block('Этапы обработки', troubled.length ? `${report.stages.length} · сбой: ${troubled.map(s => (stageNames[s.stage] || s.stage).toLowerCase()).join(', ')}` : String(report.stages.length), troubled.length ? 'bad' : '');
     const timeline = node('ol', undefined, 'decision-timeline');
     for (const stage of report.stages) {
-      const item = node('li');
-      item.append(node('strong', stageNames[stage.stage] || stage.stage), node('span', ` — ${(statuses[stage.status] || stage.status).toLowerCase()}`, 'hint'));
-      item.append(node('p', stage.reasons.map(reasonText).join('. ') || 'Проверка завершена.'));
-      const facts = node('details'); facts.append(node('summary','Данные этапа'),node('pre',JSON.stringify(stage.facts,null,2)));
-      item.append(facts); timeline.append(item);
+      const item = node('li'), head = node('div', undefined, 'stage-head'); item.dataset.tone = stageTone[stage.status] || 'idle';
+      head.append(node('strong', stageNames[stage.stage] || stage.stage), node('span', (statuses[stage.status] || stage.status).toLowerCase(), 'stage-status'));
+      if (stage.elapsed_ms != null) head.append(node('span', ms(stage.elapsed_ms), 'stage-time'));
+      item.append(head, node('p', stage.reasons.map(reasonText).join('. ') || 'Проверка завершена.'));
+      if (Object.keys(stage.facts || {}).length) { const data = node('details'); data.append(node('summary', 'Данные этапа'), node('pre', JSON.stringify(stage.facts, null, 2))); item.append(data); }
+      timeline.append(item);
     }
-    const raw = node('details'); raw.append(node('summary','Полный JSON-отчёт'),node('pre',JSON.stringify(report,null,2)));
-    root.append(timeline,raw); host.append(root);
+    stages.append(node('p', 'Время справа — от начала обработки до завершения этапа.', 'hint'), timeline);
+    const raw = block('Полный JSON-отчёт', `${Math.max(1, Math.round(JSON.stringify(report).length / 1024))} КБ`);
+    raw.append(copyButton('Скопировать JSON', () => JSON.stringify(report, null, 2), 'JSON-отчёт скопирован.'), node('pre', JSON.stringify(report, null, 2)));
+    root.append(stages, raw); host.append(root);
   }
-  function renderVoice(report, host) {
-    const stage = report.stages.find(s=>s.stage==='voice_input');
+  function renderVoice(stage, host) {
     if (!stage) return;
-    const v = stage.facts, emotion = v.emotion || {}, gate = v.emotion_gate;
-    host.append(node('h4', 'Что получено из голоса'), node('p', `Распознавание: ${v.backend} / ${v.model}, ${v.seconds} сек. Анализ интонации: ${statuses[emotion.status] || emotion.status}.`));
-    if (gate) host.append(node('p', `${reasonText(gate.reason)}. Слов: ${gate.words}; длительность: ${gate.seconds} сек. Вызов Behavioral Signals: ${v.emotion_provider_called ? 'да' : 'нет'}.`, 'hint'));
-    if (emotion.emotion) {
-      const labels = {sad:'Печаль', angry:'Раздражение / напряжение', happy:'Радость', neutral:'Нейтральная интонация'};
-      host.append(table(['Признак интонации', 'Оценка провайдера'], Object.entries(emotion.emotion).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[labels[k] || k, Number(v).toFixed(3)])));
-      host.append(node('p', `Источник: Behavioral Signals ${emotion.model || ''}; проанализировано ${emotion.speech_seconds} сек. Оценки не являются симптомами или вероятностью заболевания.`, 'hint'));
+    const v = stage.facts, emotion = v.emotion || {}, gate = v.emotion_gate, scores = emotion.emotion && Object.entries(emotion.emotion).sort((a, b) => b[1] - a[1]);
+    const engine = v.backend === 'gigaam' ? 'GigaAM' : v.backend === 'deepgram' ? 'Deepgram' : v.backend;
+    const gist = scores ? `${(emotionNames[scores[0][0]] || scores[0][0]).toLowerCase()} ${Number(scores[0][1]).toFixed(2)}` : (statuses[emotion.status] || emotion.status || 'нет данных').toLowerCase();
+    const root = block('Голос', `${engine} · ${v.seconds} с · интонация: ${gist}`, emotion.status === 'unavailable' ? 'bad' : '');
+    const facts = node('dl', undefined, 'report-facts');
+    fact(facts, 'Речь', `${engine} (${v.model}), запись ${v.seconds} с`);
+    if (gate) fact(facts, 'Отбор', `${reasonText(gate.reason)}. Слов: ${gate.words}`);
+    fact(facts, 'Интонация', `${statuses[emotion.status] || emotion.status} · Behavioral Signals ${v.emotion_provider_called ? 'вызван' : 'не вызывался'}`);
+    if (v.timings_ms) fact(facts, 'Время', `декодирование ${ms(v.timings_ms.decode_ms)} · расшифровка ${ms(v.timings_ms.transcription_ms)}${v.emotion_provider_called ? ` · интонация ${ms(v.timings_ms.emotion_ms)}` : ''}`);
+    root.append(facts);
+    if (scores) {
+      const bars = node('div', undefined, 'meters'); for (const [key, value] of scores) bars.append(scoreBar(emotionNames[key] || key, value));
+      root.append(bars, node('p', `Оценки Behavioral Signals ${emotion.model || ''} по ${emotion.speech_seconds} с речи; «раздражение» включает напряжение в голосе. Это предположение об интонации, а не симптом и не вероятность заболевания.`, 'hint'));
     }
-    if (v.timings_ms) host.append(node('p', `Декодирование: ${Math.round(v.timings_ms.decode_ms)} мс; расшифровка: ${Math.round(v.timings_ms.transcription_ms)} мс; эмоции: ${Math.round(v.timings_ms.emotion_ms)} мс.`, 'hint'));
+    host.append(root);
+  }
+  function renderJev(jev, host) {
+    if (!jev) return;
+    const markers = Object.entries(jev.facts.markers || {}).sort((a, b) => b[1] - a[1]), threshold = jev.facts.action_threshold;
+    const high = markers.filter(([, value]) => value >= threshold).map(([key]) => (names[key] || signalNames[key] || key).toLowerCase());
+    const note = jev.status !== 'completed' ? (statuses[jev.status] || jev.status).toLowerCase() : high.length ? `выше порога: ${high.join(', ')}` : 'нет маркеров выше порога';
+    const root = block('Анализ Jev', note, stageTone[jev.status] === 'bad' ? 'bad' : '');
+    root.append(node('p', `${statuses[jev.status] || jev.status}. ${jev.reasons.map(reasonText).join('. ')}`));
+    if (markers.length) {
+      // Нулевые оценки на телефоне только удлиняют таблицу; полный список остаётся в данных этапа.
+      const shown = markers.filter(([, value]) => value >= 0.005), hidden = markers.length - shown.length;
+      root.append(node('p', `Намерение: ${jev.facts.intent}. Порог действия: ${threshold}; порог проверки: ${jev.facts.review_threshold}. Значения — оценки маркеров текста, не вероятность заболевания.`, 'hint'));
+      if (shown.length) root.append(table(['Маркер', 'Значение', 'Выше порога'], shown.map(([k, v]) => [names[k] || signalNames[k] || k, Number(v).toFixed(3), v >= threshold ? 'Да' : 'Нет'])));
+      if (hidden) root.append(node('p', `${shown.length ? 'Ещё' : 'Все'} ${hidden} маркеров — 0.00; полный список в данных этапа «Анализ Jev».`, 'hint'));
+    }
+    host.append(root);
   }
   function renderPrompt(message, report, host) {
-    const state = report.stages.find(s=>s.stage==='state_evaluation'), protocol = report.stages.find(s=>s.stage==='protocol_selection');
-    host.append(node('h4', 'Промпт общения и основания выбора'));
-    if (state) host.append(node('p', state.reasons.map(reasonText).join('. ')));
-    if (protocol) host.append(node('p', `Выбран: ${protocolNames[protocol.facts.requested] || protocol.facts.requested}. Применён: ${protocolNames[protocol.facts.applied] || protocol.facts.applied || 'срочный шаблон'}. ${protocol.reasons.map(reasonText).join('. ')}`));
-    if (!report.prompt_trace?.available) { host.append(node('p', report.prompt_trace?.reason === 'disabled_by_operator' ? 'Сохранение полного промпта отключено оператором.' : report.prompt_trace?.reason ? 'Снимок превысил допустимый размер; его содержимое не сохранялось.' : 'Для этого старого ответа снимок промпта не сохранялся.', 'hint')); return; }
-    const viewer = node('details', undefined, 'prompt-view'), body = node('div');
-    viewer.append(node('summary', 'Посмотреть промпт и переданный контекст'), body); host.append(viewer);
+    const trace = report.prompt_trace;
+    if (!trace?.available) {
+      const root = block('Промпт и контекст', 'снимок не сохранён');
+      root.append(node('p', trace?.reason === 'disabled_by_operator' ? 'Сохранение полного промпта отключено оператором.' : trace?.reason ? 'Снимок превысил допустимый размер; его содержимое не сохранялось.' : 'Для этого старого ответа снимок промпта не сохранялся.', 'hint'));
+      host.append(root); return;
+    }
+    const viewer = block('Промпт и контекст', `запросов: ${trace.requests} · ${Math.max(1, Math.round(trace.raw_bytes / 1024))} КБ`), body = node('div');
+    viewer.classList.add('prompt-view'); viewer.append(body); host.append(viewer);
     let loading = false, loaded = false;
     viewer.ontoggle = async () => {
       if (!viewer.open || loading || loaded) return;
       loading = true; body.replaceChildren(node('p', 'Загружаем сохранённый снимок…', 'hint'));
-      const sessionToken = token;
+      const epoch = profileEpoch;
       try {
         const data = await api(`/conversations/${message.conversation_id}/messages/${message.id}/prompt`);
-        if (sessionToken !== token || !viewer.isConnected) return;
+        if (epoch !== profileEpoch || !viewer.isConnected) return;
         loaded = true; body.replaceChildren();
         body.append(node('p', data.mode === 'live' ? 'Сохранены инструкции и сообщения после обработки контекста и обезличивания, в виде, переданном провайдеру.' : 'Режим mock/disabled: внешнего запроса нет. Ниже сохранены инструкции и входы локального провайдера.', 'hint'));
-        if (!data.requests.some(r=>r.purpose === 'answer' || r.purpose === 'answer_repair')) body.append(node('p', 'Промпт общения был подготовлен, но LLM для ответа не вызывалась.'));
-        const copy = node('button', 'Скопировать системный промпт', 'secondary'); copy.type = 'button';
-        copy.onclick = () => safe(async () => { await navigator.clipboard.writeText(data.selected_system_prompt); notice('Системный промпт скопирован.'); });
-        body.append(copy, node('pre', data.selected_system_prompt));
+        if (!data.requests.some(r => r.purpose === 'answer' || r.purpose === 'answer_repair')) body.append(node('p', 'Промпт общения был подготовлен, но LLM для ответа не вызывалась.'));
+        const system = node('div', undefined, 'prompt-part'), head = node('div', undefined, 'prompt-part__head');
+        head.append(node('strong', 'Системный промпт'), copyButton('скопировать', data.selected_system_prompt, 'Системный промпт скопирован.'));
+        system.append(head, node('pre', data.selected_system_prompt)); body.append(system);
+        const titles = {answer: 'Запрос ответа', answer_repair: 'Повтор после выходной проверки', history_summary: 'Сжатие истории'};
         for (const request of data.requests) {
-          const row = node('details'), titles = {answer:'Ответ', answer_repair:'Повтор после выходной проверки', history_summary:'Сжатие истории'};
-          row.append(node('summary', `${titles[request.purpose] || request.purpose} · сообщений: ${request.messages.length}`), node('pre', JSON.stringify(request.messages, null, 2))); body.append(row);
+          const tokens = request.usage ? ` · ${request.usage.prompt_tokens ?? '?'} вход / ${request.usage.completion_tokens ?? '?'} выход` : '';
+          const row = block(titles[request.purpose] || request.purpose, `сообщений: ${request.messages.length}${tokens}`);
+          row.append(copyButton('Скопировать как JSON', () => JSON.stringify(request.messages, null, 2), 'Сообщения запроса скопированы.'));
+          for (const item of request.messages) { const part = node('div', undefined, 'prompt-part'); part.append(node('span', item.role, 'tag'), node('pre', item.content)); row.append(part); }
+          body.append(row);
         }
-      } catch (error) { if (sessionToken === token && viewer.isConnected) body.replaceChildren(node('p', error.message, 'hint')); }
+      } catch (error) { if (epoch === profileEpoch && viewer.isConnected) body.replaceChildren(node('p', error.message, 'hint')); }
       finally { loading = false; }
     };
   }
@@ -163,10 +230,12 @@ const diagnostics = (() => {
   }
   async function adminApi(path, options={}) {
     const requestToken=adminToken;
-    const response = await fetch('/api/v1/emo'+path,{...options,headers:{'X-Admin-Token':adminToken,...(options.body?{'Content-Type':'application/json'}:{})}});
-    const data = await response.json();
+    let response, data = null;
+    try { response = await fetch('/api/v1/emo'+path,{...options,headers:{'X-Admin-Token':adminToken,...(options.body?{'Content-Type':'application/json'}:{})}}); }
+    catch (e) { throw Error('Нет связи с сервером. Проверь интернет и попробуй ещё раз.'); }
+    try { data = await response.json(); } catch (e) { data = null; }
     if(requestToken!==adminToken)throw Error('Админская сессия изменилась.');
-    if (!response.ok) throw Error(typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail));
+    if (!response.ok || data === null) throw Error(errorText(response.status, data?.detail));
     return data;
   }
   function clearEditor() {
@@ -196,11 +265,20 @@ const diagnostics = (() => {
   async function refreshAdmin() {
     if(!adminToken)return;
     registry=await adminApi('/admin/models');
-    $('#admin-panel').hidden=false; $('#admin-login-state').textContent='Администратор авторизован';
+    $('#admin-panel').hidden=false; $('#admin-login-state').textContent='Администратор авторизован'; $('#admin-login-form').hidden=true;
     $('#runtime-mode').value=registry.runtime.ai_mode;
     $('#voice-global-enabled').checked=registry.voice.enabled;
     $('#voice-model').value=registry.voice.backend;
-    $('#voice-provider-status').textContent=`Deepgram: ${registry.voice_credentials.deepgram ? 'ключ задан' : 'нет ключа'}. GigaAM: ${registry.voice.backends.gigaam ? 'модель доступна' : 'проверьте установку весов и голосовой режим'}. Behavioral Signals: ${registry.voice_credentials.behavioral_signals ? 'ключ и Client ID заданы' : 'настройте ключ и Client ID'}.`;
+    const live = registry.runtime.ai_mode === 'live', keys = registry.voice_credentials;
+    // Готовность считается независимо от общего выключателя: видно, что заработает после включения.
+    const ready = {deepgram: keys.deepgram && live, gigaam: keys.gigaam ?? registry.voice.backends.gigaam};
+    const lines = [
+      ['Deepgram', ready.deepgram, !keys.deepgram ? 'нет ключа DEEPGRAM_API_KEY' : live ? 'ключ задан, режим Live' : 'ключ задан, но внешние вызовы идут только в режиме Live'],
+      ['GigaAM', ready.gigaam, ready.gigaam ? 'веса модели установлены' : 'веса не найдены — выполни emo-voice-model на сервере'],
+      ['Behavioral Signals', keys.behavioral_signals && live, !keys.behavioral_signals ? 'нужны ключ и числовой Client ID' : live ? 'ключ и Client ID заданы' : 'настроен, но работает только в режиме Live'],
+    ];
+    $('#voice-provider-status').replaceChildren(...lines.map(([name, ok, text]) => { const li = node('li'); li.dataset.tone = ok ? 'ok' : 'idle'; li.append(node('strong', name), node('span', text)); return li; }));
+    for (const option of $('#voice-model').options) option.disabled = !ready[option.value] && option.value !== registry.voice.backend;
     $('#runtime-description').textContent=registry.runtime.configuration_error || `Ревизия ${registry.runtime.revision}. Общая LLM: ${registry.runtime.llm.model||'отключена'}; общий Jev: ${registry.runtime.jev.model||'отключён'}.`;
     $('#model-hosts').textContent=`Разрешённые hosts из .env: LLM — ${registry.allowed_hosts.llm||'не заданы'}; Jev — ${registry.allowed_hosts.jev||'не заданы'}.`;
     const refs=$('#model-credential-ref'); refs.replaceChildren(node('option','Выберите ключ из .env')); refs.firstElementChild.value='';
@@ -218,8 +296,8 @@ const diagnostics = (() => {
     $('#model-events').replaceChildren(table(['Ревизия','Когда','Изменение','Поля'],events.items.map(e=>[e.revision,localDate(e.created_at),e.action,e.metadata.fields.join(', ')])));
   }
   function bind() {
-    $('#admin-login-form').onsubmit=e=>{e.preventDefault();safe(async()=>{adminToken=$('#admin-token').value;$('#admin-token').value='';try{await refreshAdmin();notice('Доступ администратора подтверждён.');}catch(error){adminToken='';$('#admin-panel').hidden=true;$('#admin-login-state').textContent='Доступ не подтверждён';throw error;}});};
-    $('#admin-logout').onclick=()=>{adminToken='';registry=null;clearEditor();$('#admin-panel').hidden=true;$('#admin-login-state').textContent='Вход не выполнен';notice('Админский токен удалён из памяти страницы.');};
+    $('#admin-login-form').onsubmit=e=>{e.preventDefault();safe(async()=>{adminToken=$('#admin-token').value;$('#admin-token').value='';try{await refreshAdmin();notice('Доступ администратора подтверждён.');}catch(error){adminToken='';$('#admin-panel').hidden=true;$('#admin-login-form').hidden=false;$('#admin-login-state').textContent='Доступ не подтверждён';throw error;}});};
+    $('#admin-logout').onclick=()=>{adminToken='';registry=null;clearEditor();$('#admin-panel').hidden=true;$('#admin-login-form').hidden=false;$('#admin-login-state').textContent='Вход не выполнен';notice('Админский токен удалён из памяти страницы.');};
     $('#model-secret-source').onchange=updateCredentialFields;
     $('#cancel-model-edit').onclick=clearEditor;
     $('#model-form').onsubmit=e=>{e.preventDefault();safe(async()=>{

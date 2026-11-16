@@ -66,6 +66,7 @@ async function record(fixture) {
   await fixture.client.refresh();
   await fixture.el('record').onclick();
   assert.equal(fixture.client.active, true);
+  fixture.advance(2000);
   await fixture.el('record').onclick();
   await flush();
   assert.equal(fixture.client.active, false);
@@ -156,8 +157,37 @@ test('short tap records hands-free and a second tap stops without a duplicate cl
   const f = setup(); await f.client.refresh(); await f.el('record').onpointerdown(pointer);
   f.advance(100); f.el('record').onpointerup(pointer);
   await f.el('record').onclick({detail: 1}); assert.equal(f.client.active, true);
+  f.advance(2000);
   await f.el('record').onpointerdown(pointer); f.advance(100); f.el('record').onpointerup(pointer); await flush();
   assert.equal(f.client.active, false); assert.equal(f.el('draft').hidden, false);
+});
+
+test('a recording shorter than a second is dropped with an explanation instead of a doomed upload', async () => {
+  const f = setup(); await f.client.refresh(); await f.el('record').onclick();
+  f.advance(400); await f.el('record').onclick(); await flush();
+  assert.equal(f.client.active, false); assert.equal(f.client.hasDraft, false);
+  assert.equal(f.el('draft').hidden, true); assert.equal(f.stopped.length, 1);
+  assert.match(f.errors[0], /слишком короткая/);
+});
+
+test('an unconfigured recogniser explains itself instead of a silently disabled button', async () => {
+  const f = setup(); f.caps.backends.deepgram = false; await f.client.refresh();
+  assert.equal(f.el('record').hidden, false); assert.equal(f.el('record').disabled, false);
+  await f.el('record').onclick();
+  assert.equal(f.client.active, false); assert.match(f.errors[0], /распознаватель не настроен/);
+});
+
+test('a rejected recording asks to re-record while a transient failure offers a retry', async () => {
+  const f = setup(); await record(f);
+  const original = f.hooks.api;
+  f.hooks.api = async () => {throw Object.assign(Error('Речь не распознана'), {status: 422});};
+  await f.el('send').onclick();
+  assert.equal(f.client.hasDraft, true); assert.match(f.el('status').textContent, /запиши заново/);
+  f.hooks.api = async () => {throw Object.assign(Error('busy'), {status: 429});};
+  await f.el('send').onclick();
+  assert.match(f.el('status').textContent, /можно повторить/);
+  f.hooks.api = original; await f.el('send').onclick();
+  assert.equal(f.requests.length, 1); assert.equal(f.client.hasDraft, false);
 });
 
 test('disabling voice removes all controls and releases an active microphone', async () => {
@@ -173,6 +203,17 @@ test('pointer cancellation drops recording without an upload', async () => {
   f.el('record').onpointercancel(); await flush();
   assert.equal(f.client.active, false); assert.equal(f.el('draft').hidden, true);
   assert.equal(f.requests.length, 0);
+});
+
+test('pointer cancellation explains that the recording was dropped', async () => {
+  const f = setup(); await f.client.refresh(); await f.el('record').onpointerdown(pointer);
+  await flush(); f.el('record').onpointercancel(); await flush();
+  assert.equal(f.client.active, false);
+  assert.ok(f.errors.some(text => text.includes('прервана')));
+  // Обычное отпускание кнопки прерыванием не считается.
+  const g = setup(); await g.client.refresh(); await g.el('record').onpointerdown(pointer); await flush();
+  g.advance(2000); g.el('record').onpointerup(pointer); g.el('record').onlostpointercapture(); await flush();
+  assert.equal(g.el('draft').hidden, false); assert.equal(g.errors.length, 0);
 });
 
 test('a transient configuration polling failure preserves the unsent recording', async () => {

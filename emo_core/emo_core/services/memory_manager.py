@@ -11,6 +11,19 @@ HISTORY_MESSAGES_LOADED = 3000
 STALE_COMPLAINT_DAYS = 30
 
 
+def summary_text(facts):
+    """Собирает видимую заметку памяти: правки пользователя, затем датированные выдержки.
+
+    Общий формат для обновления памяти и очистки по сроку хранения; длина до 3000 символов.
+    """
+    pinned = "\n".join(f["text"] for f in facts if f.get("source") == "user_edit")
+    excerpts = "\n".join(
+        f"{f['observed_at'][:10]}: {f['text']}" for f in facts if f.get("source") != "user_edit"
+    )
+    room = max(0, 3000 - len(pinned) - (1 if pinned else 0))
+    return "\n".join(part for part in (pinned, excerpts[-room:] if room else "") if part)
+
+
 class MemoryManager:
     async def get(self, session, user_id):
         """Возвращает память профиля; при отсутствии создаёт пустую запись и выполняет flush."""
@@ -71,16 +84,7 @@ class MemoryManager:
                 if (m.details or {}).get("route") != "urgent"
             ]
             # Explicit corrections survive automatic refresh; deletion still removes them.
-            pinned = "\n".join(f["text"] for f in corrected)
-            excerpts = "\n".join(
-                f"{f['observed_at'][:10]}: {f['text']}"
-                for f in state.facts
-                if f.get("source") != "user_edit"
-            )
-            room = max(0, 3000 - len(pinned) - (1 if pinned else 0))
-            state.summary = "\n".join(
-                part for part in (pinned, excerpts[-room:] if room else "") if part
-            )
+            state.summary = summary_text(state.facts)
             state.last_summarized_message_id = message.id
             state.updated_at = utcnow()
         topics = {

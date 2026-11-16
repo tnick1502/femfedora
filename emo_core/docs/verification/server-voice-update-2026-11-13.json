@@ -1,0 +1,208 @@
+{
+  "checked_at": "2026-11-13T14:52:47.329238+00:00",
+  "source_commit": "c6b71e21ceefc4950cb66cfd9d728dcdbe7d4fba",
+  "source_clean": true,
+  "containers": {
+    "emo-core-api-1": {
+      "image": "sha256:38a806fe3a6fe7b5563aee5678b6099cdb80d973532f23439a125c1f8ae76257",
+      "status": "running",
+      "exit_code": 0,
+      "restart_count": 0,
+      "health": "healthy",
+      "memory_limit_bytes": 1073741824
+    },
+    "emo-core-worker-1": {
+      "image": "sha256:38a806fe3a6fe7b5563aee5678b6099cdb80d973532f23439a125c1f8ae76257",
+      "status": "running",
+      "exit_code": 0,
+      "restart_count": 0,
+      "health": null,
+      "memory_limit_bytes": 268435456
+    },
+    "emo-core-db-1": {
+      "image": "sha256:4278d7b1e3deb3193ddc803158f6532963f059fc25a2eefaee4b5a9e71741873",
+      "status": "running",
+      "exit_code": 0,
+      "restart_count": 0,
+      "health": "healthy",
+      "memory_limit_bytes": 536870912
+    },
+    "emo-core-migrate-1": {
+      "image": "sha256:38a806fe3a6fe7b5563aee5678b6099cdb80d973532f23439a125c1f8ae76257",
+      "status": "exited",
+      "exit_code": 0,
+      "restart_count": 0,
+      "health": null,
+      "memory_limit_bytes": 536870912
+    }
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "app_env": "development",
+    "ai_mode": "live",
+    "voice_concurrency": 1,
+    "gigaam_threads": 2,
+    "prompt_trace_enabled": true,
+    "prompt_trace_retention_days": 7
+  },
+  "code": {
+    "files": 87,
+    "matches_source": true,
+    "env_absent_from_image": true
+  },
+  "alembic_head": "a184c6d2f903",
+  "alembic_check": "passed",
+  "env_file_mode": "0o600",
+  "backup": {
+    "path": "/opt/emo-core/backups/emo-20261113T145014Z.dump",
+    "bytes": 65974,
+    "mode": "0o600",
+    "restored_into_separate_database": true,
+    "historical_rows": {
+      "emo_conversations": 1,
+      "emo_messages": 16,
+      "emo_test_attempts": 2
+    },
+    "fingerprints_match_before_after_restore": true
+  },
+  "models": {
+    "model.int8.onnx": {
+      "bytes": 224893668,
+      "sha256": "784d77aaa7a0899a247e72c71d667792087ee4dec985db1f57961767a5f6014f"
+    },
+    "tokens.txt": {
+      "bytes": 2007,
+      "sha256": "142de7570b3de5b3035ce111a89c228e80e6085273731d944093ddf24fa539cd"
+    }
+  },
+  "gigaam_server_smoke": {
+    "status": "passed",
+    "short_seconds": 4.24575,
+    "short_text_characters": 62,
+    "long_seconds": 25.0,
+    "long_text_characters": 383,
+    "elapsed_seconds": 5.8,
+    "max_rss_kib": 420420
+  },
+  "live_audio_provider_smoke": {
+    "status": "passed",
+    "deepgram_text_characters": 63,
+    "gate": {
+      "version": "voice-gate-1",
+      "words": 9,
+      "seconds": 4.2,
+      "eligible": true,
+      "reason": "substantive_speech"
+    },
+    "behavioral_signals": {
+      "status": "available",
+      "source": "behavioral_signals",
+      "model": "7.9.0",
+      "emotion": {
+        "angry": 0.085,
+        "happy": 0.053,
+        "neutral": 0.825,
+        "sad": 0.037
+      },
+      "speech_seconds": 4.1
+    },
+    "patient_data_used": false
+  },
+  "logs": {
+    "emo-core-api-1": {
+      "error_lines": 0
+    },
+    "emo-core-worker-1": {
+      "error_lines": 0
+    }
+  },
+  "rollback_image": "emo-core:before-c6b71e2",
+  "clinical_approvals_changed": false,
+  "saved_patient_messages": 0,
+  "server": "81.31.245.115",
+  "previous_commit": "4a97e115043bb36dd1a11b2b490d7caadef00ec2",
+  "status": "passed",
+  "https": {
+    "source_commit": "c6b71e21ceefc4950cb66cfd9d728dcdbe7d4fba",
+    "tls_verified": true,
+    "saved_patient_messages": 0,
+    "health": "ok",
+    "runtime": {
+      "demo_auth": true,
+      "ai_mode": "live",
+      "clinical_materials_require_approval": true,
+      "login_required": true
+    },
+    "assets": [
+      {
+        "path": "/demo/",
+        "matches_commit": true,
+        "sha256": "dcdc8993e326ac93bf9ae078176db58d18aed73b8a35ca3cb18381638a50f977"
+      },
+      {
+        "path": "/demo/app.js",
+        "matches_commit": true,
+        "sha256": "37b7f01d6a0c69a305cbe02f1e05f1624963ce296e3405b75df21a9d4d3503d3"
+      },
+      {
+        "path": "/demo/questionnaires.js",
+        "matches_commit": true,
+        "sha256": "1f89bbf7d72f299bc6f7ed25eb990c0a83786684c134345946743ce66534ce08"
+      },
+      {
+        "path": "/demo/diagnostics.js",
+        "matches_commit": true,
+        "sha256": "0fe35535bac76f35df606f5bd6bec8a0e453be8702e7fde4b742d481634c0647"
+      },
+      {
+        "path": "/demo/voice.js",
+        "matches_commit": true,
+        "sha256": "c7c3286b275a101b678517865949b94d70593886d908bec83b110ec8861cfe0c"
+      },
+      {
+        "path": "/demo/styles.css",
+        "matches_commit": true,
+        "sha256": "af98833475079a03cc51628c4cfbd02057a3511e96ab0b6501ae4d6abd4d60d8"
+      },
+      {
+        "path": "/demo/favicon.svg",
+        "matches_commit": true,
+        "sha256": "fc51873679bb9ca848441e8b44ab80fc87e007a40c51bb8f5a999973a6742013"
+      },
+      {
+        "path": "/demo/city-university-logo.png",
+        "matches_commit": true,
+        "sha256": "86c8651ad48db6f6a9aeb67ec858d6298608fe67777bc152b65ba61685b5e5ce"
+      }
+    ],
+    "voice_openapi": "passed",
+    "anonymous_access_blocked": true,
+    "voice_configuration": {
+      "enabled": true,
+      "backend": "deepgram",
+      "backends": {
+        "deepgram": true,
+        "gigaam": true
+      },
+      "behavioral_signals": true,
+      "max_seconds": 90,
+      "backend_max_seconds": {
+        "deepgram": 90,
+        "gigaam": 25
+      },
+      "max_bytes": 8388608,
+      "audio_retained": false,
+      "server_enabled": true,
+      "user_enabled": true,
+      "external_audio_consent": false,
+      "user_ai_consent": true
+    },
+    "questionnaire_catalog_access": "passed",
+    "tenant_isolation": "passed",
+    "status": "passed"
+  },
+  "temporary_restore_database_removed": true,
+  "external_audio_consent_preserved": true,
+  "checks_used_synthetic_audio_only": true,
+  "physical_microphone_tested": false
+}

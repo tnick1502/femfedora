@@ -2,7 +2,7 @@
 <html lang="ru" data-theme="auto" data-dev="on">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#EFEEF5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14131E" media="(prefers-color-scheme: dark)">
@@ -98,13 +98,16 @@
         <button id="new-chat" type="button" class="secondary"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Новый разговор</span></button>
       </header>
       <div id="active-models" class="models-strip dev-only" aria-live="polite"></div>
+      <p id="offline" class="offline" role="status" hidden>Нет связи с сервером. Разговор обновится, когда она вернётся.</p>
       <div id="messages" class="messages" role="log" aria-live="polite" tabindex="0" aria-label="Сообщения"></div>
       <div id="feedback" class="feedback" hidden>
         <span>Как тебе после разговора?</span>
-        <button type="button" class="chip" data-rating="better">Стало легче</button>
-        <button type="button" class="chip" data-rating="unchanged">Так же</button>
-        <button type="button" class="chip" data-rating="worse">Стало тяжелее</button>
-        <button type="button" class="chip chip--quiet" data-rating="skip">Не оценивать</button>
+        <div class="feedback__chips">
+          <button type="button" class="chip" data-rating="better">Стало легче</button>
+          <button type="button" class="chip" data-rating="unchanged">Так же</button>
+          <button type="button" class="chip" data-rating="worse">Стало тяжелее</button>
+          <button type="button" class="chip chip--quiet" data-rating="skip" aria-label="Не оценивать"><span>Не оценивать</span><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
       </div>
       <form id="chat-form" class="composer">
         <label class="sr-only" for="message">Сообщение</label>
@@ -122,7 +125,7 @@
         <button id="text-send" type="submit" class="send" aria-label="Отправить"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button>
       </form>
       <span id="voice-help" class="sr-only">Удерживай микрофон и отпусти для прослушивания. Клик или Enter включает запись без удержания; повторный клик останавливает.</span>
-      <p id="voice-status" class="sr-only" role="status" aria-live="polite"></p>
+      <p id="voice-status" class="voice-status" role="status" aria-live="polite"></p>
       <p class="composer-note">EMO — AI-помощник, не врач и не психолог. Если есть опасность, открой <button type="button" class="link" data-sos>срочную помощь</button>.</p>
       <p id="model-hint" class="hint dev-only"></p>
     </section>
@@ -185,7 +188,7 @@
 
     <section id="settings" class="view" hidden>
       <header class="page-head"><h1 class="voice">Настройки</h1><p>Ты решаешь, что EMO знает о тебе, когда пишет первой и что уходит внешним моделям.</p></header>
-      <nav class="subnav" aria-label="Разделы настроек"><a href="#set-about">Обо мне</a><a href="#set-contact">Сообщения</a><a href="#set-privacy">Конфиденциальность</a><a href="#set-context">Длинные разговоры</a><a href="#set-memory">Память</a><a href="#set-data">Данные</a></nav>
+      <nav class="subnav" aria-label="Разделы настроек"><a href="#set-about">Обо мне</a><a href="#set-contact">Сообщения</a><a href="#set-privacy">Конфиденциальность</a><a href="#set-voice">Голос</a><a href="#set-context">Длинные разговоры</a><a href="#set-memory">Память</a><a href="#set-data">Данные</a></nav>
 
       <form id="perinatal-form" class="panel">
         <h2 id="set-about">Обо мне</h2>
@@ -288,10 +291,10 @@
         <form id="voice-runtime-form" class="panel">
           <h2>Голос и распознавание речи</h2>
           <label class="switch"><input id="voice-global-enabled" type="checkbox"><span>Разрешить голосовой режим на сервере</span></label>
-          <label>Распознаватель речи<select id="voice-model"><option value="deepgram">Deepgram Nova-3 — облако, до 90 секунд</option><option value="gigaam">GigaAM v3 E2E CTC INT8 — сервер EMO, до 25 секунд</option></select></label>
-          <p id="voice-provider-status" class="hint"></p>
+          <label>Распознаватель речи<select id="voice-model"><option value="deepgram">Deepgram Nova-3 · облако · до 90 с</option><option value="gigaam">GigaAM v3 · сервер EMO · до 25 с</option></select></label>
+          <ul id="voice-provider-status" class="status-list" aria-label="Готовность голосовых сервисов"></ul>
           <p class="hint">Ключи Deepgram и Behavioral Signals задаются в .env; их значения не передаются браузеру. Внешние запросы выполняются только в Live и с согласиями профиля. Выбор применяется к новым записям всех профилей.</p>
-          <button>Применить голосовые настройки</button>
+          <div class="actions"><button>Применить голосовые настройки</button></div>
         </form>
         <div id="model-profiles"></div>
         <form id="model-form" class="panel" autocomplete="off"><h2 id="model-form-title">Добавить модель</h2>

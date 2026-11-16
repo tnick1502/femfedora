@@ -58,3 +58,29 @@ async def test_retention_removes_expired_only(client, auth, sessions):
     async with sessions() as s:
         rows = list((await s.scalars(select(Checkin))).all())
         assert len(rows) == 1
+
+
+async def test_pruning_keeps_summaries_of_conversations_without_expired_messages(
+    client, auth, sessions
+):
+    """Резюме строится только из своей беседы: чужие истёкшие реплики его не сбрасывают."""
+    from emo_core.db.models import Conversation, Message
+
+    old = await conversation(client, auth)
+    await send(client, auth, old, "Исторический синтетический контекст")
+    fresh = await conversation(client, auth)
+    await send(client, auth, fresh, "Недавняя синтетическая реплика")
+    async with sessions() as session, session.begin():
+        for row in await session.scalars(select(Message).where(Message.role == "user")):
+            if str(row.conversation_id) == old:
+                row.created_at = utcnow() - timedelta(days=400)
+        for dialogue in await session.scalars(select(Conversation)):
+            dialogue.context_summary = "Синтетическое резюме"
+            dialogue.context_summary_until = utcnow() - timedelta(days=1)
+            dialogue.context_summary_messages = 1
+    await prune(sessions, 365)
+    async with sessions() as session:
+        rows = {str(c.id): c for c in await session.scalars(select(Conversation))}
+        assert not rows[old].context_summary and rows[old].context_summary_messages == 0
+        assert rows[fresh].context_summary == "Синтетическое резюме"
+        assert rows[fresh].context_summary_until is not None

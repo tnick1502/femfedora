@@ -4,6 +4,7 @@ from sqlalchemy import delete, select, update
 
 from emo_core.db import models as m
 from emo_core.db.base import utcnow
+from emo_core.services.memory_manager import summary_text
 
 
 async def prune(sessions, days: int, now=None, *, prompt_days=7):
@@ -71,9 +72,17 @@ async def _prune_user(sessions, user_id, cutoff, prompt_cutoff, now):
         has_old_messages = await session.scalar(old_messages.limit(1)) is not None
         if has_old_messages:
             # Derived summaries and newer prompt snapshots may quote expired sources.
+            # A summary is built only from its own conversation, so other conversations keep theirs.
             await session.execute(
                 update(m.Conversation)
-                .where(m.Conversation.user_id == user_id)
+                .where(
+                    m.Conversation.user_id == user_id,
+                    m.Conversation.id.in_(
+                        select(m.Message.conversation_id).where(
+                            m.Message.user_id == user_id, m.Message.created_at < cutoff
+                        )
+                    ),
+                )
                 .values(context_summary="", context_summary_until=None, context_summary_messages=0)
             )
         await session.execute(
@@ -114,5 +123,5 @@ async def _prune_user(sessions, user_id, cutoff, prompt_cutoff, now):
             if memory.updated_at < cutoff:
                 memory.summary, memory.recurring_topics, memory.facts = "", [], []
             elif has_old_messages:
-                memory.summary = "\n".join(f["text"] for f in memory.facts)[-3000:]
+                memory.summary = summary_text(memory.facts)
     return removed

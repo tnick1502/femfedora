@@ -763,3 +763,31 @@ async def test_admin_voice_model_and_global_switch_are_persisted_and_versioned(
             json={"expected_revision": revision + 1, "voice_enabled": True},
         )
     ).status_code == 403
+
+
+async def test_partial_settings_sections_keep_omitted_fields(client, auth):
+    """PATCH merges a section: consent, the voice switch and privacy level survive each other."""
+    headers = auth["anna"]
+
+    async def patch(body):
+        response = await client.patch(P + "/settings", headers=headers, json=body)
+        assert response.status_code == 200
+        return response.json()
+
+    await patch({"voice": {"enabled": False}})
+    # Granting consent later must not silently switch a disabled voice mode back on.
+    assert (await patch({"voice": {"external_audio_consent": True}}))["voice"] == {
+        "enabled": False,
+        "external_audio_consent": True,
+    }
+    assert (await patch({"voice": {"enabled": True}}))["voice"]["external_audio_consent"] is True
+    await patch({"privacy": {"level": "strict"}})
+    privacy = (await patch({"privacy": {"protected_terms": ["Химки"]}}))["privacy"]
+    assert (privacy["level"], privacy["protected_terms"]) == ("strict", ["Химки"])
+    # Used to fail with HTTP 500: the budget check read a field the client had omitted.
+    context = (await patch({"context": {"keep_recent_messages": 20}}))["context"]
+    assert (context["keep_recent_messages"], context["compression"]) == (20, "auto")
+    assert (await patch({"voice": None}))["voice"] == {
+        "enabled": True,
+        "external_audio_consent": False,
+    }

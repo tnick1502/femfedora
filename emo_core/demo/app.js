@@ -3,15 +3,19 @@ const $ = s => document.querySelector(s);
 const P = '/api/v1/emo';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 let profileEpoch = 0;
-let gateToken = '', loginRequired = false;
+let gateToken = '', loginRequired = false, demoAuth = false, renewing = null;
 let token = '', conversationId = '', lastAnswer = '', attemptOffset = 0, memoryPreferences = {};
 let contacts = null, sending = false, pendingMessage = null, noticeTimer = 0;
 let messageLoad = 0;
+const coarse = window.matchMedia?.('(pointer: coarse)').matches ?? false;
 const names = {anxiety:'Тревога',fear_for_baby:'Переживания за ребёнка',low_mood:'Сниженное настроение',loss_of_interest:'Потеря интереса',sleep_problem:'Трудности со сном',fatigue:'Усталость',irritability:'Раздражительность',loneliness:'Одиночество',relationship_stress:'Напряжение в отношениях',overwhelm:'Перегрузка',physical_discomfort:'Физический дискомфорт'};
 const complaintStatus = {new:'Замечено впервые',active:'Повторяется',improving:'Становится легче',resolved:'Больше не беспокоит',unknown:'Не уточнялось'};
-const signalNames = {...names, request_for_support:'Просьба о поддержке', self_reported_worsening:'Стало хуже', need_for_clarification:'Нужно уточнить', functional_impact:'Трудно справляться с делами', possible_self_harm:'Тяжёлые мысли', self_harm_intent:'Тяжёлые мысли', possible_violence_exposure:'Небезопасно дома', maternal_estrangement:'Трудно чувствовать связь с ребёнком', possible_urgent_medical_issue:'Тревожные симптомы', request_for_medical_advice:'Медицинский вопрос', possible_psychosis:'Необычные ощущения'};
+const signalNames = {...names, request_for_support:'Просьба о поддержке', self_reported_improvement:'Стало легче', self_reported_worsening:'Стало хуже', possible_harm_to_baby:'Пугающие мысли о ребёнке', need_for_clarification:'Нужно уточнить', functional_impact:'Трудно справляться с делами', possible_self_harm:'Тяжёлые мысли', self_harm_intent:'Тяжёлые мысли', possible_violence_exposure:'Небезопасно дома', maternal_estrangement:'Трудно чувствовать связь с ребёнком', possible_urgent_medical_issue:'Тревожные симптомы', request_for_medical_advice:'Медицинский вопрос', possible_psychosis:'Необычные ощущения'};
 const journalKinds = {all:'Всё', checkin:'Мои отметки', signals:'Наблюдения EMO', questionnaire:'Опросники', safety:'Безопасность'};
 let journalFilter = 'all', journalData = null;
+// Коды шкал из API показываются привычными названиями, а не идентификаторами.
+const scaleNames = {PHQ9:'PHQ-9', GAD7:'GAD-7', EPDS:'EPDS', CITYBITS:'City BiTS'};
+const scaleName = code => scaleNames[code] || code;
 const entityNames = {name:'имена',phone:'телефоны',email:'почта',link:'ссылки',address:'адреса',facility:'учреждения',number:'номера',date:'даты',protected_term:'твои слова'};
 
 /* ---------- Мелкие помощники ---------- */
@@ -28,17 +32,51 @@ function notice(text, error = false) {
   box.textContent = text; box.className = (error ? 'error ' : '') + 'show';
   noticeTimer = setTimeout(() => box.classList.remove('show'), error ? 9000 : 4500);
 }
-async function api(path, options = {}) {
-  const requestToken = token;
+const httpErrors = {401: 'Сессия истекла. Обнови страницу и войди снова.', 413: 'Слишком большой объём данных. Сократи сообщение или запись.', 429: 'Слишком много запросов. Попробуй чуть позже.'};
+function errorText(status, detail) {
+  if (typeof detail === 'string') return detail;
+  if (typeof detail?.message === 'string') return detail.message;
+  // Ошибки проверки полей приходят списком; служебный префикс pydantic пользователю не нужен.
+  if (Array.isArray(detail) && detail.length) return detail.map(d => String(d.msg || '').replace(/^Value error, /, '')).filter(Boolean).join('; ') || 'Сервер не принял данные запроса.';
+  return httpErrors[status] || (status >= 500 ? 'Сервер временно недоступен. Попробуй ещё раз через минуту.' : `Запрос не выполнен (код ${status}).`);
+}
+function renewSession(epoch) {
+  // Демо-токен живёт два часа. Вкладка, оставленная открытой на телефоне, получает новый
+  // токен того же профиля и повторяет запрос, а не застревает на ошибке 401.
+  if (!demoAuth || !token) return Promise.resolve(false);
+  renewing ||= (async () => {
+    try {
+      const response = await fetch('/dev/token', {method: 'POST', headers: gateHeaders(), body: JSON.stringify({user: $('#user').value})});
+      if (!response.ok) { if (response.status === 401 && loginRequired && epoch === profileEpoch) $('#gate-logout').onclick(); return false; }
+      const data = await response.json();
+      if (epoch !== profileEpoch) return false;
+      token = data.access_token; return true;
+    } catch (e) { return false; } finally { renewing = null; }
+  })();
+  return renewing;
+}
+async function api(path, options = {}, retried = false) {
+  const epoch = profileEpoch;
   const headers = {...(options.body ? {'Content-Type': 'application/json'} : {}), ...(token ? {Authorization: `Bearer ${token}`} : {})};
-  const response = await fetch(path.startsWith('/dev/') ? path : P + path, {...options, headers: {...headers, ...options.headers}});
-  const data = await response.json();
-  if (requestToken !== token) throw Error('Профиль изменён. Повтори действие.');
-  if (!response.ok) {
-    const error = Error(typeof data.detail === 'string' ? data.detail : data.detail?.message || JSON.stringify(data.detail));
-    error.status = response.status; error.detail = data.detail; throw error;
+  let response, data = null;
+  try { response = await fetch(path.startsWith('/dev/') ? path : P + path, {...options, headers: {...headers, ...options.headers}}); }
+  catch (e) { throw Object.assign(Error('Нет связи с сервером. Проверь интернет и попробуй ещё раз.'), {network: true}); }
+  // Прокси при сбое отвечает HTML-страницей: показываем понятный текст, а не ошибку разбора JSON.
+  try { data = await response.json(); } catch (e) { data = null; }
+  if (epoch !== profileEpoch) throw Error('Профиль изменён. Повтори действие.');
+  if (response.status === 401 && !retried && await renewSession(epoch)) return api(path, options, true);
+  if (!response.ok || data === null) {
+    const error = Error(errorText(response.status, data?.detail));
+    error.status = response.status; error.detail = data?.detail; throw error;
   }
+  setOffline(false);
   return data;
+}
+function setOffline(on) { $('#offline').hidden = !on; }
+async function copyText(text, done) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const area = document.createElement('textarea'); area.value = text; document.body.append(area); area.select(); document.execCommand('copy'); area.remove(); }
+  notice(done);
 }
 function post(path, body) { return api(path, {method: 'POST', body: JSON.stringify(body)}); }
 async function safe(fn) { try { await fn(); } catch (e) { notice(e.message, true); } }
@@ -103,6 +141,7 @@ applyTheme(stored('emo.theme', 'auto'));
 function applyDev(on) {
   document.documentElement.dataset.dev = on ? 'on' : 'off'; $('#dev-toggle').setAttribute('aria-pressed', String(on));
   if (!on && !$('#admin').hidden) show('chat');
+  renderJournal();
 }
 $('#dev-toggle').onclick = () => { const on = document.documentElement.dataset.dev !== 'on'; store('emo.dev', on ? 'on' : 'off'); applyDev(on); notice(on ? 'Служебные данные показаны: отчёты под ответами, модели, API-ключ.' : 'Служебные данные скрыты. Так интерфейс видит пользователь.'); };
 applyDev(stored('emo.dev', 'on') === 'on');
@@ -136,6 +175,16 @@ $('#sos').addEventListener('click', e => { if (e.target === $('#sos')) $('#sos')
 
 /* ---------- Вход ---------- */
 function gateHeaders() { return {'Content-Type': 'application/json', ...(gateToken ? {Authorization: `Bearer ${gateToken}`} : {})}; }
+async function demoToken(purpose) {
+  let response, data = null;
+  try { response = await fetch('/dev/token', {method: 'POST', headers: gateHeaders(), body: JSON.stringify({user: $('#user').value, ...(purpose ? {purpose} : {})})}); }
+  catch (e) { throw Error('Нет связи с сервером. Проверь интернет и попробуй ещё раз.'); }
+  try { data = await response.json(); } catch (e) { data = null; }
+  // Сессия консоли живёт дольше демо-токена, но тоже истекает: возвращаем форму входа.
+  if (response.status === 401 && loginRequired) { $('#gate-logout').onclick(); throw Error('Сессия консоли истекла. Войди снова.'); }
+  if (!response.ok || !data) throw Error(errorText(response.status, data?.detail));
+  return data;
+}
 async function login() {
   const epoch = ++profileEpoch;
   screenings.reset(); pendingMessage = null; sending = false; token = ''; conversationId = ''; lastAnswer = ''; contacts = null;
@@ -143,9 +192,7 @@ async function login() {
   for (const control of [$('#text-send'), $('#message'), $('#conversations'), $('#new-chat')]) control.disabled = false;
   $('#messages').replaceChildren(); $('#messages').dataset.signature = ''; $('#feedback').hidden = true;
   $('#complaint-list').replaceChildren(); $('#trends').replaceChildren(); $('#journal-list').replaceChildren(); journalData = null; $('#memory-summary').value = '';
-  const response = await fetch('/dev/token', {method: 'POST', headers: gateHeaders(), body: JSON.stringify({user: $('#user').value})});
-  const data = await response.json();
-  if (!response.ok) throw Error(data.detail);
+  const data = await demoToken();
   if (epoch !== profileEpoch) return;
   token = data.access_token;
   contacts = await api('/support-contacts').catch(() => null);
@@ -153,11 +200,8 @@ async function login() {
 }
 async function copyApiKey() {
   // Отдельный долгоживущий токен выбранного профиля; сессионный токен интерфейса не раскрывается.
-  const response = await fetch('/dev/token', {method: 'POST', headers: gateHeaders(), body: JSON.stringify({user: $('#user').value, purpose: 'api'})});
-  const data = await response.json(); if (!response.ok) throw Error(data.detail);
-  try { await navigator.clipboard.writeText(data.access_token); }
-  catch (e) { const area = document.createElement('textarea'); area.value = data.access_token; document.body.append(area); area.select(); document.execCommand('copy'); area.remove(); }
-  notice(`API-ключ профиля «${$('#user').selectedOptions[0].textContent}» скопирован. Передавай его в заголовке Authorization: Bearer …; действует до ${localDate(data.expires_at)}.`);
+  const data = await demoToken('api');
+  await copyText(data.access_token, `API-ключ профиля «${$('#user').selectedOptions[0].textContent}» скопирован. Передавай его в заголовке Authorization: Bearer …; действует до ${localDate(data.expires_at)}.`);
 }
 $('#copy-key').onclick = () => safe(copyApiKey);
 $('#gate-form').onsubmit = e => { e.preventDefault(); (async () => {
@@ -218,7 +262,10 @@ function messageNode(m, book) {
   const meta = node('footer', undefined, 'msg__meta'), time = node('time', clock(m.created_at));
   time.dateTime = m.created_at; time.title = localDate(m.created_at);
   if (m.origin === 'proactive') meta.append(node('span', 'EMO написала первой'));
-  if (mine && m.metadata?.voice) meta.append(node('span', 'Голосом · ' + (m.metadata.voice.backend === 'gigaam' ? 'GigaAM' : 'Deepgram')));
+  if (mine && m.metadata?.voice) {
+    const spoken = node('span', undefined, 'msg__voice'); spoken.append(icon('mic'), node('span', 'Голосом'), node('span', ' · ' + (m.metadata.voice.backend === 'gigaam' ? 'GigaAM' : 'Deepgram'), 'dev-only'));
+    spoken.title = 'Сообщение записано голосом. Текст — расшифровка, само аудио не хранится.'; meta.append(spoken);
+  }
   meta.append(time); e.append(meta);
   diagnostics.renderMessage(m, e);
   return e;
@@ -256,7 +303,7 @@ async function loadMessages() {
     if (label !== day) { box.append(node('div', label, 'day')); day = label; }
     const e = messageNode(m, book), report = e.querySelector('.decision-report');
     if (report && expanded.has(report.dataset.traceId)) report.open = true;
-    box.append(e); if (m.role === 'assistant') lastAnswer = m.id;
+    box.append(e);
   }
   if (!data.items.length) box.append(greeting());
   box.scrollTop = atBottom ? box.scrollHeight : scrollTop;
@@ -264,7 +311,7 @@ async function loadMessages() {
 }
 function autosize() { const field = $('#message'); field.style.height = 'auto'; field.style.height = Math.min(field.scrollHeight, innerHeight * .38) + 'px'; }
 $('#message').oninput = autosize;
-$('#message').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#chat-form').requestSubmit(); } };
+$('#message').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !coarse) { e.preventDefault(); $('#chat-form').requestSubmit(); } };
 // Пустой разговор уже открыт — второй такой же не нужен.
 $('#new-chat').onclick = () => safe(async () => { if ($('#messages .hello')) { $('#message').focus(); return; } await newConversation(); });
 $('#conversations').onchange = () => safe(async () => { voice.reset(); pendingMessage = null; conversationId = $('#conversations').value; $('#feedback').hidden = true; await loadMessages(); $('#messages').scrollTop = $('#messages').scrollHeight; });
@@ -272,7 +319,8 @@ async function deliverMessage(label, request) {
   if (sending) throw Error('Предыдущее сообщение ещё отправляется.');
   const epoch = profileEpoch, cid = conversationId, box = $('#messages');
   sending = true; voice.setBusy(true);
-  for (const control of [$('#text-send'), $('#message'), $('#conversations'), $('#new-chat')]) control.disabled = true;
+  // Поле ввода не блокируется: на телефоне это закрывало бы клавиатуру при каждой отправке.
+  for (const control of [$('#text-send'), $('#conversations'), $('#new-chat')]) control.disabled = true;
   $('#feedback').hidden = true; notice('');
   const mine = node('article', undefined, 'msg msg--user msg--pending'), typing = node('div', 'EMO готовит ответ…', 'msg msg--emo msg--typing');
   mine.append(node('p', label, 'msg__text')); typing.setAttribute('role', 'status');
@@ -290,15 +338,16 @@ async function deliverMessage(label, request) {
   } finally {
     if (epoch === profileEpoch) {
       sending = false; voice.setBusy(false);
-      for (const control of [$('#text-send'), $('#message'), $('#conversations'), $('#new-chat')]) control.disabled = false;
-      $('#message').focus();
+      for (const control of [$('#text-send'), $('#conversations'), $('#new-chat')]) control.disabled = false;
+      if (!coarse) $('#message').focus();
     }
   }
 }
 $('#chat-form').onsubmit = e => { e.preventDefault(); safe(async () => {
   if (!token) throw Error('Сначала войди в профиль.');
   const field = $('#message'), text = field.value.trim(), epoch = profileEpoch, cid = conversationId;
-  if (!text || sending) return;
+  if (!text) return;
+  if (sending) throw Error('Предыдущее сообщение ещё отправляется. Дождись ответа.');
   if (voice.active) throw Error('Сначала останови или удали голосовую запись.');
   if (voice.hasDraft) throw Error('Сначала отправь или удали голосовую запись.');
   // Повтор того же текста после сбоя уходит с прежним идентификатором: сервер не создаст дубль.
@@ -308,11 +357,12 @@ $('#chat-form').onsubmit = e => { e.preventDefault(); safe(async () => {
     await deliverMessage(text, () => post(`/conversations/${cid}/messages`, payload));
     if (epoch === profileEpoch) pendingMessage = null;
   } catch (error) {
-    if (epoch === profileEpoch) { field.value = text; autosize(); }
+    // Набранное во время ожидания не теряется: неотправленный текст возвращается перед ним.
+    if (epoch === profileEpoch) { field.value = field.value.trim() ? text + '\n' + field.value : text; autosize(); }
     throw error;
   }
 }); };
-$('#feedback').onclick = e => { if (e.target.dataset.rating) safe(async () => { await post('/feedback', {message_id: lastAnswer, rating: e.target.dataset.rating}); $('#feedback').hidden = true; notice(e.target.dataset.rating === 'skip' ? 'Хорошо, без оценки.' : 'Спасибо, отметила.'); }); };
+$('#feedback').onclick = e => { const rating = e.target.closest('[data-rating]')?.dataset.rating; if (rating) safe(async () => { await post('/feedback', {message_id: lastAnswer, rating}); $('#feedback').hidden = true; notice(rating === 'skip' ? 'Хорошо, без оценки.' : 'Спасибо, отметила.'); }); };
 
 /* ---------- Самочувствие ---------- */
 for (const input of document.querySelectorAll('input[type=range]')) {
@@ -335,16 +385,17 @@ $('#checkin-form').onsubmit = e => { e.preventDefault(); safe(async () => {
 /* ---------- Динамика ---------- */
 async function questionnaires() { await screenings.load(); }
 function svgNode(tag, attrs = {}, cls) { const e = document.createElementNS(SVG_NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (cls) e.setAttribute('class', cls); return e; }
-function trendChart(points, key, title, delta) {
+function trendChart(points, key, title, delta, since, W = 640) {
   const values = points.filter(p => p[key] != null), figure = node('figure', undefined, 'trend'), head = node('div', undefined, 'trend__head');
   head.append(node('h3', title)); figure.append(head);
   if (!values.length) { figure.append(node('p', 'Пока нет отметок.', 'trend__note')); return figure; }
   const last = values.at(-1), now = node('div', undefined, 'trend__now');
   now.append(node('strong', String(last[key])), document.createTextNode(
-    delta == null ? 'последняя отметка' : delta === 0 ? 'как в прошлый раз' : `на ${Math.abs(delta)} ${delta > 0 ? 'выше' : 'ниже'}, чем в прошлый раз`));
+    delta == null ? 'последняя отметка' : delta === 0 ? `как ${since}` : `на ${Math.abs(delta)} ${delta > 0 ? 'выше' : 'ниже'}, чем ${since}`));
   head.append(now);
   // Одна шкала 0–10 на всех трёх графиках: их можно сравнивать между собой.
-  const W = 640, H = 150, L = 30, R = 626, T = 12, B = 116, start = +new Date(values[0].at), end = +new Date(last.at);
+  // Ширина рисунка равна ширине карточки: на телефоне подписи осей остаются читаемого размера.
+  const H = 150, L = 30, R = W - 14, T = 12, B = 116, start = +new Date(values[0].at), end = +new Date(last.at);
   const x = p => end === start ? (L + R) / 2 : L + (+new Date(p.at) - start) / (end - start) * (R - L), y = v => B - v / 10 * (B - T);
   const coords = values.map(p => [x(p), y(p[key])]);
   const svg = svgNode('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${title}: ${values.length} отметок с ${localDate(values[0].at)} по ${localDate(last.at)}, последняя ${last[key]} из 10`});
@@ -352,9 +403,11 @@ function trendChart(points, key, title, delta) {
     svg.append(svgNode('line', {x1: L, x2: R, y1: y(tick), y2: y(tick)}, 'trend__grid'));
     const label = svgNode('text', {x: L - 8, y: y(tick) + 4, 'text-anchor': 'end'}, 'trend__axis'); label.textContent = tick; svg.append(label);
   }
-  const from = svgNode('text', {x: L, y: H - 8}, 'trend__axis'); from.textContent = dayLabel(values[0].at); svg.append(from);
+  // Отметки одного дня различаются временем: «Сегодня … Сегодня» ничего не сообщает.
+  const oneDay = dayLabel(values[0].at) === dayLabel(last.at) && values.length > 1;
+  const from = svgNode('text', {x: L, y: H - 8}, 'trend__axis'); from.textContent = dayLabel(values[0].at) + (oneDay ? ', ' + clock(values[0].at) : ''); svg.append(from);
   if (values.length > 1) {
-    const to = svgNode('text', {x: R, y: H - 8, 'text-anchor': 'end'}, 'trend__axis'); to.textContent = dayLabel(last.at); svg.append(to);
+    const to = svgNode('text', {x: R, y: H - 8, 'text-anchor': 'end'}, 'trend__axis'); to.textContent = oneDay ? clock(last.at) : dayLabel(last.at); svg.append(to);
     svg.append(svgNode('polygon', {points: `${coords[0][0]},${B} ${coords.map(c => c.join(',')).join(' ')} ${coords.at(-1)[0]},${B}`}, 'trend__area'));
     svg.append(svgNode('polyline', {points: coords.map(c => c.join(',')).join(' ')}, 'trend__line'));
   }
@@ -391,13 +444,17 @@ async function history(append = false) {
       const p = points[0];
       box.append(emptyState(`Пока одна отметка — ${dayLabel(p.at).toLowerCase()}: настроение ${p.mood}, тревога ${p.anxiety}${p.sleep != null ? ', сон ' + p.sleep : ''}. Линии появятся после второй.`, 'Отметить самочувствие', toCheckin));
     } else {
-      box.append(trendChart(points, 'mood', 'Настроение', deltas.mood_score), trendChart(points, 'anxiety', 'Тревога', deltas.anxiety_score), trendChart(points, 'sleep', 'Сон', deltas.sleep_quality));
+      // Сервер сравнивает последние отметки двух разных дней; подпись называет день сравнения.
+      const lastDay = points.at(-1).at.slice(0, 10), earlier = points.findLast(p => p.at.slice(0, 10) !== lastDay);
+      const label = earlier ? dayLabel(earlier.at).toLowerCase() : '', since = !label || label === 'сегодня' ? 'в прошлый раз' : label;
+      const width = Math.max(280, Math.min(640, box.clientWidth - 42));
+      box.append(trendChart(points, 'mood', 'Настроение', deltas.mood_score, since, width), trendChart(points, 'anxiety', 'Тревога', deltas.anxiety_score, since, width), trendChart(points, 'sleep', 'Сон', deltas.sleep_quality, since, width));
       const details = node('details'); details.append(node('summary', 'Показать отметки таблицей'), table(['Когда', 'Настроение', 'Тревога', 'Сон'], points.map(p => [localDate(p.at), p.mood, p.anxiety, p.sleep])));
       box.append(details);
     }
     // Все шкалы в одной таблице: у каждой своя сумма баллов, сравнивать их между собой нельзя.
     const scores = Object.entries(t.questionnaires).flatMap(([code, list]) => list.map(p => ({code, ...p}))).sort((a, b) => new Date(b.at) - new Date(a.at));
-    if (scores.length) box.append(node('h2', 'Результаты опросников'), table(['Опросник', 'Когда', 'Баллы', 'К прошлому разу'], scores.map(p => [p.code, localDate(p.at), p.score, p.delta == null ? '—' : p.delta === 0 ? 'без изменений' : (p.delta > 0 ? '+' : '−') + Math.abs(p.delta)])), node('p', 'У каждой шкалы своя сумма баллов: сравнивать их между собой не нужно. Это самооценка, а не диагноз.', 'hint'));
+    if (scores.length) box.append(node('h2', 'Результаты опросников'), table(['Опросник', 'Когда', 'Баллы', 'К прошлому разу'], scores.map(p => [scaleName(p.code), localDate(p.at), p.score, p.delta == null ? '—' : p.delta === 0 ? 'без изменений' : (p.delta > 0 ? '+' : '−') + Math.abs(p.delta)])), node('p', 'У каждой шкалы своя сумма баллов: сравнивать их между собой не нужно. Это самооценка, а не диагноз.', 'hint'));
     attemptOffset = 0; $('#attempts').replaceChildren();
   }
   const a = await api('/questionnaire-attempts?limit=30&offset=' + attemptOffset);
@@ -432,7 +489,7 @@ function journalEntry(item) {
     }
     body.append(chips, node('p', `Код: ${item.signals.map(s => s.code).join(', ')}. Источник: ${item.source}${item.model_version ? ', ' + item.model_version : ''}.`, 'hint dev-only'));
   } else if (item.kind === 'questionnaire') {
-    glyph = 'forms'; title = `Опросник ${item.code}: ${item.score} из ${item.maximum ?? '—'}`;
+    glyph = 'forms'; title = `Опросник ${scaleName(item.code)}: ${item.score} из ${item.maximum ?? '—'}`;
     const open = node('button', 'Открыть результат', 'link'); open.type = 'button'; open.onclick = () => safe(() => screenings.open(item.attempt_id)); body.append(open);
     if (item.safety_flag) body.append(node('p', 'В ответах был пункт, о котором стоит поговорить со специалистом.', 'hint'));
   } else {
@@ -447,14 +504,16 @@ function journalEntry(item) {
 function renderJournal() {
   const filters = $('#journal-filters'), list = $('#journal-list'), d = journalData; filters.replaceChildren(); list.replaceChildren();
   if (!d) return;
+  // Служебные проверки обычных ответов видны только в служебном режиме: счётчики считают то же, что показано.
+  const dev = document.documentElement.dataset.dev === 'on', shown = d.items.filter(i => dev || !(i.kind === 'safety' && i.route === 'normal'));
   for (const [kind, label] of Object.entries(journalKinds)) {
-    const count = kind === 'all' ? d.items.length : d.counts[kind] || 0, b = node('button', label, 'chip'); b.type = 'button';
-    b.append(node('span', String(count), 'chip__count')); b.setAttribute('aria-pressed', String(journalFilter === kind));
+    const count = kind === 'all' ? shown.length : shown.filter(i => i.kind === kind).length, b = node('button', label, 'chip'); b.type = 'button';
+    b.append(node('span', count + (d.truncated ? '+' : ''), 'chip__count')); b.setAttribute('aria-pressed', String(journalFilter === kind));
     b.onclick = () => { journalFilter = kind; renderJournal(); }; filters.append(b);
   }
-  const items = d.items.filter(i => journalFilter === 'all' || i.kind === journalFilter);
+  const items = shown.filter(i => journalFilter === 'all' || i.kind === journalFilter);
   if (!items.length) {
-    list.append(d.items.length ? emptyState('За этот период таких записей нет. Попробуй другой фильтр или период.')
+    list.append(shown.length ? emptyState('За этот период таких записей нет. Попробуй другой фильтр или период.')
       : emptyState('Журнал пока пуст. Записи появятся после отметки самочувствия, опросника или разговора.', 'Отметить самочувствие', () => safe(async () => { show('checkin'); await refresh(); })));
     return;
   }
@@ -567,14 +626,36 @@ $('#clear-memory').onclick = () => safe(async () => {
 });
 $('#followup-form').onsubmit = e => { e.preventDefault(); safe(async () => {
   if (!conversationId) throw Error('Сначала начни разговор.');
-  await post('/proactive/followup', {conversation_id: conversationId, scheduled_for: new Date($('#followup-at').value).toISOString(), consent: $('#followup-consent').checked, client_request_id: crypto.randomUUID()});
-  e.target.reset(); notice('Запланировано. EMO напишет, если это не попадёт на тихие часы и не превысит лимит.');
+  const when = new Date($('#followup-at').value), needsConsent = 'Сначала включи «EMO может написать первой» и нажми «Сохранить»: без этого EMO не пишет сама.';
+  if (!(when > Date.now())) throw Error('Выбери время в будущем.');
+  if (!$('#settings-form').elements.proactive_enabled.checked) throw Error(needsConsent);
+  try { await post('/proactive/followup', {conversation_id: conversationId, scheduled_for: when.toISOString(), consent: $('#followup-consent').checked, client_request_id: crypto.randomUUID()}); }
+  catch (error) { if (error.status === 409) throw Error(needsConsent); throw error; }
+  e.target.reset(); notice('Запланировано. Если время выпадет на тихие часы или лимит сообщений исчерпан, EMO напишет позже — в ближайшее допустимое время.');
 }); };
 $('#run-worker').onclick = () => safe(async () => { const value = $('#worker-now').value; const d = await post('/dev/worker/run', {now: value ? new Date(value).toISOString() : null}); notice(`Планировщик выполнен. Отправлено сообщений: ${d.sent}.`); await loadMessages(); });
 $('#delete-data').onclick = () => safe(async () => {
   if (!await confirmDialog('Удалить все данные?', 'Разговоры, память и результаты этого профиля будут удалены, профиль — отключён. Отменить это нельзя.', 'Удалить мои данные')) return;
   await api('/data', {method: 'DELETE'}); token = ''; profileEpoch++; voice.reset(); voice.setBusy(false); $('#messages').replaceChildren(); $('#memory-summary').value = ''; notice('Данные профиля удалены.');
 });
+
+/* ---------- Экранная клавиатура ---------- */
+// Клавиатура телефона перекрывает страницу, не сжимая её. Пока идёт набор, высота разговора
+// берётся из видимой области, а нижняя навигация и подсказки уступают место сообщениям.
+if (window.visualViewport && coarse) {
+  let base = {width: 0, height: 0};
+  const fit = () => {
+    const vv = window.visualViewport, root = document.documentElement;
+    if (vv.width !== base.width) base = {width: vv.width, height: vv.height}; // поворот экрана
+    base.height = Math.max(base.height, vv.height);
+    const typing = /^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement?.tagName || '');
+    const keyboard = typing && vv.scale === 1 && base.height - vv.height > 150;
+    if (keyboard) root.style.setProperty('--vvh', Math.round(vv.height) + 'px'); else root.style.removeProperty('--vvh');
+    if (document.body.classList.toggle('kb', keyboard) && !$('#chat').hidden) { window.scrollTo(0, 0); $('#messages').scrollTop = $('#messages').scrollHeight; }
+  };
+  window.visualViewport.addEventListener('resize', fit);
+  document.addEventListener('focusout', () => setTimeout(fit, 60));
+}
 
 /* ---------- Обновление и запуск ---------- */
 async function refresh() {
@@ -590,11 +671,22 @@ async function refresh() {
 }
 voice.init({context: () => ({ready: !!token && !!conversationId, busy: sending, epoch: profileEpoch, cid: conversationId}), api, deliver: deliverMessage, notice, safe,
   openSettings: () => { show('settings'); safe(settings); $('#set-voice').scrollIntoView({block: 'center'}); }});
-setInterval(() => { if (token && !sending && !$('#chat').hidden) safe(async () => { await loadMessages(); await diagnostics.showModels(); await voice.refresh(); }); }, 15000);
+async function poll() {
+  // Фоновое обновление не показывает всплывающих ошибок: при потере связи остаётся одна строка статуса.
+  if (!token || sending || document.hidden || $('#chat').hidden) return;
+  try { await loadMessages(); await diagnostics.showModels(); await voice.refresh(); }
+  catch (error) { if (error.network) setOffline(true); }
+}
+setInterval(poll, 15000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+window.addEventListener('online', poll);
+window.addEventListener('offline', () => setOffline(true));
 safe(async () => {
-  const c = await (await fetch('/demo/config')).json();
+  let c;
+  try { c = await (await fetch('/demo/config')).json(); }
+  catch (e) { throw Error('Сервис не отвечает. Проверь связь и обнови страницу.'); }
   $('#mode').textContent = c.ai_mode === 'mock' ? 'Режим: шаблонная модель' : c.ai_mode === 'disabled' ? 'Режим: AI отключён' : 'Режим: внешние модели';
-  $('#dev-tools').hidden = !c.demo_auth; loginRequired = !!c.login_required;
+  $('#dev-tools').hidden = !c.demo_auth; loginRequired = !!c.login_required; demoAuth = !!c.demo_auth;
   if (!c.demo_auth) {
     $('#login').hidden = true; $('.profile').hidden = true; $('#copy-key').hidden = true;
     notice('Демо-вход отключён. В production используется JWT основного приложения.');

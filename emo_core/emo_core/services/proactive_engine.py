@@ -180,8 +180,19 @@ class ProactiveMessagingEngine:
             return "delivery_uncertain"
         if any(m.read_at is None for m in delivered):
             return "unread_proactive"
-        if last_input and last_input > now - timedelta(
-            hours=self.rules["suppress_if_user_active_within_hours"]
+        # Согласованный контакт не откладывается из-за разговора, в котором о нём договорились:
+        # подавляет его только активность после постановки задания.
+        agreed_earlier = (
+            job.job_type == "agreed_followup"
+            and job.created_at is not None
+            and last_input is not None
+            and last_input <= job.created_at
+        )
+        if (
+            last_input
+            and not agreed_earlier
+            and last_input
+            > now - timedelta(hours=self.rules["suppress_if_user_active_within_hours"])
         ):
             return "recent_activity"
         if delivered and delivered[0].created_at > now - timedelta(

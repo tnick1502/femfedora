@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from emo_core.core.admin import admin_session
 from emo_core.db.models import ModelConfigEvent, ModelProfile
-from emo_core.db.repositories import public, tenant_session
+from emo_core.db.repositories import public, tenant_read_session
 from emo_core.schemas.models import ModelCreate, ModelPatch, RuntimePatch
 from emo_core.services.model_registry import ModelRegistry
 
@@ -15,7 +15,7 @@ router = APIRouter()
 
 @router.get("/models")
 async def models(
-    request: Request, session: AsyncSession = Depends(tenant_session, scope="function")
+    request: Request, session: AsyncSession = Depends(tenant_read_session, scope="function")
 ):
     """Возвращает действующие модели, режим AI и ревизию без значений API-ключей."""
     return (await ModelRegistry(request.app.state.settings).resolve(session)).models
@@ -50,6 +50,8 @@ async def list_models(
         "voice": await request.app.state.voice.configuration(session),
         "voice_credentials": {
             "deepgram": bool(request.app.state.settings.deepgram_api_key),
+            # Whether the local weights exist, independently of the shared voice switch.
+            "gigaam": request.app.state.voice.gigaam.installed(),
             "behavioral_signals": bool(
                 request.app.state.settings.behavioral_signals_api_key
                 and request.app.state.settings.behavioral_signals_client_id.isdecimal()

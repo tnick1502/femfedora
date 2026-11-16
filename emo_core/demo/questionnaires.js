@@ -33,7 +33,7 @@ const screenings = (() => {
     c.append(node('h3',q.definition.title || q.code),node('span',`${count} ${plural(count,['вопрос','вопроса','вопросов'])}`,'tag'));
     if(q.definition.timeframe_days)c.append(node('span',`о последних ${q.definition.timeframe_days} днях`,'tag tag--quiet'));
     c.append(node('p',q.definition.usage_note || 'Добровольная самооценка.'));
-    const b=node('button','Начать '+q.code); b.type='button';
+    const b=node('button','Начать '+scaleName(q.code)); b.type='button';
     b.onclick=()=>safe(async()=>{b.disabled=true;try{await start(q.id);}finally{b.disabled=false;}});
     c.append(b,sourceDetails(q)); return c;
   }
@@ -45,17 +45,17 @@ const screenings = (() => {
     if(g!==generation)return;
     const box=$('#questionnaire-list');box.replaceChildren();
     for(const q of catalog.items)box.append(card(q));
-    for(const q of catalog.unavailable){const c=node('div',undefined,'card');c.append(node('h3',q.code+' сейчас недоступен'),node('p',q.reason));box.append(c);}
+    for(const q of catalog.unavailable){const c=node('div',undefined,'card');c.append(node('h3',scaleName(q.code)+' сейчас недоступен'),node('p',q.reason));box.append(c);}
     const d=$('#questionnaire-drafts');d.replaceChildren();
     if(drafts.items.length)d.append(node('h3','Можно продолжить'));
-    for(const a of drafts.items){const row=node('div',undefined,'draft-row');row.append(node('span',`${a.questionnaire_code}: отвечено ${a.progress.answered} из ${a.progress.required}, начат ${localDate(a.started_at)}`));const b=node('button','Продолжить '+a.questionnaire_code);b.type='button';b.className='secondary';b.onclick=()=>safe(()=>open(a.id));row.append(b);d.append(row);}
+    for(const a of drafts.items){const row=node('div',undefined,'draft-row');row.append(node('span',`${scaleName(a.questionnaire_code)}: отвечено ${a.progress.answered} из ${a.progress.required}, начат ${localDate(a.started_at)}`));const b=node('button','Продолжить '+scaleName(a.questionnaire_code));b.type='button';b.className='secondary';b.onclick=()=>safe(()=>open(a.id));row.append(b);d.append(row);}
     if(drafts.items.length===100)d.append(node('p','Остальные черновики доступны в истории.','hint'));
     $('#next-actions').replaceChildren();
     if(!actions.items.length)$('#next-actions').append(node('p','Сейчас ничего не запланировано.','hint'));
-    for(const a of actions.items){const row=node('div',undefined,'list-item');row.append(node('span',a.type==='checkin'?'Добровольная самооценка самочувствия':a.type==='professional_support'?'Обратитесь за профессиональной поддержкой':`${a.status==='in_progress'?'Можно продолжить':'Можно пройти'} ${a.name || a.code}${a.interval_days ? ' · ориентир повтора: '+a.interval_days+' дн.' : ''}`));if(a.code){const b=node('button','Отложить');b.className='secondary';b.onclick=()=>safe(async()=>{await post('/assessment-schedule/'+a.code,{action:'declined'});await load();});row.append(b);}$('#next-actions').append(row);}
+    for(const a of actions.items){const row=node('div',undefined,'list-item');row.append(node('span',a.type==='checkin'?'Добровольная самооценка самочувствия':a.type==='professional_support'?'Обратись за профессиональной поддержкой':`${a.status==='in_progress'?'Можно продолжить':'Можно пройти'} ${a.name || a.code}${a.interval_days ? ' · ориентир повтора: '+a.interval_days+' дн.' : ''}`));if(a.code){const b=node('button','Отложить');b.className='secondary';b.onclick=()=>safe(async()=>{await post('/assessment-schedule/'+a.code,{action:'declined'});await load();});row.append(b);}$('#next-actions').append(row);}
   }
   async function start(id) {
-    if(attempt?.status==='in_progress'){notice('Сначала сохраните и закройте текущий черновик или завершите его.',true);return;}
+    if(attempt?.status==='in_progress'){notice('Сначала сохрани и закрой текущий черновик или заверши его.',true);return;}
     const g=generation;
     if(!pendingStarts.has(id))pendingStarts.set(id,crypto.randomUUID());
     const data=await post('/questionnaire-attempts',{questionnaire_id:id,client_request_id:pendingStarts.get(id)});
@@ -89,7 +89,7 @@ const screenings = (() => {
     const g=generation, payload=collected();
     queue=queue.catch(()=>{}).then(async()=>{
       if(g!==generation || !attempt || attempt.status==='completed')return;
-      if(blocked)throw Error('Загрузите актуальный черновик перед сохранением.');
+      if(blocked)throw Error('Сначала загрузи актуальный черновик.');
       progress('Сохраняю…');
       try {
         const data=await api(`/questionnaire-attempts/${attempt.id}${complete?'/complete':''}`,{
@@ -134,8 +134,10 @@ const screenings = (() => {
       item.options.forEach((text,i)=>{const label=node('label',undefined,'answer-option'),input=node('input');input.type='radio';input.name=(aux?'aux-':'q-')+item.id;input.value=i;input.checked=(aux?attempt.auxiliary_answers:attempt.answers)[item.id]===i;input.onchange=()=>{fs.classList.remove('unanswered');progress('Есть изменения…');notice('');safe(()=>enqueueSave());};label.append(input,document.createTextNode(text));fs.append(label);});form.append(fs);
     }
     const buttons=node('div',undefined,'model-controls');
-    const save=node('button','Сохранить и закрыть');save.type='button';save.className='secondary';save.onclick=()=>safe(close);
-    const complete=node('button','Завершить и посмотреть результат');complete.type='submit';
+    // На телефоне подписи короче: две кнопки помещаются в одну строку и не закрывают вопрос.
+    const dual=(button,wide,narrow)=>{button.append(node('span',wide,'wide-only'),node('span',narrow,'narrow-only'));button.setAttribute('aria-label',wide);return button;};
+    const save=dual(node('button'),'Сохранить и закрыть','Продолжу позже');save.type='button';save.className='secondary';save.onclick=()=>safe(close);
+    const complete=dual(node('button'),'Завершить и посмотреть результат','Завершить');complete.type='submit';
     const reload=node('button','Загрузить актуальный черновик');reload.id='questionnaire-reload';reload.type='button';reload.className='secondary';reload.hidden=true;reload.onclick=()=>safe(()=>open(attempt.id));
     buttons.append(save,complete,reload);form.append(buttons,sourceDetails(q));
     form.onsubmit=e=>{e.preventDefault();safe(async()=>{
@@ -166,7 +168,7 @@ const screenings = (() => {
   }
   function historyLinks(items) {
     const box=node('div',undefined,'attempt-links');
-    for(const a of items){const b=node('button',`${a.status==='completed'?'Результат':'Продолжить'} ${a.questionnaire_code}, ${localDate(a.started_at)}`);b.type='button';b.className='secondary';b.onclick=()=>safe(()=>open(a.id));box.append(b);}return box;
+    for(const a of items){const b=node('button',`${a.status==='completed'?'Результат':'Продолжить'} ${scaleName(a.questionnaire_code)}, ${localDate(a.started_at)}`);b.type='button';b.className='secondary';b.onclick=()=>safe(()=>open(a.id));box.append(b);}return box;
   }
   return {load,open,reset,historyLinks};
 })();

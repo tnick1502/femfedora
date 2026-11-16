@@ -74,7 +74,7 @@ Content-Type: application/json
 
 ## Настройки и согласия
 
-`PATCH /settings` изменяет только переданные поля верхнего уровня. Для внешнего AI нужно личное `external_ai_consent=true`; для инициативности — `proactive_enabled=true`. Они не заменяют серверные разрешения. `push_enabled` отдельно разрешает push, но конкретный провайдер должен быть подключён оператором.
+`PATCH /settings` изменяет только переданные поля. Разделы `voice`, `privacy` и `context` объединяются с сохранёнными значениями: `{"voice": {"external_audio_consent": true}}` не включает выключенный голосовой режим и не сбрасывает остальные поля раздела. `null` вместо раздела возвращает его к значениям по умолчанию. Для внешнего AI нужно личное `external_ai_consent=true`; для инициативности — `proactive_enabled=true`. Они не заменяют серверные разрешения. `push_enabled` отдельно разрешает push, но конкретный провайдер должен быть подключён оператором.
 
 Перинатальный контекст основное приложение передаёт полями `pregnancy_id`, `estimated_due_date`, `gestational_week`, `birth_date`, `pregnancy_outcome`. При передаче недели EMO фиксирует её дату. Для `birth_date` и `proactive_paused_until` нужен ISO timestamp с часовым поясом; `estimated_due_date` — календарная дата. `country_code` выбирает контакты помощи, `timezone` задаётся именем IANA.
 

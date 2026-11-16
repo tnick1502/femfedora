@@ -24,6 +24,7 @@ from emo_core.services.patient_state import PatientStateBuilder
 from emo_core.services.safety_guard import SafetyGuard
 
 router = APIRouter()
+SECTIONS = {"privacy": PrivacySettings, "context": ContextSettings, "voice": VoiceSettings}
 
 
 def settings_view(obj, server):
@@ -176,6 +177,9 @@ async def patch(
             if value is None:
                 preferences.pop(section, None)
                 continue
+            # PATCH keeps omitted fields: a partial section must not reset its neighbours
+            # (voice consent, privacy level) to defaults or re-enable a disabled voice mode.
+            value = SECTIONS[section](**{**(preferences.get(section) or {}), **value}).model_dump()
             if section == "context":
                 hard = ContextBudget.from_settings(
                     server, None, max_output_tokens=server.llm_max_output_tokens
