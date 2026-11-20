@@ -4,11 +4,11 @@ const voice = (() => {
   const MIN_SECONDS = 1; // Сервер отклоняет записи короче 0,5 с; не тратим на них попытку и трафик.
   let hooks, config = null, recorder = null, stream = null, timer = null, chunks = [], bytes = 0;
   let draft = null, preview = '', serial = 0, started = 0, busy = false, opening = false;
-  let press = null, stopAfterOpen = false, seconds = 0, recordingBackend = '', limitReached = false;
+  let press = null, stopAfterOpen = false, recordingBackend = '', limitReached = false;
   let configEpoch = null;
   let configRequest = 0;
-  const backend = () => recordingBackend || config?.backend || 'deepgram';
-  const limit = () => config?.backend_max_seconds?.[backend()] || config?.max_seconds || 90;
+  const backend = () => recordingBackend || config?.backend;
+  const limit = () => config.backend_max_seconds[backend()];
   const clock = value => `${Math.floor(Math.max(0, value) / 60)}:${String(Math.floor(Math.max(0, value) % 60)).padStart(2, '0')}`;
   const say = text => { el('status').textContent = text; };
   function stopTracks() { stream?.getTracks().forEach(track => track.stop()); stream = null; clearInterval(timer); timer = null; }
@@ -22,7 +22,7 @@ const voice = (() => {
     const context = hooks.context(), active = !!recorder || opening;
     const supported = !!navigator.mediaDevices?.getUserMedia && !!window.MediaRecorder && window.isSecureContext;
     const shown = !!config?.enabled && configEpoch === context.epoch && context.ready && supported;
-    const available = !!config?.backends?.[backend()];
+    const available = !!config?.backends[backend()];
     el('record').hidden = !shown || !!draft;
     // Недоступный распознаватель не блокирует кнопку молча: нажатие объясняет причину.
     el('record').disabled = busy;
@@ -72,7 +72,7 @@ const voice = (() => {
       }
       const mime = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'].find(type => MediaRecorder.isTypeSupported(type));
       recorder = new MediaRecorder(stream, mime ? {mimeType: mime} : undefined);
-      const active = recorder; chunks = []; bytes = 0; seconds = 0; started = Date.now();
+      const active = recorder; chunks = []; bytes = 0; started = Date.now();
       active.ondataavailable = event => {
         if (mine !== serial || !event.data.size) return;
         bytes += event.data.size;
@@ -92,7 +92,7 @@ const voice = (() => {
       };
       active.start(1000); say('Идёт запись. Отпусти или нажми ещё раз — остановится.');
       const tick = () => {
-        const max = limit(); seconds = (Date.now() - started) / 1000;
+        const max = limit(), seconds = (Date.now() - started) / 1000;
         el('time').textContent = `${clock(seconds)} / ${clock(max)}`;
         if (seconds >= max - 6) el('time').dataset.ending = 'true';
         if (seconds >= max - 1) { limitReached = true; stop(); }

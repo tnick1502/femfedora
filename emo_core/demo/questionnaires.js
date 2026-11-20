@@ -162,7 +162,7 @@ const screenings = (() => {
       if(Object.keys(r.subscales || {}).length)details.append(table(['Подшкала','Баллы'],Object.entries(r.subscales)));
       for(const i of q.definition.auxiliary_items || [])details.append(node('p',`${i.text} ${i.options[attempt.auxiliary_answers[i.id]] || 'Не отвечено'}. Не входит в сумму.`,'hint'));
       const raw=node('details');raw.append(node('summary','Ответ API / отчёт подсчёта'));raw.append(node('pre',JSON.stringify(r,null,2)));details.append(raw);box.append(details);
-    }else box.append(node('p','Это историческое прохождение. Детальный отчёт для старой версии не пересчитывается.'));
+    }else box.append(node('p','Подробный отчёт для этого прохождения недоступен.'));
     box.append(node('p','Результат самооценки не является диагнозом.','hint'),sourceDetails(q));
     const back=node('button','К списку опросников');back.type='button';back.className='secondary';back.onclick=()=>safe(async()=>{generation++;attempt=null;box.replaceChildren();$('#questionnaire-list').hidden=false;$('#questionnaire-drafts').hidden=false;await load();$('#questionnaires .page-head').scrollIntoView({behavior:'smooth',block:'start'});});box.append(back);box.scrollIntoView({behavior:'smooth',block:'start'});
   }

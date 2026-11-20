@@ -9,7 +9,7 @@ const flush = () => new Promise(resolve => setImmediate(resolve));
 function setup({backend = 'deepgram', consent = true, failOnce = false, getUserMedia} = {}) {
   const elements = new Map(), errors = [], requests = [], stopped = [], urls = [];
   const state = {ready: true, busy: false, epoch: 1, cid: 'conversation-a'};
-  const caps = {enabled: true, backend, external_audio_consent: consent, user_ai_consent: consent, backends: {deepgram: true, gigaam: true}, behavioral_signals: true, max_seconds: 90, max_bytes: 8388608};
+  const caps = {enabled: true, backend, external_audio_consent: consent, user_ai_consent: consent, backends: {deepgram: true, gigaam: true}, behavioral_signals: true, max_seconds: 90, backend_max_seconds: {deepgram:90, gigaam:25}, max_bytes: 8388608};
   let now = 1000;
   class FakeDate extends Date { static now() { return now; } }
   const el = name => {
@@ -125,6 +125,8 @@ test('Deepgram requires explicit audio consent before opening the microphone', a
 
 test('GigaAM can send a recording without external audio consent', async () => {
   const f = setup({backend: 'gigaam', consent: false});
+  await f.client.refresh();
+  assert.match(f.el('record').title, /25 сек/);
   await record(f); await f.el('send').onclick();
   assert.equal(f.requests.length, 1);
   assert.match(f.requests[0].path, /backend=gigaam/);

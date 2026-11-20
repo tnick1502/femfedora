@@ -4,7 +4,7 @@ const diagnostics = (() => {
   const stageNames = {
     authorization:'Авторизация', persistence:'Сохранение сообщения', input_rules:'Правила на входе', voice_input:'Голос: распознавание, отбор и эмоции',
     jev_analysis:'Анализ Jev', safety_route:'Маршрут безопасности', complaints:'Наблюдения и жалобы',
-    context:'Сборка контекста', state_evaluation:'Оценка потребности', protocol_selection:'Выбор протокола',
+    context:'Сборка контекста', state_evaluation:'Состояние и план ответа', protocol_selection:'Выбор протокола',
     llm_generation:'Генерация ответа', output_safety:'Проверка ответа', memory:'Обновление памяти',
     privacy:'Обезличивание', screening_offer:'Предложение опросника'
   };
@@ -22,9 +22,6 @@ const diagnostics = (() => {
     irrelevant_message_full_analysis_skipped:'Проверка релевантности Jev пропустила полную классификацию',
     no_risk_rule_triggered:'Правила риска не сработали', deterministic_urgent_rule:'Сработало детерминированное срочное правило',
     deterministic_referral_rule:'Сработало правило рекомендации специалиста',
-    highest_marker_above_action_threshold:'Основная потребность выбрана по максимальному маркеру выше порога',
-    equal_markers_fixed_category_priority:'При равных маркерах использован фиксированный порядок категорий',
-    no_support_marker_above_threshold:'Нет эмоционального маркера выше порога; выбрана общая поддержка',
     recurring_complaint_observations:'Повторные наблюдения жалобы; это не оценка тяжести',
     functional_impact_above_threshold:'Маркер влияния на повседневную жизнь выше порога',
     postpartum_context_present:'Учтён послеродовой контекст', approved_protocol_matched:'Подходящий протокол утверждён и применён',
@@ -45,6 +42,22 @@ const diagnostics = (() => {
     context_over_budget:'Контекст не помещается в окно модели; запрос не отправлен', unverified_contact_blocked:'В ответе модели был телефон или сайт не из утверждённого списка',
     standing_referral_due:'Постоянное основание для обращения: пора напомнить о специалисте',
     standing_referral_recently_made:'Специалист уже рекомендован недавно; рекомендация не повторяется в каждом ответе',
+    recent_observation_needs_confirmation:'План: тема взята из недавнего наблюдения — сначала уточнить, актуальна ли она',
+    screening_result_needs_confirmation:'План: тема взята из свежего результата опросника — сначала уточнить, что беспокоит сейчас',
+    explicit_request_listen:'План: она просит выслушать или не давать советов',
+    explicit_request_practical:'План: она просит помочь с действием',
+    listening_requested_recently:'План: недавно она просила просто выслушать и с тех пор не просила совета',
+    safety_signal_present:'План: есть сигнал безопасности, бытовые шаги исключены',
+    medical_question:'План: медицинский вопрос — ответ в рамках правил, решение за врачом',
+    information_request:'План: в реплике вопрос — ответ по существу',
+    loss_context:'План: контекст утраты — выслушать, без занятий и планов',
+    several_difficulties_no_priority:'План: несколько разных трудностей — один вопрос, что сейчас тяжелее',
+    difficulty_without_request:'План: трудность описана, запрос не назван — поддержка, шаг только как вариант',
+    emotion_without_topic:'План: чувство названо без обстоятельств — уточнить, если неясно из разговора',
+    unclear_situation:'План: ситуация неясна — одно уточнение',
+    no_support_signal:'План: признаков трудности в реплике нет — обычный ответ',
+    analysis_skipped_as_irrelevant:'План: полный анализ пропущен — обычный ответ без выводов о чувствах',
+    urgent_route:'План не строится: срочный маршрут, отвечает шаблон', analysis_unavailable:'План не строится: анализ недоступен, отвечает шаблон',
     'specialist:safety_route':'Основание: маршрут безопасности', 'specialist:persistent_complaint':'Основание: жалоба повторяется в разные дни не менее двух недель',
     'specialist:functional_impact':'Основание: состояние мешает повседневной жизни',
     'specialist:persistent_maternal_estrangement':'Основание: устойчивое ощущение несостоятельности как матери или отчуждения от ребёнка'
@@ -53,6 +66,18 @@ const diagnostics = (() => {
   const statuses = {passed:'Пройдено', completed:'Выполнено', skipped:'Пропущено', unavailable:'Недоступно', ok:'В пределах окна', compressed:'Сжато', over_budget:'Превышение окна', applied:'Применено', disabled:'Выключено',
     failed:'Ошибка', blocked:'Заблокировано', updated:'Обновлено', unchanged:'Без изменений', offered:'Предложено', available:'Доступно', not_configured:'Не настроено', consent_missing:'Нет согласия на аудио', skipped_safety:'Пропущено по безопасности', insufficient_speech:'Недостаточно речи', multiple_speakers:'Несколько говорящих'};
   const protocolNames = {general_support:'Общая поддержка', anxiety_support:'Поддержка при тревоге', low_mood_support:'Поддержка при сниженном настроении', overload_support:'Поддержка при перегрузке', social_support:'Социальная поддержка', safe_baseline:'Базовая безопасная инструкция'};
+  const planActions = {template:'отвечает шаблон', answer:'обычный ответ', listen:'выслушать', clarify:'уточнить', support:'поддержать, шаг — как вариант', practical_step:'помочь с действием'};
+  const planDifficulties = {worry:'беспокойство', low_mood:'сниженное настроение', sleep:'сон', overload:'перегрузка', isolation:'одиночество', relationship:'отношения', self_blame:'самообвинение'};
+  const planEmotions = {fear:'страх или тревога', sadness:'печаль', anger:'раздражение', guilt_shame:'вина или стыд', joy_relief:'радость или облегчение'};
+  const planRequests = {listen:'выслушать', practical:'помочь с действием', information:'ответить на вопрос'};
+  // Действие L4, выбранный фокус L2, чувства L1 и запрос текущего плана ответа.
+  function planText(p) {
+    const list = (values, labels) => values.map(v => labels[v] || v).join(', ');
+    return [planActions[p.action], p.request !== 'unclear' && `запрос: ${planRequests[p.request]}`,
+      p.focus.length ? `фокус: ${list(p.focus, planDifficulties)}` : p.difficulties.length && `темы: ${list(p.difficulties, planDifficulties)}`,
+      p.emotions.length && `чувства: ${list(p.emotions, planEmotions)}`,
+      p.constraints.includes('declined_suggestion') && 'учтён отказ от предложенного'].filter(Boolean).join(' · ');
+  }
   function reasonText(value) {
     if (reasons[value]) return reasons[value];
     if (value.startsWith('voice_cue_needs_confirmation:')) return 'По текущей интонации в промпт добавлено бережное уточнение; чувства не считаются установленным фактом';
@@ -92,7 +117,8 @@ const diagnostics = (() => {
   function renderMessage(message, host) {
     if (message.role !== 'assistant') return;
     const report = message.metadata?.decision_report;
-    if (!report) return;
+    const state = report && stageOf(report, 'state_evaluation');
+    if (!state?.facts.action) return;
     const root = node('details', undefined, 'decision-report dev-only');
     root.dataset.traceId = report.trace_id;
     const result = report.result, route = result.route, voiceStage = stageOf(report, 'voice_input');
@@ -109,26 +135,24 @@ const diagnostics = (() => {
     root.append(summary);
 
     // Главное — одним взглядом; подробности ниже раскрываются по разделам.
-    const facts = node('dl', undefined, 'report-facts'), protocol = stageOf(report, 'protocol_selection'), usage = stageOf(report, 'context')?.facts;
+    const facts = node('dl', undefined, 'report-facts'), protocol = stageOf(report, 'protocol_selection'), usage = stageOf(report, 'context').facts;
     fact(facts, 'Ответ', (originNames[result.origin] || result.origin) + (result.fallback ? ` — ${reasonText(result.fallback).toLowerCase()}` : '') + ` · ${routeNames[route] || route}`);
-    if (protocol) {
-      const requested = protocolNames[protocol.facts.requested] || protocol.facts.requested, applied = protocolNames[protocol.facts.applied] || protocol.facts.applied || 'срочный шаблон';
-      // Сначала то, что действительно применено; запрошенный, но не утверждённый протокол — пояснением.
-      fact(facts, 'Протокол', requested === applied ? applied : `${applied} · вместо «${requested}»`);
-    }
+    const requested = protocolNames[protocol.facts.requested] || protocol.facts.requested, applied = protocolNames[protocol.facts.applied] || protocol.facts.applied || 'срочный шаблон';
+    fact(facts, 'Протокол', requested === applied ? applied : `${applied} · вместо «${requested}»`);
+    fact(facts, 'План', planText(state.facts));
     for (const kind of ['llm', 'jev']) {
       const m = report.models[kind];
-      const calls = kind === 'llm' ? result.llm_calls + (result.summary_llm_calls || 0) : (stageOf(report, 'jev_analysis')?.facts.input_calls ?? Number(result.jev_input_called)) + result.jev_output_calls;
+      const calls = kind === 'llm' ? result.llm_calls + result.summary_llm_calls : stageOf(report, 'jev_analysis').facts.input_calls + result.jev_output_calls;
       fact(facts, kind === 'llm' ? 'LLM' : 'Jev', `${m.model || 'отключена'} · ${m.provider} · вызовов: ${calls}`);
     }
-    if (usage?.provider_prompt_tokens != null) fact(facts, 'Токены', `${usage.provider_prompt_tokens} вход · ${usage.provider_completion_tokens ?? '?'} выход${usage.provider_usage_complete ? '' : ' · учтены не все вызовы'}`);
-    const t = report.timings_ms || {};
-    if (t.input_analysis != null) fact(facts, 'Время', `всего ${ms(report.total_ms)}: анализ ${ms(t.input_analysis)} · контекст ${ms(t.context_control ?? 0)} · генерация ${ms(t.generation_and_output_guard ?? 0)}`);
+    if (usage.provider_prompt_tokens != null) fact(facts, 'Токены', `${usage.provider_prompt_tokens} вход · ${usage.provider_completion_tokens ?? '?'} выход${usage.provider_usage_complete ? '' : ' · учтены не все вызовы'}`);
+    const t = report.timings_ms;
+    fact(facts, 'Время', `всего ${ms(report.total_ms)}: анализ ${ms(t.input_analysis)} · контекст ${ms(t.context_control)} · генерация ${ms(t.generation_and_output_guard)}`);
     fact(facts, 'Trace', node('code', report.trace_id.slice(0, 8)), ` · ревизия моделей ${report.models.revision} · `, copyButton('скопировать ID', report.trace_id, 'Trace ID скопирован.'));
     root.append(facts);
 
-    const state = stageOf(report, 'state_evaluation'), why = node('ul', undefined, 'report-why');
-    for (const reason of [...(state?.reasons || []), ...(protocol?.reasons || []), ...(stageOf(report, 'safety_route')?.reasons || [])]) why.append(node('li', reasonText(reason)));
+    const why = node('ul', undefined, 'report-why');
+    for (const reason of [...state.reasons, ...protocol.reasons, ...stageOf(report, 'safety_route').reasons]) why.append(node('li', reasonText(reason)));
     if (why.children.length) root.append(node('h4', 'Почему такой ответ'), why);
 
     renderVoice(voiceStage, root);
@@ -171,7 +195,7 @@ const diagnostics = (() => {
   function renderJev(jev, host) {
     if (!jev) return;
     const markers = Object.entries(jev.facts.markers || {}).sort((a, b) => b[1] - a[1]), threshold = jev.facts.action_threshold;
-    const high = markers.filter(([, value]) => value >= threshold).map(([key]) => (names[key] || signalNames[key] || key).toLowerCase());
+    const high = markers.filter(([, value]) => value >= threshold).map(([key]) => (signalNames[key] || key).toLowerCase());
     const note = jev.status !== 'completed' ? (statuses[jev.status] || jev.status).toLowerCase() : high.length ? `выше порога: ${high.join(', ')}` : 'нет маркеров выше порога';
     const root = block('Анализ Jev', note, stageTone[jev.status] === 'bad' ? 'bad' : '');
     root.append(node('p', `${statuses[jev.status] || jev.status}. ${jev.reasons.map(reasonText).join('. ')}`));
@@ -179,7 +203,7 @@ const diagnostics = (() => {
       // Нулевые оценки на телефоне только удлиняют таблицу; полный список остаётся в данных этапа.
       const shown = markers.filter(([, value]) => value >= 0.005), hidden = markers.length - shown.length;
       root.append(node('p', `Намерение: ${jev.facts.intent}. Порог действия: ${threshold}; порог проверки: ${jev.facts.review_threshold}. Значения — оценки маркеров текста, не вероятность заболевания.`, 'hint'));
-      if (shown.length) root.append(table(['Маркер', 'Значение', 'Выше порога'], shown.map(([k, v]) => [names[k] || signalNames[k] || k, Number(v).toFixed(3), v >= threshold ? 'Да' : 'Нет'])));
+      if (shown.length) root.append(table(['Маркер', 'Значение', 'Выше порога'], shown.map(([k, v]) => [signalNames[k] || k, Number(v).toFixed(3), v >= threshold ? 'Да' : 'Нет'])));
       if (hidden) root.append(node('p', `${shown.length ? 'Ещё' : 'Все'} ${hidden} маркеров — 0.00; полный список в данных этапа «Анализ Jev».`, 'hint'));
     }
     host.append(root);
@@ -188,7 +212,7 @@ const diagnostics = (() => {
     const trace = report.prompt_trace;
     if (!trace?.available) {
       const root = block('Промпт и контекст', 'снимок не сохранён');
-      root.append(node('p', trace?.reason === 'disabled_by_operator' ? 'Сохранение полного промпта отключено оператором.' : trace?.reason ? 'Снимок превысил допустимый размер; его содержимое не сохранялось.' : 'Для этого старого ответа снимок промпта не сохранялся.', 'hint'));
+      root.append(node('p', trace.reason === 'disabled_by_operator' ? 'Сохранение полного промпта отключено оператором.' : trace.reason ? 'Снимок превысил допустимый размер; его содержимое не сохранялось.' : 'Снимок промпта для этого ответа недоступен.', 'hint'));
       host.append(root); return;
     }
     const viewer = block('Промпт и контекст', `запросов: ${trace.requests} · ${Math.max(1, Math.round(trace.raw_bytes / 1024))} КБ`), body = node('div');
@@ -232,8 +256,8 @@ const diagnostics = (() => {
     const requestToken=adminToken;
     let response, data = null;
     try { response = await fetch('/api/v1/emo'+path,{...options,headers:{'X-Admin-Token':adminToken,...(options.body?{'Content-Type':'application/json'}:{})}}); }
-    catch (e) { throw Error('Нет связи с сервером. Проверь интернет и попробуй ещё раз.'); }
-    try { data = await response.json(); } catch (e) { data = null; }
+    catch { throw Error('Нет связи с сервером. Проверь интернет и попробуй ещё раз.'); }
+    try { data = await response.json(); } catch { data = null; }
     if(requestToken!==adminToken)throw Error('Админская сессия изменилась.');
     if (!response.ok || data === null) throw Error(errorText(response.status, data?.detail));
     return data;
@@ -271,7 +295,7 @@ const diagnostics = (() => {
     $('#voice-model').value=registry.voice.backend;
     const live = registry.runtime.ai_mode === 'live', keys = registry.voice_credentials;
     // Готовность считается независимо от общего выключателя: видно, что заработает после включения.
-    const ready = {deepgram: keys.deepgram && live, gigaam: keys.gigaam ?? registry.voice.backends.gigaam};
+    const ready = {deepgram: keys.deepgram && live, gigaam: keys.gigaam};
     const lines = [
       ['Deepgram', ready.deepgram, !keys.deepgram ? 'нет ключа DEEPGRAM_API_KEY' : live ? 'ключ задан, режим Live' : 'ключ задан, но внешние вызовы идут только в режиме Live'],
       ['GigaAM', ready.gigaam, ready.gigaam ? 'веса модели установлены' : 'веса не найдены — выполни emo-voice-model на сервере'],
@@ -318,6 +342,6 @@ const diagnostics = (() => {
     clearEditor();
   }
   window.addEventListener('DOMContentLoaded',bind);
-  async function useConsoleSession(value){adminToken=value;$('#admin-login-form').hidden=!!value;if(!value){registry=null;$('#admin-panel').hidden=true;}}
+  function useConsoleSession(value){adminToken=value;$('#admin-login-form').hidden=!!value;if(!value){registry=null;$('#admin-panel').hidden=true;}}
   return {renderMessage,showModels,refreshAdmin,useConsoleSession};
 })();

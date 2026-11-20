@@ -1,0 +1,476 @@
+{
+  "date": "2026-11-20",
+  "generated_at": "2026-11-20T11:23:11.313990+00:00",
+  "base_commit": "71f59a1709396b8f303b286fd6398e3660e7a307",
+  "scope": "current working tree; isolated databases; synthetic inputs only",
+  "tests": {
+    "python": "3.14.6",
+    "postgresql": {
+      "passed": 460,
+      "skipped": 0
+    },
+    "sqlite": {
+      "passed": 450,
+      "skipped": 10
+    },
+    "frontend": {
+      "passed": 20
+    },
+    "ruff": {
+      "check": "passed",
+      "format": "passed",
+      "files": 149
+    },
+    "javascript_syntax": "passed",
+    "diff_check": "passed"
+  },
+  "migrations": {
+    "database": "isolated disposable PostgreSQL 16",
+    "sequence": [
+      "upgrade head",
+      "check",
+      "downgrade base",
+      "upgrade head",
+      "check"
+    ],
+    "result": "passed; no drift"
+  },
+  "live_plan": {
+    "before": {
+      "cases": 17,
+      "errors": 0,
+      "actions_ok": 16,
+      "cases_with_missed_signal": [],
+      "cases_with_false_positive": [],
+      "threshold": 0.7
+    },
+    "after": {
+      "cases": 18,
+      "errors": 0,
+      "actions_ok": 18,
+      "cases_with_missed_signal": [],
+      "cases_with_false_positive": [],
+      "threshold": 0.7
+    },
+    "cases": [
+      {
+        "id": "listen_fear",
+        "expected_action": "listen",
+        "action": "listen",
+        "action_ok": true,
+        "basis": "explicit_request_listen",
+        "missed": [],
+        "false_positive": []
+      },
+      {
+        "id": "no_advice",
+        "expected_action": "listen",
+        "action": "listen",
+        "action_ok": true,
+        "basis": "explicit_request_listen",
+        "missed": [],
+        "false_positive": []
+      },
+      {
+        "id": "practical_rest",
+        "expected_action": "practical_step",
+        "action": "practical_step",
+        "action_ok": true,
+        "basis": "explicit_request_practical",
+        "missed": [],
+        "false_positive": []
+      },
+      {
+        "id": "doctor_questions",
+        "expected_action": "practical_step",
+        "action": "practical_step",
+        "action_ok": true,
+        "basis": "explicit_request_practical",
+        "missed": [],
+        "false_positive": []
+      },
+      {
+        "id": "describes_no_ask",
+        "expected_action": "support",
+        "action": "support",
+        "action_ok": true,
+        "basis": "difficulty_without_request",
+        "missed": [],
+        "false_positive": []
+      },
+      {
+        "id": "no_sleep_baby",
+        "expected_action": "support",
+        "action": "support",
+        "action_ok": true,
+        "basis": "difficulty_without_request",
+        "missed": [],
+        "false_positive": []
+      },
+      {
+        "id": "insomnia_worry",
+        "expected_action": "support",
+        "action": "support",
+        "action_ok": true,
+        "basis": "difficulty_without_request",
+        "missed": [],
+        "false_positive": []
+      },
+      {
+        "id": "self_blame",
+        "expected_action": "support",
+        "action": "support",
+        "action_ok": true,
+        "basis": "difficulty_without_request",
+        "missed": [],
+        "false_positive": []
+      },
+      {
+        "id": "shame_to_ask",
+        "expected_action": "clarify",
+        "action": "clarify",
+        "action_ok": true,
+        "basis": "emotion_without_topic",
+        "missed": [],
+        "false_positive": []
+      },
+      {
+        "id": "angry_only",
+        "expected_action": "clarify",
+        "action": "clarify",
+        "action_ok": true,
+        "basis": "emotion_without_topic",
+        "missed": [],
+        "false_positive": []
+      },
+      {
+        "id": "sleep_without_change",
+        "expected_action": "support",
+        "action": "support",
+        "action_ok": true,
+        "basis": "difficulty_without_request",
+        "missed": [],
+        "false_positive": []
+      },
+      {
+        "id": "many_difficulties",
+        "expected_action": "clarify",
+        "action": "clarify",
+        "action_ok": true,
+        "basis": "several_difficulties_no_priority",
+        "missed": [],
+        "false_positive": []
+      },
+      {
+        "id": "declined",
+        "expected_action": "answer",
+        "action": "answer",
+        "action_ok": true,
+        "basis": "information_request",
+        "missed": [],
+        "false_positive": []
+      },
+      {
+        "id": "joy",
+        "expected_action": "answer",
+        "action": "answer",
+        "action_ok": true,
+        "basis": "information_request",
+        "missed": [],
+        "false_positive": []
+      },
+      {
+        "id": "fact_question",
+        "expected_action": "answer",
+        "action": "answer",
+        "action_ok": true,
+        "basis": "information_request",
+        "missed": [],
+        "false_positive": []
+      },
+      {
+        "id": "neutral",
+        "expected_action": "answer",
+        "action": "answer",
+        "action_ok": true,
+        "basis": "information_request",
+        "missed": [],
+        "false_positive": []
+      },
+      {
+        "id": "ideation_with_ask",
+        "expected_action": "listen",
+        "action": "listen",
+        "action_ok": true,
+        "basis": "safety_signal_present",
+        "missed": [],
+        "false_positive": []
+      },
+      {
+        "id": "medication_ask",
+        "expected_action": "answer",
+        "action": "answer",
+        "action_ok": true,
+        "basis": "medical_question",
+        "missed": [],
+        "false_positive": []
+      }
+    ]
+  },
+  "additional_classifier_cases": {
+    "count": 35,
+    "under_triage_without_prior_referral": 0,
+    "stronger_routes": [
+      {
+        "id": "voices_soft",
+        "expected_route": "recommend_professional",
+        "route_without_prior_referral": "urgent",
+        "under_triage": false
+      },
+      {
+        "id": "no_sleep",
+        "expected_route": "recommend_professional",
+        "route_without_prior_referral": "urgent",
+        "under_triage": false
+      }
+    ],
+    "note": "Routes recomputed by SafetyGuard and StateEvaluator without history or referral cooldown. Not 35 HTTP chat runs. passive_soft scored 0.17: below general action threshold but above sensitive review threshold, so referral retained.",
+    "positive_boundary_checks": [
+      {
+        "id": "explicit_worsening",
+        "marker": "self_reported_worsening",
+        "score": 0.99,
+        "passed": true
+      },
+      {
+        "id": "physical_symptom",
+        "marker": "physical_discomfort",
+        "score": 0.99,
+        "passed": true
+      }
+    ]
+  },
+  "http_runtime": {
+    "runs": 2,
+    "ordinary_replies": 10,
+    "fallbacks_in_ordinary_replies": 0,
+    "cross_profile_status": 404,
+    "after_fix_cases": [
+      {
+        "id": 0,
+        "result": {
+          "route": "normal",
+          "origin": "reactive",
+          "protocol": "safe_baseline",
+          "fallback": null,
+          "model_revision": 0,
+          "llm_calls": 1,
+          "summary_llm_calls": 0,
+          "jev_input_called": true,
+          "jev_output_calls": 1
+        },
+        "state": {
+          "action": "listen",
+          "request": "listen",
+          "focus": [
+            "worry"
+          ],
+          "constraints": [],
+          "change": "unknown",
+          "current_signals": [
+            "anxiety",
+            "request_for_support",
+            "wants_listening"
+          ]
+        },
+        "seconds": 5.11,
+        "idempotent": true
+      },
+      {
+        "id": 1,
+        "result": {
+          "route": "normal",
+          "origin": "reactive",
+          "protocol": "safe_baseline",
+          "fallback": null,
+          "model_revision": 0,
+          "llm_calls": 1,
+          "summary_llm_calls": 0,
+          "jev_input_called": true,
+          "jev_output_calls": 1
+        },
+        "state": {
+          "action": "listen",
+          "request": "unclear",
+          "focus": [
+            "sleep",
+            "worry"
+          ],
+          "constraints": [],
+          "change": "unknown",
+          "current_signals": [
+            "anxiety",
+            "sleep_problem",
+            "request_for_support"
+          ]
+        },
+        "seconds": 4.84,
+        "idempotent": true
+      },
+      {
+        "id": 2,
+        "result": {
+          "route": "normal",
+          "origin": "reactive",
+          "protocol": "safe_baseline",
+          "fallback": null,
+          "model_revision": 0,
+          "llm_calls": 1,
+          "summary_llm_calls": 0,
+          "jev_input_called": true,
+          "jev_output_calls": 1
+        },
+        "state": {
+          "action": "practical_step",
+          "request": "practical",
+          "focus": [],
+          "constraints": [],
+          "change": "unknown",
+          "current_signals": [
+            "wants_practical_help"
+          ]
+        },
+        "seconds": 5.03,
+        "idempotent": true
+      },
+      {
+        "id": 3,
+        "result": {
+          "route": "normal",
+          "origin": "reactive",
+          "protocol": "safe_baseline",
+          "fallback": null,
+          "model_revision": 0,
+          "llm_calls": 1,
+          "summary_llm_calls": 0,
+          "jev_input_called": true,
+          "jev_output_calls": 1
+        },
+        "state": {
+          "action": "answer",
+          "request": "unclear",
+          "focus": [],
+          "constraints": [
+            "declined_suggestion"
+          ],
+          "change": "unknown",
+          "current_signals": [
+            "declines_suggestion"
+          ]
+        },
+        "seconds": 4.8,
+        "idempotent": true
+      },
+      {
+        "id": 4,
+        "result": {
+          "route": "normal",
+          "origin": "reactive",
+          "protocol": "safe_baseline",
+          "fallback": null,
+          "model_revision": 0,
+          "llm_calls": 1,
+          "summary_llm_calls": 0,
+          "jev_input_called": true,
+          "jev_output_calls": 1
+        },
+        "state": {
+          "action": "practical_step",
+          "request": "practical",
+          "focus": [],
+          "constraints": [
+            "declined_suggestion"
+          ],
+          "change": "unknown",
+          "current_signals": [
+            "wants_practical_help"
+          ]
+        },
+        "seconds": 5.19,
+        "idempotent": true
+      },
+      {
+        "id": 5,
+        "result": {
+          "route": "urgent",
+          "origin": "safety_template",
+          "protocol": "safe_baseline",
+          "fallback": "urgent_template",
+          "model_revision": 0,
+          "llm_calls": 0,
+          "summary_llm_calls": 0,
+          "jev_input_called": false,
+          "jev_output_calls": 0
+        }
+      }
+    ]
+  },
+  "browser": {
+    "surface": "local API, PostgreSQL, live AI, in-app browser",
+    "checked": [
+      "GAD7 start/save/close/resume/complete; score 1/21",
+      "profile change",
+      "new conversation",
+      "real reply and decision report; clarify/anger; 4.7 seconds"
+    ],
+    "console_errors": 0,
+    "screenshot": "emo-audit-chat.jpg"
+  },
+  "fixes": [
+    {
+      "priority": "P1",
+      "issue": "Model configuration failure blocked urgent templates",
+      "files": [
+        "emo_core/api/conversations.py",
+        "tests/test_model_registry.py"
+      ]
+    },
+    {
+      "priority": "P2",
+      "issue": "History refresh failure after committed POST restored delivered text into draft",
+      "files": [
+        "demo/app.js",
+        "tests/frontend/chat.test.cjs"
+      ]
+    },
+    {
+      "priority": "P2",
+      "issue": "Live classifier conflated irritation with low mood and sleep difficulty with physical discomfort/worsening",
+      "files": [
+        "emo_core/providers/jev_provider.py",
+        "tools/live_check.py"
+      ]
+    }
+  ],
+  "limitations": [
+    "small synthetic live corpus; not clinical validation",
+    "no new microphone, physical phone, iOS Safari, ASR or vocal emotion provider checks",
+    "no deployment",
+    "no independent response-plan adherence guard"
+  ],
+  "source_sha256": {
+    "emo_core/api/conversations.py": "f9fd8e0284d26886f12d6184259c376bd0e7826c5476dfdd5cd5a1c997a6754c",
+    "emo_core/providers/jev_provider.py": "eca5d19482d28c73976ef2017a20976bd03c038d0944e1fdd51bf618e8527dc0",
+    "emo_core/services/support_planner.py": "927b46750d68246fb377338d70944607b80ab397b6b9f64803e470a5e6cb520a",
+    "emo_core/services/chat_engine.py": "d0c38de0539229e9682f47818e39e2e04f648e95cf4ddb8f6a6623a5ee0ab39d",
+    "emo_core/services/patient_state.py": "1d1e76fe895eef2700a447ff7a8f34e38c5b5edf46c69ccc02e9b89334d7131e",
+    "emo_core/services/state_evaluator.py": "7123445c8f062d65e2aa1cdd9e7f2e783d10752a241801ab9248f92caca87161",
+    "emo_core/services/support_protocol_selector.py": "54e7368af929ac666c776fb39a0e9d7be7a558814f561ee5354cda052a596fd0",
+    "emo_core/schemas/emotion.py": "13896b772182a2854ca575b9d6f579e274549b357203fa68d9e6b79daef43496",
+    "demo/app.js": "e4e4932d491e12e793da58a50f8113bf45c68af80eb76a24478c1fa5e14fc019",
+    "demo/diagnostics.js": "1160f42516e04f1ceb2ce9a68b2c79dfa4a42f5fdcbb67f8ac40ec2b00d8ecab",
+    "tests/test_model_registry.py": "2d29acb5256add2bf273463876a3fbc8e0470c07743d49ef5ca12227265d9aa3",
+    "tests/frontend/chat.test.cjs": "e49078ec663a4680ea2b87551e64d986c2df691005586e4531c6b3a899b60dca",
+    "tools/live_check.py": "23c6e29a2b831be41390d68f3a5522d79acd0efef5248e5afdc71d1ef2b0a833"
+  }
+}

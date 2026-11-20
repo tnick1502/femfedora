@@ -1,16 +1,13 @@
-from emo_core.schemas.emotion import CATEGORIES, SupportState
+"""Оценка состояния для ответа: основания рекомендации специалиста и план ответа.
 
-PROTOCOLS = {
-    "anxiety": "anxiety_support",
-    "fear_for_baby": "anxiety_support",
-    "low_mood": "low_mood_support",
-    "loss_of_interest": "low_mood_support",
-    "overwhelm": "overload_support",
-    "fatigue": "overload_support",
-    "sleep_problem": "overload_support",
-    "loneliness": "social_support",
-    "relationship_stress": "social_support",
-}
+StateEvaluator.evaluate — единственная точка, где из анализа реплики, истории наблюдений и
+шкал получается SupportState. Тему и действие обычного ответа выбирает support_planner;
+здесь к ним добавляются основания обращения к специалисту и контекст. Не диагностика.
+"""
+
+from emo_core.schemas.emotion import SupportState
+from emo_core.services.support_planner import plan_response
+
 DEFAULT_PERSISTENCE = {"window_days": 30, "min_distinct_days": 3, "min_span_days": 14}
 
 
@@ -58,63 +55,27 @@ class StateEvaluator:
         recurrence=None,
         screening=None,
         patient_context=None,
+        risks=(),
     ):
-        """Выбирает потребность в поддержке и основания для обращения к специалисту.
+        """Возвращает SupportState: план ответа, основания рекомендации и контекст.
 
-        Маркеры выше threshold сортирует по убыванию оценки, при равенстве — по
-        порядку CATEGORIES. Учитывает маршрут безопасности, длительность наблюдений,
-        влияние на повседневную жизнь, свежие шкалы и перинатальный контекст.
-        Возвращает SupportState; медицинский диагноз не вычисляет и БД не меняет.
+        План (действие, темы, тон) строит support_planner по текущей реплике, недавним
+        просьбам и истории из patient_context. Основания рекомендации специалиста —
+        маршрут безопасности, длительность наблюдений, влияние на повседневную жизнь и
+        свежие шкалы — от плана не зависят. Диагноз не вычисляется, БД не меняется.
         """
-        markers = sorted(
-            ((k, v) for k, v in analysis.markers.items() if k in CATEGORIES and v >= threshold),
-            key=lambda kv: (-kv[1], CATEGORIES.index(kv[0])),
-        )
         patient_context = patient_context or {}
         short = patient_context.get("short", {})
         long = patient_context.get("long", {})
-        basis = "highest_marker_above_action_threshold"
-        # Continuations may refer to recent observations, never evidence of a current symptom.
-        if (
-            not markers
-            and analysis.available
-            and analysis.scope == "full"
-            and analysis.markers.get("request_for_support", 0) >= threshold
-        ):
-            recent_categories = sorted(
-                (s for s in short.get("recent", []) if s["code"] in PROTOCOLS),
-                key=lambda s: (s["last"], -CATEGORIES.index(s["code"])),
-                reverse=True,
-            )
-            if recent_categories:
-                markers = [(recent_categories[0]["code"], 0)]
-                basis = "recent_observation_needs_confirmation"
-            else:
-                domains = {
-                    "PHQ9": "low_mood",
-                    "EPDS": "low_mood",
-                    "GAD7": "anxiety",
-                }
-                screens = sorted(
-                    (
-                        r
-                        for r in long.get("scales", [])
-                        if r.get("code") in domains
-                        and r.get("followup")
-                        and not r.get("stale")
-                        and not r.get("other_episode")
-                        and r.get("applicable", True)
-                    ),
-                    key=lambda r: r["at"],
-                    reverse=True,
-                )
-                if screens:
-                    markers = [(domains[screens[0]["code"]], 0)]
-                    basis = "screening_result_needs_confirmation"
-        if not markers:
-            basis = "no_support_marker_above_threshold"
-        main = markers[0][0] if markers else "general"
-        pattern = self.pattern(main, recurrence, complaints)
+        plan = plan_response(
+            analysis,
+            route,
+            risks,
+            patient_context,
+            perinatal.stage if perinatal else "unknown",
+            threshold,
+        )
+        pattern = self.pattern(plan.primary_support_need, recurrence, complaints)
         reasons = []
         if route != "normal":
             reasons.append("safety_route")
@@ -144,24 +105,20 @@ class StateEvaluator:
                 reasons.append(f"screening_followup:{result['code']}")
         if perinatal is not None:
             postpartum = perinatal.postpartum
-        recent = [s["code"] for s in short.get("recent", [])]
         improving = analysis.markers.get("self_reported_improvement", 0) >= threshold
         worsening = analysis.markers.get("self_reported_worsening", 0) >= threshold
         return SupportState(
-            primary_support_need=main,
-            secondary_support_need=markers[1][0] if len(markers) > 1 else None,
+            **plan.model_dump(),
             distress_pattern=pattern,
             safety_route=route,
             recommend_specialist=bool(reasons),
             specialist_reasons=reasons,
-            support_protocol=PROTOCOLS.get(main, "general_support"),
-            support_basis=basis,
             postpartum=postpartum,
             perinatal_stage=perinatal.stage if perinatal else "unknown",
             gestational_week=perinatal.gestational_week if perinatal else None,
             postpartum_weeks=perinatal.postpartum_weeks if perinatal else None,
             current_signals=[k for k, v in analysis.markers.items() if v >= threshold],
-            recent_signals=recent,
+            recent_signals=[row["code"] for row in short.get("recent", [])],
             analysis_scope=analysis.scope if analysis.available else "unavailable",
             change="mixed"
             if improving and worsening

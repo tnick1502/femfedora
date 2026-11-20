@@ -1007,6 +1007,7 @@ class ChatEngine:
                 recurrence=recurrence,
                 screening=screenings,
                 patient_context=patient_context,
+                risks=decision.risks,
             )
             voice = patient_context["short"].get("voice", {}).get("current") or {}
             state.has_voice_context = bool(patient_context["short"].get("voice"))
@@ -1055,21 +1056,13 @@ class ChatEngine:
                 else:
                     standing_reason = "standing_referral_recently_made"
             state.referral_required = route == "recommend_professional"
-            if state.recommend_specialist or route != "normal":
+            # Приглашение к опроснику не добавляется к рекомендации специалиста и к ответу,
+            # в котором она просит только выслушать; оно не теряется, а ждёт следующего повода.
+            if state.recommend_specialist or route != "normal" or state.action == "listen":
                 state.screening_offer = state.screening_reason = state.screening_attempt_id = None
             content, country = message.content, settings.country_code
-        state_reasons = (
-            [state.support_basis]
-            if state.primary_support_need != "general"
-            else ["no_support_marker_above_threshold"]
-        )
-        primary_value = analysis.markers.get(state.primary_support_need, 0)
-        if (
-            state.primary_support_need != "general"
-            and state.support_basis == "highest_marker_above_action_threshold"
-            and sum(analysis.markers.get(key, -1) == primary_value for key in CATEGORIES) > 1
-        ):
-            state_reasons.append("equal_markers_fixed_category_priority")
+        # Первое основание — правило плана ответа, выбравшее действие.
+        state_reasons = [state.support_basis]
         if state.distress_pattern in ("recurring", "persistent"):
             state_reasons.append("recurring_complaint_observations")
         state_reasons += [f"specialist:{reason}" for reason in state.specialist_reasons]
@@ -1085,7 +1078,6 @@ class ChatEngine:
             "state_evaluation",
             "completed",
             state_reasons,
-            category_priority=list(CATEGORIES),
             **state.model_dump(),
         )
         selector = SupportProtocolSelector(self.settings)

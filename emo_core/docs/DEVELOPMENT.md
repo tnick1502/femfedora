@@ -102,9 +102,10 @@ bash tools/run_live_check.sh
 ```bash
 docker compose exec -T api python tools/live_check.py calibrate
 docker compose exec -T api python tools/live_check.py chat
+docker compose exec -T api python tools/live_check.py plan
 ```
 
-`calibrate` проверяет маркеры Jev, `chat` — API чата и отчёты полного конвейера. Такие прогоны не являются клинической проверкой. Не переносите в набор личную переписку. Параметры провайдеров и предварительные пороги описаны в [CONFIGURATION.md](CONFIGURATION.md).
+`calibrate` проверяет маркеры Jev, `chat` — API чата и отчёты полного конвейера, `plan` — вопросы о чувствах, трудностях и просьбах реплики и действие, которое выбирает план ответа (итог в `summary`). Такие прогоны не являются клинической проверкой. Не переносите в набор личную переписку. Параметры провайдеров и предварительные пороги описаны в [CONFIGURATION.md](CONFIGURATION.md).
 
 ## Описания Python-функций
 

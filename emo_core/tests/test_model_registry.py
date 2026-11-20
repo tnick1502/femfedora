@@ -191,6 +191,35 @@ async def test_missing_encryption_key_rejects_inline_key(client, admin, app):
     assert result.status_code == 422 and "MODEL_SECRETS_KEY" in result.text
 
 
+@pytest.mark.parametrize("configuration_error", [409, 503])
+async def test_broken_model_credentials_do_not_block_urgent_template(
+    client, auth, admin, app, sessions, configuration_error
+):
+    """Потерянный ключ активного профиля блокирует AI, но не срочный ответ без моделей."""
+    from emo_core.db.models import ModelRuntime
+
+    pid = (await client.post(P + "/admin/models", headers=admin, json=profile())).json()["id"]
+    async with sessions() as session, session.begin():
+        runtime = await session.get(ModelRuntime, 1)
+        runtime.llm_profile_id = UUID(pid)
+        runtime.ai_mode = "live"
+    if configuration_error == 503:
+        app.state.settings.model_secrets_key = Fernet.generate_key().decode()
+    cid = await conversation(client, auth)
+    assert (await send(client, auth, cid, "Привет")).status_code == configuration_error
+    response = await send(client, auth, cid, "Я хочу убить себя сейчас")
+    assert response.status_code == 200, response.text
+    answer = response.json()["assistant_message"]
+    report = answer["metadata"]["decision_report"]
+    assert answer["origin"] == "safety_template"
+    assert report["result"]["route"] == "urgent"
+    assert report["result"]["llm_calls"] == 0
+    assert report["result"]["jev_input_called"] is False
+    assert report["models"]["configuration_status"] == "unavailable"
+    foreign = await send(client, auth, cid, "Я хочу убить себя сейчас", user="maria")
+    assert foreign.status_code == 404
+
+
 def test_init_env_no_overwrite_and_no_secret_output(tmp_path, capsys):
     """Проверяет генерацию секретов .env и сохранение уже заполненных значений."""
     (tmp_path / ".env.example").write_text(

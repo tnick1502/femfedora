@@ -31,7 +31,58 @@ EXTRA_SIGNALS = (
     # «Красный флаг» MBRRACE-UK: устойчивое ощущение несостоятельности как матери
     # или отчуждение от ребёнка. Учитывается только при повторении во времени.
     "maternal_estrangement",
+    # Чувства и трудность без собственной категории жалоб (слои L1/L2 ниже).
+    "guilt_shame",
+    "joy_relief",
+    "self_blame",
 )
+# Просьбы реплики: какой помощи она хочет сейчас. Это не наблюдения о состоянии: в
+# patient_state они хранятся отдельно (short.requests) и в промпт оценками не передаются.
+REQUEST_SIGNALS = (
+    "wants_listening",
+    "wants_practical_help",
+    "declines_suggestion",
+)
+# Полный набор вопросов Jev к реплике. Карточки жалоб создают только CATEGORIES.
+MARKERS = (*CATEGORIES, *EXTRA_SIGNALS, *REQUEST_SIGNALS)
+# Наблюдения о состоянии, которые живут в истории patient_state: трёхдневная память
+# (short.recent) и повторяемость за месяц (long.patterns). Остальные признаки — просьбы,
+# вопросы, сиюминутные чувства — относятся к одной реплике и в историю состояния не входят.
+STATE_OBSERVATIONS = (
+    *CATEGORIES,
+    "self_reported_improvement",
+    "self_reported_worsening",
+    "functional_impact",
+    "possible_self_harm",
+    "self_harm_intent",
+    "possible_psychosis",
+    "possible_harm_to_baby",
+    "possible_violence_exposure",
+    "maternal_estrangement",
+    "possible_urgent_medical_issue",
+    "self_blame",
+)
+
+# L1 — выраженная эмоция и маркеры, по которым она читается. Настраивает тон ответа,
+# но не выбирает тему помощи: раздражение или вина не вытесняют описанную трудность.
+EMOTIONS = {
+    "fear": ("anxiety", "fear_for_baby"),
+    "sadness": ("low_mood",),
+    "anger": ("irritability",),
+    "guilt_shame": ("guilt_shame",),
+    "joy_relief": ("joy_relief",),
+}
+# L2 — описанная трудность: маркеры и протокол содержательной помощи. Тревога и сниженное
+# настроение входят в оба слоя: как чувство они задают тон, как трудность — тему.
+DIFFICULTIES = {
+    "worry": (("anxiety", "fear_for_baby"), "anxiety_support"),
+    "low_mood": (("low_mood", "loss_of_interest"), "low_mood_support"),
+    "sleep": (("sleep_problem",), "overload_support"),
+    "overload": (("overwhelm", "fatigue"), "overload_support"),
+    "isolation": (("loneliness",), "social_support"),
+    "relationship": (("relationship_stress",), "social_support"),
+    "self_blame": (("self_blame",), "general_support"),
+}
 
 
 class EmotionAnalysis(BaseModel):
@@ -41,23 +92,43 @@ class EmotionAnalysis(BaseModel):
     source: str = "jev"
     available: bool = True
     error_code: str | None = None
-    # Пропущенная классификация не равна 24 отрицательным результатам.
+    # Пропущенная классификация не равна набору отрицательных результатов.
     scope: str = "full"  # full | irrelevant | unavailable
     gate_score: float | None = None
     input_calls: int = 1
 
 
-class SupportState(BaseModel):
-    has_voice_context: bool = False
-    voice_clarification: str | None = None
+class ResponsePlan(BaseModel):
+    """L4: чем занят ближайший ответ. Выводится правилами support_planner, а не моделью."""
+
+    # template | answer | listen | clarify | support | practical_step
+    action: str = "answer"
+    # Код правила, выбравшего действие.
+    support_basis: str = "no_support_signal"
+    # listen | practical | information | unclear
+    request: str = "unclear"
+    # L1: чувства текущей реплики.
+    emotions: list[str] = Field(default_factory=list)
+    # L2: все трудности реплики и те из них, по которым ответ даёт помощь.
+    difficulties: list[str] = Field(default_factory=list)
+    focus: list[str] = Field(default_factory=list)
+    # declined_suggestion
+    constraints: list[str] = Field(default_factory=list)
+    support_protocol: str = "general_support"
+    # Ведущие маркеры тем из focus (коды Jev) — прежние поля контракта ответа.
     primary_support_need: str = "general"
     secondary_support_need: str | None = None
+
+
+class SupportState(ResponsePlan):
+    """План ответа вместе с основаниями и контекстом, по которым он исполняется."""
+
+    has_voice_context: bool = False
+    voice_clarification: str | None = None
     distress_pattern: str = "unknown"
     safety_route: str = "normal"
     recommend_specialist: bool = False
     screening_offer: str | None = None
-    support_protocol: str = "general_support"
-    support_basis: str = "no_support_marker_above_threshold"
     postpartum: bool = False
     perinatal_stage: str = "unknown"
     gestational_week: int | None = None

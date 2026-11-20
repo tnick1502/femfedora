@@ -4,7 +4,7 @@ from sqlalchemy import func, select
 
 from emo_core.db.base import utcnow
 from emo_core.db.models import Complaint, MessageSignal
-from emo_core.schemas.emotion import CATEGORIES
+from emo_core.schemas.emotion import CATEGORIES, STATE_OBSERVATIONS
 
 
 class ComplaintManager:
@@ -76,7 +76,9 @@ class ComplaintManager:
         """Считает разные даты и длительность наблюдений каждого маркера за window_days.
 
         days — число календарных дат UTC, span_days — расстояние между первой
-        и последней. Повторы в один день не увеличивают days.
+        и последней. Повторы в один день не увеличивают days. Считаются только
+        наблюдения о состоянии (STATE_OBSERVATIONS): просьбы, вопросы и сиюминутные
+        чувства относятся к одной реплике и повторяемостью состояния не являются.
         """
         rows = (
             await session.execute(
@@ -89,6 +91,7 @@ class ComplaintManager:
                 .where(
                     MessageSignal.user_id == user_id,
                     MessageSignal.observed_at >= now - timedelta(days=window_days),
+                    MessageSignal.signal_code.in_(STATE_OBSERVATIONS),
                     MessageSignal.details["pregnancy_id"].as_string() == str(pregnancy_id)
                     if pregnancy_id
                     else MessageSignal.details["pregnancy_id"].as_string().is_(None),

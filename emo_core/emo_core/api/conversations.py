@@ -15,6 +15,7 @@ from emo_core.providers.factory import providers
 from emo_core.schemas.chat import ConversationCreate, MessageCreate
 from emo_core.services.admission import capacity
 from emo_core.services.chat_engine import ChatEngine
+from emo_core.services.decision_report import describe_models
 from emo_core.services.model_registry import ModelRegistry
 from emo_core.services.prompt_trace import read_snapshot
 from emo_core.services.safety_lexicon import assess
@@ -135,8 +136,19 @@ async def send_message(request, user_id, conversation_id, body, *, voice_details
 
 async def _send_message(request, user_id, conversation_id, body, *, voice_details=None):
     sessions = request.app.state.sessions
-    async with sessions() as session, session.begin():
-        snapshot = await ModelRegistry(request.app.state.settings).resolve(session)
+    config = request.app.state.settings
+    try:
+        async with sessions() as session, session.begin():
+            snapshot = await ModelRegistry(config).resolve(session)
+    except HTTPException as error:
+        if error.status_code not in (409, 503) or assess(body.content).route != "urgent":
+            raise
+        # Срочный шаблон не использует модели и не должен зависеть от их ключей.
+        # В отчёте явно отмечаем отсутствие актуального снимка реестра.
+        models = {**describe_models(config), "configuration_status": "unavailable"}
+        return await ChatEngine(config, request.app.state.llm, request.app.state.jev, models).send(
+            sessions, user_id, conversation_id, body, voice_details=voice_details
+        )
     llm, jev = (
         providers(snapshot.settings)
         if snapshot.overridden

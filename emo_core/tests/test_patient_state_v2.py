@@ -16,7 +16,7 @@ from emo_core.db.base import utcnow
 from emo_core.db.models import AssessmentSchedule, MessageSignal, Questionnaire
 from emo_core.db.models import TestAttempt as Attempt
 from emo_core.providers.jev_provider import TypeSafeJevProvider
-from emo_core.schemas.emotion import CATEGORIES, EXTRA_SIGNALS
+from emo_core.schemas.emotion import MARKERS
 from emo_core.services.questionnaire_materials import validate_material
 from emo_core.services.screening_engine import result_report, score_answers
 from emo_core.services.screening_scheduler import ScreeningScheduler
@@ -39,7 +39,7 @@ def nouls(**values):
 
 def full_response():
     return SimpleNamespace(
-        nouls={k: SimpleNamespace(noul=0.1) for k in (*CATEGORIES, *EXTRA_SIGNALS)},
+        nouls={k: SimpleNamespace(noul=0.1) for k in MARKERS},
         choices={"intent": SimpleNamespace(choice="support")},
     )
 
@@ -70,7 +70,7 @@ async def test_gate_cannot_skip_symptoms_or_ambiguous_continuation(config, text)
 
     provider.ask = ask
     result = await provider.analyze(text)
-    assert len(calls) == 1 and result.scope == "full" and len(result.markers) == 24
+    assert len(calls) == 1 and result.scope == "full" and set(result.markers) == set(MARKERS)
 
 
 @pytest.mark.parametrize("kind", ["timeout", "nan", "missing", "uncertain"])

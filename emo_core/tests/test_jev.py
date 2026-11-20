@@ -5,7 +5,7 @@ import pytest
 from emo_core.core.exceptions import ProviderUnavailable
 from emo_core.providers.jev_provider import TypeSafeJevProvider
 from emo_core.providers.mock_providers import MockJevProvider
-from emo_core.schemas.emotion import CATEGORIES, EXTRA_SIGNALS
+from emo_core.schemas.emotion import CATEGORIES, MARKERS
 from tests.conftest import conversation, send
 
 
@@ -22,13 +22,10 @@ async def test_real_adapter_contract(config):
 
     async def ask(state, questions):
         """Проверяет отправленные вопросы SDK и возвращает заранее заданные оценки."""
-        assert set((*CATEGORIES, *EXTRA_SIGNALS)) <= questions.keys()
+        assert set(MARKERS) <= questions.keys()
         assert all(questions[k].model_dump()["type"] == "noul" for k in CATEGORIES)
         return SimpleNamespace(
-            nouls={
-                k: SimpleNamespace(noul=0.9 if k == "anxiety" else 0.1)
-                for k in (*CATEGORIES, *EXTRA_SIGNALS)
-            },
+            nouls={k: SimpleNamespace(noul=0.9 if k == "anxiety" else 0.1) for k in MARKERS},
             choices={"intent": SimpleNamespace(choice="support")},
         )
 

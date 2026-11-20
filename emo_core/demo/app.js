@@ -4,13 +4,14 @@ const P = '/api/v1/emo';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 let profileEpoch = 0;
 let gateToken = '', loginRequired = false, demoAuth = false, renewing = null;
-let token = '', conversationId = '', lastAnswer = '', attemptOffset = 0, memoryPreferences = {};
+let token = '', conversationId = '', attemptOffset = 0, memoryPreferences = {};
 let contacts = null, sending = false, pendingMessage = null, noticeTimer = 0;
 let messageLoad = 0;
 const coarse = window.matchMedia?.('(pointer: coarse)').matches ?? false;
-const names = {anxiety:'Тревога',fear_for_baby:'Переживания за ребёнка',low_mood:'Сниженное настроение',loss_of_interest:'Потеря интереса',sleep_problem:'Трудности со сном',fatigue:'Усталость',irritability:'Раздражительность',loneliness:'Одиночество',relationship_stress:'Напряжение в отношениях',overwhelm:'Перегрузка',physical_discomfort:'Физический дискомфорт'};
+const complaintNames = {anxiety:'Тревога',fear_for_baby:'Переживания за ребёнка',low_mood:'Сниженное настроение',loss_of_interest:'Потеря интереса',sleep_problem:'Трудности со сном',fatigue:'Усталость',irritability:'Раздражительность',loneliness:'Одиночество',relationship_stress:'Напряжение в отношениях',overwhelm:'Перегрузка',physical_discomfort:'Физический дискомфорт'};
 const complaintStatus = {new:'Замечено впервые',active:'Повторяется',improving:'Становится легче',resolved:'Больше не беспокоит',unknown:'Не уточнялось'};
-const signalNames = {...names, request_for_support:'Просьба о поддержке', self_reported_improvement:'Стало легче', self_reported_worsening:'Стало хуже', possible_harm_to_baby:'Пугающие мысли о ребёнке', need_for_clarification:'Нужно уточнить', functional_impact:'Трудно справляться с делами', possible_self_harm:'Тяжёлые мысли', self_harm_intent:'Тяжёлые мысли', possible_violence_exposure:'Небезопасно дома', maternal_estrangement:'Трудно чувствовать связь с ребёнком', possible_urgent_medical_issue:'Тревожные симптомы', request_for_medical_advice:'Медицинский вопрос', possible_psychosis:'Необычные ощущения'};
+const signalNames = {...complaintNames, request_for_support:'Просьба о поддержке', self_reported_improvement:'Стало легче', self_reported_worsening:'Стало хуже', possible_harm_to_baby:'Пугающие мысли о ребёнке', need_for_clarification:'Нужно уточнить', functional_impact:'Трудно справляться с делами', possible_self_harm:'Тяжёлые мысли', self_harm_intent:'Тяжёлые мысли', possible_violence_exposure:'Небезопасно дома', maternal_estrangement:'Трудно чувствовать связь с ребёнком', possible_urgent_medical_issue:'Тревожные симптомы', request_for_medical_advice:'Медицинский вопрос', possible_psychosis:'Необычные ощущения',
+  guilt_shame:'Вина или стыд', joy_relief:'Радость или облегчение', self_blame:'Самообвинение', wants_listening:'Просьба выслушать', wants_practical_help:'Просьба помочь с действием', declines_suggestion:'Совет не подошёл'};
 const journalKinds = {all:'Всё', checkin:'Мои отметки', signals:'Наблюдения EMO', questionnaire:'Опросники', safety:'Безопасность'};
 let journalFilter = 'all', journalData = null;
 // Коды шкал из API показываются привычными названиями, а не идентификаторами.
@@ -24,8 +25,8 @@ function icon(name) {
   const svg = document.createElementNS(SVG_NS, 'svg'), use = document.createElementNS(SVG_NS, 'use');
   svg.setAttribute('class', 'icon'); svg.setAttribute('aria-hidden', 'true'); use.setAttribute('href', '#i-' + name); svg.append(use); return svg;
 }
-function stored(key, fallback) { try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; } }
-function store(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* хранилище недоступно — настройка живёт до перезагрузки */ } }
+function stored(key, fallback) { try { return localStorage.getItem(key) || fallback; } catch { return fallback; } }
+function store(key, value) { try { localStorage.setItem(key, value); } catch { /* хранилище недоступно — настройка живёт до перезагрузки */ } }
 function notice(text, error = false) {
   const box = $('#notice'); clearTimeout(noticeTimer);
   if (!text) { box.classList.remove('show'); return; }
@@ -51,7 +52,7 @@ function renewSession(epoch) {
       const data = await response.json();
       if (epoch !== profileEpoch) return false;
       token = data.access_token; return true;
-    } catch (e) { return false; } finally { renewing = null; }
+    } catch { return false; } finally { renewing = null; }
   })();
   return renewing;
 }
@@ -60,9 +61,9 @@ async function api(path, options = {}, retried = false) {
   const headers = {...(options.body ? {'Content-Type': 'application/json'} : {}), ...(token ? {Authorization: `Bearer ${token}`} : {})};
   let response, data = null;
   try { response = await fetch(path.startsWith('/dev/') ? path : P + path, {...options, headers: {...headers, ...options.headers}}); }
-  catch (e) { throw Object.assign(Error('Нет связи с сервером. Проверь интернет и попробуй ещё раз.'), {network: true}); }
+  catch { throw Object.assign(Error('Нет связи с сервером. Проверь интернет и попробуй ещё раз.'), {network: true}); }
   // Прокси при сбое отвечает HTML-страницей: показываем понятный текст, а не ошибку разбора JSON.
-  try { data = await response.json(); } catch (e) { data = null; }
+  try { data = await response.json(); } catch { data = null; }
   if (epoch !== profileEpoch) throw Error('Профиль изменён. Повтори действие.');
   if (response.status === 401 && !retried && await renewSession(epoch)) return api(path, options, true);
   if (!response.ok || data === null) {
@@ -75,7 +76,7 @@ async function api(path, options = {}, retried = false) {
 function setOffline(on) { $('#offline').hidden = !on; }
 async function copyText(text, done) {
   try { await navigator.clipboard.writeText(text); }
-  catch (e) { const area = document.createElement('textarea'); area.value = text; document.body.append(area); area.select(); document.execCommand('copy'); area.remove(); }
+  catch { const area = document.createElement('textarea'); area.value = text; document.body.append(area); area.select(); document.execCommand('copy'); area.remove(); }
   notice(done);
 }
 function post(path, body) { return api(path, {method: 'POST', body: JSON.stringify(body)}); }
@@ -178,8 +179,8 @@ function gateHeaders() { return {'Content-Type': 'application/json', ...(gateTok
 async function demoToken(purpose) {
   let response, data = null;
   try { response = await fetch('/dev/token', {method: 'POST', headers: gateHeaders(), body: JSON.stringify({user: $('#user').value, ...(purpose ? {purpose} : {})})}); }
-  catch (e) { throw Error('Нет связи с сервером. Проверь интернет и попробуй ещё раз.'); }
-  try { data = await response.json(); } catch (e) { data = null; }
+  catch { throw Error('Нет связи с сервером. Проверь интернет и попробуй ещё раз.'); }
+  try { data = await response.json(); } catch { data = null; }
   // Сессия консоли живёт дольше демо-токена, но тоже истекает: возвращаем форму входа.
   if (response.status === 401 && loginRequired) { $('#gate-logout').onclick(); throw Error('Сессия консоли истекла. Войди снова.'); }
   if (!response.ok || !data) throw Error(errorText(response.status, data?.detail));
@@ -187,10 +188,10 @@ async function demoToken(purpose) {
 }
 async function login() {
   const epoch = ++profileEpoch;
-  screenings.reset(); pendingMessage = null; sending = false; token = ''; conversationId = ''; lastAnswer = ''; contacts = null;
+  screenings.reset(); pendingMessage = null; sending = false; token = ''; conversationId = ''; contacts = null;
   voice.reset(); voice.setBusy(false);
   for (const control of [$('#text-send'), $('#message'), $('#conversations'), $('#new-chat')]) control.disabled = false;
-  $('#messages').replaceChildren(); $('#messages').dataset.signature = ''; $('#feedback').hidden = true;
+  $('#messages').replaceChildren(); delete $('#messages').dataset.version; $('#feedback').hidden = true; delete $('#feedback').dataset.messageId;
   $('#complaint-list').replaceChildren(); $('#trends').replaceChildren(); $('#journal-list').replaceChildren(); journalData = null; $('#memory-summary').value = '';
   const data = await demoToken();
   if (epoch !== profileEpoch) return;
@@ -287,16 +288,14 @@ async function newConversation() {
 async function loadMessages() {
   if (!conversationId) return;
   const cid = conversationId, epoch = profileEpoch, request = ++messageLoad, wasSending = sending, box = $('#messages');
-  const known = box.dataset.conversation === cid && box.dataset.signature ? box.dataset.version : '';
+  const known = box.dataset.conversation === cid ? box.dataset.version : '';
   const data = await api(`/conversations/${cid}/messages?limit=100${known ? '&known_version=' + known : ''}`);
   if (epoch !== profileEpoch || cid !== conversationId || request !== messageLoad || (sending && !wasSending)) return;
   if (data.unchanged) return;
-  const signature = cid + ':' + data.items.map(m => m.id).join(',');
-  if (box.dataset.signature === signature && box.childNodes.length) return;
   const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80, scrollTop = box.scrollTop;
   const expanded = new Set([...box.querySelectorAll('.decision-report[open]')].map(e => e.dataset.traceId));
   const book = phoneBook(); let day = '';
-  box.replaceChildren(); box.dataset.signature = signature;
+  box.replaceChildren();
   box.dataset.conversation = cid; box.dataset.version = data.version;
   for (const m of data.items.reverse()) {
     const label = dayLabel(m.created_at);
@@ -328,8 +327,20 @@ async function deliverMessage(label, request) {
   try {
     const result = await request();
     if (epoch !== profileEpoch || cid !== conversationId) return result;
-    lastAnswer = result.assistant_message.id; box.dataset.signature = '';
-    await loadMessages(); box.scrollTop = box.scrollHeight;
+    $('#feedback').dataset.messageId = result.assistant_message.id; delete box.dataset.version;
+    try { await loadMessages(); }
+    catch {
+      // POST уже завершился: сбой чтения истории не превращает доставку в ошибку
+      // отправки и не возвращает сохранённый текст в черновик для нового запроса.
+      if (epoch === profileEpoch && cid === conversationId) {
+        const book = phoneBook();
+        mine.replaceWith(messageNode(result.user_message, book));
+        typing.replaceWith(messageNode(result.assistant_message, book));
+        notice('Ответ сохранён. Не удалось обновить историю — она обновится при восстановлении связи.', true);
+      }
+    }
+    if (epoch !== profileEpoch || cid !== conversationId) return result;
+    box.scrollTop = box.scrollHeight;
     $('#feedback').hidden = result.assistant_message.origin === 'safety_template';
     return result;
   } catch (error) {
@@ -362,7 +373,7 @@ $('#chat-form').onsubmit = e => { e.preventDefault(); safe(async () => {
     throw error;
   }
 }); };
-$('#feedback').onclick = e => { const rating = e.target.closest('[data-rating]')?.dataset.rating; if (rating) safe(async () => { await post('/feedback', {message_id: lastAnswer, rating}); $('#feedback').hidden = true; notice(rating === 'skip' ? 'Хорошо, без оценки.' : 'Спасибо, отметила.'); }); };
+$('#feedback').onclick = e => { const rating = e.target.closest('[data-rating]')?.dataset.rating, messageId = $('#feedback').dataset.messageId; if (rating && messageId) safe(async () => { await post('/feedback', {message_id: messageId, rating}); $('#feedback').hidden = true; notice(rating === 'skip' ? 'Хорошо, без оценки.' : 'Спасибо, отметила.'); }); };
 
 /* ---------- Самочувствие ---------- */
 for (const input of document.querySelectorAll('input[type=range]')) {
@@ -383,7 +394,6 @@ $('#checkin-form').onsubmit = e => { e.preventDefault(); safe(async () => {
 }); };
 
 /* ---------- Динамика ---------- */
-async function questionnaires() { await screenings.load(); }
 function svgNode(tag, attrs = {}, cls) { const e = document.createElementNS(SVG_NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (cls) e.setAttribute('class', cls); return e; }
 function trendChart(points, key, title, delta, since, W = 640) {
   const values = points.filter(p => p[key] != null), figure = node('figure', undefined, 'trend'), head = node('div', undefined, 'trend__head');
@@ -434,8 +444,8 @@ function trendChart(points, key, title, delta, since, W = 640) {
   return figure;
 }
 async function history(append = false) {
-  const t = await api('/trends'), box = $('#trends');
   if (!append) {
+    const t = await api('/trends'), box = $('#trends');
     const points = t.checkins.points, deltas = t.checkins.sufficient_data ? t.checkins.deltas : {};
     box.replaceChildren();
     const toCheckin = () => safe(async () => { show('checkin'); await refresh(); });
@@ -534,7 +544,7 @@ async function complaints() {
   if (!d.items.length) { box.append(emptyState('Пока пусто. Темы появятся здесь, когда EMO заметит их в разговоре.', 'Перейти к разговору', () => show('chat'))); return; }
   for (const c of d.items) {
     const row = node('div', undefined, 'row'), main = node('div'), tags = node('div', undefined, 'row__tags');
-    main.append(node('strong', names[c.category] || c.category), node('p', `Впервые — ${dayLabel(c.first_seen_at).toLowerCase()}, в последний раз — ${dayLabel(c.last_seen_at).toLowerCase()}.`, 'hint'));
+    main.append(node('strong', complaintNames[c.category] || c.category), node('p', `Впервые — ${dayLabel(c.first_seen_at).toLowerCase()}, в последний раз — ${dayLabel(c.last_seen_at).toLowerCase()}.`, 'hint'));
     tags.append(node('span', complaintStatus[c.status] || c.status, 'tag'), node('span', c.user_confirmed ? 'Ты подтвердила' : 'Предположение EMO', 'tag tag--quiet'));
     row.append(main, tags); box.append(row);
   }
@@ -547,26 +557,26 @@ function syncStage() {
   $('#due-label').hidden = stage !== 'pregnant'; $('#birth-label').hidden = stage !== 'postpartum';
   let note = '';
   if (stage === 'pregnant' && due) { const week = Math.floor((280 - Math.round((new Date(due + 'T12:00:00') - Date.now()) / 864e5)) / 7); if (week >= 0 && week <= 43) note = `Сейчас примерно ${week}-я неделя. EMO сама пересчитывает срок с течением времени.`; }
-  if (stage === 'loss') note = 'Мне очень жаль. EMO учтёт это: не будет спрашивать о сроке и говорить о родах как о предстоящих.';
-  if (stage === 'none') note = 'EMO не будет опираться на срок беременности или возраст ребёнка.';
+  if (stage === 'after_loss') note = 'Мне очень жаль. EMO учтёт это: не будет спрашивать о сроке и говорить о родах как о предстоящих.';
+  if (stage === 'unknown') note = 'EMO не будет опираться на срок беременности или возраст ребёнка.';
   if (stage === 'preconception') note = 'Для подготовки доступны PHQ-9 и GAD-7. Дополнительные шкалы появятся на соответствующем этапе.';
   $('#stage-note').textContent = note;
 }
 function fillPerinatal(d) {
   const f = $('#perinatal-form').elements, today = new Date();
-  f.stage.value = d.reproductive_stage === 'preconception' ? 'preconception' : d.reproductive_stage === 'unknown' ? 'none' : d.pregnancy_outcome === 'loss' ? 'loss' : d.birth_date ? 'postpartum' : d.estimated_due_date || d.gestational_week != null ? 'pregnant' : 'none';
+  f.stage.value = d.reproductive_stage || (d.pregnancy_outcome === 'loss' ? 'after_loss' : d.birth_date ? 'postpartum' : d.estimated_due_date || d.gestational_week != null ? 'pregnant' : 'unknown');
   f.estimated_due_date.value = d.estimated_due_date || ''; f.birth_date.value = d.birth_date ? isoDay(new Date(d.birth_date)) : '';
   f.estimated_due_date.min = isoDay(new Date(+today - 30 * 864e5)); f.estimated_due_date.max = isoDay(new Date(+today + 310 * 864e5)); f.birth_date.max = isoDay(today);
   syncStage();
-  if (f.stage.value === 'pregnant' && !d.estimated_due_date) $('#stage-note').textContent = `Срок передан основным приложением: ${d.gestational_week}-я неделя на момент записи. Дата родов позволит считать его точнее.`;
+  if (f.stage.value === 'pregnant' && !d.estimated_due_date && d.gestational_week != null) $('#stage-note').textContent = `Срок передан основным приложением: ${d.gestational_week}-я неделя на момент записи. Дата родов позволит считать его точнее.`;
 }
 $('#perinatal-form').onchange = syncStage;
 $('#perinatal-form').onsubmit = e => { e.preventDefault(); safe(async () => {
-  const f = e.target.elements, stage = f.stage.value, body = {reproductive_stage: stage === 'none' ? 'unknown' : stage === 'loss' ? 'after_loss' : stage, estimated_due_date: null, birth_date: null, pregnancy_outcome: null};
+  const f = e.target.elements, stage = f.stage.value, body = {reproductive_stage: stage, estimated_due_date: null, birth_date: null, pregnancy_outcome: null};
   if (stage === 'pregnant') { if (!f.estimated_due_date.value) throw Error('Укажи предполагаемую дату родов.'); body.estimated_due_date = f.estimated_due_date.value; body.pregnancy_outcome = 'ongoing'; }
   else body.gestational_week = null;
   if (stage === 'postpartum') { if (!f.birth_date.value) throw Error('Укажи дату родов.'); body.birth_date = new Date(f.birth_date.value + 'T00:00:00').toISOString(); body.pregnancy_outcome = 'live_birth'; }
-  if (stage === 'loss') body.pregnancy_outcome = 'loss';
+  if (stage === 'after_loss') body.pregnancy_outcome = 'loss';
   fillPerinatal(await api('/settings', {method: 'PATCH', body: JSON.stringify(body)})); notice('Сохранено.');
 }); };
 async function settings() {
@@ -661,7 +671,7 @@ if (window.visualViewport && coarse) {
 async function refresh() {
   const view = [...document.querySelectorAll('.view')].find(v => !v.hidden)?.id;
   if (view === 'checkin') await checkin();
-  if (view === 'questionnaires') await questionnaires();
+  if (view === 'questionnaires') await screenings.load();
   if (view === 'history') await history();
   if (view === 'journal') await journal();
   if (view === 'complaints') await complaints();
@@ -684,7 +694,7 @@ window.addEventListener('offline', () => setOffline(true));
 safe(async () => {
   let c;
   try { c = await (await fetch('/demo/config')).json(); }
-  catch (e) { throw Error('Сервис не отвечает. Проверь связь и обнови страницу.'); }
+  catch { throw Error('Сервис не отвечает. Проверь связь и обнови страницу.'); }
   $('#mode').textContent = c.ai_mode === 'mock' ? 'Режим: шаблонная модель' : c.ai_mode === 'disabled' ? 'Режим: AI отключён' : 'Режим: внешние модели';
   $('#dev-tools').hidden = !c.demo_auth; loginRequired = !!c.login_required; demoAuth = !!c.demo_auth;
   if (!c.demo_auth) {

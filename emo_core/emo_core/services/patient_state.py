@@ -10,7 +10,7 @@ from sqlalchemy import func, select
 
 from emo_core.db.base import utcnow
 from emo_core.db.models import Checkin, Message, MessageSignal, UserSettings
-from emo_core.schemas.emotion import CATEGORIES
+from emo_core.schemas.emotion import REQUEST_SIGNALS, STATE_OBSERVATIONS
 from emo_core.services.complaint_manager import ComplaintManager
 from emo_core.services.perinatal import perinatal_context, same_assessment_episode
 from emo_core.services.policies import policy
@@ -71,7 +71,12 @@ def scale_history(history, now, user):
 
 
 async def short_context(session, user_id, now, current_message_id=None, pregnancy_id=None):
-    """Three-day marker memory, aggregated to at most 24 rows and never promoted to current fact."""
+    """Three-day marker memory, aggregated to at most 24 rows and never promoted to current fact.
+
+    Returns (recent, requests): observations about her state and, separately, the time of
+    her latest requests (listen, help, declined suggestion). Requests steer the reply plan
+    and are not symptoms, so they never enter the prompt as observations.
+    """
     rows = (
         await session.execute(
             select(
@@ -90,24 +95,12 @@ async def short_context(session, user_id, now, current_message_id=None, pregnanc
             .group_by(MessageSignal.signal_code)
         )
     ).all()
-    return [
+    recent = [
         {"code": code, "last": at.isoformat(), "mentions": count, "source": "text_observation"}
         for code, at, count in rows
-        if code in CATEGORIES
-        or code
-        in (
-            "self_reported_improvement",
-            "self_reported_worsening",
-            "functional_impact",
-            "possible_self_harm",
-            "self_harm_intent",
-            "possible_psychosis",
-            "possible_harm_to_baby",
-            "possible_violence_exposure",
-            "maternal_estrangement",
-            "possible_urgent_medical_issue",
-        )
+        if code in STATE_OBSERVATIONS
     ]
+    return recent, {code: at.isoformat() for code, at, _ in rows if code in REQUEST_SIGNALS}
 
 
 async def checkin_context(session, user_id, now):
@@ -235,12 +228,14 @@ class PatientStateBuilder:
         current = {
             k: round(v, 2)
             for k, v in (analysis.markers.items() if analysis and analysis.available else [])
-            if v >= self.settings.jev_review_threshold
+            if v >= self.settings.jev_review_threshold and k not in REQUEST_SIGNALS
         }
+        recent, requests = await short_context(session, user_id, now, message_id, user.pregnancy_id)
         short = {
             "scope": analysis.scope if analysis else "history_only",
             "current": current,
-            "recent": await short_context(session, user_id, now, message_id, user.pregnancy_id),
+            "recent": recent,
+            "requests": requests,
         }
         voice = await voice_context(session, user_id, now, message_id, user.pregnancy_id)
         if voice:
@@ -288,6 +283,8 @@ def prompt_patient_state(state):
 
     result = deepcopy(state)
     result["as_of"] = result["as_of"][:16]
+    # Недавние просьбы модель получает готовыми строками плана ответа, а не датами.
+    result["short"].pop("requests", None)
     for row in result["short"]["recent"]:
         row.pop("source", None)  # All entries here are explicitly historical text observations.
         row["last"] = row["last"][:16]

@@ -4,6 +4,7 @@ from sqlalchemy import func, select
 
 from emo_core.db.base import utcnow
 from emo_core.db.models import Complaint, Message, UserSettings, UserState
+from emo_core.schemas.emotion import REQUEST_SIGNALS
 from emo_core.services.perinatal import perinatal_context
 
 # Верхняя граница числа реплик, загружаемых для сборки контекста одной беседы.
@@ -39,9 +40,11 @@ class MemoryManager:
     async def update(self, session, user_id, message, analysis, threshold=0.7):
         """Обновляет выдержки памяти и темы из пользовательских сообщений и анализа.
 
-        Резюме обновляет при первом сообщении, каждом десятом или маркере изменения
-        самочувствия. Берёт до 12 последних реплик после границы очистки, пропуская
-        urgent в выдержках; сохраняет до 25 тем как предположения. LLM не вызывает.
+        Резюме обновляет при первом сообщении, каждом десятом, маркере изменения
+        самочувствия или отказе от предложенного способа: её слова о том, что не подошло,
+        остаются в датированных выдержках и доступны в других беседах. Берёт до 12
+        последних реплик после границы очистки, пропуская urgent в выдержках; сохраняет
+        до 25 тем как предположения. LLM не вызывает.
         """
         state = await self.get(session, user_id)
         count = await session.scalar(
@@ -51,7 +54,7 @@ class MemoryManager:
         )
         significant = any(
             analysis.markers.get(k, 0) >= threshold
-            for k in ("self_reported_improvement", "self_reported_worsening")
+            for k in ("self_reported_improvement", "self_reported_worsening", "declines_suggestion")
         )
         if state.last_summarized_message_id is None or count % 10 == 0 or significant:
             rows = list(
@@ -94,7 +97,8 @@ class MemoryManager:
             and x["observed_at"] >= (utcnow() - timedelta(days=30)).isoformat()
         }
         for key, value in analysis.markers.items():
-            if value >= threshold:
+            # Просьбы реплики — не темы состояния.
+            if value >= threshold and key not in REQUEST_SIGNALS:
                 topics[key] = {
                     "category": key,
                     "source": analysis.source,

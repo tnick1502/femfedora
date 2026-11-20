@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-20",
+  "generated_at": "2026-11-20T11:42:07.853315+00:00",
+  "scope": "static frontend and frontend tests; current API contracts",
+  "removed": [
+    "obsolete highest-marker routing reason labels",
+    "legacy model-call count fallbacks",
+    "duplicate message signature cache",
+    "lastAnswer global",
+    "recording seconds global",
+    "questionnaire loader wrapper",
+    "unused catch bindings",
+    "local perinatal stage aliases",
+    "legacy audio limit and credential fallbacks"
+  ],
+  "current_contracts": [
+    "ResponsePlan action/request/emotions/difficulties/focus/constraints",
+    "message version/unchanged",
+    "backend_max_seconds",
+    "canonical reproductive_stage values"
+  ],
+  "validation": {
+    "frontend_passed": 24,
+    "sqlite_passed": 450,
+    "sqlite_skipped": 10,
+    "ruff_check": "passed",
+    "ruff_format": "passed; 149 files",
+    "javascript_syntax": "passed; four client scripts",
+    "diff_check": "passed",
+    "scope_analysis": {
+      "parser": "bundled Acorn",
+      "unused_declarations": 0,
+      "unresolved_references": 0,
+      "method": "lexical scope and reference check across four classic scripts"
+    },
+    "browser": {
+      "mode": "mock",
+      "database": "isolated SQLite",
+      "checked": [
+        "send and history",
+        "current plan report",
+        "feedback",
+        "save and restore after_loss",
+        "save unknown"
+      ],
+      "console_errors": 0
+    },
+    "postgresql_migrations": "not repeated; no backend/schema changes"
+  },
+  "source_sha256": {
+    "demo/app.js": "b94e2475459d6c60e3305b0b20a003efb4e75fe620b8a6d0aaedbd4c853764fb",
+    "demo/diagnostics.js": "f5a8d4f7e7a589b28117c13d53018b9d296af373ae3e5934231ea9bd3cb641c9",
+    "demo/questionnaires.js": "edc0967f9880793c63e9dd5bde5b70c665c008e121a003817f44b9e5fd990817",
+    "demo/voice.js": "6caa4ee305bf23e6bcd692265263178a27b15d72c3893b6669170f3ce46d8b47",
+    "demo/index.html": "acab680377c3a44affae713a5dd16ecdef102a5d7ed48b6a8b976420e61b5927",
+    "tests/frontend/chat.test.cjs": "59926300f17a13abf3a74d80fee631a379cd93c33a3f1ffea1329249d5ee0559",
+    "tests/frontend/diagnostics.test.cjs": "ca15155da68d213becdaa9daffb65cfbd0a0b9abdd88ab4791d2a36d7f0b6924",
+    "tests/frontend/voice.test.cjs": "080668b67ce18f5a8321b5739704b4d56bf11c1aae8bbf0fb103eba133824c3e"
+  }
+}

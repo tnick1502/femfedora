@@ -2,7 +2,7 @@ import re
 
 from emo_core.core.exceptions import ProviderUnavailable
 from emo_core.providers.jev_provider import gate_may_skip
-from emo_core.schemas.emotion import CATEGORIES, EXTRA_SIGNALS, EmotionAnalysis
+from emo_core.schemas.emotion import MARKERS, EmotionAnalysis
 from emo_core.services import safety_lexicon
 
 PATTERNS = {
@@ -24,6 +24,13 @@ PATTERNS = {
     "request_for_medical_advice": r"лекарств|дозировк|какие таблетки",
     "need_for_clarification": r"не знаю что чувствую",
     "maternal_estrangement": r"плохая мать|ужасная мать|ничего не чувствую к (?:реб[её]нку|малышу)|реб[её]нку (?:будет|было бы) лучше без меня",
+    # Признаки плана ответа: только явные формулировки для детерминированных проверок.
+    "guilt_shame": r"стыдно|чувствую вину|чувствую себя виноват|неловко просить",
+    "joy_relief": r"\bрада\b|счастлива|какое облегчение",
+    "self_blame": r"плохая мать|ужасная мать|я виновата|сама виновата|вс[её] делаю не так",
+    "wants_listening": r"просто (?:выслушай|послушай|побудь)|хочу (?:просто )?выговориться|не надо советов|без советов",
+    "wants_practical_help": r"помоги (?:придумать|решить|составить|подготовить)|посоветуй|подскажи,? (?:как|что)|что мне делать",
+    "declines_suggestion": r"(?:это|дыхание|упражнени\w+|практик\w+|совет\w*) (?:мне )?(?:уже )?не (?:подходит|подошл[оаи]|помогает|помогл[оаи])|уже пробовала|не предлагай",
 }
 # Признаки безопасности демонстрационный классификатор берёт из того же явного словаря,
 # что и детерминированные правила: он не изображает независимую клиническую оценку.
@@ -75,7 +82,7 @@ class MockJevProvider:
                 input_calls=0,
             )
         markers = {}
-        for code in (*CATEGORIES, *EXTRA_SIGNALS):
+        for code in MARKERS:
             if code in LEXICON_MARKERS:
                 markers[code] = float(bool(risks & LEXICON_MARKERS[code]))
             else:

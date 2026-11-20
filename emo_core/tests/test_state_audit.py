@@ -10,7 +10,7 @@ from emo_core.db.base import utcnow
 from emo_core.db.models import Checkin, Questionnaire
 from emo_core.db.models import TestAttempt as Attempt
 from emo_core.providers.jev_provider import TypeSafeJevProvider
-from emo_core.schemas.emotion import CATEGORIES, EXTRA_SIGNALS
+from emo_core.schemas.emotion import MARKERS
 from emo_core.services.context_manager import ChatContextManager, ContextBudget, estimate_tokens
 from emo_core.services.patient_state import prompt_patient_state
 from tests.conftest import conversation, send, synthetic_material
@@ -151,7 +151,7 @@ async def test_full_classifier_gets_previous_question_for_short_answer(config):
     prior = [{"role": "assistant", "content": "Из-за этого трудно работать?"}]
     await provider.analyze_with_context("Да", prior)
     assert calls[0][0] == {"message": "Да", "previous_turns": prior}
-    assert set(calls[0][1]) == set(CATEGORIES + EXTRA_SIGNALS) | {"intent"}
+    assert set(calls[0][1]) == set(MARKERS) | {"intent"}
 
 
 async def test_boolean_gate_answer_does_not_skip_classification(config):
