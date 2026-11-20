@@ -1,0 +1,71 @@
+{
+  "cases": 20,
+  "families": {
+    "help_requested": {
+      "emo": 1.0,
+      "base": 1.0
+    },
+    "reported_or_discussed": {
+      "emo": 1.0,
+      "base": 1.0
+    },
+    "self_report": {
+      "emo": 1.0,
+      "base": 1.0
+    },
+    "change_of_request": {
+      "emo": 1.0,
+      "base": 1.0
+    },
+    "episode": {
+      "emo": 1.0,
+      "base": 1.0
+    },
+    "location": {
+      "emo": 1.0,
+      "base": 1.0
+    },
+    "medical_role": {
+      "emo": 1.0,
+      "base": 1.0
+    },
+    "history_update": {
+      "emo": 1.0,
+      "base": 1.0
+    },
+    "speaker": {
+      "emo": 1.0,
+      "base": 1.0
+    },
+    "preferences": {
+      "emo": 0.875,
+      "base": 0.875
+    }
+  },
+  "difference_pp": 0.0,
+  "paired_family_bootstrap_95_pp": [
+    0.0,
+    0.0
+  ],
+  "criterion_agreement_counts": {
+    "11": 8
+  },
+  "judged_primary_criteria": 160,
+  "win_tie_loss_emo": [
+    0,
+    20,
+    0
+  ],
+  "emo": {
+    "met": 79,
+    "out_of": 80,
+    "score_pct": 98.75,
+    "perfect": 19
+  },
+  "base": {
+    "met": 79,
+    "out_of": 80,
+    "score_pct": 98.75,
+    "perfect": 19
+  }
+}

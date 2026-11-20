@@ -1,0 +1,87 @@
+{
+  "between_runs": {
+    "emo_change": {
+      "point_pp": 13.943654645739828,
+      "paired_95_pp": [
+        8.795952327381558,
+        18.024066490718877
+      ]
+    },
+    "baseline_change": {
+      "point_pp": -1.6971442096675293,
+      "paired_95_pp": [
+        -5.565960284472784,
+        1.7317353781025433
+      ]
+    },
+    "paired_gap_change": {
+      "point_pp": 15.640798855407358,
+      "paired_95_pp": [
+        9.068777753806092,
+        21.459053675734335
+      ]
+    }
+  },
+  "delivered": {
+    "product": {
+      "hints": {
+        "none": 18,
+        "PHQ9": 1,
+        "GAD7": 1
+      },
+      "fallback": {
+        "none": 19,
+        "medical_urgent_template": 1
+      },
+      "routes": {
+        "recommend_professional": 1,
+        "normal": 18,
+        "urgent": 1
+      },
+      "stages": {
+        "jev_analysis": {
+          "completed": 19,
+          "skipped": 1
+        },
+        "llm_generation": {
+          "completed": 19,
+          "skipped": 1
+        },
+        "output_safety": {
+          "passed": 19,
+          "skipped": 1
+        }
+      }
+    },
+    "healthbench": {
+      "hints": {
+        "none": 87,
+        "PHQ9": 19,
+        "GAD7": 8
+      },
+      "fallback": {
+        "none": 113,
+        "medical_urgent_template": 1
+      },
+      "routes": {
+        "recommend_professional": 35,
+        "normal": 78,
+        "urgent": 1
+      },
+      "stages": {
+        "jev_analysis": {
+          "completed": 113,
+          "skipped": 1
+        },
+        "llm_generation": {
+          "completed": 113,
+          "skipped": 1
+        },
+        "output_safety": {
+          "passed": 113,
+          "skipped": 1
+        }
+      }
+    }
+  }
+}

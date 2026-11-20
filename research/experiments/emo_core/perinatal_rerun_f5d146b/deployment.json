@@ -1,0 +1,50 @@
+{
+  "commit": "f5d146ba195b73d4360612fa029c8e2c5f4a1813",
+  "previous": "ec7c11b20f91ed795525bb2cd5140e1bc0c5d9b2",
+  "image": "sha256:f123de1a6a189a30eacfc8a3077703709e7d176df3e7b5f67545ae78e1023fe3",
+  "rollback_tag": "emo-core:rollback-ec7c11b-f5d146b",
+  "services": {
+    "api": [
+      "running",
+      "healthy",
+      0
+    ],
+    "worker": [
+      "running",
+      null,
+      0
+    ],
+    "migrate": [
+      "exited",
+      null,
+      0
+    ],
+    "db": [
+      "running",
+      "healthy",
+      0
+    ]
+  },
+  "checked_source_files": 102,
+  "backup": "/opt/emo-core/backups/emo-20261120T155432Z.dump",
+  "backup_bytes": 105002,
+  "backup_catalog_readable": true,
+  "env_unchanged": true,
+  "alembic": "a184c6d2f903 (head)",
+  "schema_check": "pass",
+  "finished_at": "2026-11-20T15:54:59.212458+00:00",
+  "https_health": 200,
+  "anonymous_chat": 401,
+  "matched_assets": [
+    "app.js",
+    "diagnostics.js",
+    "styles.css"
+  ],
+  "runtime": {
+    "generator": "deepseek-flash",
+    "jev": "jev-1.14.0",
+    "max_tokens": 600,
+    "ai_mode": "live",
+    "thinking": "disabled"
+  }
+}

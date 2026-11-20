@@ -1,0 +1,21 @@
+{
+  "file": "f5d146b_evidence.tar.gz",
+  "sha256": "fe89c302c5c034445934dda63f1ef8a9722d9eeac2f18f93f75c801fde86ae3e",
+  "bytes": 16273487,
+  "verified_members": 759,
+  "first_run": {
+    "emo_delivered": 20,
+    "emo_fallback": {
+      "limited_mode": 18,
+      "medical_urgent_template": 1,
+      "none": 1
+    },
+    "base_delivered": 4,
+    "base_failed_after_two_attempts": 16,
+    "healthbench_attempted": false
+  },
+  "after_neutral_provider_check": {
+    "LLM_HTTP": 200,
+    "Jev_completed": true
+  }
+}
