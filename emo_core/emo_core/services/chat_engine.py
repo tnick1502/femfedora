@@ -55,11 +55,11 @@ from emo_core.services.safety_guard import SafetyGuard
 from emo_core.services.safety_lexicon import LEXICON_VERSION, assess
 from emo_core.services.screening_engine import recent_results
 from emo_core.services.screening_scheduler import (
-    SCALE_NAMES,
     ScreeningScheduler,
     assessment_history,
 )
 from emo_core.services.state_evaluator import StateEvaluator
+from emo_core.services.support_planner import screening_hint
 from emo_core.services.support_protocol_selector import SupportProtocolSelector
 
 log = logging.getLogger(__name__)
@@ -439,6 +439,7 @@ class ChatEngine:
             "passed",
             route=deterministic,
             risks=lexicon.risks,
+            mentions=lexicon.mentions,
             policy_version=safety.rules["version"],
             lexicon_version=LEXICON_VERSION,
         )
@@ -478,6 +479,7 @@ class ChatEngine:
             provider=self.models["jev"]["provider"],
             model=analysis.model_version if analysis.available else self.models["jev"]["model"],
             intent=analysis.intent if analysis.available else None,
+            subject=analysis.subject if analysis.available else None,
             markers=analysis.markers,
             action_threshold=self.settings.jev_threshold,
             review_threshold=self.settings.jev_review_threshold,
@@ -496,7 +498,11 @@ class ChatEngine:
             decision.reasons,
             route=decision.route,
             risks=decision.risks,
+            mentions=decision.mentions,
         )
+        # Маршрут безопасности посчитан по полным оценкам. Дальше — только то, что относится
+        # к ней самой: чужой случай или разбираемый текст не становятся её состоянием.
+        analysis = analysis.own()
 
         # ---- транзакция 2: наблюдения, контекст, решение
         plan = await self._decide(
@@ -670,6 +676,15 @@ class ChatEngine:
                     )
                 )
             offered = bool(state.screening_offer and origin == "reactive" and route == "normal")
+        # Советы о другом человеке и условное дополнение не запускают личную паузу.
+        referral_made = analysis.about_self and safety.has_referral(text)
+        # Технический, срочный и профессиональный шаблоны уже содержат экстренную
+        # инструкцию. В обычном ответе и в output_blocked её добавляет приложение.
+        sign_note = bool(decision.mentions) and (
+            origin == "reactive" or (fallback == "output_safety_fallback" and route == "normal")
+        )
+        if sign_note:
+            text = text.rstrip() + "\n\n" + safety.template("discussed_sign_addendum", country)
         report.stage(
             "privacy",
             "applied" if boundary.enabled else "disabled",
@@ -720,6 +735,7 @@ class ChatEngine:
             attempts=output_checks,
             output_threshold=self.settings.jev_output_threshold,
             self_harm_addendum=addendum,
+            discussed_sign_addendum=sign_note,
             referral_required=state.referral_required,
         )
 
@@ -740,7 +756,7 @@ class ChatEngine:
             if offered:
                 # Generation runs without a DB lock: completion, snooze, stage and offers
                 # may have changed. Recheck under the same user lock before delivery.
-                offer_time = utcnow()
+                scheduler, offer_time = ScreeningScheduler(self.settings), utcnow()
                 schedules = list(
                     (
                         await session.scalars(
@@ -767,7 +783,7 @@ class ChatEngine:
                     and new_risk is None
                     and all(
                         r.last_offered_at is None
-                        or r.last_offered_at <= offer_time - timedelta(hours=24)
+                        or r.last_offered_at <= offer_time - scheduler.chat_hint_interval
                         for r in schedules
                     )
                     and not (
@@ -780,21 +796,15 @@ class ChatEngine:
                     )
                 )
             if offered:
-                verb = "продолжить начатый" if state.screening_attempt_id else "пройти"
-                text = text.rstrip() + (
-                    f"\n\nЕсли захочешь, можно {verb} необязательный опросник "
-                    f"{SCALE_NAMES[state.screening_offer]} в разделе «Опросники». "
-                    "Это самооценка самочувствия, а не диагноз."
-                )
-                await ScreeningScheduler(self.settings).record(
-                    session, user_id, state.screening_offer, "offered"
-                )
+                # Текст ответа не меняется: код шкалы остаётся в state.screening_offer, и
+                # приложение показывает напоминание отдельной строкой под сообщением.
+                await scheduler.record(session, user_id, state.screening_offer, "offered")
             else:
                 state.screening_offer = state.screening_reason = state.screening_attempt_id = None
             report.stage(
                 "screening_offer",
                 "offered" if offered else "skipped",
-                ["invitation_delivered"] if offered else ["no_eligible_invitation_at_delivery"],
+                ["hint_shown_beside_reply"] if offered else ["no_relevant_hint"],
                 code=state.screening_offer,
             )
             if boundary.enabled:
@@ -826,7 +836,7 @@ class ChatEngine:
                     "analysis_available": analysis.available,
                     "safety_policy_version": safety.rules["version"],
                     "clinical_protocol_approved": plan.protocol_approved,
-                    "referral_made": safety.has_referral(text),
+                    "referral_made": referral_made,
                 },
             )
             session.add(answer)
@@ -854,6 +864,7 @@ class ChatEngine:
                     )
                 },
                 "route": route,
+                "subject": analysis.subject,
             }
             memory = MemoryManager()
             prior_cursor = (await memory.get(session, user_id)).last_summarized_message_id
@@ -1017,25 +1028,7 @@ class ChatEngine:
                 label = max(scores, key=scores.get)
                 if label in ("sad", "angry") and scores[label] >= 0.6:
                     state.voice_clarification = label
-            if route != "urgent":
-                actions = await ScreeningScheduler(self.settings).next_actions(
-                    session, user_id, now, plan=patient_context["assessments"], screening=screenings
-                )
-                last_offers = [
-                    r.get("last_offered_at")
-                    for r in patient_context["assessments"]
-                    if r.get("last_offered_at")
-                ]
-                chat_cooldown = timedelta(hours=24)
-                if (
-                    not last_offers
-                    or max(datetime.fromisoformat(t) for t in last_offers) <= now - chat_cooldown
-                ):
-                    offer = next((a for a in actions if a["type"] == "questionnaire"), None)
-                    if offer:
-                        state.screening_offer = offer["code"]
-                        state.screening_reason = offer["reason"]
-                        state.screening_attempt_id = offer.get("attempt_id")
+            state.discussed_signs = list(decision.mentions)
             standing_reason = None
             if state.recommend_specialist and route == "normal":
                 # Постоянное основание (длительные жалобы, результат шкалы) напоминается
@@ -1056,10 +1049,33 @@ class ChatEngine:
                 else:
                     standing_reason = "standing_referral_recently_made"
             state.referral_required = route == "recommend_professional"
-            # Приглашение к опроснику не добавляется к рекомендации специалиста и к ответу,
-            # в котором она просит только выслушать; оно не теряется, а ждёт следующего повода.
-            if state.recommend_specialist or route != "normal" or state.action == "listen":
-                state.screening_offer = state.screening_reason = state.screening_attempt_id = None
+            # Об опроснике приложение напоминает рядом с ответом, а не в его тексте, и только
+            # по теме: она говорит о своей трудности из области шкалы (screening_hint).
+            # К рекомендации специалиста напоминание не добавляется; пауза общая для всех шкал.
+            if route == "normal" and not state.recommend_specialist:
+                scheduler = ScreeningScheduler(self.settings)
+                due = {
+                    action["code"]: action
+                    for action in await scheduler.next_actions(
+                        session,
+                        user_id,
+                        now,
+                        plan=patient_context["assessments"],
+                        screening=screenings,
+                    )
+                    if action["type"] == "questionnaire"
+                }
+                last_offers = [
+                    datetime.fromisoformat(row["last_offered_at"])
+                    for row in patient_context["assessments"]
+                    if row.get("last_offered_at")
+                ]
+                rested = not last_offers or max(last_offers) <= now - scheduler.chat_hint_interval
+                code = screening_hint(state, list(due)) if rested else None
+                if code:
+                    state.screening_offer = code
+                    state.screening_reason = due[code]["reason"]
+                    state.screening_attempt_id = due[code].get("attempt_id")
             content, country = message.content, settings.country_code
         # Первое основание — правило плана ответа, выбравшее действие.
         state_reasons = [state.support_basis]

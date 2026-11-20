@@ -95,6 +95,8 @@ class ScreeningScheduler:
         self.urgent_cooldown_days = policy(settings, "safety_rules.yaml").get(
             "urgent_cooldown_days", 30
         )
+        # Пауза между напоминаниями об опросниках рядом с ответами чата — общая для всех шкал.
+        self.chat_hint_interval = timedelta(days=self.rules.get("chat_hint_interval_days", 7))
         self.offers_approved = settings.app_env != "production" or all(
             (
                 self.rules.get("clinical_review_status") == "approved",

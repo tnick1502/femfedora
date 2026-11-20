@@ -44,6 +44,27 @@ LEXICON_MARKERS = {
 }
 
 
+# О ком сообщение: только явные формулировки, чтобы демо и тесты были детерминированы.
+SUBJECT_PATTERNS = {
+    "text": r"^\s*(?:переведи|перепиши|перефразируй|сократи|составь|отредактируй)|"
+    r"объясни(?:те)? (?:этот |такой )?(?:текст|абзац|выписку)",
+    "other_person": r"\bу (?:моей |одной )?(?:пациентки|клиентки|подруги|сестры|жены)\b|"
+    r"\bмоя (?:пациентка|клиентка|подруга|сестра|жена)\b",
+    "general": r"^\s*(?:что такое|какие бывают|чем отличается|как устроен)\b",
+}
+
+
+def subject_of(text):
+    """Определяет, о ком сообщение, по явным формулировкам; иначе — о себе."""
+    lowered = text.lower().replace("ё", "е")
+    if re.search(r"\bу меня\b|\bмне\b|\bя\b", lowered):
+        return "self"
+    return next(
+        (name for name, pattern in SUBJECT_PATTERNS.items() if re.search(pattern, lowered)),
+        "self",
+    )
+
+
 def self_report_text(text):
     """Удаляет цитаты и некоторые отрицания, чужие и давние события для mock-классификатора."""
     text = re.sub(r'«[^»]*»|“[^”]*”|"[^"]*"', "", text.lower())
@@ -88,7 +109,10 @@ class MockJevProvider:
             else:
                 markers[code] = float(bool(re.search(PATTERNS[code], current)))
         return EmotionAnalysis(
-            markers=markers, model_version="deterministic-demo-v1", source="mock"
+            markers=markers,
+            subject=subject_of(text),
+            model_version="deterministic-demo-v1",
+            source="mock",
         )
 
     async def check_output(self, text, route):

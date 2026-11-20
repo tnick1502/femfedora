@@ -151,7 +151,7 @@ async def test_full_classifier_gets_previous_question_for_short_answer(config):
     prior = [{"role": "assistant", "content": "Из-за этого трудно работать?"}]
     await provider.analyze_with_context("Да", prior)
     assert calls[0][0] == {"message": "Да", "previous_turns": prior}
-    assert set(calls[0][1]) == set(MARKERS) | {"intent"}
+    assert set(calls[0][1]) == set(MARKERS) | {"intent", "subject"}
 
 
 async def test_boolean_gate_answer_does_not_skip_classification(config):

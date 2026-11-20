@@ -260,6 +260,14 @@ function messageNode(m, book) {
       }
     }
   }
+  // Напоминание об опроснике — отдельная строка под ответом, а не часть его текста.
+  // Старые ответы, где приглашение было дописано в текст, второй раз его не показывают.
+  const offer = !mine && m.metadata?.state?.screening_offer;
+  if (offer && !/(?:^|\n\n)Если захочешь, можно (?:пройти|продолжить начатый) необязательный опросник [^\n]+ в разделе «Опросники»\./u.test(m.content)) {
+    const hint = node('p', undefined, 'msg__hint'), open = node('button', (m.metadata.state.screening_attempt_id ? 'продолжить опросник ' : 'опросник ') + scaleName(offer), 'link');
+    open.type = 'button'; open.onclick = () => safe(async () => { show('questionnaires'); notice(''); await screenings.load(); });
+    hint.append(node('span', 'По желанию: '), open, node('span', ' — самооценка самочувствия, не диагноз.')); e.append(hint);
+  }
   const meta = node('footer', undefined, 'msg__meta'), time = node('time', clock(m.created_at));
   time.dateTime = m.created_at; time.title = localDate(m.created_at);
   if (m.origin === 'proactive') meta.append(node('span', 'EMO написала первой'));

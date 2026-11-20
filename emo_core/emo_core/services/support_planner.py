@@ -4,6 +4,8 @@
 и моделей; маршрут безопасности и основания рекомендации специалиста она не меняет.
 L1 (эмоции) настраивает тон, L2 (трудности) задаёт тему, запрос женщины выбирает действие.
 Оценка Jev используется как порог «признак есть»; важность по её величине не определяется.
+Чувства и трудности берутся только из сообщения о ней самой (subject): чужой случай,
+разбираемый текст и общий вопрос получают ответ по существу без выводов о её состоянии.
 
 Классификатор видит одну реплику, а разговор длиннее. Поэтому ограничивающее действие
 (только выслушать) возникает лишь по явным признакам, а выводы из отсутствия признака
@@ -30,6 +32,17 @@ MEDICAL_RISKS = frozenset(
 )
 # Шкала с результатом, требующим обсуждения, подсказывает тему для уточнения.
 SCALE_DIFFICULTY = {"PHQ9": "low_mood", "EPDS": "low_mood", "GAD7": "worry"}
+# Сообщение не о ней самой: основание плана называет, о чём оно.
+SUBJECT_BASIS = {
+    "other_person": "about_other_person",
+    "text": "text_task",
+    "general": "general_question",
+}
+# Действия, при которых уместно напомнить об опроснике: она описала свою трудность или
+# спросила о ней. При «выслушать», уточнении и шаблоне напоминание мешает.
+HINT_ACTIONS = frozenset({"support", "practical_step", "answer"})
+# Порядок выбора шкалы по теме: перинатальная EPDS раньше общей PHQ-9, когда обе подошли.
+HINT_ORDER = ("EPDS", "PHQ9", "GAD7")
 
 
 def difficulty_of(code):
@@ -71,6 +84,27 @@ def topic_from_history(short, long):
     return None
 
 
+def screening_hint(plan, due):
+    """Выбирает опросник, о котором уместно напомнить рядом с этим ответом, либо None.
+
+    due — коды шкал, которые планировщик считает подошедшими по сроку, в его порядке.
+    Напоминание уместно, только когда тема ответа — её собственная трудность из области
+    шкалы: тревога — GAD-7, сниженное настроение — PHQ-9 или EPDS. Первичный скрининг
+    без повода остаётся в разделе «Опросники» и в ответ чата не попадает.
+    """
+    if plan.action not in HINT_ACTIONS:
+        return None
+    return next(
+        (
+            code
+            for name in plan.focus
+            for code in HINT_ORDER
+            if code in due and SCALE_DIFFICULTY[code] == name
+        ),
+        None,
+    )
+
+
 def plan_response(
     analysis, route="normal", risks=(), patient_context=None, stage="unknown", threshold=0.7
 ):
@@ -85,7 +119,7 @@ def plan_response(
     context = patient_context or {}
     short, long = context.get("short", {}), context.get("long", {})
     full = analysis.available and analysis.scope == "full"
-    markers = analysis.markers if full else {}
+    markers = analysis.markers if full and analysis.about_self else {}
 
     def hit(*codes):
         return any(markers.get(code, 0) >= threshold for code in codes)
@@ -120,8 +154,8 @@ def plan_response(
 
     listened, advised = asked_at("wants_listening", LISTEN_CARRY), asked_at("wants_practical_help")
     medical = hit("request_for_medical_advice") or "medication_request" in risks
-    # Намерение — одна метка на реплику без оценки уверенности: оно слабее явных признаков
-    # и учитывается только там, где не отменяет описанную трудность.
+    # Намерение — одна метка на реплику без оценки уверенности: оно слабее явных просьб
+    # (выслушать, помочь с делом). Описанную трудность вопрос не отменяет: она остаётся темой.
     question = full and analysis.intent in ("information", "medical")
     if hit("wants_listening"):
         request = "listen"
@@ -141,6 +175,10 @@ def plan_response(
     elif any(risk not in MEDICAL_RISKS for risk in risks):
         # Сигнал безопасности на маршруте рекомендации: бытовые шаги и упражнения исключены.
         action, basis = "listen", "safety_signal_present"
+    elif full and not analysis.about_self:
+        # Чужой случай, текст или общий вопрос: ответ по существу, без её «трудностей».
+        basis = SUBJECT_BASIS.get(analysis.subject, "general_question")
+        action, request = "answer", "information"
     elif request == "listen":
         action, basis = "listen", "explicit_request_listen"
     elif medical:
@@ -148,6 +186,10 @@ def plan_response(
     elif request == "practical":
         # Тема из истории под новую просьбу не подставляется: только то, что сказано сейчас.
         action, basis = "practical_step", "explicit_request_practical"
+    elif question:
+        # Нынешний прямой вопрос определяет форму ответа. Этап и недавняя просьба
+        # выслушать не превращают его в просьбу о совете или об упражнении.
+        action, basis = "answer", "information_request"
     elif full and listened and not (advised and advised > listened):
         action, basis = "listen", "listening_requested_recently"
     elif stage == "after_loss" and (found or emotions):
@@ -157,8 +199,6 @@ def plan_response(
     elif found:
         # Прежняя просьба о действии на новую тему не переносится: шаг — только как вариант.
         action, basis = "support", "difficulty_without_request"
-    elif question:
-        action, basis = "answer", "information_request"
     elif hit("need_for_clarification"):
         action, basis = "clarify", "unclear_situation"
     elif any(name != "joy_relief" for name in emotions):

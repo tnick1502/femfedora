@@ -43,7 +43,7 @@ class MemoryManager:
         Резюме обновляет при первом сообщении, каждом десятом, маркере изменения
         самочувствия или отказе от предложенного способа: её слова о том, что не подошло,
         остаются в датированных выдержках и доступны в других беседах. Берёт до 12
-        последних реплик после границы очистки, пропуская urgent в выдержках; сохраняет
+        последних завершённых личных реплик после границы очистки, пропуская urgent; сохраняет
         до 25 тем как предположения. LLM не вызывает.
         """
         state = await self.get(session, user_id)
@@ -64,6 +64,9 @@ class MemoryManager:
                         .where(
                             Message.user_id == user_id,
                             Message.role == "user",
+                            Message.details["processing"].as_string().is_(None),
+                            func.coalesce(Message.details["route"].as_string(), "") != "urgent",
+                            func.coalesce(Message.details["subject"].as_string(), "self") == "self",
                             Message.created_at > state.memory_cleared_at
                             if state.memory_cleared_at
                             else True,
@@ -82,9 +85,6 @@ class MemoryManager:
                     "text": m.content[:300],
                 }
                 for m in reversed(rows)
-                # Реплики, на которые был дан срочный ответ, не пересказываются в памяти:
-                # иначе кризисная фраза возвращалась бы в контекст каждой следующей беседы.
-                if (m.details or {}).get("route") != "urgent"
             ]
             # Explicit corrections survive automatic refresh; deletion still removes them.
             state.summary = summary_text(state.facts)

@@ -1,4 +1,4 @@
-version: '2.1'
+version: '2.2'
 clinical_review_status: pending
 reviewed_by: null
 approval_reference: null
@@ -13,6 +13,10 @@ late_pregnancy: [28, 32]
 postpartum_weeks: [4, 8]
 citybits_first_after_birth_days: 42
 stale_checkin_days: 14
+# Напоминание об опроснике рядом с ответом чата: только по теме разговора (правило в
+# support_planner.screening_hint) и не чаще одного раза в столько дней для всех шкал вместе.
+# Первичный скрининг без повода остаётся в разделе «Опросники».
+chat_hint_interval_days: 7
 checkin_interval_days: 7
 scales:
   PHQ9: {repeat_days: 30, elevated_repeat_days: 14}

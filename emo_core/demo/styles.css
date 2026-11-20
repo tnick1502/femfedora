@@ -207,6 +207,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px 
 
 .msg{position:relative}
 .msg p{color:inherit;margin:0;max-width:none}
+.msg__hint{margin:10px 0 0;font:400 13px/1.45 var(--font-ui);color:var(--ink-3)}
 .msg__meta{display:flex;gap:10px;margin-top:4px;font:400 12px/1.4 var(--font-ui);color:var(--ink-3)}
 .msg--user{align-self:flex-end;max-width:min(60ch,86%);padding:10px 15px 8px;border-radius:18px 18px 5px 18px;background:var(--tint);overflow-wrap:anywhere}
 .msg--user .msg__text{white-space:pre-wrap}

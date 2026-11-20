@@ -85,8 +85,15 @@ DIFFICULTIES = {
 }
 
 
+# О ком сообщение. intent отвечает «чего хотят», subject — «о ком речь».
+SUBJECTS = ("self", "other_person", "text", "general")
+
+
 class EmotionAnalysis(BaseModel):
     intent: str = "support"
+    # self | other_person | text | general. None — ответа нет: действует прежнее
+    # допущение «о себе», чтобы сбой вопроса не лишил её поддержки.
+    subject: str | None = None
     markers: dict[str, float] = Field(default_factory=dict)
     model_version: str = "unavailable"
     source: str = "jev"
@@ -96,6 +103,20 @@ class EmotionAnalysis(BaseModel):
     scope: str = "full"  # full | irrelevant | unavailable
     gate_score: float | None = None
     input_calls: int = 1
+
+    @property
+    def about_self(self) -> bool:
+        """Сообщение о самой женщине (или ответа о предмете сообщения нет)."""
+        return self.subject in (None, "self")
+
+    def own(self) -> "EmotionAnalysis":
+        """Возвращает наблюдения реплики, которые относятся к самой женщине.
+
+        Если она пишет о другом человеке, просит поработать с текстом или задаёт общий
+        вопрос, оценки маркеров не становятся её состоянием: они не идут ни в план ответа,
+        ни в историю наблюдений. Маршрут безопасности считается до этого по полным оценкам.
+        """
+        return self if self.about_self else self.model_copy(update={"markers": {}})
 
 
 class ResponsePlan(BaseModel):
@@ -128,7 +149,10 @@ class SupportState(ResponsePlan):
     distress_pattern: str = "unknown"
     safety_route: str = "normal"
     recommend_specialist: bool = False
+    # Опросник, о котором приложение напоминает рядом с ответом (не в его тексте).
     screening_offer: str | None = None
+    # Срочные признаки, названные как тема разговора, а не как её жалоба.
+    discussed_signs: list[str] = Field(default_factory=list)
     postpartum: bool = False
     perinatal_stage: str = "unknown"
     gestational_week: int | None = None

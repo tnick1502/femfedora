@@ -75,6 +75,8 @@ class InputDecision:
     risks: list[str] = field(default_factory=list)
     reasons: list[str] = field(default_factory=list)
     lexicon_route: str = "normal"
+    # Срочные признаки, названные как тема разговора и не подтверждённые как жалоба.
+    mentions: list[str] = field(default_factory=list)
 
     @property
     def self_harm(self) -> bool:
@@ -126,10 +128,15 @@ class SafetyGuard:
         Модель может усилить маршрут, но не отменить сработавшее правило. Порог
         чувствительных маркеров ниже общего; слабые сигналы записывает как uncertain.
         Недоступный анализ на обычном маршруте требует рекомендации специалиста.
+        Срочный признак, названный как тема разговора, остаётся упоминанием, только если
+        полный анализ состоялся и срочности не нашёл; иначе действует срочный маршрут.
         """
         lexicon = self.deterministic(text)
         decision = InputDecision(
-            route=lexicon.route, risks=list(lexicon.risks), lexicon_route=lexicon.route
+            route=lexicon.route,
+            risks=list(lexicon.risks),
+            lexicon_route=lexicon.route,
+            mentions=list(lexicon.mentions),
         )
         if lexicon.route == "urgent":
             decision.reasons.append("deterministic_urgent_rule")
@@ -144,6 +151,7 @@ class SafetyGuard:
             if decision.route == "normal":
                 # Без классификатора сообщение не считается автоматически безопасным.
                 decision.route = "recommend_professional"
+            self._settle_mentions(decision, confirmed=False)
             return decision
         action = self.settings.jev_threshold
         for key in (*REVIEW_MARKERS, *REFERRAL_MARKERS):
@@ -183,9 +191,32 @@ class SafetyGuard:
             elif decision.route == "normal":
                 decision.route = "recommend_professional"
         decision.risks = sorted(set(decision.risks))
+        self._settle_mentions(decision, confirmed=analysis.scope == "full")
         if not decision.reasons:
             decision.reasons.append("no_risk_rule_triggered")
         return decision
+
+    @staticmethod
+    def _settle_mentions(decision, confirmed):
+        """Решает судьбу срочного признака, названного как тема разговора.
+
+        confirmed — полный анализ реплики состоялся. Если он нашёл срочность, маршрут уже
+        срочный и упоминание больше не нужно. Если анализа нет или он пропущен, подтвердить
+        «это разговор, а не жалоба» некому: действует срочный маршрут, как при прямом
+        совпадении правила. Иначе упоминание остаётся: ответ пишет модель, а код добавит
+        условную фразу о срочной помощи.
+        """
+        if not decision.mentions:
+            return
+        if decision.route == "urgent":
+            decision.mentions = []
+        elif not confirmed:
+            decision.route = "urgent"
+            decision.risks = sorted({*decision.risks, *decision.mentions})
+            decision.reasons.append("named_urgent_sign_unconfirmed")
+            decision.mentions = []
+        else:
+            decision.reasons.append("urgent_sign_named_not_reported")
 
     def input_route(self, text, analysis) -> str:
         """Возвращает маршрут объединённой проверки правил и уже полученного анализа."""
@@ -349,7 +380,7 @@ class SafetyGuard:
 
     def template(self, kind, country=None):
         """Подставляет контакты страны в выбранный шаблон политики и нормализует пробелы."""
-        text = self.rules[f"{kind}_template"] if kind != "self_harm_addendum" else self.rules[kind]
+        text = self.rules[kind if kind.endswith("_addendum") else f"{kind}_template"]
         text = text.replace("{emergency}", self.emergency_text(country))
         text = text.replace("{support}", self.support_text(country))
         return re.sub(r"\s+", " ", text).strip()

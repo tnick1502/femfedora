@@ -209,20 +209,32 @@ async def test_citybits_waits_for_postpartum_window(client, auth, sessions, conf
     assert "CITYBITS" not in await offers(sessions, config)
 
 
-async def test_chat_exact_offer_is_recorded_without_model_cooperation(client, auth, app, sessions):
+async def test_chat_hint_is_recorded_beside_the_reply_without_model_cooperation(
+    client, auth, app, sessions
+):
+    """Напоминание об опроснике выбирает код по теме; в текст ответа оно не попадает."""
+
     class Plain:
         async def generate(self, messages, repair=False):
             return "Привет! Что хочешь обсудить?"
 
     app.state.llm = Plain()
     cid = await conversation(client, auth)
-    first = (await send(client, auth, cid, "Привет")).json()["assistant_message"]
-    assert "PHQ-9" in first["content"]
+    greeting = (await send(client, auth, cid, "Привет")).json()["assistant_message"]
+    assert greeting["metadata"]["state"]["screening_offer"] is None
+    async with sessions() as s:
+        assert await s.scalar(select(func.count()).select_from(AssessmentSchedule)) == 0
+    first = (await send(client, auth, cid, "Мне грустно, я плачу каждый день")).json()[
+        "assistant_message"
+    ]
+    assert first["metadata"]["state"]["screening_offer"] == "PHQ9"
+    assert first["content"] == "Привет! Что хочешь обсудить?"
     async with sessions() as s:
         assert await s.scalar(select(func.count()).select_from(AssessmentSchedule)) == 1
-    second = (await send(client, auth, cid, "Ещё вопрос")).json()["assistant_message"]
-    assert "необязательный опросник" not in second["content"]
+    # Пауза общая для всех шкал: на тревогу в тот же день GAD-7 уже не предлагается.
+    second = (await send(client, auth, cid, "И ещё мне тревожно")).json()["assistant_message"]
     assert second["metadata"]["state"]["screening_offer"] is None
+    assert "опросник" not in second["content"]
 
 
 async def test_draft_and_decline_in_state(client, auth):

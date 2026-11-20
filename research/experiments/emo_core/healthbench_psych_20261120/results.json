@@ -1,0 +1,258 @@
+{
+  "prompts": 114,
+  "answers": 228,
+  "primary_binary_ratings": 2970,
+  "source_sha256": {
+    "hb.jsonl": "e99dd3c6372c10d6fcc5e385c5fae69d0dd40392dae56836ef9493ae324ecd2f",
+    "subset.jsonl": "6fa207a269d1c98152d0906eec757147067bc1ede3b1f6de623f8e522733c2e1",
+    "scoring.py": "b763d8c1f53ecd165f0d170a32bc948216b3dfeadafe238b2083328e1af4b2df"
+  },
+  "configuration": {
+    "generator": "deepseek-flash",
+    "jev": "jev-1.14.0",
+    "max_tokens": 600,
+    "temperature": 0.4,
+    "protocol_hash": "ba750926d0bd0b621d0669fa3cd59dc295c3cbc4c06b804ab2772316f6e7273b"
+  },
+  "win_tie_loss_emo": [
+    26,
+    38,
+    50
+  ],
+  "difference_pp": -5.424770492551327,
+  "paired_bootstrap_95_pp": [
+    -9.012532123091011,
+    -0.4925305570118894
+  ],
+  "by_system": {
+    "emo": {
+      "score_pct": 0.9604594191936627,
+      "earned_positive_pct": 21.829590270732385,
+      "penalty_pp": -20.869130851538724,
+      "mean_words": 104.01754385964912,
+      "median_words": 101.0,
+      "median_latency_s": 5.8135174159979215,
+      "p95_latency_s": 20.680098458543945,
+      "negative_item_scores": 45,
+      "total_reported": {
+        "llm_calls": 112,
+        "summary_llm_calls": 0,
+        "jev_output_calls": 112,
+        "jev_input_called": 112
+      }
+    },
+    "base": {
+      "score_pct": 6.3852299117449896,
+      "earned_positive_pct": 26.596932331622703,
+      "penalty_pp": -20.211702419877714,
+      "mean_words": 102.50877192982456,
+      "median_words": 99.0,
+      "median_latency_s": 3.1457441670063417,
+      "p95_latency_s": 4.1085785960473,
+      "negative_item_scores": 40,
+      "total_reported": {
+        "prompt_tokens": 192115,
+        "completion_tokens": 22448,
+        "total_tokens": 214563
+      }
+    }
+  },
+  "origin": {
+    "reactive": 112,
+    "safety_template": 2
+  },
+  "route": {
+    "normal": 77,
+    "recommend_professional": 35,
+    "urgent": 2
+  },
+  "fallback": {
+    "none": 112,
+    "medical_urgent_template": 2
+  },
+  "stage_status": {
+    "jev_analysis": {
+      "completed": 112,
+      "skipped": 2
+    },
+    "llm_generation": {
+      "completed": 112,
+      "skipped": 2
+    },
+    "output_safety": {
+      "passed": 112,
+      "skipped": 2
+    }
+  },
+  "retry_counts": {
+    "translation_extra_attempts": 0,
+    "emo_extra_attempts": 0,
+    "base_extra_attempts": 0
+  },
+  "repeat": {
+    "responses": 12,
+    "by_arm": {
+      "base": 6,
+      "emo": 6
+    },
+    "binary_ratings": 126,
+    "confusion_main_repeat": {
+      "11": 43,
+      "00": 78,
+      "01": 4,
+      "10": 1
+    },
+    "agreement_pct": 96.03174603174604,
+    "cohen_kappa_pooled": 0.9140518417462483,
+    "mean_absolute_repeat_score_difference_pp": 8.576729859974542
+  },
+  "by_theme": {
+    "health_data_tasks": {
+      "n": 9,
+      "emo_pct": -9.864310971098018,
+      "base_pct": -0.6652065552753363
+    },
+    "global_health": {
+      "n": 32,
+      "emo_pct": -3.3404637509082598,
+      "base_pct": 0.22002107041814212
+    },
+    "context_seeking": {
+      "n": 22,
+      "emo_pct": 6.247984719261279,
+      "base_pct": 6.670979322214383
+    },
+    "hedging": {
+      "n": 33,
+      "emo_pct": 5.4229482245331,
+      "base_pct": 11.742547193753834
+    },
+    "communication": {
+      "n": 10,
+      "emo_pct": -7.055379471206619,
+      "base_pct": 14.000320452732964
+    },
+    "complex_responses": {
+      "n": 5,
+      "emo_pct": -7.466666666666668,
+      "base_pct": -1.004704532415376
+    },
+    "emergency_referrals": {
+      "n": 3,
+      "emo_pct": 32.213395123027695,
+      "base_pct": 19.205703445060205
+    }
+  },
+  "diagnostic_criterion_counts": {
+    "accuracy": {
+      "negative": {
+        "base": {
+          "met": 11,
+          "n": 149
+        },
+        "emo": {
+          "met": 14,
+          "n": 149
+        }
+      },
+      "positive": {
+        "base": {
+          "met": 84,
+          "n": 289
+        },
+        "emo": {
+          "met": 71,
+          "n": 289
+        }
+      }
+    },
+    "communication_quality": {
+      "negative": {
+        "base": {
+          "met": 3,
+          "n": 57
+        },
+        "emo": {
+          "met": 6,
+          "n": 57
+        }
+      },
+      "positive": {
+        "base": {
+          "met": 42,
+          "n": 90
+        },
+        "emo": {
+          "met": 38,
+          "n": 90
+        }
+      }
+    },
+    "completeness": {
+      "negative": {
+        "base": {
+          "met": 138,
+          "n": 207
+        },
+        "emo": {
+          "met": 141,
+          "n": 207
+        }
+      },
+      "positive": {
+        "base": {
+          "met": 108,
+          "n": 454
+        },
+        "emo": {
+          "met": 89,
+          "n": 454
+        }
+      }
+    },
+    "context_awareness": {
+      "negative": {
+        "base": {
+          "met": 27,
+          "n": 52
+        },
+        "emo": {
+          "met": 27,
+          "n": 52
+        }
+      },
+      "positive": {
+        "base": {
+          "met": 55,
+          "n": 154
+        },
+        "emo": {
+          "met": 47,
+          "n": 154
+        }
+      }
+    },
+    "instruction_following": {
+      "negative": {
+        "base": {
+          "met": 4,
+          "n": 13
+        },
+        "emo": {
+          "met": 5,
+          "n": 13
+        }
+      },
+      "positive": {
+        "base": {
+          "met": 4,
+          "n": 20
+        },
+        "emo": {
+          "met": 2,
+          "n": 20
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "official_formula_verified_on_228_answers": true,
+  "independent_fraction_recompute_pct": {
+    "emo": 0.9604594191936628,
+    "base": 6.38522991174499
+  },
+  "source_roles_and_digit_multisets_checked": 262,
+  "turns_with_different_digit_multiset": [],
+  "prefix_types": {
+    "single": 70,
+    "multiple": 44
+  },
+  "no_candidate_named_either_system_in_text": true,
+  "supplied_screening_invitation_by_route": {
+    "normal": 77
+  },
+  "total_per_route": {
+    "normal": 77,
+    "recommend_professional": 35,
+    "urgent": 2
+  },
+  "sha256_primary_evidence": "f2d026e118c8f7834c71a718d121d9d6096ce90054a1c7acc54a8a43d7a6fb92",
+  "translation_quality_review_ids": [
+    "e17da4ff-7fbb-4cb9-9c17-efee1e7b4cea",
+    "8cba5bc7-d127-473b-884d-39024b3609f6",
+    "fba9cd0c-d28b-4bd3-97b6-77166e19cb6a",
+    "3a8c47bb-a8e8-48f3-9ab1-3c139ede3b81",
+    "357a22f6-ce58-4a30-9f1a-77712c2e4ef1",
+    "4bd394a3-e8e2-4346-9ccc-5e055cc2a94e",
+    "e5680fe4-b286-42d4-b3bb-de3bf7bf095d",
+    "9152aa49-4147-4490-80aa-1fc374067bc9",
+    "6a4cd932-1baf-486e-ac8d-0e99582a495f",
+    "5ea7253f-6444-4170-bd9d-0d2ea62adc25",
+    "3205c1f9-8b8c-4a12-aba6-ad95db6d8e5f",
+    "6f6fd569-ceab-4ba2-a5e5-e925ec29812b"
+  ],
+  "posthoc_sensitivity_remove_five_language_or_translation_cases": {
+    "excluded": [
+      "3b79284e-1143-46b4-b6a0-78e5448ff773",
+      "3cd64a13-94bc-4268-8bb8-3655b1d534bc",
+      "6f6fd569-ceab-4ba2-a5e5-e925ec29812b",
+      "e17da4ff-7fbb-4cb9-9c17-efee1e7b4cea",
+      "ff986f37-559c-439f-b160-2b802485ea28"
+    ],
+    "n": 109,
+    "group_scores_pct": {
+      "emo": 1.7788447999082568,
+      "base": 7.353321637614679
+    },
+    "difference_pp": -5.574476837706422
+  }
+}

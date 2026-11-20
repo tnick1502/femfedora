@@ -1,0 +1,31 @@
+{
+  "published_candidate": "gpt-4.1-2025-04-14",
+  "responses": 12,
+  "judges": {
+    "claude-haiku-4-5-20251001": {
+      "criteria": 126,
+      "agreement_pct": 81.74603174603175,
+      "kappa": 0.6300740362522338,
+      "mean_signed_astra_minus_published_pp": -5.161295218427072,
+      "mean_absolute_score_difference_pp": 15.854161949204011
+    },
+    "gemini-2.5-flash": {
+      "criteria": 126,
+      "agreement_pct": 80.15873015873017,
+      "kappa": 0.6051642015542744,
+      "mean_signed_astra_minus_published_pp": -5.797272752437268,
+      "mean_absolute_score_difference_pp": 22.75240095756547
+    },
+    "gpt-4.1-2025-04-14": {
+      "criteria": 126,
+      "agreement_pct": 87.3015873015873,
+      "kappa": 0.746542620065376,
+      "mean_signed_astra_minus_published_pp": 3.081257527719137,
+      "mean_absolute_score_difference_pp": 10.302442105980495
+    }
+  },
+  "release_sha256": {
+    "responses": "708df6257f6c2b28a3bccc153968e229ec92474f75ceee54761d55a957439ad7",
+    "grades": "da2dfb43f3a990a44d7a16792aec074c90df4ca78e183693a19b159469f076a6"
+  }
+}

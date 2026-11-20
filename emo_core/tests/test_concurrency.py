@@ -160,7 +160,7 @@ async def test_model_call_holds_no_connection_and_no_user_lock(config, auth, cli
 
 @postgres
 @pytest.mark.postgres
-async def test_two_chats_share_one_daily_screening_offer(client, auth, app):
+async def test_two_chats_share_one_screening_hint_across_scales(client, auth, app):
     class BarrierLLM:
         def __init__(self):
             self.arrived = 0
@@ -176,9 +176,18 @@ async def test_two_chats_share_one_daily_screening_offer(client, auth, app):
     app.state.llm = BarrierLLM()
     first, second = await conversation(client, auth), await conversation(client, auth)
     results = await asyncio.gather(
-        send(client, auth, first, "Привет"), send(client, auth, second, "Привет")
+        send(client, auth, first, "Мне тревожно"), send(client, auth, second, "Мне грустно")
     )
     assert all(r.status_code == 200 for r in results)
     answers = [r.json()["assistant_message"] for r in results]
-    assert sum("необязательный опросник" in r["content"] for r in answers) == 1
+    planned = [
+        next(
+            s
+            for s in r["metadata"]["decision_report"]["stages"]
+            if s["stage"] == "state_evaluation"
+        )
+        for r in answers
+    ]
+    assert [s["facts"]["screening_offer"] for s in planned] == ["GAD7", "PHQ9"]
+    assert all("необязательный опросник" not in r["content"] for r in answers)
     assert sum(bool(r["metadata"]["state"]["screening_offer"]) for r in answers) == 1

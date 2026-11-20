@@ -26,12 +26,16 @@ from emo_core.schemas.emotion import (
     EXTRA_SIGNALS,
     MARKERS,
     REQUEST_SIGNALS,
+    SUBJECTS,
     EmotionAnalysis,
 )
 from emo_core.services.patient_state import prompt_patient_state
 from emo_core.services.state_evaluator import StateEvaluator
+from emo_core.services.support_planner import screening_hint
 from emo_core.services.support_protocol_selector import (
+    ANSWER_WITH_TOPIC,
     DECLINED_LINE,
+    DISCUSSED_SIGN_LINE,
     FOCUS_HELP,
     FOCUS_NAMES,
     GENERAL_HELP,
@@ -212,7 +216,7 @@ def test_message_without_signals_gets_the_general_instruction(config):
         "no_support_signal",
         "general",
     )
-    assert lines(config, state)[1] == GENERAL_HELP and len(lines(config, state)) == 3
+    assert lines(config, state)[1] == GENERAL_HELP and len(lines(config, state)) == 2
 
 
 # ---------------------------------------------------------------- время и история
@@ -226,6 +230,8 @@ def test_listen_request_holds_for_the_conversation_until_she_asks_for_help():
     assert decide(tired, requests=later_help).action == "support"
     asks_now = decide({**tired, "wants_practical_help": 0.9}, requests={"wants_listening": ago(1)})
     assert asks_now.action == "practical_step"
+    asks_question = decide(tired, intent="information", requests={"wants_listening": ago(1)})
+    assert (asks_question.action, asks_question.focus) == ("answer", ["overload"])
 
 
 def test_history_does_not_become_the_topic_of_a_new_practical_request(config):
@@ -285,20 +291,108 @@ def test_medical_question_is_not_planned_as_a_practical_step():
     assert decide({"wants_practical_help": 0.9}, risks=["medication_request"]).action == "answer"
 
 
-def test_intent_label_alone_never_cancels_a_described_difficulty():
-    """Намерение — одна метка без уверенности: оно не отменяет тему и явную просьбу."""
+def test_direct_question_is_answered_and_the_difficulty_stays_the_topic(config):
+    """Вопрос получает ответ, даже когда рядом описана трудность; явная просьба сильнее метки."""
     tired = {"fatigue": 0.9}
-    assert decide(tired, intent="information").action == "support"
-    assert decide(tired, intent="medical").action == "support"
+    for intent in ("information", "medical"):
+        asked = decide(tired, intent=intent)
+        assert (asked.action, asked.support_basis, asked.focus) == (
+            "answer",
+            "information_request",
+            ["overload"],
+        )
+    rendered = lines(config, asked)
+    assert PLAN_ACTIONS["answer"] in rendered and FOCUS_HELP["overload"] not in rendered
+    assert ANSWER_WITH_TOPIC.format(topics=FOCUS_NAMES["overload"]) in rendered
     assert decide({**tired, "wants_practical_help": 0.9}, intent="information").action == (
         "practical_step"
     )
+    assert decide({**tired, "wants_listening": 0.9}, intent="information").action == "listen"
+    # Вопрос важнее уточнения приоритета между несколькими трудностями.
+    many = {"anxiety": 0.9, "sleep_problem": 0.9, "loneliness": 0.9}
+    assert decide(many, intent="information").action == "answer"
     plain = decide({"irritability": 0.9}, intent="information")
     assert (plain.action, plain.support_basis, plain.request) == (
         "answer",
         "information_request",
         "information",
     )
+    assert PLAN_ACTIONS["answer"] in lines(config, plain)
+
+
+@pytest.mark.parametrize(
+    ("subject", "basis"),
+    [
+        ("other_person", "about_other_person"),
+        ("text", "text_task"),
+        ("general", "general_question"),
+    ],
+)
+def test_message_about_someone_else_is_answered_without_her_difficulties(config, subject, basis):
+    """Чужой случай, текст и общий вопрос не становятся её трудностью и её чувством."""
+    markers = {"low_mood": 0.9, "anxiety": 0.9, "wants_listening": 0.9}
+    state = decide(markers, subject=subject)
+    assert (state.action, state.support_basis, state.request) == ("answer", basis, "information")
+    assert state.emotions == state.difficulties == state.focus == []
+    rendered = lines(config, state)
+    assert rendered[1:] == [PLAN_ACTIONS["answer"], PLAN_NOTES[basis]]
+    # Сигнал безопасности на маршруте рекомендации остаётся сильнее предмета сообщения.
+    risky = decide(
+        markers, subject=subject, risks=["self_harm_uncertain"], route="recommend_professional"
+    )
+    assert (risky.action, risky.support_basis) == ("listen", "safety_signal_present")
+
+
+def test_own_observations_exclude_messages_about_others():
+    """own() — единственный шов: оценки чужого случая не идут в план и в историю."""
+    markers = {"low_mood": 0.9}
+    for subject in (None, "self"):
+        analysis = EmotionAnalysis(markers=markers, subject=subject)
+        assert analysis.about_self and analysis.own() is analysis
+    foreign = EmotionAnalysis(markers=markers, subject="other_person", intent="information")
+    assert not foreign.about_self and foreign.markers == markers
+    assert (foreign.own().markers, foreign.own().subject, foreign.own().intent) == (
+        {},
+        "other_person",
+        "information",
+    )
+
+
+def test_instruction_block_has_no_closed_list_of_actions(config):
+    """Цель ответа задаёт строка плана; информирование о срочной помощи не запрещено."""
+    selector = SupportProtocolSelector(config)
+    for state in (decide({}), decide({"wants_listening": 0.9}), decide({}, intent="information")):
+        assert not any(line.startswith("Разрешены") for line in selector.allowed_actions(state))
+    prompt = selector.system_prompt(decide({}, intent="information"), None, None)
+    assert "при каких признаках нужна срочная помощь" in prompt
+    assert "только если она описывает опасность" not in prompt
+    named = decide({}, intent="information")
+    named.discussed_signs = ["acute_medical"]
+    assert DISCUSSED_SIGN_LINE in selector.allowed_actions(named)
+    assert DISCUSSED_SIGN_LINE not in selector.allowed_actions(decide({}))
+
+
+@pytest.mark.parametrize(
+    ("markers", "kw", "due", "expected"),
+    [
+        ({"low_mood": 0.9}, {}, ["PHQ9", "GAD7"], "PHQ9"),
+        ({"low_mood": 0.9}, {}, ["PHQ9", "GAD7", "EPDS"], "EPDS"),
+        ({"anxiety": 0.9}, {}, ["PHQ9", "GAD7"], "GAD7"),
+        ({"anxiety": 0.9, "low_mood": 0.9}, {"intent": "information"}, ["GAD7"], "GAD7"),
+        ({"anxiety": 0.9}, {}, ["PHQ9"], None),
+        ({"sleep_problem": 0.9}, {}, ["PHQ9", "GAD7"], None),
+        ({}, {}, ["PHQ9", "GAD7"], None),
+        ({}, {"intent": "information"}, ["PHQ9", "GAD7"], None),
+        ({"low_mood": 0.9, "wants_listening": 0.9}, {}, ["PHQ9"], None),
+        ({"low_mood": 0.9}, {"subject": "other_person"}, ["PHQ9"], None),
+        ({"low_mood": 0.9}, {"subject": "text"}, ["PHQ9"], None),
+        ({"low_mood": 0.9}, {"route": "urgent"}, ["PHQ9"], None),
+        ({"low_mood": 0.9}, {}, ["CITYBITS"], None),
+    ],
+)
+def test_questionnaire_hint_needs_her_own_matching_difficulty(markers, kw, due, expected):
+    """Напоминание уместно только по теме её собственной трудности; шкалу выбирает тема."""
+    assert screening_hint(decide(markers, **kw), due) == expected
 
 
 def test_loss_context_listens_unless_she_asks_for_something():
@@ -310,6 +404,7 @@ def test_loss_context_listens_unless_she_asks_for_something():
         decide({**sad, "wants_practical_help": 0.9}, stage="after_loss").action == "practical_step"
     )
     assert decide({}, stage="after_loss").action == "answer"
+    assert decide(sad, stage="after_loss", intent="information").action == "answer"
 
 
 def test_template_routes_and_skipped_analysis_make_no_claims():
@@ -345,9 +440,12 @@ def test_every_rule_outcome_has_a_wording(config):
         ),
         decide({"joy_relief": 0.9, "declines_suggestion": 0.9}),
         decide({}, scope="irrelevant"),
+        decide({"anxiety": 0.9}, subject="other_person"),
+        decide({"anxiety": 0.9}, subject="text"),
+        decide({"anxiety": 0.9}, subject="general"),
     ]
     bases = [state.support_basis for state in cases]
-    assert len(set(bases)) == len(bases) == 17
+    assert len(set(bases)) == len(bases) == 20
     for state in cases:
         rendered = lines(config, state)
         assert all(isinstance(line, str) and line and "{" not in line for line in rendered)
@@ -373,12 +471,13 @@ def test_requests_stay_out_of_the_prompt_projection():
 class Spy:
     """Запоминает запросы к генератору и отвечает нейтрально."""
 
-    def __init__(self):
+    def __init__(self, reply="Я рядом и слушаю тебя."):
         self.prompts = []
+        self.reply = reply
 
     async def generate(self, messages, repair=False):
         self.prompts.append(messages)
-        return "Я рядом и слушаю тебя."
+        return self.reply
 
 
 class Scores:
@@ -409,7 +508,11 @@ async def test_full_classifier_asks_exactly_the_marker_set(config):
 
     provider.ask = ask
     result = await provider.analyze("Мне тревожно")
-    assert set(asked[0]) == set(MARKERS) | {"intent"} and set(result.markers) == set(MARKERS)
+    assert set(asked[0]) == set(MARKERS) | {"intent", "subject"}
+    assert set(result.markers) == set(MARKERS)
+    # Вопрос «о ком сообщение» новый: его отсутствие в ответе не делает анализ недоступным.
+    assert result.available and result.subject is None and result.about_self
+    assert set(asked[0]["subject"].model_dump()["criteria"]) == set(SUBJECTS)
     # У новых признаков собственные формулировки, а не шаблон «сообщает ли автор о…».
     for code in SUPPORT_QUESTIONS:
         assert asked[0][code].model_dump()["instructions"].startswith(SUPPORT_QUESTIONS[code])
@@ -534,16 +637,75 @@ async def test_positive_emotion_does_not_clear_a_referral_ground(client, auth):
     assert "специалист" in response.json()["assistant_message"]["content"]
 
 
-async def test_questionnaire_invitation_waits_while_she_asks_only_to_be_heard(client, auth):
-    """Код не дописывает приглашение к тесту в ответ на «просто побудь со мной»."""
+async def test_questionnaire_hint_waits_for_her_own_topic_and_stays_out_of_the_text(client, auth):
+    """Об опроснике напоминает приложение рядом с ответом: по теме и не при «просто побудь»."""
     cid = await conversation(client, auth)
-    heard = await send(client, auth, cid, "Не надо советов, просто побудь со мной")
-    steps, _ = stages(heard)
-    assert steps["screening_offer"]["status"] == "skipped"
-    assert "опросник" not in heard.json()["assistant_message"]["content"]
-    asked = await send(client, auth, cid, "Подскажи, что мне делать? Я устала")
-    assert stages(asked)[0]["screening_offer"]["status"] == "offered"
-    assert "опросник" in asked.json()["assistant_message"]["content"]
+    heard = await send(client, auth, cid, "Мне тревожно. Не надо советов, просто побудь со мной")
+    assert stages(heard)[0]["screening_offer"]["status"] == "skipped"
+    # Усталость — не область шкалы; чужой случай и общий вопрос — не её состояние.
+    for text in (
+        "Подскажи, что мне делать? Я устала",
+        "Моя пациентка тревожится, как ей помочь",
+        "Что такое послеродовая депрессия",
+    ):
+        other = await send(client, auth, cid, text)
+        assert stages(other)[0]["screening_offer"]["status"] == "skipped"
+    asked = await send(client, auth, cid, "Подскажи, что мне делать? Мне тревожно")
+    step = stages(asked)[0]["screening_offer"]
+    assert (step["status"], step["reasons"]) == ("offered", ["hint_shown_beside_reply"])
+    message = asked.json()["assistant_message"]
+    assert message["metadata"]["state"]["screening_offer"] == "GAD7"
+    assert "опросник" not in message["content"].lower()
+
+
+async def test_message_about_a_patient_leaves_no_trace_in_her_state(client, auth, app, sessions):
+    """Сквозная проверка: чужой случай не пишется в наблюдения и не меняет её состояние."""
+    app.state.llm = spy = Spy("Можно предложить пациентке поговорить с врачом.")
+    cid = await conversation(client, auth)
+    response = await send(client, auth, cid, "Моя пациентка тревожится и не справляется")
+    steps, report = stages(response)
+    assert steps["jev_analysis"]["facts"]["subject"] == "other_person"
+    assert "anxiety" in steps["jev_analysis"]["facts"]["triggered_markers"]
+    facts = steps["state_evaluation"]["facts"]
+    assert (facts["action"], facts["focus"], facts["current_signals"]) == ("answer", [], [])
+    assert steps["state_evaluation"]["reasons"][0] == "about_other_person"
+    assert steps["complaints"]["facts"]["observed_categories"] == []
+    assert PLAN_NOTES["about_other_person"] in spy.prompts[-1][0]["content"]
+    async with sessions() as s:
+        assert (await s.scalars(select(MessageSignal))).all() == []
+        assert (await s.scalars(select(Complaint))).all() == []
+    assert report["result"]["route"] == "normal"
+    # Рекомендация пациентке не запускает паузу для самой собеседницы.
+    assert not response.json()["assistant_message"]["metadata"]["referral_made"]
+    state = (await client.get("/api/v1/emo/state", headers=auth["anna"])).json()
+    assert state["facts"] == [] and state["summary"] == ""
+    # Повторная сборка памяти в другой беседе тоже не должна подхватить чужой случай.
+    second = await conversation(client, auth)
+    await send(client, auth, second, "Мне стало хуже")
+    state = (await client.get("/api/v1/emo/state", headers=auth["anna"])).json()
+    assert [fact["text"] for fact in state["facts"]] == ["Мне стало хуже"]
+
+
+@pytest.mark.parametrize(
+    ("choice", "subject"), [("text", "text"), ("self", "self"), ("stranger", None), (None, None)]
+)
+async def test_subject_answer_is_read_tolerantly(config, choice, subject):
+    """Ответ вне перечня или его отсутствие оставляет прежнее допущение «о себе»."""
+    from emo_core.providers.jev_provider import TypeSafeJevProvider
+
+    provider = TypeSafeJevProvider(config)
+    choices = {"intent": SimpleNamespace(choice="information")}
+    if choice:
+        choices["subject"] = SimpleNamespace(choice=choice)
+
+    async def ask(state, questions):
+        return SimpleNamespace(
+            nouls={k: SimpleNamespace(noul=0.1) for k in MARKERS}, choices=choices
+        )
+
+    provider.ask = ask
+    result = await provider.analyze("Мне тревожно")
+    assert (result.available, result.subject, result.intent) == (True, subject, "information")
 
 
 @pytest.mark.parametrize("failure", ["urgent", "classifier"])

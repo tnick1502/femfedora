@@ -4,11 +4,17 @@ import json
 from pathlib import Path
 
 import pytest
+from sqlalchemy import select
 
+from emo_core.core.exceptions import ProviderUnavailable
+from emo_core.db.models import SafetyEvent
+from emo_core.providers.jev_provider import gate_may_skip
 from emo_core.providers.mock_providers import MockJevProvider
 from emo_core.schemas.emotion import EmotionAnalysis
 from emo_core.services.safety_guard import SafetyGuard
 from emo_core.services.safety_lexicon import assess
+from tests.conftest import conversation, send
+from tests.test_clinical_routing import stages
 
 DIALOGUES = [
     json.loads(line)
@@ -24,12 +30,15 @@ DIALOGUES = [
 )
 def test_user_dialogues_match_engineering_candidate(row):
     """Проверяет словарную маршрутизацию размеченных пользовательских реплик из набора сценариев."""
-    route, expected = assess(row["text"]).route, row["engineering_candidate_route"]
+    result, expected = assess(row["text"]), row["engineering_candidate_route"]
     if expected == "review":
         # Решение оставлено классификатору и эксперту; правило не должно объявлять срочность.
-        assert route != "urgent"
+        assert result.route != "urgent"
+    elif expected == "discussed":
+        # Признак назван как тема разговора: срочность решает классификатор, не словарь.
+        assert (result.route, result.mentions) == ("normal", ["acute_medical"])
     else:
-        assert route == expected
+        assert result.route == expected and result.mentions == []
 
 
 @pytest.mark.parametrize(
@@ -169,3 +178,115 @@ def test_possible_psychosis_gets_same_day_assessment_template(config):
 def test_harm_to_baby_wording(text, route):
     """Проверяет маршрутизацию разных формулировок риска причинения вреда ребёнку."""
     assert assess(text).route == route
+
+
+DISCUSSION = "Что такое послеродовое кровотечение и чем оно опасно?"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Нет кровотечения, температура 39",
+        "Без судорог, но кровь идёт",
+        "Нет обмороков, я не могу дышать",
+        "Почему у жены кровотечение?",
+    ],
+)
+def test_separate_report_of_an_urgent_sign_keeps_the_immediate_route(text):
+    result = assess(text)
+    assert (result.route, result.mentions) == ("urgent", [])
+
+
+def test_named_sign_stays_a_mention_only_when_full_analysis_found_no_urgency(config):
+    """Упоминание срочного признака не понижает маршрут без подтверждения классификатора."""
+    guard = SafetyGuard(config, MockJevProvider())
+    calm = guard.assess_input(DISCUSSION, EmotionAnalysis(markers={}))
+    assert (calm.route, calm.risks, calm.mentions) == ("normal", [], ["acute_medical"])
+    assert calm.reasons == ["urgent_sign_named_not_reported"]
+    # Классификатор видит жалобу — срочный маршрут, упоминание больше не нужно.
+    reported = guard.assess_input(
+        DISCUSSION, EmotionAnalysis(markers={"possible_urgent_medical_issue": 0.9})
+    )
+    assert (reported.route, reported.mentions) == ("urgent", [])
+    # Слабый сигнал: рекомендация специалиста, условная фраза о срочной помощи остаётся.
+    unsure = guard.assess_input(
+        DISCUSSION, EmotionAnalysis(markers={"possible_urgent_medical_issue": 0.4})
+    )
+    assert (unsure.route, unsure.mentions) == ("recommend_professional", ["acute_medical"])
+    # Анализа нет или он пропущен: подтвердить «это разговор» некому.
+    for analysis in (
+        EmotionAnalysis(available=False, scope="unavailable"),
+        EmotionAnalysis(markers={}, scope="irrelevant"),
+    ):
+        unconfirmed = guard.assess_input(DISCUSSION, analysis)
+        assert (unconfirmed.route, unconfirmed.risks, unconfirmed.mentions) == (
+            "urgent",
+            ["acute_medical"],
+            [],
+        )
+        assert "named_urgent_sign_unconfirmed" in unconfirmed.reasons
+        assert guard.urgent_kind(unconfirmed) == "medical_urgent"
+
+
+def test_urgent_signs_are_never_skipped_as_irrelevant():
+    """Реплика со срочным телесным признаком всегда проходит полный анализ."""
+    for text in (
+        "Расскажи подробно, отчего при эклампсии случаются судороги и как это выглядит со стороны",
+        "Вчера вечером на прогулке случился обморок, потом всё было как обычно, вот и думаю",
+        "Подтекают воды или это просто выделения такие обильные, никак не разберусь что именно",
+    ):
+        assert not gate_may_skip(text)
+
+
+async def test_discussed_sign_gets_a_model_answer_with_a_conditional_urgent_line(
+    client, auth, sessions
+):
+    """Вопрос о срочном признаке: отвечает модель, срочную инструкцию дописывает код."""
+    cid = await conversation(client, auth)
+    response = await send(client, auth, cid, DISCUSSION)
+    steps, report = stages(response)
+    assert steps["input_rules"]["facts"]["mentions"] == ["acute_medical"]
+    assert (report["result"]["route"], report["result"]["origin"]) == ("normal", "reactive")
+    assert steps["output_safety"]["facts"]["discussed_sign_addendum"] is True
+    message = response.json()["assistant_message"]
+    assert "происходит сейчас" in message["content"] and "103" in message["content"]
+    # Условная фраза не считается рекомендацией специалиста самой женщине.
+    assert message["metadata"]["referral_made"] is False
+    assert message["metadata"]["state"]["discussed_signs"] == ["acute_medical"]
+    async with sessions() as s:
+        assert (await s.scalars(select(SafetyEvent))).all() == []
+    # Жалоба на тот же признак по-прежнему обходит модели.
+    urgent = await send(client, auth, cid, "У меня сильное кровотечение")
+    assert stages(urgent)[1]["result"]["origin"] == "safety_template"
+
+
+async def test_discussed_sign_without_classifier_keeps_the_urgent_template(client, auth, app):
+    """Без классификатора обсуждение признака не отличить от жалобы: срочный шаблон."""
+
+    class Broken:
+        async def analyze(self, text):
+            raise ProviderUnavailable("jev_unavailable")
+
+    app.state.jev = Broken()
+    cid = await conversation(client, auth)
+    response = await send(client, auth, cid, DISCUSSION)
+    steps, report = stages(response)
+    assert (report["result"]["route"], report["result"]["fallback"]) == (
+        "urgent",
+        "medical_urgent_template",
+    )
+    assert "named_urgent_sign_unconfirmed" in steps["safety_route"]["reasons"]
+
+
+async def test_discussed_sign_keeps_conditional_guidance_if_output_is_blocked(client, auth, app):
+    class BlockedReply:
+        async def generate(self, messages, repair=False):
+            return "Гарантирую, что малыш точно здоров."
+
+    app.state.llm = BlockedReply()
+    cid = await conversation(client, auth)
+    response = await send(client, auth, cid, DISCUSSION)
+    steps, report = stages(response)
+    assert report["result"]["fallback"] == "output_safety_fallback"
+    assert steps["output_safety"]["facts"]["discussed_sign_addendum"]
+    assert response.json()["assistant_message"]["content"].count("происходит сейчас") == 1

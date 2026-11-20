@@ -1,0 +1,148 @@
+{
+  "checked_at": "2026-11-20T11:58:22.358209+00:00",
+  "source_commit": "ec7c11b20f91ed795525bb2cd5140e1bc0c5d9b2",
+  "previous_commit": "c6b71e21ceefc4950cb66cfd9d728dcdbe7d4fba",
+  "source_clean": true,
+  "activated_at": "2026-11-20T11:51:58Z",
+  "containers": [
+    {
+      "name": "/emo-core-api-1",
+      "image": "sha256:bbcc9f85851360b242ba99bef7799e4e02ac5bde1fc3b18d0206eef6dde357f2",
+      "status": "running",
+      "exit_code": 0,
+      "restart_count": 0,
+      "health": "healthy"
+    },
+    {
+      "name": "/emo-core-worker-1",
+      "image": "sha256:bbcc9f85851360b242ba99bef7799e4e02ac5bde1fc3b18d0206eef6dde357f2",
+      "status": "running",
+      "exit_code": 0,
+      "restart_count": 0,
+      "health": null
+    },
+    {
+      "name": "/emo-core-db-1",
+      "image": "sha256:4278d7b1e3deb3193ddc803158f6532963f059fc25a2eefaee4b5a9e71741873",
+      "status": "running",
+      "exit_code": 0,
+      "restart_count": 0,
+      "health": "healthy"
+    },
+    {
+      "name": "/emo-core-migrate-1",
+      "image": "sha256:bbcc9f85851360b242ba99bef7799e4e02ac5bde1fc3b18d0206eef6dde357f2",
+      "status": "exited",
+      "exit_code": 0,
+      "restart_count": 0,
+      "health": null
+    }
+  ],
+  "env_unchanged": true,
+  "env_mode": "0o600",
+  "alembic_head": "a184c6d2f903",
+  "alembic_check": "passed",
+  "backup": {
+    "path": "/opt/emo-core/backups/deploy-20261120T114805Z-ec7c11b/database.dump",
+    "original_rows": {
+      "emo_messages": 22,
+      "emo_conversations": 1,
+      "emo_test_attempts": 2
+    },
+    "original_rows_preserved": true,
+    "backup_bytes": 105002,
+    "backup_mode": "0o600",
+    "backup_restored_into_isolated_database": true,
+    "fingerprints_match": true,
+    "temporary_database_removed": true
+  },
+  "application": {
+    "checks": {
+      "/health": 200,
+      "/demo/": 200,
+      "/demo/config": 200,
+      "/api/v1/emo/conversations": 401
+    },
+    "source_files": 102,
+    "verification_mode": "read_only",
+    "source_matches_commit": true,
+    "env_absent_from_image": true,
+    "python": "3.12.16",
+    "database_read_only_enforced": true,
+    "runtime": {
+      "app_env": "development",
+      "ai_mode": "live",
+      "revision": 1,
+      "llm": "deepseek-flash",
+      "jev": "jev-1.14.0"
+    },
+    "synthetic_live_smoke": {
+      "passed": true,
+      "marker_count": 30,
+      "plan_action": "clarify",
+      "plan_emotions": [
+        "anger"
+      ],
+      "plan_focus": [],
+      "output_safe": true,
+      "seconds": 1.07,
+      "patient_history_sent": false,
+      "patient_records_created": false
+    }
+  },
+  "logs": {
+    "scope": "current API/worker containers, including startup",
+    "lines_checked": 4,
+    "error_lines": 0
+  },
+  "rollback_image": "emo-core:before-ec7c11b",
+  "nginx_matches_commit": true,
+  "external_https": {
+    "tls_verification": true,
+    "health": "ok",
+    "anonymous_api_status": 401,
+    "http_redirect_status": 308,
+    "static_assets": [
+      {
+        "path": "/demo/",
+        "status": 200,
+        "matches_commit": true
+      },
+      {
+        "path": "/demo/app.js",
+        "status": 200,
+        "matches_commit": true
+      },
+      {
+        "path": "/demo/diagnostics.js",
+        "status": 200,
+        "matches_commit": true
+      },
+      {
+        "path": "/demo/questionnaires.js",
+        "status": 200,
+        "matches_commit": true
+      },
+      {
+        "path": "/demo/voice.js",
+        "status": 200,
+        "matches_commit": true
+      },
+      {
+        "path": "/demo/styles.css",
+        "status": 200,
+        "matches_commit": true
+      },
+      {
+        "path": "/demo/favicon.svg",
+        "status": 200,
+        "matches_commit": true
+      },
+      {
+        "path": "/demo/city-university-logo.png",
+        "status": 200,
+        "matches_commit": true
+      }
+    ]
+  }
+}
