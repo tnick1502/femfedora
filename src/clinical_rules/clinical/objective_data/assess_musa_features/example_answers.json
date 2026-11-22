@@ -1,0 +1,15 @@
+{
+  "form_id": "assess_musa_features",
+  "synthetic_example_only": true,
+  "answers": {
+    "signs_myometrial_cysts": false,
+    "signs_hyperechogenic_islands": false,
+    "signs_subendometrial_lines_or_buds": false,
+    "signs_globular_uterus": false,
+    "signs_asymmetrical_thickening": false,
+    "signs_fan_shaped_shadowing": false,
+    "signs_translesional_vascularity": false,
+    "signs_irregular_junctional_zone": false,
+    "signs_interrupted_junctional_zone": false
+  }
+}

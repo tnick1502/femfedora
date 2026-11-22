@@ -1,0 +1,77 @@
+schema_version: '1.0'
+id: describe_figo_fibroid_type
+title: 'FIGO: локализация миоматозного узла'
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.objective_data.describe_figo_fibroid_type.function.describe_figo_fibroid_type
+  fixed_arguments: {}
+  containers: {}
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: describe_figo_fibroid_type
+  canonical_api: src.clinical_rules.clinical.objective_data.describe_figo_fibroid_type.function.describe_figo_fibroid_type
+  original_disposition: clinical
+  included: true
+  status: documented_in_reviewed_russian_guideline
+  source_ids:
+  - ru_fibroids_2024
+  pdf_pages:
+  - 10
+  - 11
+  section: '1.5'
+  role: manual_classification
+  reason_ru: Тип FIGO устанавливает специалист по данным визуализации; поддерживаются 0–8 и 2-5.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- Экспертная визуализация; поддержаны типы 0–8 и гибрид 2-5, остальные гибриды не реализованы. Риск малигнизации
+  не оценивается.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+sources:
+- id: figo_fibroids
+  title: 'FIGO: система классификации лейомиом'
+  url: https://www.figofibroids.org/leiomyoma-classification-systems
+- id: ru_fibroids_2024
+  title: 'КР РФ: Миома матки'
+  url: https://drive.google.com/file/d/1W57cS9Yq1DoJB8GNLmPny1hpI-pC5bXV/view
+fields:
+- id: observed_type
+  question: Какой тип миоматозного узла FIGO установлен по данным визуализации?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - observed_type
+  answer:
+    type: string
+    required: true
+    nullable: false
+    options:
+    - value: '0'
+      label: Полностью внутриполостной узел на ножке.
+    - value: '1'
+      label: Субмукозный узел, интрамуральная часть <50%.
+    - value: '2'
+      label: Субмукозный узел, интрамуральная часть ≥50%.
+    - value: '3'
+      label: Полностью интрамуральный узел, контактирующий с эндометрием.
+    - value: '4'
+      label: Интрамуральный узел без контакта с эндометрием или серозой.
+    - value: '5'
+      label: Субсерозный узел, интрамуральная часть ≥50%.
+    - value: '6'
+      label: Субсерозный узел, интрамуральная часть <50%.
+    - value: '7'
+      label: Субсерозный узел на ножке.
+    - value: '8'
+      label: Иная локализация, например шейка или паразитарный узел.
+    - value: 2-5
+      label: Гибридный узел с отношением к эндометрию типа 2 и к серозе типа 5.
+rules: []
+result:
+  description_ru: описание локализации; риск кровотечения/малигнизации не рассчитывается
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/objective_data/describe_figo_fibroid_type/example_answers.json

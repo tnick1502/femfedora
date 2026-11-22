@@ -1,0 +1,45 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "calculate_pfdi20",
+  "arguments": {
+    "popdi6": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "cradi8": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "udi6": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "result": {
+    "value": 0.0,
+    "category": "complete",
+    "rule_id": "pfdi20_v1",
+    "source_ids": [
+      "pelvic_short_forms_2005",
+      "fomin_pfdi20"
+    ],
+    "reasons": [],
+    "missing": [],
+    "urgent": false
+  },
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

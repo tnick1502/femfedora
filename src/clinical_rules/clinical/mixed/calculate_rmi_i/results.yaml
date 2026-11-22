@@ -1,0 +1,31 @@
+schema_version: '1.0'
+tool_id: calculate_rmi_i
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: RMI I = U×M×CA-125. U=0/1/3 при 0/1/≥2 из пяти УЗ-признаков; M=1 до, 3 после менопаузы.
+unit_ru: безразмерный индекс
+missing_data_ru: CA-125, менопаузальный статус и пять bool обязательны.
+rules:
+- condition_ru: Индекс <250
+  code: below_referral_threshold
+  conclusion_ru: Порог направления NICE CG122 не достигнут; злокачественное образование не исключено.
+  urgent: null
+- condition_ru: Индекс ≥250
+  code: referral_threshold_met
+  conclusion_ru: Достигнут порог направления в специализированную команду по NICE CG122.
+  urgent: null
+notes_ru: 'Python возвращает только число; категории в этом файле служат описанием порога NICE. Не популяционный
+  скрининг, не вероятность рака и не ROMA. При U=0 индекс равен 0 даже при повышенном CA-125: это свойство формулы,
+  а не отрицание клинических находок.'
+recall_period_ru: По клиническому протоколу и дате обследования
+source_ids:
+- nice_cg122
+- nice_cg122_full_2026
+python_return_annotation: float
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru: null
+codes_match_returned_category: false

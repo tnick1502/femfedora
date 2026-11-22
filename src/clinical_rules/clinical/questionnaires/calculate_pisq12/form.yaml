@@ -1,0 +1,541 @@
+schema_version: '1.0'
+id: calculate_pisq12
+title: 'PISQ-12: сексуальная функция при пролапсе/недержании'
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.questionnaires.calculate_pisq12.function.calculate_pisq12
+  fixed_arguments: {}
+  containers:
+    item_scores:
+      type: array
+      length: 12
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: calculate_pisq12
+  canonical_api: src.clinical_rules.clinical.questionnaires.calculate_pisq12.function.calculate_pisq12
+  original_disposition: clinical
+  included: false
+  status: named_form_not_confirmed
+  source_ids:
+  - ru_prolapse_2024
+  pdf_pages: []
+  section: null
+  role: validated_questionnaire_scoring
+  reason_ru: В проверенной КР пролапса 2024 конкретный PISQ-12 не найден.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- 'Исходная валидация: сексуально активные гетеросексуальные женщины с недержанием/пролапсом. Уже направленные баллы;
+  максимум два пропуска; не PISQ-IR.'
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+- Это готовая форма переноса ответов/баллов из указанной оригинальной анкеты. Описательные подписи не являются новым
+  валидированным переводом ее полного текста.
+- Первый пункт в исправлении Rogers 2004 имеет варианты ежедневно/еженедельно/ежемесячно/реже месяца/никогда; вариант
+  «всегда» архивного русского PDF не является исходным исправленным якорем.
+sources:
+- id: pisq12_original
+  title: 'Rogers et al. 2003: оригинальная валидация PISQ-12'
+  url: https://www.patientreportedoutcomes.ca/files/2014/04/PISQ-12-SF-Rogers-20031.pdf
+- id: fomin_pisq12
+  title: PISQ12.pdf — ключ подсчета в исходном PDF
+  url: https://calculator.fomin-clinic.ru/assets/docs/PISQ12.pdf
+- id: ru_prolapse_2024
+  title: 'КР РФ: Выпадение женских половых органов'
+  url: https://drive.google.com/file/d/1-8Jt5XpGOImtd3M3yShY8EbiAMHz4_Lk/view
+- id: pisq12_erratum_2004
+  title: 'Rogers et al. 2004: исправление ключа и первого вопроса PISQ-12'
+  url: https://link.springer.com/content/pdf/10.1007/s00192-004-1167-3.pdf
+fields:
+- id: sexually_active
+  question: Жила ли пациентка половой жизнью в период, к которому относится PISQ-12?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - sexually_active
+  answer:
+    type: boolean
+    required: true
+    nullable: false
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+- id: item_scores_01
+  question: Какой балл по оригинальному ключу получен в пункте 1 «Половое влечение»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 0
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Никогда
+    - value: 1
+      label: Реже одного раза в месяц
+    - value: 2
+      label: Примерно ежемесячно
+    - value: 3
+      label: Примерно еженедельно
+    - value: 4
+      label: Ежедневно
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 1
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+  help_ru: 'Введите готовый балл по ключу: для пунктов 1–4 и 5–11 направления кодирования различаются; пункт 12
+    имеет отдельные варианты.'
+  visible_when:
+    answer: sexually_active
+    equals: true
+  inactive_value_required: true
+  inactive_value: null
+- id: item_scores_02
+  question: Какой балл по оригинальному ключу получен в пункте 2 «Оргазм с партнером»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 1
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Никогда
+    - value: 1
+      label: Редко
+    - value: 2
+      label: Иногда
+    - value: 3
+      label: Обычно
+    - value: 4
+      label: Всегда
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 2
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+  help_ru: 'Введите готовый балл по ключу: для пунктов 1–4 и 5–11 направления кодирования различаются; пункт 12
+    имеет отдельные варианты.'
+  visible_when:
+    answer: sexually_active
+    equals: true
+  inactive_value_required: true
+  inactive_value: null
+- id: item_scores_03
+  question: Какой балл по оригинальному ключу получен в пункте 3 «Возбуждение»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 2
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Никогда
+    - value: 1
+      label: Редко
+    - value: 2
+      label: Иногда
+    - value: 3
+      label: Обычно
+    - value: 4
+      label: Всегда
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 3
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+  help_ru: 'Введите готовый балл по ключу: для пунктов 1–4 и 5–11 направления кодирования различаются; пункт 12
+    имеет отдельные варианты.'
+  visible_when:
+    answer: sexually_active
+    equals: true
+  inactive_value_required: true
+  inactive_value: null
+- id: item_scores_04
+  question: Какой балл по оригинальному ключу получен в пункте 4 «Разнообразие половой жизни»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 3
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Никогда
+    - value: 1
+      label: Редко
+    - value: 2
+      label: Иногда
+    - value: 3
+      label: Обычно
+    - value: 4
+      label: Всегда
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 4
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+  help_ru: 'Введите готовый балл по ключу: для пунктов 1–4 и 5–11 направления кодирования различаются; пункт 12
+    имеет отдельные варианты.'
+  visible_when:
+    answer: sexually_active
+    equals: true
+  inactive_value_required: true
+  inactive_value: null
+- id: item_scores_05
+  question: Какой балл по оригинальному ключу получен в пункте 5 «Боль при половом акте»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 4
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Всегда
+    - value: 1
+      label: Обычно
+    - value: 2
+      label: Иногда
+    - value: 3
+      label: Редко
+    - value: 4
+      label: Никогда
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 5
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+  help_ru: 'Введите готовый балл по ключу: для пунктов 1–4 и 5–11 направления кодирования различаются; пункт 12
+    имеет отдельные варианты.'
+  visible_when:
+    answer: sexually_active
+    equals: true
+  inactive_value_required: true
+  inactive_value: null
+- id: item_scores_06
+  question: Какой балл по оригинальному ключу получен в пункте 6 «Утечка мочи при половом акте»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 5
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Всегда
+    - value: 1
+      label: Обычно
+    - value: 2
+      label: Иногда
+    - value: 3
+      label: Редко
+    - value: 4
+      label: Никогда
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 6
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+  help_ru: 'Введите готовый балл по ключу: для пунктов 1–4 и 5–11 направления кодирования различаются; пункт 12
+    имеет отдельные варианты.'
+  visible_when:
+    answer: sexually_active
+    equals: true
+  inactive_value_required: true
+  inactive_value: null
+- id: item_scores_07
+  question: Какой балл по оригинальному ключу получен в пункте 7 «Опасение недержания мочи или кала»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 6
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Всегда
+    - value: 1
+      label: Обычно
+    - value: 2
+      label: Иногда
+    - value: 3
+      label: Редко
+    - value: 4
+      label: Никогда
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 7
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+  help_ru: 'Введите готовый балл по ключу: для пунктов 1–4 и 5–11 направления кодирования различаются; пункт 12
+    имеет отдельные варианты.'
+  visible_when:
+    answer: sexually_active
+    equals: true
+  inactive_value_required: true
+  inactive_value: null
+- id: item_scores_08
+  question: Какой балл по оригинальному ключу получен в пункте 8 «Избегание близости из-за пролапса»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 7
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Всегда
+    - value: 1
+      label: Обычно
+    - value: 2
+      label: Иногда
+    - value: 3
+      label: Редко
+    - value: 4
+      label: Никогда
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 8
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+  help_ru: 'Введите готовый балл по ключу: для пунктов 1–4 и 5–11 направления кодирования различаются; пункт 12
+    имеет отдельные варианты.'
+  visible_when:
+    answer: sexually_active
+    equals: true
+  inactive_value_required: true
+  inactive_value: null
+- id: item_scores_09
+  question: Какой балл по оригинальному ключу получен в пункте 9 «Страх, отвращение, стыд или вина»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 8
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Всегда
+    - value: 1
+      label: Обычно
+    - value: 2
+      label: Иногда
+    - value: 3
+      label: Редко
+    - value: 4
+      label: Никогда
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 9
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+  help_ru: 'Введите готовый балл по ключу: для пунктов 1–4 и 5–11 направления кодирования различаются; пункт 12
+    имеет отдельные варианты.'
+  visible_when:
+    answer: sexually_active
+    equals: true
+  inactive_value_required: true
+  inactive_value: null
+- id: item_scores_10
+  question: Какой балл по оригинальному ключу получен в пункте 10 «Влияние проблем эрекции у партнера»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 9
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Всегда
+    - value: 1
+      label: Обычно
+    - value: 2
+      label: Иногда
+    - value: 3
+      label: Редко
+    - value: 4
+      label: Никогда
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 10
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+  help_ru: 'Введите готовый балл по ключу: для пунктов 1–4 и 5–11 направления кодирования различаются; пункт 12
+    имеет отдельные варианты.'
+  visible_when:
+    answer: sexually_active
+    equals: true
+  inactive_value_required: true
+  inactive_value: null
+- id: item_scores_11
+  question: Какой балл по оригинальному ключу получен в пункте 11 «Влияние преждевременной эякуляции партнера»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 10
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Всегда
+    - value: 1
+      label: Обычно
+    - value: 2
+      label: Иногда
+    - value: 3
+      label: Редко
+    - value: 4
+      label: Никогда
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 11
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+  help_ru: 'Введите готовый балл по ключу: для пунктов 1–4 и 5–11 направления кодирования различаются; пункт 12
+    имеет отдельные варианты.'
+  visible_when:
+    answer: sexually_active
+    equals: true
+  inactive_value_required: true
+  inactive_value: null
+- id: item_scores_12
+  question: Какой балл по оригинальному ключу получен в пункте 12 «Сравнение интенсивности оргазма за шесть месяцев»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 11
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Значительно слабее
+    - value: 1
+      label: Несколько слабее
+    - value: 2
+      label: Без изменений
+    - value: 3
+      label: Несколько сильнее
+    - value: 4
+      label: Значительно сильнее
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 12
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+  help_ru: 'Введите готовый балл по ключу: для пунктов 1–4 и 5–11 направления кодирования различаются; пункт 12
+    имеет отдельные варианты.'
+  visible_when:
+    answer: sexually_active
+    equals: true
+  inactive_value_required: true
+  inactive_value: null
+rules: []
+result:
+  description_ru: сумма/пропорциональная оценка 0–48 либо insufficient_data
+  calculation_owner: python_function
+  automatic_treatment: false
+recall_period_ru: Последние 6 месяцев
+example_path: clinical/questionnaires/calculate_pisq12/example_answers.json

@@ -1,0 +1,157 @@
+# Каталог того, что должно быть в наличии. Здесь — ЧТО, а КОГДА — в timeline.yaml.
+# facts — какие концепты закрывают проверку; need: any (любой) | all (все).
+# fresh — какой факт считается «в наличии»:
+#   window — сделан в окне своего периода (± допуск из kb.yaml); вне окна и не сделан -> просрочено
+#   7d     — есть за последние N календарных дней (давление, самочувствие)
+#   once   — есть хоть раз за беременность (анамнез, группа крови)
+# applies_if — условие; неизвестное условие даёт needs_info, а не «не нужно».
+# Состав и окна — ЧЕРНОВИК, сверить с КР.
+checks:
+  - id: dating
+    version: 1
+    status: draft
+    kind: questionnaire
+    title: "Срок беременности: дата последней менструации или УЗИ"
+    facts: [dating.lmp, dating.us, dating.ivf]
+    need: any
+    fresh: once
+    patient_text: "Укажите дату последней менструации или срок по УЗИ — от этого считается вся неделя."
+
+  - id: anamnesis
+    version: 1
+    status: draft
+    kind: questionnaire
+    title: "Анамнез"
+    facts: [anamnesis.previous_live_births, anamnesis.previous_terminations, anamnesis.prev_preterm_birth,
+            anamnesis.prev_preeclampsia, anamnesis.chronic_hypertension, anamnesis.pregestational_diabetes,
+            anamnesis.kidney_disease, anamnesis.autoimmune_disease, anamnesis.family_history_pe, anamnesis.previous_cesarean,
+            anamnesis.prev_gestational_hypertension, anamnesis.pregnancy_interval_over_10y]
+    need: all
+    fresh: once
+    patient_text: "Ответьте на вопросы анкеты — от них зависят риски и план."
+
+  - id: body
+    version: 1
+    status: draft
+    kind: questionnaire
+    title: "Рост, вес и курение до беременности, дата рождения"
+    facts: [person.birth_date, person.height_cm, pregnancy.weight_pre_kg, pregnancy.plurality, pregnancy.cigarettes_per_day_pre]
+    need: all
+    fresh: once
+
+  - id: blood_group
+    version: 1
+    status: draft
+    kind: lab
+    title: "Группа крови и резус-фактор"
+    facts: [person.rh]
+    fresh: once
+
+  - id: bp_week
+    version: 1
+    status: draft
+    kind: measurement
+    title: "Давление за последнюю неделю"
+    facts: [bp]
+    fresh: 7d
+    patient_text: "Измеряйте давление хотя бы раз в неделю."
+
+  - id: weight_2weeks
+    version: 1
+    status: draft
+    kind: measurement
+    title: "Вес за последние 2 недели"
+    facts: [weight]
+    fresh: 14d
+    patient_text: "Взвешивайтесь раз в 1–2 недели утром натощак."
+
+  - id: wellbeing_week
+    version: 1
+    status: draft
+    kind: wellbeing
+    title: "Самочувствие за неделю"
+    facts: [wellbeing.checkin]
+    fresh: 7d
+    patient_text: "Отметьте самочувствие в дневнике."
+
+  - id: epds
+    version: 1
+    status: draft
+    kind: questionnaire
+    title: "Анкета настроения (EPDS)"
+    facts: [form.calculate_epds]
+    fresh: window
+    patient_text: "10 коротких вопросов о настроении за последнюю неделю."
+
+  - id: first_visit_labs
+    version: 1
+    status: draft
+    kind: lab
+    title: "Анализы первого визита (ОАК, инфекции, биохимия)"
+    facts: [lab.first_visit_panel]
+    fresh: window
+    clinician_text: "Пакет первого визита по КР."
+    source_refs: [{source: mz_kr_normal_pregnancy, section: "TODO"}]
+
+  - id: hb
+    version: 1
+    status: draft
+    kind: lab
+    title: "Гемоглобин"
+    facts: [lab.hb]
+    fresh: window
+    source_refs: [{source: mz_kr_normal_pregnancy, section: "TODO"}]
+
+  - id: t1_screening
+    version: 1
+    status: draft
+    kind: exam
+    title: "Скрининг I триместра (УЗИ + PAPP-A + β-ХГЧ)"
+    facts: [screening.t1]
+    fresh: window
+    patient_text: "Комбинированный скрининг: УЗИ и анализ крови в 11–13 недель."
+    clinician_text: "Комбинированный скрининг I триместра; окно строгое."
+    source_refs: [{source: mz_kr_normal_pregnancy, section: "TODO"}]
+
+  - id: t2_ultrasound
+    version: 1
+    status: draft
+    kind: exam
+    title: "УЗИ II триместра"
+    facts: [us.t2]
+    fresh: window
+    patient_text: "Второе плановое УЗИ: анатомия плода, плацента, шейка матки."
+    source_refs: [{source: mz_kr_normal_pregnancy, section: "TODO"}]
+
+  - id: ogtt
+    version: 1
+    status: draft
+    kind: lab
+    title: "ОГТТ с 75 г глюкозы"
+    facts: [lab.ogtt]
+    fresh: window
+    applies_if: {fact: anamnesis.pregestational_diabetes, ne: true}
+    patient_text: "Тест на переносимость глюкозы: натощак и через 1 и 2 часа после сладкого раствора."
+    clinician_text: "ОГТТ 24–28 нед., если нет прегестационного СД."
+    source_refs: [{source: mz_kr_normal_pregnancy, section: "TODO"}]
+
+  - id: rh_antibodies
+    version: 1
+    status: draft
+    kind: lab
+    title: "Антирезусные антитела"
+    facts: [lab.rh_antibodies]
+    fresh: window
+    applies_if: {fact: person.rh, eq: negative}
+    patient_text: "Нужен при резус-отрицательной крови."
+    source_refs: [{source: mz_kr_normal_pregnancy, section: "TODO"}]
+
+  - id: gbs
+    version: 1
+    status: draft
+    kind: lab
+    title: "Мазок на стрептококк группы B"
+    facts: [lab.gbs]
+    fresh: window
+    patient_text: "Мазок перед родами."
+    source_refs: [{source: mz_kr_normal_pregnancy, section: "TODO"}]

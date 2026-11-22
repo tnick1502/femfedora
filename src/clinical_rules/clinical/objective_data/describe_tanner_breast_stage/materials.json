@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "describe_tanner_breast_stage",
+  "checked_on": "2026-11-03",
+  "assets": [
+    {
+      "path": "assets/guide.svg",
+      "label_ru": "Схема формулы и правил вывода",
+      "role": "explanatory_diagram_not_validated_scale",
+      "sha256": "841d4c9f0cddeec16b16a5db6ee664c830fa2f511dcdb2fd9d6b77f874690bb2",
+      "origin": "Собственная текстовая схема алгоритма function.py, по results.yaml; не клинический атлас."
+    },
+    {
+      "path": "assets/B1_front.svg",
+      "label_ru": "B1, спереди",
+      "role": "site_atlas",
+      "sha256": "d087bb0d2e6ca4db0505bc7026b2de58e8cb696a2d5c7e851571f0b1e998b4cb",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/breast-dev/front/lvl1.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/front/lvl1.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/B1_profile.svg",
+      "label_ru": "B1, сбоку",
+      "role": "site_atlas",
+      "sha256": "f14525ce6d926735cb45e23268387cea75990ce4cfda0e354cbb9fd5fc8dddc8",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/breast-dev/profile/lvl1.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/profile/lvl1.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/B2_front.svg",
+      "label_ru": "B2, спереди",
+      "role": "site_atlas",
+      "sha256": "da6ab23a807bc2cfef1a03bffc395a2fe4476f2740b1bd1dd900b6dc60677c24",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/breast-dev/front/lvl2.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/front/lvl2.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/B2_profile.svg",
+      "label_ru": "B2, сбоку",
+      "role": "site_atlas",
+      "sha256": "1245571141d0a85f9e4e8261e63733553700e884efa38870a812232d5522d628",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/breast-dev/profile/lvl2.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/profile/lvl2.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/B3_front.svg",
+      "label_ru": "B3, спереди",
+      "role": "site_atlas",
+      "sha256": "a800b84c6179409ae116a9e14f38e9e94e28d01724757ee161bd76d8d2f2d928",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/breast-dev/front/lvl3.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/front/lvl3.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/B3_profile.svg",
+      "label_ru": "B3, сбоку",
+      "role": "site_atlas",
+      "sha256": "9a5b4c51cba387a088d26deb13e3187afaad4a926e56d255550c2051aca41504",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/breast-dev/profile/lvl3.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/profile/lvl3.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/B4_front.svg",
+      "label_ru": "B4, спереди",
+      "role": "site_atlas",
+      "sha256": "442ef9e05925f337e0a505200369cd3adba53d48ff16198d0ca832292fc0af0a",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/breast-dev/front/lvl4.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/front/lvl4.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/B4_profile.svg",
+      "label_ru": "B4, сбоку",
+      "role": "site_atlas",
+      "sha256": "b8ffb9358d94972f115b93db59bde12125ad6fa48ac44b2a7a08ac25ced55597",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/breast-dev/profile/lvl4.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/profile/lvl4.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/B5_front.svg",
+      "label_ru": "B5, спереди",
+      "role": "site_atlas",
+      "sha256": "ab72f1c02d0734ef0b10d10d635fbdd2a7e404050aca5e94e640ee432ada0e05",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/breast-dev/front/lvl5.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/front/lvl5.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/B5_profile.svg",
+      "label_ru": "B5, сбоку",
+      "role": "site_atlas",
+      "sha256": "30a008c2916593586df4a9dc7c1639daf90a5a358cb9a49b4f18ae5961408c73",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/breast-dev/profile/lvl5.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/profile/lvl5.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas.html",
+      "label_ru": "Галерея с русскими подписями",
+      "role": "local_gallery",
+      "sha256": "74b9be82425c3e9c82d186a7708d17a8e815610961c6e4e685a7a9fa2850ac80",
+      "origin": "Локальная компоновка перечисленных исходных рисунков; сами рисунки не изменены."
+    }
+  ],
+  "sources": [
+    {
+      "id": "tanner_1969",
+      "title": "Marshall, Tanner 1969: оригинальные стадии развития молочных желез",
+      "url": "https://adc.bmj.com/content/archdischild/44/235/291.full.pdf",
+      "checked_on": "2026-11-03",
+      "local_path": null,
+      "sha256": null,
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Содержание проверено через веб-источник; локальный PDF не получен.",
+      "download_url": null,
+      "relative_archive_path": null,
+      "role": "algorithm_primary_source"
+    },
+    {
+      "id": "ru_pcos_2025",
+      "title": "КР РФ: Синдром поликистозных яичников",
+      "year": 2025,
+      "guideline_id": null,
+      "url": "https://drive.google.com/file/d/13EufwAcG9bPhJq18-LVeyUVVCszUuIdv/view",
+      "publisher_catalog_url": "https://roag-portal.ru/recommendations_gynecology",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/russian_guidelines/ru_pcos.pdf",
+      "sha256": "0b3e8db5f2a82a73ee56ab177de6daf0003cdf7e66683f94f4b468351682e2d5",
+      "download_url": "https://drive.google.com/uc?export=download&id=13EufwAcG9bPhJq18-LVeyUVVCszUuIdv",
+      "verification": "primary_document_from_professional_society_catalog_reviewed; no software clinical approval",
+      "archive_note": "Копия из текущего каталога РОАГ; номер/версия указаны только при наличии в документе.",
+      "review_overdue": false,
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/russian_guidelines/ru_pcos.pdf",
+      "role": "russian_guideline_selection_review"
+    }
+  ],
+  "visual_scope_ru": "guide.svg — схема правил, не новый валидированный атлас. Архивные изображения используются только с указанной ролью и источником.",
+  "original_scale_access_url": null
+}

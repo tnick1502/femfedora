@@ -1,0 +1,151 @@
+schema_version: '1.0'
+id: screen_heavy_menstrual_bleeding
+title: Шесть вопросов сайта об обильных менструациях
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.reference_only.checklists.screen_heavy_menstrual_bleeding
+  fixed_arguments: {}
+  containers:
+    answers:
+      type: array
+      length: 6
+clinical_status: reference_only
+software_clinical_approval: false
+russian_guidelines:
+  api: screen_heavy_menstrual_bleeding
+  canonical_api: src.clinical_rules.reference_only.checklists.screen_heavy_menstrual_bleeding
+  original_disposition: reference_only
+  included: false
+  status: not_confirmed_in_reviewed_sources
+  source_ids: []
+  pdf_pages: []
+  section: null
+  role: reference_checklist
+  reason_ru: Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.
+  fixed_arguments: {}
+  software_clinical_approval: false
+instructions_ru:
+- Независимая валидация данного алгоритма не подтверждена; не PBAC и не измеренный объем крови.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+- Это готовая форма переноса ответов/баллов из указанной оригинальной анкеты. Описательные подписи не являются новым
+  валидированным переводом ее полного текста.
+sources:
+- id: fomin
+  title: 'Клиника Фомина: снимок всех 34 разделов'
+  url: https://calculator.fomin-clinic.ru/
+fields:
+- id: answers_01
+  question: 'Отмечался ли этот признак: ночная смена средств гигиены?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - answers
+  - 0
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: answers_02
+  question: 'Отмечался ли этот признак: промокание средств за два часа?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - answers
+  - 1
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: answers_03
+  question: 'Отмечался ли этот признак: крупные сгустки?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - answers
+  - 2
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: answers_04
+  question: 'Отмечался ли этот признак: установленная анемия или железодефицит?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - answers
+  - 3
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: answers_05
+  question: 'Отмечался ли этот признак: изменение планов из-за кровотечения?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - answers
+  - 4
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: answers_06
+  question: 'Отмечался ли этот признак: беспокойство из-за кровотечения?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - answers
+  - 5
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+rules: []
+result:
+  description_ru: повод для оценки при любом положительном ответе; объем не оценивается
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: forms/examples/screen_heavy_menstrual_bleeding.json

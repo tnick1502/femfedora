@@ -1,0 +1,20 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "classify_confirmed_icp_rcog",
+  "arguments": {
+    "peak_bile_acids_umol_l": 20,
+    "icp_confirmed": true
+  },
+  "result": {
+    "value": 20.0,
+    "category": "mild",
+    "rule_id": "rcog_icp_2022_v1",
+    "source_ids": [
+      "rcog_icp_2022"
+    ],
+    "reasons": [],
+    "missing": [],
+    "urgent": false
+  },
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

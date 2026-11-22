@@ -1,0 +1,10 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "calculate_bmi",
+  "arguments": {
+    "weight_kg": 70,
+    "height_cm": 175
+  },
+  "result": 22.857142857142858,
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

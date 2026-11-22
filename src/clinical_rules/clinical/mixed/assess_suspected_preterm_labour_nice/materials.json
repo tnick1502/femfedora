@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_suspected_preterm_labour_nice",
+  "checked_on": "2026-11-03",
+  "assets": [
+    {
+      "path": "assets/guide.svg",
+      "label_ru": "Схема формулы и правил вывода",
+      "role": "explanatory_diagram_not_validated_scale",
+      "sha256": "d7955a6b6d68c698c4ff8df7922aa3922355526d965b40d44664f459d9020897",
+      "origin": "Собственная текстовая схема алгоритма function.py, по results.yaml; не клинический атлас."
+    }
+  ],
+  "sources": [
+    {
+      "id": "nice_ng25_pdf",
+      "title": "NICE NG25: действующие рекомендации, одноплодная беременность, раздел 1.7",
+      "url": "https://www.nice.org.uk/guidance/ng25/resources/preterm-labour-and-birth-pdf-1837333576645",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/nice_ng25_recommendations.pdf",
+      "sha256": "bb03c2e3107e9d3e4cce9156df6485b41dc5b6c643ed981d3179649bc5e3ee3f",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Локальная копия первоисточника.",
+      "download_url": "https://www.nice.org.uk/guidance/ng25/resources/preterm-labour-and-birth-pdf-1837333576645",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/nice_ng25_recommendations.pdf",
+      "role": "algorithm_primary_source"
+    },
+    {
+      "id": "ru_ptl_2024",
+      "title": "РФ/РОАГ: преждевременные роды, 2024, ID331",
+      "url": "https://drive.google.com/file/d/1vA-xh3SsaUMCPr0eafhD8iAtS1OK1KbL/view",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/ru_preterm.pdf",
+      "sha256": "0aa313f028cebbef53e65967db57f8cc344c4d3fced8519fcdb26ac4b8b5ecbb",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Локальная копия первичного документа.",
+      "download_url": "https://drive.google.com/uc?export=download&id=1vA-xh3SsaUMCPr0eafhD8iAtS1OK1KbL",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/ru_preterm.pdf",
+      "role": "russian_guideline_selection_review"
+    }
+  ],
+  "visual_scope_ru": "guide.svg — схема правил, не новый валидированный атлас. Архивные изображения используются только с указанной ролью и источником.",
+  "original_scale_access_url": null
+}

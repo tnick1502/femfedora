@@ -1,0 +1,39 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "calculate_ams",
+  "arguments": {
+    "item_scores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "result": {
+    "value": 17,
+    "category": "minimal",
+    "rule_id": "ams_17_v1",
+    "source_ids": [
+      "ams_original"
+    ],
+    "reasons": [
+      "Шкала симптомов не подтверждает и не исключает дефицит тестостерона."
+    ],
+    "missing": [],
+    "urgent": false
+  },
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

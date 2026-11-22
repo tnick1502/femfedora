@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_obstetric_shock_index",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "manual_arithmetic",
+      "arguments": {
+        "heart_rate_bpm": 100,
+        "systolic_mmhg": 100
+      },
+      "expected": 1
+    },
+    {
+      "id": "invalid_range",
+      "arguments": {
+        "heart_rate_bpm": 100,
+        "systolic_mmhg": 0
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

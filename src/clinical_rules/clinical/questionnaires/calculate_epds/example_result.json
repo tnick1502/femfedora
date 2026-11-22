@@ -1,0 +1,32 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "calculate_epds",
+  "arguments": {
+    "protocol": "ru_postpartum_2024",
+    "item_scores": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "result": {
+    "value": 0,
+    "category": "below_screening_threshold",
+    "rule_id": "epds_ru_postpartum_2024_v1",
+    "source_ids": [
+      "ru_postpartum_care_2024",
+      "cope_epds"
+    ],
+    "reasons": [],
+    "missing": [],
+    "urgent": false
+  },
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

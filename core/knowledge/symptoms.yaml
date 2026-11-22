@@ -1,0 +1,41 @@
+# Справочник симптомов: название, связанные красные флаги, общие тексты.
+# В каком сроке симптом типичен — задаёт timeline.yaml (typical).
+# Слово «норма» не используем: пишем «часто встречается на этом сроке». Тексты — черновик, нужен клинический ревью.
+symptoms:
+  - id: sym.headache
+    code: headache
+    version: 1
+    status: draft
+    label: "Головная боль"
+    related_alerts: [rf.headache_after_20w, rf.bp_high_after_20w, rf.bp_severe]
+    patient_text: "Отдых, вода, проветривание. После 20 недель головную боль нужно проверить измерением давления."
+    clinician_text: "После 20 нед. головная боль — повод исключить преэклампсию: АД, белок в моче."
+    source_refs: [{source: internal_draft}]
+
+  - id: sym.nausea
+    code: nausea
+    version: 1
+    status: draft
+    label: "Тошнота"
+    related_alerts: [rf.nausea_severe]
+    patient_text: "Дробное питание, пить маленькими глотками."
+    clinician_text: "Тяжёлая рвота с невозможностью удерживать жидкость — оценка на гиперемезис."
+    source_refs: [{source: internal_draft}]
+
+  - id: sym.bleeding
+    code: bleeding
+    version: 1
+    status: draft
+    label: "Кровянистые выделения"
+    related_alerts: [rf.bleeding]
+    patient_text: "Кровянистые выделения на любом сроке — повод связаться с врачом."
+    source_refs: [{source: internal_draft}]
+
+  - id: sym.vision
+    code: vision
+    version: 1
+    status: draft
+    label: "Мушки/пелена перед глазами"
+    related_alerts: [rf.headache_after_20w, rf.bp_high_after_20w, rf.bp_severe]
+    patient_text: "Нарушение зрения во второй половине беременности требует срочной проверки давления."
+    source_refs: [{source: internal_draft}]

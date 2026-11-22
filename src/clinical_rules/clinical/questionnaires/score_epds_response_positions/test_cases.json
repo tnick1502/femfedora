@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "score_epds_response_positions",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "position_0",
+      "arguments": {
+        "response_positions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        3,
+        0,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "position_3",
+      "arguments": {
+        "response_positions": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "expected": [
+        3,
+        3,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "individual_key",
+      "arguments": {
+        "response_positions": [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2,
+          3,
+          0,
+          1
+        ]
+      },
+      "expected": [
+        0,
+        1,
+        1,
+        3,
+        3,
+        2,
+        1,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "invalid_position",
+      "arguments": {
+        "response_positions": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "form_id": "get_fomin_reference",
+  "synthetic_example_only": true,
+  "answers": {
+    "tool_id": "bmi"
+  }
+}

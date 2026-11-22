@@ -1,0 +1,25 @@
+schema_version: '1.0'
+tool_id: calculate_cerebroplacental_ratio
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: PI средней мозговой артерии / PI артерии пуповины.
+unit_ru: безразмерное отношение
+missing_data_ru: Оба PI строго >0; корректность допплерометрии подтверждается вне функции.
+rules:
+- condition_ru: Оба PI корректны
+  code: numeric_result
+  conclusion_ru: ЦПО рассчитано. Для клинической оценки нужен стандарт центилей для срока и популяции.
+  urgent: null
+notes_ru: Универсальная граница 1,0 не назначается автоматически. Функция не обрабатывает УЗ-изображение и не ставит
+  диагноз ЗРП.
+recall_period_ru: По клиническому протоколу и дате обследования
+source_ids:
+- ru_fgr_2025
+python_return_annotation: float
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru: null
+codes_match_returned_category: false

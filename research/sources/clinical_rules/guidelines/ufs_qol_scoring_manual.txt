@@ -1,0 +1,483 @@
+                                                     Gynecology and Minimally Invasive Therapy 12 (2023) 15‑25
+
+                                                                       Original Article
+
+
+
+           High‑intensity Focused Ultrasound for the Treatment of
+             Fibroids: A Single‑center Experience in Singapore
+                                                   Smita Jindal*, Jacqueline Jung1, KeenWhye Lee2, Bernard Chern3
+ Associate Consultant, Consultant, Head of Department, Department of Minimally Invasive Surgery, KK Women’s and Children’s Hospital, 2Consultant, Gleneagles
+                         1            3
+
+                                                                   Hospital, Singapore
+
+
+
+ Abstract
+Objectives: Uterine fibroids and adenomyosis are common gynecological conditions that often require surgical treatment. Minimally invasive
+interventions such as ultrasound‑guided high‑intensity focused ultrasound (USgHIFU) are gaining popularity as they avoid surgical morbidity
+and conserve the uterus. We present a single‑center experience on the use of USgHIFU for the treatment of fibroids and adenomyosis.
+Materials and Methods: This was a retrospective study of 167 patients who underwent USgHIFU for uterine fibroids and adenomyosis between
+July 2018 and December 2020. Relevant demographic data and pre‑ and post‑intervention fibroid volume, symptom severity scores (SSS), and
+health‑related quality of life (QOL) scores were collected and compared. The paired t‑test or Wilcoxon signed‑rank test was used to compare
+the difference before and after treatment. P < 0.001 was considered statistically significant.
+Results: One hundred and sixty‑seven patients with fibroids or adenomyosis were included in this study. The mean age of the cohort was
+42‑year‑old. USgHIFU treatment led to a reduction in mean fibroid volume, improvement in SSS, and health‑related QOL scores. The average
+reduction in mean fibroid volume was 68% and 75% at 6 and 12 months, respectively. There was a significant reduction in SSS (46.9 [pre]
+vs. 15.6 [post], P < 0.001) and improvement in health‑related QOL scores at 6 months (58 [pre] vs. 86 [post], P < 0.001). The re‑intervention
+rate following USgHIFU was 7.7% and successful pregnancy post USgHIFU was reported in 6 patients.
+Conclusion: USgHIFU is safe and effective. In women who desire fertility or are not suitable for surgery, it is a good alternative option. It
+should be included in the armamentarium for the treatment of uterine fibroids and adenomyosis.
+
+Keywords: High‑intensity focused ultrasound, noninvasive, ultrasound, ultrasound‑guided high‑intensity focused ultrasound, uterine
+fibroid
+
+
+
+Introduction                                                                        and fibroid growth. However, these treatments often fail or
+                                                                                    have side effects that limit their long‑term usage.[3] On the other
+Uterine leiomyomas, or fibroids, are the most common benign
+                                                                                    hand, surgical treatments for fibroids such as hysterectomy and
+gynecological tumor, prevalent in up to 20%-50% of women in
+                                                                                    myomectomy while efficacious, are associated with surgical
+the reproductive age group. [1] Half of the women with fibroids
+                                                                                    complications in up to 10% of patients.[4‑7] There is also a
+are symptomatic, with complaints of menorrhagia, pelvic
+                                                                                    concern for risk of uterine rupture in subsequent pregnancy
+pain, urinary frequency, or pressure symptoms. Depending
+                                                                                    after myomectomy, with a reported incidence of around 0.5%.[8]
+on the position and size, fibroids can also affect fertility
+and lead to pregnancy losses.[2] Medical treatment such as                          This has spawned increasing interest in noninvasive
+gonadotropin‑releasing hormone analogue and selective                               gynecological interventions to mitigate surgical morbidity
+estrogen receptor modulators may be used to control symptoms
+                                                                                                                     Address for correspondence: Dr. Smita Jindal,
+Article History:                                                                                   Associate Consultant, Department of Minimally Invasive Surgery,
+Submitted: 07‑Sep‑2022                                                                                             KK Women’s and Children’s Hospital, Singapore.
+Revised: 05‑Oct‑2022                                                                                        E‑mail: drsmitalak@gmail.com, mit.apage@gmail.com
+Accepted: 15‑Nov‑2022
+Published: 09-Feb-2023
+                                                                                    This is an open access journal, and articles are distributed under the terms of the Creative
+                                                                                    Commons Attribution‑NonCommercial‑ShareAlike 4.0 License, which allows others to
+                             Access this article online
+                                                                                    remix, tweak, and build upon the work non‑commercially, as long as appropriate credit
+    Quick Response Code:                                                            is given and the new creations are licensed under the identical terms.
+                                  Website:
+                                  www.e‑gmit.com                                    For reprints contact: WKHLRPMedknow_reprints@wolterskluwer.com
+
+
+
+                                  DOI:                                               How to cite this article: Jindal S, Jung J, Lee K, Chern B. High-intensity
+                                  10.4103/gmit.gmit_102_22                           focused ultrasound for the treatment of fibroids: A single-center experience
+                                                                                     in Singapore. Gynecol Minim Invasive Ther 2023;12:15-25.
+
+
+
+       © 2023 Gynecology and Minimally Invasive Therapy | Published by Wolters Kluwer - Medknow                                                                             15
+                   Jindal, et al.: High-intensity focused ultrasound for treatment of fibroids: A single center experience in Singapore
+
+and preserve fertility. One such modality entails the use of                   The UFS‑QOL consists of 37 questions, of which the initial 8
+high‑intensity focused ultrasound (HIFU). This technology                      related to menstrual flow and pressure symptoms were used
+focuses the beams of ultrasound waves at a small target                        to calculate the (SSS).
+volume and deposits this to tissues deep within the body.
+                                                                               The inclusion criteria were as follows: (i) women in good
+This extracorporeal source of focused ultrasound energy
+                                                                               general health, older than 21 years old, and able to give
+can induce thermal coagulative necrosis, without damaging                      independent consent for the procedure, (ii) uterine fibroids or
+overlying and surrounding vital structures. [9,10] Since the                   adenomyosis assessed by ultrasound or magnetic resonance
+1980s, HIFU has been used in the management of solid                           imaging (MRI) to be accessible to HIFU, (iii) ability to
+tumors in the breast, liver, pancreas, kidney, prostate, and                   communicate with nurse or physician during the procedure,
+thyroid.[9,10]                                                                 and (iv) agreeable for follow‑up.
+In the last two decades, HIFU has been an emerging option                      In general, patients were excluded if they had foreign objects
+for the treatment of uterine fibroids and adenomyosis. It has                  or extensive abdominal scars that lie within the proposed
+been demonstrated to be safe and effective. Most studies                       pathway of the ultrasound beam. Women with significant
+demonstrate overall fibroid volume shrinkage ranging from                      comorbidities (cardiac, renal, or liver disease and history of
+18% at 3 months to 84% at 36 months.[11‑19] Systematic                         stroke), history of lower abdominal radiotherapy, acute pelvic
+reviews and meta‑analysis report promising data on fertility                   inflammatory disease, or suspected gynecological malignancy
+and pregnancy rates after HIFU, making it an attractive option                 were also excluded.
+for fertility‑desiring women.[20,21]
+                                                                               Pre‑HIFU simulation
+HIFU can be performed under either magnetic resonance                          All eligible patients underwent a pretreatment simulation on
+imaging (MRIgHIFU) or ultrasound (USgHIFU) guidance.[3,12]                     the HIFU machine, where ultrasonography was performed
+A previous study on MRIgHIFU done at our center reveals                        without ablation. During the simulation, the patient was made
+that it is safe and effective.[22] However, to date, there remains             to lie prone while ultrasonography assesses the position of
+no local data on USgHIFU. In this study, we aim to assess the                  the uterus in relation to its surrounding pelvic organs. The
+efficacy and safety of USgHIFU in the treatment of uterine                     number, location, type (intramural, submucosal, subserosal,
+fibroids and adenomyosis in our local population.                              and pedunculated), size, and volume of uterine fibroids and/
+                                                                               or adenomyosis were also determined. The images were
+Materials and Methods                                                          analyzed alongside MRI images to determine the patient’s
+This is a retrospective analysis of the initial experience of                  suitability for HIFU.
+HIFU performed in the first HIFU center in Singapore. All                      PRE‑HIFU preparation
+patients provided their informed consent in writing to be                      All patients were required to have bowel preparation. They
+included in this study and the datae was audited and analysed                  were advised to have a semi‑liquid diet 2 days before and a
+by APAGE HIFU committee. The data in this study is not                         liquid diet 1 day before the procedure. They were required to
+available to the public but it can be made available on request                be kept fasted 12 h before. In addition, an enema was given
+from researchers who meet the criteria upon approval from                      on the day of the procedure to ensure the optimum bowel
+APAGE HIFU Committee.                                                          preparation.
+Patients                                                                       On the treatment day, the skin was prepared by careful
+From July 2018 to December 2020, 167 patients with                             shaving from the level of the umbilicus to the upper margin
+symptomatic uterine fibroids and or adenomyosis were                           of the symphysis pubis, degreased and degassed. This is to
+included in this study. All patients were seen by a gynecologist               optimize ultrasound imaging. An indwelling urinary catheter
+who elicited relevant gynecological and medical history and                    was also inserted to control the bladder volume through
+assessed symptoms according to the uterine fibroid symptom                     injection of normal saline.
+and QOL questionnaire (UFS‑QOL).[23]
+                                                                               Ultrasound‑guided HIFU treatment
+UFS‑QOL is a validated questionnaire‑based tool for the                        USgHIFU treatment was performed under intravenous
+assessment of symptom severity and health‑related QOL                          conscious sedation and analgesia. During the procedure, an
+for women with fibroids. The UFS‑QOL, (Appendix A),                            anesthesiologist was present and monitored the patient’s vital
+was designed as two scales: A symptom severity scale                           signs continuously. The patient was also in direct visual and
+and a health‑related QOL scale. The scales are scored                          voice contact with the attending gynecologist. A nurse was
+separately (Appendix B) and may be used either separately                      also assigned to accompany the patient by the HIFU machine
+or together.                                                                   at all times to monitor the patient’s symptoms.
+
+16                                                    Gynecology and Minimally Invasive Therapy ¦ January-March 2023 ¦ Volume 12 ¦ Issue 1
+                   Jindal, et al.: High-intensity focused ultrasound for treatment of fibroids: A single center experience in Singapore
+
+
+
+
+Figure 1: Chongqing Haifu Model JC USgHIFU
+
+The JC model of focused ultrasound tumor therapeutic
+system (Chongqing Haifu Medical Technology, Co., Ltd.,
+Chongqing, China) was used in this study [Figure 1].
+This system has a transducer diameter of 20 cm, the focal                      Figure 2: Real‑time diagnostic ultrasound integrated with the therapeutic
+length of 17 cm, and a frequency of 1 MHz [Figure 2].                          transducer
+Real‑time monitoring of the patient was performed using
+HIFU‑GOLD79 type B ultrasonic equipment (product of the                        telephone consult over the next few days, and subsequently
+Esaote Group, Italy).                                                          a week later at the outpatient clinic.
+
+Patients were positioned prone on the HIFU table, with their                   Further follow‑up assessments were carried out at 6 months
+anterior abdominal wall in contact with a degassed water                       and 12 months after HIFU, where surveillance ultrasound
+balloon placed over the ultrasound transducer used in the                      was performed. A change in fibroid volume was recorded.
+ablation. This water balloon also aids to push the bowel away                  Information about the fibroid‑related symptoms, symptom
+from the treatment pathway. The sagittal view mode of the                      severity, and side effects from treatment was also recorded
+ultrasound scan was selected and lesion(s) analyzed. The                       using the UFS‑QOL questionnaire. Reduction in SSS score
+target lesion(s) was divided into different slices each with                   and improvement in QOL was used as an indication of
+a thickness of 5 mm. The treatment plan was mapped out,                        symptom improvement.
+usually starting posteriorly to anteriorly and from caudal to                  Statistical analysis
+cranial. A safety distance of 15 mm was maintained from the                    Kolmogorov-Smirnov test and Shapiro-Wilk test were used
+ablation focal point to the endometrium and uterine serosal                    to test for the normality of the data. For normal distribution
+surfaces. The power setting was set at 300-400 watts. An                       data, the comparisons of means were assessed by paired
+initial low energy test power was aimed within the target                      t‑test. Otherwise, the Wilcoxon signed‑ranks test was
+lesion to confirm the focal point and patient’s response, before               used to evaluate the difference between before and after
+therapeutic levels of sonications were used.                                   USgHIFU treatment. A two‑sided P value of 0.01 was
+During the entire course of HIFU treatment, real‑time                          considered statistically significant. Data are reported as the
+ultrasonography was used to monitor the ablation pathway                       median and interquartile range for skewed distribution data
+to ensure a margin of safety from surrounding organs like                      or mean ± standard deviation for normal distribution data.
+the bladder or bowel. Ultrasonography was also used to                         Data analysis was performed using SPSS 20.0 (Statistical
+monitor treatment response where grayscale changes suggest                     Package for the Social Sciences: SPSS Inc., Chicago, IL, USA).
+coagulation necrosis and successful ablation. The ablation                      % change of Fibroid volume =
+focal point, therapeutic energy, and sonication time were
+adjusted based on the patient’s real‑time feedback.                              Fibroid Volume at 6 or12 months - 
+                                                                                                                   
+                                                                                 Fibroid volume before treatment 
+Adverse events and the number of sonications were
+                                                                                   Fibroid volume before treatment
+recorded. The patients were monitored for 24 h following
+USgHIFU treatment and were discharged if there were no                         *100
+complications.
+Follow‑up                                                                      Results
+After the completion of treatment, an ultrasound was                           Patient characteristics
+performed immediately to determine the changes in the                          One hundred and sixty‑seven patients with single or multiple
+uterine fibroid. Patients were also followed up through                        fibroids or adenomyosis/adenomyomas were treated by
+
+
+      Gynecology and Minimally Invasive Therapy ¦ January-March 2023 ¦ Volume 12 ¦ Issue 1                                                          17
+                    Jindal, et al.: High-intensity focused ultrasound for treatment of fibroids: A single center experience in Singapore
+
+USgHIFU in this retrospective study. The mean age of the                        There was one patient who presented with left lower limb
+patients was 41.9 years old and their median body mass index                    weakness and foot drop after USgHIFIU and was diagnosed
+was 22. The demographic characteristics of the study cohort are                 with L4 nerve radiculopathy. This was conservatively
+summarized in Table 1. The most common presenting complaint                     managed and pregabalin was prescribed. She achieved full
+was menorrhagia followed by pain, as shown in Figure 3.                         recovery in 3 months with no long‑term sequelae.
+Clinical outcomes                                                               Other than this, there were no other serious adverse events
+Change in fibroid volume                                                        during the treatment period. There were minor complaints
+The changes in fibroid volume before and after treatment                        like mild lower abdominal pain or discomfort, which all
+are illustrated in Figure 4a and 4b. There was a significant                    resolved spontaneously. Except for the patient with L4 nerve
+reduction in fibroid volume at 6 months (22 cm3 vs. 95 cm3,                     radiculopathy, all the other patients returned to their normal
+P < 0.001) and at 12 months postintervention (14 cm3 vs.                        activities within a few days after the procedure.
+95 cm3, P < 0.001). The percentage reduction in fibroid volume
+                                                                                No skin burn event was reported, and no blood transfusion
+at 6 months and 12 months was 68% and 75%, respectively.
+                                                                                was needed in any of the HIFU cases.
+Improvement in symptoms and quality of life
+There was a significant improvement in SSS at 6 months                          Re‑intervention rate
+of follow‑up (SSS 46.9 [pre] vs. 15.6 [post], P < 0.001)                        Thirteen of 167 patients (7.7%) required further intervention
+Figure 5a. This was also accompanied by significant                             after USgHIFU treatment. Of the 13 patients, three
+improvements in health‑related QOL scores (58 [pre] vs.                         patients underwent re‑treatment with USgHIFU, three
+86 [post], P < 0.001) Figure 5b.                                                patients underwent a hysterectomy, one patient underwent
+                                                                                myomectomy and three underwent hysteroscopic endometrial
+Adverse events                                                                  ablation for symptomatic relief. Of these, one of the patients
+All patients were discharged home after 24 h of observation                     who underwent re‑treatment with USgHIFU was a patient
+in the hospital. They were subsequently followed up with                        who was planning to have 2 sessions of USgHIFU from
+phone calls on alternate days for a week.                                       the beginning. Hence, in this patient, the re‑intervention
+                                                                                interval was 3 months. For the rest of the 9 unplanned cases,
+Table 1: Demographic characteristics of patients
+with uterine fibroids/adenomyosis treated with
+ultrasound‑guided high‑intensity focused ultrasound
+Demographic                Number valid                  Mean±SD or
+feature                       cases                      median (IQR)
+Age                           n=167                         41.9±6.7
+BMI                           n=167                      22.0 (19.9‑24.9)
+Race, n (%)
+ Chinese                 142/167 (85%)
+ Malay                     10/167 (6%)
+ Indian                   2/167 (1.2%)                                           a
+ Others                  13/167 (7.8%)
+BMI: Body mass index, IQR: Interquartile range
+
+
+
+
+                                                                                 b
+                                                                                Figure 4: (a) Comparison of fibroid volume medians before and after
+                                                                                treatment at 6 months and 12 months. The number in the bars represents
+                                                                                the number of patients. (b) The percentage changes in fibroid volume
+                                                                                median after treatment at 6 and 12 months. The number in the bars
+                                                                                represents the number of patients. Bars represent median percentage
+Figure 3: Frequency of Occurrence of Main Symptoms Before treatment             changes in fibroid volume
+
+
+18                                                     Gynecology and Minimally Invasive Therapy ¦ January-March 2023 ¦ Volume 12 ¦ Issue 1
+                    Jindal, et al.: High-intensity focused ultrasound for treatment of fibroids: A single center experience in Singapore
+
+                                                                                in effectively addressing the symptoms of uterine fibroids in
+                                                                                the long‑term. It is also associated with surgical morbidity
+                                                                                which can be as high as 10% [4] and also carries the risk
+                                                                                of recurrence, with repeated intervention conferring even
+                                                                                higher surgical morbidity. This has spawned an interest in
+                                                                                various noninvasive or minimally invasive treatment options.
+                                                                                USgHIFU is one of these options. In Singapore, it was first
+                                                                                introduced and performed in 2018. This is the first and only
+                                                                                study reviewing USgHIFU in our population.
+a
+                                                                                In our study, there was a significant reduction in fibroid
+                                                                                volume and an improvement in symptoms and QOL
+                                                                                score. Most studies showed a decrease in fibroid volume
+                                                                                ranging from 18% at 3 months to 84% at 36 months.[10,11]
+                                                                                These findings were similarly mirrored in our study (68%
+                                                                                and 75% reduction in fibroid volume at 6 and 12 months
+                                                                                respectively). It is important to emphasize that reduction
+                                                                                in fibroid volume was accompanied by improvements in
+                                                                                symptoms (SSS 46.9 [pre] vs. 15.6 [post], P < 0.001) and
+                                                                                QOL scores (58 [pre] vs. 86 [post], P < 0.001). This has
+                                                                                been consistently demonstrated in a vast majority of studies,
+                                                                                although the extent of improvement varies.[10]
+b                                                                               In any novel treatment modality, adverse events are always
+Figure 5: (a) Comparison of Symptoms Severity Score before and after            closely monitored. When HIFU was first introduced, adverse
+USgHIFU treatment at 6 months. (b) Comparison of Health‑Related Quality         events such as skin burn, nerve injury, deep‑vein thrombosis,
+of Life Score (b) before and after USgHIFU treatment at 6 months.
+                                                                                and bowel injury were often reported. The majority of studies
+                                                                                report the overall incidence rate of major adverse events
+the median re‑intervention interval was 12 months (range
+                                                                                to be around 0.3% to 0.4%.[24-26] Amongst these, the most
+6‑16 months). Three patients continued to have abnormal
+                                                                                commonly reported complication is skin burn. In the largest
+uterine bleeding after USgHIFU and opted for medical
+                                                                                multicenter cohort study comprising 27,053 patients, the rate
+treatment with Mirena.
+                                                                                of skin burns was reported to be 0.14%.[24]
+Pregnancy outcome
+                                                                                The rate of adverse events in our study (0.59%) is comparable
+Six patients had successful pregnancy post‑USgHIFU and
+                                                                                with other larger studies. It has demonstrated low morbidity
+all were delivered successfully by cesarean section. None
+                                                                                associated with HIFU. Of note, there were zero cases of
+of them had any uterine complications such as uterine
+                                                                                skin burns reported. These findings could be explained by
+rupture. Out of the six patients, three underwent USgHIFU
+                                                                                appropriate case selection and stringent treatment protocols.
+for treatment of fibroids while the other three underwent
+                                                                                There was only one reported adverse event involving a nerve
+USgHIFU for the treatment of adenomyosis. The median
+                                                                                injury. In this patient, the nerve injury was due to oversedation,
+duration from USgHIFU treatment to pregnancy was
+                                                                                which allowed for better patient comfort at the expense of
+5 months (3-15 months).
+                                                                                real‑time feedback from the patient resulting in over ablation.
+                                                                                As sedation protocols are further optimized, we expect such
+Discussion                                                                      complications to be averted. It is encouraging to note that
+Uterine fibroids are the most common benign gynecological                       these results were achieved during the initial learning curve
+tumors, causing symptoms in up to 50% of patients.                              of HIFU. As the learning curve is gradually mounted and
+Historically, surgical management in the form of hysterectomy                   further operative experience is gained, the rate of an adverse
+is considered definitive management for large or symptomatic                    event is likely to decline further as illustrated in a large
+fibroids. In younger women and those desirous of fertility,                     multicenter study [Figure 6].[24] Compared to conventional
+myomectomy is usually considered the alternative option and                     treatment modalities such as surgery, HIFU was also associated
+is currently accepted as the standard of care in this population.               with lower morbidity and shorter length of stay.[27‑28] The
+However, there remains limited evidence for myomectomy                          reintervention rate was 7.7% in our study which was also
+
+
+      Gynecology and Minimally Invasive Therapy ¦ January-March 2023 ¦ Volume 12 ¦ Issue 1                                                     19
+                    Jindal, et al.: High-intensity focused ultrasound for treatment of fibroids: A single center experience in Singapore
+
+                                                                                ovarian failure, amenorrhoea, and vaginal dryness related to
+                                                                                nontarget embolization or over‑embolization, this has limited
+                                                                                application in patients desirous for future fertility.[36]
+                                                                                Myomectomy is the preferred surgical treatment for women
+                                                                                who wish to conserve their uterus, but fibroid recurrence
+                                                                                after myomectomy can be up to 12.4% at 12 months to
+                                                                                46.0% at 24 months.[37] Some studies show recurrence rates
+Figure 6: A multicenter study demonstrating the annual rate of major            as high as 62% at 5-10 years post myomectomy.[38‑40]After
+adverse effects in patients undergoing HIFU for benign uterine disease.         a first myomectomy, approximately 10%-25% of patients
+Liu Y et al. International Journal of Hyperthermia 2018. Rate of major          will undergo a second major surgery.[40‑44] The recurrence
+adverse effects                                                                 rate with HIFU is approximately 15%, which is lower or at
+                                                                                least comparable with myomectomy. HIFU can be a good
+consistent with a rate of 8.1% based on a meta‑analysis by                      option for patients with recurrent symptomatic fibroids after
+Yu et al.[29]                                                                   myomectomy, thus avoiding recurrent surgery and morbidity
+The reintervention rate should be compared to laparoscopic                      associated with surgery.
+myomectomy.                                                                     This is the first study on USgHIFU in our local context.
+One of the purported benefits of HIFU lies in its ability for                   Our results are consistent with many other studies and
+fertility preservation. After myomectomy, the patients are                      have demonstrated the safety and efficacy of HIFU in the
+at risk of uterine rupture, miscarriage, preterm birth, and                     management of uterine fibroids. There are however certain
+intrauterine adhesions that can affect the chances or outcome                   limitations to our study. In our study population, a significant
+of pregnancy.[30] Patients are also often advised to withhold                   proportion of patients were lost to follow‑up. In mitigation,
+conception for 6-12 months to allow myometrium healing.                         as patients who defaulted follow‑up were more likely to
+This interval could prove significant in the fertility desiring                 be less symptomatic, our results may have underestimated
+population, particularly those with advanced maternal age.                      the effects of HIFU rather than the contrary. Nonetheless,
+HIFU, which has a shorter downtime thus maximizes the                           we acknowledge that further studies on HIFU would be
+window for conception in this population. More importantly,                     invaluable.
+the avoidance of a myometrial scar, which is inevitable in a                    In conclusion, we have demonstrated that HIFU is a
+myomectomy, obliterates the risk of a uterine rupture. This                     safe and effective treatment modality for uterine fibroids
+risk is estimated to be approximately 0.5%-0.75% which                          with promising initial results. It may offer benefits to
+is associated with significant maternal‑fetal morbidity                         selected patient groups such as those desiring fertility.
+and mortality.[8,31] A retrospective study by Wu G, et al.                      HIFU for fibroids and adenomyosis avoids postoperative
+showed similar pregnancy rates when HIFU was compared                           complications like adhesions, severe blood loss, uterine
+to myomectomy (68.4% for ultrasound‑guided HIFU vs.                             rupture, and hysterectomy. Further studies encompassing
+66.7% for myomectomy).[32] However, average times to                            elements of economic analysis would be invaluable to guide
+pregnancy were statistically significantly higher after                         treatment decisions. However, considering these results
+myomectomy (18.9 ± 7.3 months vs. 13.6 ± 9.5; P < 0.05)                         from our study and various other studies, it’s imperative to
+as compared to post‑HIFU treatment. Spontaneous vaginal                         include HIFU in the arsenal of treatment for fibroids and
+delivery was also more frequent after HIFU (51.1%                               adenomyosis.
+HIFU vs. 36.4% myomectomy) and the cesarean section
+rate was lower (41.6% HIFU vs. 54.9% myomectomy).
+                                                                                Acknowledgment
+                                                                                The authors thank the following doctors for their contribution
+Pregnancies have been reported as early as 3-5 months of
+                                                                                to the study:
+HIFU treatment.[33] Studies have shown uneventful vaginal
+deliveries after HIFU treatment with no cases of uterine                        Dr. Lee Keen Whye, Dr. Fong Yoke Fai, Dr. Peter Chew,
+rupture.[34] This illustrates the potential benefits of HIFU in                 Dr. Beh Suan Tiong, Dr. Hong Sze Ching, Dr. Tan Yew Ghee,
+fertility desiring patients.                                                    Dr. Anthony Siow, Dr. Clara Ong.
+Uterine artery embolization, is another minimally invasive                      Conflicts of interest
+modality that has been accepted as an effective alternative                     Dr. Bernard Chern, an editorial board member at Gynecology
+treatment for uterine fibroids and adenomyosis in place                         and Minimally Invasive Therapy, had no role in the peer
+of surgery.[35] However, due to complications like uterine                      review process of or decision to publish this article. The other
+necrosis and infection leading to emergent hysterectomy,                        authors declared no conflicts of interest in writing this paper.
+
+20                                                     Gynecology and Minimally Invasive Therapy ¦ January-March 2023 ¦ Volume 12 ¦ Issue 1
+                      Jindal, et al.: High-intensity focused ultrasound for treatment of fibroids: A single center experience in Singapore
+
+
+References                                                                            2021;38:18‑23.
+                                                                                  22. Han NL, Ong CL. Magnetic resonance‑guided focused ultrasound
+1.  Ryan GL, Syrop CH, Van Voorhis BJ. Role, epidemiology, and                        surgery (MRgFUS) of uterine fibroids in Singapore. Ann Acad Med
+    natural history of benign uterine mass lesions. Clin Obstet Gynecol               Singap 2014;43:550‑8.
+    2005;48:312‑24.                                                               23. Spies JB, Coyne K, Guaou Guaou N, Boyle D, Skyrnarz‑Murphy K,
+2. Pritts EA, Parker WH, Olive DL. Fibroids and infertility: An updated               Gonzalves SM. The UFS‑QOL, a new disease‑specific symptom and
+    systematic review of the evidence. Fertil Steril 2009;91:1215‑23.                 health‑related quality of life questionnaire for leiomyomata. Obstet
+3. Sabry M, Al‑Hendy A. Medical treatment of uterine leiomyoma. Reprod                Gynecol 2002;99:290‑300.
+    Sci 2012;19:339‑53.                                                           24. Yin N, Hu L, Xiao ZB, Liu C, Chen WZ, Roberts N, et al. Factors
+4. Clarke‑Pearson DL, Geller EJ. Complications of hysterectomy. Obstet                influencing thermal injury to skin and abdominal wall structures in HIFU
+    Gynecol 2013;121:654‑73.                                                          ablation of uterine fibroids. Int J Hyperthermia 2018;34:1298‑303.
+5. Martinez ME, Domingo MV. Size, type, and location of myoma                     25. Zhang L, Zhang W, Orsi F, Chen W, Wang Z. Ultrasound‑guided high
+    as predictors for successful laparoscopic myomectomy: A tertiary                  intensity focused ultrasound for the treatment of gynaecological diseases:
+    government hospital experience. Gynecol Minim Invasive Ther                       A review of safety and efficacy. Int J Hyperthermia 2015;31:280‑4.
+    2018;7:61‑5.                                                                  26. Chen J, Chen W, Zhang L, Li K, Peng S, He M, et al. Safety
+6. Sleiman Z, Baba RE, Garzon S, Khazaka A. The significant risk factors              of ultrasound‑guided ultrasound ablation for uterine fibroids
+    of intra‑operative hemorrhage during laparoscopic myomectomy:                     and adenomyosis: A review of 9988 cases. Ultrason Sonochem
+    A systematic review. Gynecol Minim Invasive Ther 2020;9:6‑12.                     2015;27:671‑6.
+7. Li PC, Lee MH, Wei YC, Hsu YH, Hong MK. Iatrogenic parasitic                   27. Tsai MC, Chang LT, Tam KW. Comparison of high‑intensity focused
+    myoma with two recurrence times after subsequent myomectomy:                      ultrasound and conventional surgery for patients with uterine myomas:
+    A rare and complicated case report. Gynecol Minim Invasive Ther                   A systematic review and meta‑analysis. J Minim Invasive Gynecol
+    2020;9:154‑8.                                                                     2021;28:1712‑24.
+8. Gambacorti‑Passerini Z, Gimovsky AC, Locatelli A, Berghella V. Trial           28. Ji Y, Hu K, Zhang Y, Gu L, Zhu J, Zhu L, et al. High‑intensity focused
+    of labor after myomectomy and uterine rupture: A systematic review.               ultrasound (HIFU) treatment for uterine fibroids: A meta‑analysis. Arch
+    Acta Obstet Gynecol Scand 2016;95:724‑34.                                         Gynecol Obstet 2017;296:1181‑8.
+9. Lynn JG, Zwemer RL, Chick AJ, Miller AE. A new method for the                  29. Yu L, Zhu S, Zhang H, Wang A, Sun G, Liang J, et al. The efficacy and
+    generation and use of focused ultrasound in experimental biology. J Gen           safety of MR‑HIFU and US‑HIFU in treating uterine fibroids with the
+    Physiol 1942;26:179‑93.                                                           volume<300 cm3: A meta‑analysis. Int J Hyperthermia 2021;38:1126‑32.
+10. Cheung VY. High‑intensity focused ultrasound therapy. Best Pract Res          30. Stewart EA. Clinical practice. Uterine fibroids. N Engl J Med
+    Clin Obstet Gynaecol 2018;46:74‑83.                                               2015;372:1646‑55.
+11. Torres‑de la Roche LA, Rafiq S, Devassy R, Verhoeven HC, Becker S,            31. Claeys J, Hellendoorn I, Hamerlynck T, Bosteels J, Weyers S. The
+    De Wilde RL. Should ultrasound‑guided high frequency focused                      risk of uterine rupture after myomectomy: A systematic review of the
+    ultrasound be considered as an alternative non‑surgical treatment of              literature and meta‑analysis. Gynecol Surg 2014;11:197‑206.
+    uterine fibroids in non‑Asiatic countries? An opinion paper. J Clin Med       32. Wu G, Li R, He M, Pu Y, Wang J, Chen J, et al. A comparison of the
+    2022;11:839.                                                                      pregnancy outcomes between ultrasound‑guided high‑intensity focused
+12. Jeng CJ, Long CY, Chuang LT. Comparison of magnetic                               ultrasound ablation and laparoscopic myomectomy for uterine fibroids:
+    resonance‑guided high‑intensity focused ultrasound with uterine artery            A comparative study. Int J Hyperthermia 2020;37:617‑23.
+    embolization for the treatment of uterine myoma: A systematic literature      33. Rabinovici J, Inbar Y, Eylon SC, Schiff E, Hananel A, Freundlich D.
+    review and meta‑analysis. Taiwan J Obstet Gynecol 2020;59:691‑7.                  Pregnancy and live birth after focused ultrasound surgery for symptomatic
+13. He M, Jacobson H, Zhang C, Setzen R, Zhang L. A retrospective                     focal adenomyosis: A case report. Hum Reprod 2006;21:1255‑9.
+    study of ultrasound‑guided high intensity focussed ultrasound ablation        34. Kim KA, Yoon SW, Lee C, Seong SJ, Yoon BS, Park H. Short‑term
+    for multiple uterine fibroids in South Africa. Int J Hyperthermia                 results of magnetic resonance imaging‑guided focused ultrasound
+    2018;34:1304‑10.                                                                  surgery for patients with adenomyosis: Symptomatic relief and pain
+14. Lee JY, Chung HH, Kang SY, Park EJ, Park DH, Son K, et al. Portable               reduction. Fertil Steril 2011;95:1152‑5.
+    ultrasound‑guided high‑intensity focused ultrasound with functions            35. Spies JB, Ascher SA, Roth AR, Kim J, Levy EB, Gomez‑Jorge J. Uterine
+    for safe and rapid ablation: Prospective clinical trial for uterine               artery embolization for leiomyomata. Obstet Gynecol 2001;98:29‑34.
+    fibroids‑short‑term and long‑term results. Eur Radiol 2020;30:1554‑63.        36. Toor SS, Jaberi A, Macdonald DB, McInnes MD, Schweitzer ME,
+15. Cheung VY, Lam TP, Jenkins CR, Lam SW, Cheung GK, Chan SS,                        Rasuli P. Complication rates and effectiveness of uterine artery
+    et al. Efficacy and safety of ultrasound‑guided high‑intensity focused            embolization in the treatment of symptomatic leiomyomas: A systematic
+    ultrasound for uterine fibroids: A preliminary experience. J Obstet               review and meta‑analysis. AJR Am J Roentgenol 2012;199:1153‑63.
+    Gynaecol 2019;39:833‑9.                                                       37. Nishiyama S, Saito M, Sato K, Kurishita M, Itasaka T, Shioda K. High
+16. Lozinski T, Filipowska J, Pyka M, Baczkowska M, Ciebiera M.                       recurrence rate of uterine fibroids on transvaginal ultrasound after
+    Magnetic resonance‑guided high‑intensity ultrasound (MR‑HIFU) in                  abdominal myomectomy in Japanese women. Gynecol Obstet Invest
+    the treatment of symptomatic uterine fibroids – Five‑year experience.             2006;61:155‑9.
+    Ginekol Pol 2021. DOI: 10.5603/GP.a2021.0098.                                 38. Fedele L, Parazzini F, Luchini L, Mezzopane R, Tozzi L, Villa L.
+17. Nguyen MD. Magnetic resonance‑guided focused ultrasound surgery                   Recurrence of fibroids after myomectomy: A transvaginal
+    for leiomyoma and adenomyosis: An alternative nonvascular approach.               ultrasonographic study. Hum Reprod 1995;10:1795‑6.
+    Gynecol Minim Invasive Ther 2019;8:196‑8.                                     39. Candiani GB, Fedele L, Parazzini F, Villa L. Risk of recurrence after
+18. Zhang L, Wong FW. A high‑intensity focused ultrasound surgery theater             myomectomy. Br J Obstet Gynaecol 1991;98:385‑9.
+    design in a private clinic. Gynecol Minim Invasive Ther 2020;9:1‑5.           40. Acién P, Quereda F. Abdominal myomectomy: Results of a simple
+19. Nguyen MD. Magnetic resonance imaging‑guided volumetric                           operative technique. Fertil Steril 1996;65:41‑51.
+    high‑intensity focused ultrasound surgery for pedunculated subserosal         41. Hanafi M. Predictors of leiomyoma recurrence after myomectomy.
+    uterine leiomyoma. Gynecol Minim Invasive Ther 2020;9:104‑5.                      Obstet Gynecol 2005;105:877‑81.
+20. Yan L, Huang H, Lin J, Yu R. High‑intensity focused ultrasound                42. Malone LJ. Myomectomy: Recurrence after removal of solitary and
+    treatment for symptomatic uterine fibroids: A systematic review and               multiple myomas. Obstet Gynecol 1969;34:200‑3.
+    meta‑analysis. Int J Hyperthermia 2022;39:230‑8.                              43. Buttram VC Jr. Uterine leiomyomata‑aetiology, symptomatology and
+21. Wang Y, Xu Y, Wong F, Wang Y, Cheng Y, Yang L. Preliminary study                  management. Prog Clin Biol Res 1986;225:275‑96.
+    on ultrasound‑guided high‑intensity focused ultrasound ablation               44. Fauconnier A, Chapron C, Babaki‑Fard K, Dubuisson JB. Recurrence of
+    for treatment of broad ligament uterine fibroids. Int J Hyperthermia              leiomyomata after myomectomy. Hum Reprod Update 2000;6:595‑602.
+
+
+
+
+       Gynecology and Minimally Invasive Therapy ¦ January-March 2023 ¦ Volume 12 ¦ Issue 1                                                                 21
+              Jindal, et al.: High-intensity focused ultrasound for treatment of fibroids: A single center experience in Singapore
+
+
+Appendix A:
+                                                              APPENDIX A
+
+
+
+
+22                                               Gynecology and Minimally Invasive Therapy ¦ January-March 2023 ¦ Volume 12 ¦ Issue 1
+             Jindal, et al.: High-intensity focused ultrasound for treatment of fibroids: A single center experience in Singapore
+
+
+
+
+Gynecology and Minimally Invasive Therapy ¦ January-March 2023 ¦ Volume 12 ¦ Issue 1                                                23
+                Jindal, et al.: High-intensity focused ultrasound for treatment of fibroids: A single center experience in Singapore
+
+
+
+
+Adapted from: Spies JB, Coyne K, GuaouGuaou N, Boyle D, Skyrnarz‑Murphy K, Gonzalves SM. The UFS‑QOL, a new
+disease‑specific symptom and health‑related quality of life questionnaire for leiomyomata. ObstetGynecol 2002;99:290‑300
+
+
+
+
+24                                                 Gynecology and Minimally Invasive Therapy ¦ January-March 2023 ¦ Volume 12 ¦ Issue 1
+                  Jindal, et al.: High-intensity focused ultrasound for treatment of fibroids: A single center experience in Singapore
+
+
+
+
+Adapted from: Spies JB, Coyne K, GuaouGuaou N, Boyle D, Skyrnarz‑Murphy K, Gonzalves SM. The UFS‑QOL, a new
+disease‑specific symptom and health‑related quality of life questionnaire for leiomyomata. ObstetGynecol 2002;99:290‑300
+
+     Gynecology and Minimally Invasive Therapy ¦ January-March 2023 ¦ Volume 12 ¦ Issue 1                                                25
+

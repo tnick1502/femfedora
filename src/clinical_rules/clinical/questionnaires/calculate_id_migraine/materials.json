@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_id_migraine",
+  "checked_on": "2026-11-03",
+  "assets": [
+    {
+      "path": "assets/guide.svg",
+      "label_ru": "Схема формулы и правил вывода",
+      "role": "explanatory_diagram_not_validated_scale",
+      "sha256": "11792b678919edcde05f09697f58f1db6b3cbcf35af2cc748e37db46c2b5ac19",
+      "origin": "Собственная текстовая схема алгоритма function.py, по results.yaml; не клинический атлас."
+    }
+  ],
+  "sources": [
+    {
+      "id": "id_migraine_2003",
+      "title": "Lipton et al.: ID Migraine validation study, 2003",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12913201/",
+      "checked_on": "2026-11-03",
+      "local_path": null,
+      "sha256": null,
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Первичный источник проверен через веб-поиск; полная локальная копия недоступна.",
+      "download_url": null,
+      "relative_archive_path": null,
+      "role": "algorithm_primary_source"
+    },
+    {
+      "id": "id_migraine_form",
+      "title": "National Headache Foundation: исходные вопросы ID Migraine",
+      "url": "https://headaches.org/resources/headache-tests",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/deep_audit/id_migraine_nhf.html",
+      "sha256": "bbbe7e6de9a82d3f67f61e7ad92740bc069b030959a7fb91efc9e4bf10aec4a7",
+      "verification": "primary_source_reviewed_in_deep_audit; no independent clinical validation",
+      "archive_note": "Полный публичный PDF/HTML; точное место подтверждения указано в индивидуальном аудите.",
+      "download_url": "https://headaches.org/resources/headache-tests",
+      "role": "algorithm_primary_source",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/deep_audit/id_migraine_nhf.html"
+    }
+  ],
+  "visual_scope_ru": "guide.svg — схема правил, не новый валидированный атлас. Архивные изображения используются только с указанной ролью и источником.",
+  "original_scale_access_url": null
+}

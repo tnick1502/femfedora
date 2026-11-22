@@ -1,0 +1,165 @@
+schema_version: '1.0'
+id: assess_postpartum_haemorrhage
+title: Пороговые признаки послеродового кровотечения WHO / РФ 2025
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.mixed.assess_postpartum_haemorrhage.function.assess_postpartum_haemorrhage
+  fixed_arguments:
+    protocol: ru_2025
+  containers: {}
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: assess_postpartum_haemorrhage
+  canonical_api: src.clinical_rules.clinical.mixed.assess_postpartum_haemorrhage.function.assess_postpartum_haemorrhage
+  original_disposition: clinical
+  included: true
+  status: documented_in_reviewed_russian_guideline
+  source_ids:
+  - ru_pph_2025
+  pdf_pages:
+  - 5
+  section: Термины и определения
+  role: guideline_warning_component
+  reason_ru: Российские пороги 500/1000 мл, нестабильность и окно 42 дней; не полный протокол помощи.
+  fixed_arguments:
+    protocol: ru_2025
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- Объективная кровопотеря+гемодинамика+время/способ родов; WHO первые 24 ч, РФ 42 дня; не полный протокол экстренной
+  помощи.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+sources:
+- id: who_pph_2025
+  title: 'WHO: consolidated postpartum haemorrhage guideline, recommendation 22, 2025'
+  url: https://www.ncbi.nlm.nih.gov/books/NBK619233/table/ch3.tab26/
+- id: ru_pph_2025
+  title: 'РФ/РОАГ: послеродовое кровотечение, 2025'
+  url: https://drive.google.com/file/d/1IpVtg0n5Ym_HL3dYjGeyDn-t3u0zR6kw/view
+fields:
+- id: measured_blood_loss_ml
+  question: Каков объективно измеренный объем кровопотери после родов?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - measured_blood_loss_ml
+  answer:
+    type: number
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 20000
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: mL
+    label: мл
+- id: heart_rate_bpm
+  question: Какова измеренная частота сердечных сокращений матери?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - heart_rate_bpm
+  answer:
+    type: number
+    required: true
+    nullable: false
+    minimum: 20
+    maximum: 300
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: /min
+    label: уд/мин
+- id: systolic_mmhg
+  question: Каково измеренное систолическое артериальное давление?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - systolic_mmhg
+  answer:
+    type: number
+    required: true
+    nullable: false
+    minimum: 40
+    maximum: 300
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: mm[Hg]
+    label: мм рт. ст.
+- id: diastolic_mmhg
+  question: Каково измеренное диастолическое артериальное давление?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - diastolic_mmhg
+  answer:
+    type: number
+    required: true
+    nullable: false
+    minimum: 10
+    maximum: 200
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: mm[Hg]
+    label: мм рт. ст.
+- id: hours_after_birth
+  question: Сколько часов прошло после рождения ребенка?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - hours_after_birth
+  answer:
+    type: number
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 1008
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: h
+    label: час
+- id: delivery_mode
+  question: Каков фактический способ родоразрешения на момент оценки?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - delivery_mode
+  answer:
+    type: string
+    required: true
+    nullable: false
+    options:
+    - value: vaginal
+      label: Вагинальные роды
+    - value: caesarean
+      label: Кесарево сечение
+- id: haemodynamic_instability
+  question: Установлена ли врачом гемодинамическая нестабильность?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - haemodynamic_instability
+  answer:
+    type: boolean
+    required: true
+    nullable: false
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+rules:
+- id: bp_order
+  description_ru: Систолическое давление должно быть выше диастолического.
+  severity: error
+  assertion:
+    op: gt
+    args:
+    - answer: systolic_mmhg
+    - answer: diastolic_mmhg
+result:
+  description_ru: критерии и срочность; при нестабильности сигнал сохраняется вне окна WHO
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/mixed/assess_postpartum_haemorrhage/example_answers.json

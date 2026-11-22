@@ -1,0 +1,65 @@
+schema_version: '1.0'
+id: get_contraception_questions
+title: Архивные вопросы по контрацепции
+language: ru
+form_kind: service_query
+function:
+  import_path: src.clinical_rules.reference_only.checklists.get_contraception_questions
+  fixed_arguments: {}
+  containers: {}
+clinical_status: reference_only
+software_clinical_approval: false
+russian_guidelines:
+  api: get_contraception_questions
+  canonical_api: src.clinical_rules.reference_only.checklists.get_contraception_questions
+  original_disposition: reference_only
+  included: false
+  status: service_function_not_a_clinical_recommendation
+  source_ids: []
+  pdf_pages: []
+  section: null
+  role: reference_access
+  reason_ru: Служебная функция доступа к данным; не пациентский медицинский тест.
+  fixed_arguments: {}
+  software_clinical_approval: false
+instructions_ru:
+- Только сохранение исходной формы; не полная матрица WHO MEC и не подтверждение допуска к методу.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+- Это служебная форма запроса, а не медицинская анкета пациента.
+sources:
+- id: fomin
+  title: 'Клиника Фомина: снимок всех 34 разделов'
+  url: https://calculator.fomin-clinic.ru/
+- id: who_mec_2025
+  title: 'WHO: Medical eligibility criteria for contraceptive use, sixth edition, 2025'
+  url: https://www.who.int/publications/i/item/9789240115583
+fields:
+- id: method
+  question: Для какого метода контрацепции требуется архивный чек-лист?
+  data_kind: service
+  respondent: clinician
+  binding:
+  - method
+  answer:
+    type: string
+    required: true
+    nullable: false
+    options:
+    - value: copper_iud
+      label: Металлсодержащий внутриматочный контрацептив
+    - value: lng_ius
+      label: Левоноргестрелсодержащая внутриматочная система
+    - value: progestin_implant
+      label: Прогестиновый имплантат
+    - value: progestin_pill
+      label: Прогестиновые таблетки
+    - value: progestin_injection
+      label: Прогестиновые инъекции
+    - value: combined_hormonal
+      label: Комбинированная гормональная контрацепция
+rules: []
+result:
+  description_ru: новый словарь код вопроса → текст; редактирование не меняет реестр
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: forms/examples/get_contraception_questions.json

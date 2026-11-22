@@ -1,0 +1,11 @@
+{
+  "form_id": "classify_intrapartum_ctg",
+  "synthetic_example_only": true,
+  "answers": {
+    "contractions": "white",
+    "baseline": "white",
+    "variability": "white",
+    "decelerations": "white",
+    "in_labour": true
+  }
+}

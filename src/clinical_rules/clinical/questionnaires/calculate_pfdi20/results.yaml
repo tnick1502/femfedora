@@ -1,0 +1,39 @@
+schema_version: '1.0'
+tool_id: calculate_pfdi20
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: POPDI-6 + CRADI-8 + UDI-6; каждая подшкала = среднее отвеченных пунктов 0–4 ×25.
+unit_ru: каждая подшкала 0–100, общая сумма 0–300
+missing_data_ru: None исключается только из среднего своей подшкалы. Полностью пустая подшкала — ошибка.
+rules:
+- condition_ru: Нет пропусков
+  code: complete
+  conclusion_ru: Полная оценка PFDI-20; выше означает большую выраженность симптомов.
+  urgent: false
+- condition_ru: Есть пропуски, но в каждой подшкале есть ответ
+  code: prorated
+  conclusion_ru: Оценка с усреднением отвеченных пунктов; пропуски перечислены. Сравнение учитывать с оговоркой
+    о полноте.
+  urgent: false
+notes_ru: 'Python возвращает общую сумму, а не отдельные значения подшкал. Номера оригинала: POPDI 1–6, CRADI 7–14,
+  UDI 15–20. Автоматического диагноза или порога операции нет.'
+recall_period_ru: Последние три месяца по исходной форме.
+source_ids:
+- pelvic_short_forms_2005
+- pelvic_short_forms_scoring
+- fomin_pfdi20
+python_return_annotation: Assessment
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru:
+  value: Числовое значение, стадия или null; смысл специфичен для функции.
+  category: Код результата; русская расшифровка в rules.
+  rule_id: Версия реализованного правила.
+  source_ids: Идентификаторы первоисточников.
+  reasons: Известные основания, не обязательно переведённые внутренние коды.
+  missing: Неизвестные/пропущенные компоненты; не равны отрицательным.
+  urgent: Сигнал срочности только внутри области данного алгоритма; False не гарантирует отсутствие срочности.
+codes_match_returned_category: true

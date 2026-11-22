@@ -1,0 +1,25 @@
+schema_version: '1.0'
+tool_id: calculate_gestational_days
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: 7 × полные недели + дополнительные дни 0–6; итог ≤315.
+unit_ru: целые дни
+missing_data_ru: Оба компонента обязательны.
+rules:
+- condition_ru: Корректный срок 0–315 дней
+  code: numeric_result
+  conclusion_ru: Получено представление уже установленного акушерского срока в днях.
+  urgent: null
+notes_ru: 12+6 — это 90 дней, не 12,6 недели. Функция не подтверждает точность датировки и не вычисляет срок по
+  размеру плода.
+recall_period_ru: По клиническому протоколу и дате обследования
+source_ids:
+- acog_due_date
+python_return_annotation: int
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru: null
+codes_match_returned_category: false

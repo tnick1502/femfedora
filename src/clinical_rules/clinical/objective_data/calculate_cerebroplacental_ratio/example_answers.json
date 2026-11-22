@@ -1,0 +1,8 @@
+{
+  "form_id": "calculate_cerebroplacental_ratio",
+  "synthetic_example_only": true,
+  "answers": {
+    "mca_pulsatility_index": 1.5,
+    "ua_pulsatility_index": 1
+  }
+}

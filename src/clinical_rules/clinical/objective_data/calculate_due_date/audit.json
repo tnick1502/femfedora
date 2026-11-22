@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_due_date",
+  "title_ru": "ПДР по уже установленной датировке",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "ACOG Methods for Estimating the Due Date; КР Нормальная беременность, раздел 2.2.",
+  "verified_ru": "Проверены 280−GA, високосный год, границы date, запрет datetime и календарное переполнение.",
+  "residual_limits_ru": [
+    "Не выбирает между ПМ, ранним УЗИ и датой переноса.",
+    "Значение ПДР не прогнозирует фактический день родов."
+  ],
+  "issue_ids": [],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [],
+  "primary_source_ids": [
+    "acog_due_date"
+  ],
+  "form_fields_reviewed": 2,
+  "signature": "(reference_date: 'date', gestational_age_days: 'int') -> 'date'",
+  "russian_guidelines": {
+    "api": "calculate_due_date",
+    "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_due_date.function.calculate_due_date",
+    "original_disposition": "clinical",
+    "included": true,
+    "status": "documented_in_reviewed_russian_guideline",
+    "source_ids": [
+      "ru_normal_pregnancy_2023"
+    ],
+    "pdf_pages": [
+      17
+    ],
+    "section": "2.2",
+    "role": "supporting_calendar_calculation",
+    "reason_ru": "ПДР по уже установленному сроку до 40+0; выбор способа датировки находится вне функции.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "7dc6b6546d1107c337ff761c37c5ee6dc80087411c8a5c789ac02db423802861",
+    "form.yaml": "c584c2981ffec12953d4f2413a17214be8d8144beb159a660bb0df08b08a7f30",
+    "results.yaml": "336aba29d344f6737d9e39b47acb4e479b213db275459a22088054095c68abec",
+    "materials.json": "4a1b9055aa5ba5d8f0c8553aba0b28151761dc7d8ea3549ba7d124b233e5b315",
+    "test_cases.json": "0146ba16a2a6a04c271412e6fbda9cc5e24cf32182a314a71b4cbe69bdb89860",
+    "test_function.py": "14445e4fd01aac75c7daebc531455440bdba3e1aff9f5d240f5538a2cfc8ea7f",
+    "example_answers.json": "e8417cd9fd306f4fa8da12c2670a412de7ae74151477ceab2e4a7c2911e44276",
+    "example_result.json": "9ab17eff9998743072d01bba4483b7fc3e6f9b092cd27adaeee0155853919544",
+    "README.md": "8b364bd6c9ae6423a0de608485ac9385f1d4484f01ab258e738c7d6556130cd2",
+    "AUDIT.md": "424c6bdbd4e5d3c6e5ea3799fdfae461e919372d2dcb5670f319c01af7e92e36"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

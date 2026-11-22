@@ -1,0 +1,25 @@
+# Локальный запуск ядра с Postgres:  cp core/.env.example core/.env && docker compose -f core/docker-compose.yml up --build
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: femcore
+      POSTGRES_USER: femcore
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-femcore}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U femcore"]
+      interval: 5s
+      retries: 10
+
+  core:
+    build: {context: .., dockerfile: core/Dockerfile}
+    env_file: .env
+    environment:
+      FEMCORE_DB: postgresql://femcore:${POSTGRES_PASSWORD:-femcore}@db:5432/femcore
+    ports: ["8000:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+
+volumes:
+  pgdata:

@@ -1,0 +1,134 @@
+"""Маленький язык условий для базы знаний. Логика трёхзначная: True / False / None (неизвестно).
+
+Неизвестное никогда не превращается в «нет»: незаполненный анамнез даёт None,
+и вызывающий код решает — INSUFFICIENT_DATA, needs_info или «измерьте давление».
+
+Листья (NAME — имя концепта из concepts.yaml или derived.*):
+  {fact: anamnesis.chronic_hypertension, eq: true}          последнее значение
+  {fact: bp, field: sys, within_days: 1, gte: 140}           любое измерение за N календарных дней
+  {fact: person.rh, known: true}
+  {ga: {gte: 20w0d, lt: 37w0d}}
+  {symptom: headache, within_days: 2, min_severity: 2}       отмечен в дневнике (не отмечен = False)
+  {risk: score.pe_aspirin_factors, category_in: [HIGH]}
+Комбинаторы: {all: [...]}, {any: [...]}, {not: {...}}
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+from .ga import parse_ga
+
+MISSING = object()
+OPS = {"eq": lambda a, b: a == b, "ne": lambda a, b: a != b, "gt": lambda a, b: a > b,
+       "gte": lambda a, b: a >= b, "lt": lambda a, b: a < b, "lte": lambda a, b: a <= b, "in": lambda a, b: a in b}
+
+
+@dataclass
+class Result:
+    value: bool | None
+    because: list[str] = field(default_factory=list)   # сработавшие листья
+    unknown: list[str] = field(default_factory=list)   # чего не хватило
+    evidence: list[int] = field(default_factory=list)  # id фактов
+
+
+def usable(v) -> bool:
+    return v is not MISSING and v is not None and v != "unknown"
+
+
+def _cmp(value, leaf: dict) -> bool | None:
+    ops = [k for k in OPS if k in leaf]
+    if not ops:
+        raise ValueError(f"нет оператора сравнения в {leaf}")
+    try:
+        return all(OPS[k](value, leaf[k]) for k in ops)
+    except TypeError:
+        return None
+
+
+def _desc(leaf: dict) -> str:
+    return ", ".join(f"{k}={v}" for k, v in leaf.items())
+
+
+def _merge(parts, attr):
+    return list(dict.fromkeys(x for p in parts for x in getattr(p, attr)))
+
+
+def evaluate(cond: dict | None, ctx) -> Result:
+    if cond is None:
+        return Result(True)
+    if "all" in cond:
+        parts = [evaluate(c, ctx) for c in cond["all"]]
+        if any(p.value is False for p in parts):
+            return Result(False)
+        if any(p.value is None for p in parts):
+            return Result(None, unknown=_merge(parts, "unknown"))
+        return Result(True, _merge(parts, "because"), evidence=_merge(parts, "evidence"))
+    if "any" in cond:
+        parts = [evaluate(c, ctx) for c in cond["any"]]
+        true = [p for p in parts if p.value is True]
+        if true:
+            return Result(True, _merge(true, "because"), evidence=_merge(true, "evidence"))
+        if any(p.value is None for p in parts):
+            return Result(None, unknown=_merge(parts, "unknown"))
+        return Result(False)
+    if "not" in cond:
+        inner = evaluate(cond["not"], ctx)
+        if inner.value is None:
+            return inner
+        return Result(not inner.value, [] if inner.value else [f"not({_desc(cond['not'])})"])
+    return _leaf(cond, ctx)
+
+
+def _leaf(leaf: dict, ctx) -> Result:
+    d = _desc(leaf)
+    if "fact" in leaf:
+        name, fld = leaf["fact"], leaf.get("field")
+        if "within_days" in leaf:
+            n = leaf["within_days"]
+            obs = ctx.recent(name, n)
+            if not obs:
+                return Result(None, unknown=[f"{name}: {'сегодня' if n == 0 else f'за {n} дн.'}"])
+            hits = [o for o in obs if _cmp(o["value"][fld] if fld else o["value"], leaf)]
+            return Result(bool(hits), [d] if hits else [], evidence=[o["id"] for o in hits])
+        value = ctx.value(name)
+        if fld and isinstance(value, dict):
+            value = value.get(fld, MISSING)
+        if "known" in leaf:
+            ok = usable(value) == leaf["known"]
+            return Result(ok, [d] if ok else [])
+        if not usable(value):
+            return Result(None, unknown=[name])
+        ok = _cmp(value, leaf)
+        return Result(ok, [d] if ok else [], [] if ok is not None else [name])
+    if "ga" in leaf:
+        if ctx.ga_days is None:
+            return Result(None, unknown=["dating"])
+        ok = _cmp(ctx.ga_days, {k: parse_ga(v) for k, v in leaf["ga"].items()})
+        return Result(ok, [d] if ok else [])
+    if "symptom" in leaf:
+        reports = ctx.recent(f"symptom.{leaf['symptom']}", leaf.get("within_days", 3))
+        if "min_severity" in leaf:
+            reports = [r for r in reports if (r["value"] or {}).get("severity", 0) >= leaf["min_severity"]]
+        return Result(bool(reports), [d] if reports else [], evidence=[r["id"] for r in reports])
+    if "risk" in leaf:
+        r = ctx.risk(leaf["risk"])
+        if r is None or r.get("category") is None:
+            return Result(None, unknown=[leaf["risk"]])
+        ok = r["category"] in leaf["category_in"]
+        return Result(ok, [d] if ok else [])
+    raise ValueError(f"неизвестный лист условия: {leaf}")
+
+
+def leaves(cond, kind: str) -> list[dict]:
+    """Все листья одного вида — для проверки ссылок при загрузке базы знаний."""
+    out: list[dict] = []
+    if isinstance(cond, dict):
+        if kind in cond and isinstance(cond[kind], str):
+            out.append(cond)
+        for v in cond.values():
+            out += leaves(v, kind)
+    elif isinstance(cond, list):
+        for v in cond:
+            out += leaves(v, kind)
+    return out

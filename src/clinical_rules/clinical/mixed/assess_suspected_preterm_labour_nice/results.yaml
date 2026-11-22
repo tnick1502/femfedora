@@ -1,0 +1,54 @@
+schema_version: '1.0'
+tool_id: assess_suspected_preterm_labour_nice
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: 'NICE NG25 при симптомах, одноплодии и целых оболочках: с 30+0 длина≤15 мм ИЛИ fFN>50 нг/мл; выбрать
+  только один тест.'
+unit_ru: категория
+missing_data_ru: Нельзя одновременно подавать оба теста. Без валидного доступного теста — недостаточность данных.
+rules:
+- condition_ru: Не одноплодие ИЛИ нет симптомов ИЛИ срок≥37+0; приоритет
+  code: not_applicable
+  conclusion_ru: Данная симптоматическая ветвь NICE неприменима.
+  urgent: false
+- condition_ru: Оболочки не целы
+  code: ruptured_membranes_assessment
+  conclusion_ru: Требуется срочная оценка разрыва оболочек по отдельной ветви.
+  urgent: true
+- condition_ru: Срок<30+0
+  code: clinical_assessment_without_test_exclusion
+  conclusion_ru: Не исключать преждевременные роды этими порогами; требуется срочная клиническая оценка.
+  urgent: true
+- condition_ru: Тест невалиден или оба результата отсутствуют
+  code: insufficient_data
+  conclusion_ru: Валидных данных выбранного теста недостаточно.
+  urgent: false
+- condition_ru: 'С 30+0: длина≤15 ИЛИ fFN>50'
+  code: preterm_labour_test_criterion_met
+  conclusion_ru: Положительный критерий теста; требуется срочная акушерская оценка.
+  urgent: true
+- condition_ru: 'С 30+0: длина>15 ИЛИ fFN≤50 при валидности'
+  code: test_suggests_labour_unlikely
+  conclusion_ru: По выбранному валидному тесту роды маловероятны в ближайшие 48 часов; клинические инструкции наблюдения
+    и повторного обращения сохраняются.
+  urgent: false
+notes_ru: fFN=50 относится к отрицательной стороне порога. fFN используется, когда трансвагинальная цервикометрия
+  недоступна или неприемлема. Не процент риска на весь остаток беременности.
+recall_period_ru: По клиническому протоколу и дате обследования
+source_ids:
+- nice_ng25_pdf
+python_return_annotation: Assessment
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru:
+  value: Числовое значение, стадия или null; смысл специфичен для функции.
+  category: Код результата; русская расшифровка в rules.
+  rule_id: Версия реализованного правила.
+  source_ids: Идентификаторы первоисточников.
+  reasons: Известные основания, не обязательно переведённые внутренние коды.
+  missing: Неизвестные/пропущенные компоненты; не равны отрицательным.
+  urgent: Сигнал срочности только внутри области данного алгоритма; False не гарантирует отсутствие срочности.
+codes_match_returned_category: true

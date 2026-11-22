@@ -1,0 +1,21 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "assess_pregnancy_anaemia_who",
+  "arguments": {
+    "haemoglobin_g_l": 110,
+    "trimester": 1,
+    "altitude_adjusted": true
+  },
+  "result": {
+    "value": 110.0,
+    "category": "normal_range",
+    "rule_id": "who_anaemia_2024_v1",
+    "source_ids": [
+      "who_anaemia_2024"
+    ],
+    "reasons": [],
+    "missing": [],
+    "urgent": false
+  },
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

@@ -1,0 +1,29 @@
+schema_version: '1.0'
+tool_id: calculate_pain_nrs
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: Вернуть выбранное пациентом целое число 0–10.
+unit_ru: балл 0–10
+missing_data_ru: Отсутствующая самооценка не заменяется наблюдением врача.
+rules:
+- condition_ru: '0'
+  code: no_pain
+  conclusion_ru: Пациент не отмечает боль в выбранном временном контексте.
+  urgent: null
+- condition_ru: 1–10
+  code: reported_pain
+  conclusion_ru: Зафиксирована самооценка боли; больше означает более интенсивную боль.
+  urgent: null
+notes_ru: Контекст времени фиксируется отдельно при сборе данных. Категории «лёгкая/средняя/тяжёлая» и выбор обезболивания
+  автоматически не назначаются.
+recall_period_ru: Один заранее выбранный момент или период; указывать в медицинской записи.
+source_ids:
+- pain_nrs_2001
+python_return_annotation: int
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru: null
+codes_match_returned_category: false

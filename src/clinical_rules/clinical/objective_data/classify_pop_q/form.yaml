@@ -1,0 +1,158 @@
+schema_version: '1.0'
+id: classify_pop_q
+title: Стадия POP-Q
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.objective_data.classify_pop_q.function.classify_pop_q
+  fixed_arguments: {}
+  containers: {}
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: classify_pop_q
+  canonical_api: src.clinical_rules.clinical.objective_data.classify_pop_q.function.classify_pop_q
+  original_disposition: clinical
+  included: false
+  status: source_boundary_discrepancy
+  source_ids:
+  - ru_prolapse_2024
+  pdf_pages: []
+  section: null
+  role: standardized_examination_classification
+  reason_ru: POP-Q прямо описан в КР, но в тексте IV стадия указана >TVL−2, в реализации ICS ≥TVL−2. На спорной
+    границе соответствие не объявляется.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- Измерения врачом относительно гимена; проверяется согласованность точек. Внутри API TVL 4–20 см; не выбор лечения.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+- 'При стеночных точках −3 и расхождении апикального критерия C/D стадия автоматически не присваивается: ClinicalInputError
+  требует ручного стадирования. Это явное ограничение реализации, а не новый критерий ICS.'
+sources:
+- id: ics_popq
+  title: 'ICS educational material: POP-Q staging'
+  url: https://www.ics.org/Wasabi/Documents/DocumentsDownload.aspx?DocumentID=5120
+- id: ru_prolapse_2024
+  title: 'КР РФ: Выпадение женских половых органов'
+  url: https://drive.google.com/file/d/1-8Jt5XpGOImtd3M3yShY8EbiAMHz4_Lk/view
+fields:
+- id: aa_cm
+  question: Каково измеренное положение точки Aa относительно гимена?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - aa_cm
+  answer:
+    type: number
+    required: true
+    nullable: false
+    minimum: -3
+    maximum: 3
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: cm
+    label: см
+- id: ba_cm
+  question: Каково измеренное положение точки Ba относительно гимена?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - ba_cm
+  answer:
+    type: number
+    required: true
+    nullable: false
+    minimum: -3
+    maximum: 20
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: cm
+    label: см
+- id: c_cm
+  question: Каково положение шейки матки или купола влагалища (точка C) относительно гимена?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - c_cm
+  answer:
+    type: number
+    required: true
+    nullable: false
+    minimum: -20
+    maximum: 20
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: cm
+    label: см
+- id: ap_cm
+  question: Каково измеренное положение точки Ap относительно гимена?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - ap_cm
+  answer:
+    type: number
+    required: true
+    nullable: false
+    minimum: -3
+    maximum: 3
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: cm
+    label: см
+- id: bp_cm
+  question: Каково измеренное положение точки Bp относительно гимена?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - bp_cm
+  answer:
+    type: number
+    required: true
+    nullable: false
+    minimum: -3
+    maximum: 20
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: cm
+    label: см
+- id: total_vaginal_length_cm
+  question: Какова общая длина влагалища при вправленном пролапсе (TVL)?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - total_vaginal_length_cm
+  answer:
+    type: number
+    required: true
+    nullable: false
+    minimum: 4
+    maximum: 20
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: cm
+    label: см
+- id: d_cm
+  question: Каково положение заднего свода (точка D), если шейка матки присутствует?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - d_cm
+  answer:
+    type: number
+    required: true
+    nullable: true
+    minimum: -20
+    maximum: 20
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: cm
+    label: см
+rules: []
+result:
+  description_ru: стадия 0–4; функция не выбирает лечение
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/objective_data/classify_pop_q/example_answers.json

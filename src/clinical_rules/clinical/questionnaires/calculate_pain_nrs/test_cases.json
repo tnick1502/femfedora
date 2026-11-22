@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_pain_nrs",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "valid_0",
+      "arguments": {
+        "pain_score": 0
+      },
+      "expected": 0
+    },
+    {
+      "id": "valid_10",
+      "arguments": {
+        "pain_score": 10
+      },
+      "expected": 10
+    },
+    {
+      "id": "invalid_score",
+      "arguments": {
+        "pain_score": 11
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

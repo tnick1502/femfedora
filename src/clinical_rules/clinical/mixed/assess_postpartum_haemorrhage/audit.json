@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_postpartum_haemorrhage",
+  "title_ru": "Пороговые признаки послеродового кровотечения WHO / РФ 2025",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "WHO 2025 Recommendation 22; КР РФ ПРК 2025, определения.",
+  "verified_ru": "Проверены WHO ≥500 или ≥300+строгие витальные границы, 24 часа; РФ ≥500 вагинально/≥1000 КС до 42 суток. Нестабильность сохраняет срочность вне окна WHO.",
+  "residual_limits_ru": [
+    "Объём объективно измеренный; не суммарные обычные лохии за 42 дня.",
+    "Не полная экстренная помощь, не дозы препаратов или трансфузии.",
+    "WHO и РФ остаются разными версиями."
+  ],
+  "issue_ids": [],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [],
+  "primary_source_ids": [
+    "who_pph_2025",
+    "ru_pph_2025"
+  ],
+  "form_fields_reviewed": 7,
+  "signature": "(measured_blood_loss_ml: 'float', heart_rate_bpm: 'float', systolic_mmhg: 'float', diastolic_mmhg: 'float', hours_after_birth: 'float', delivery_mode: 'str', *, haemodynamic_instability: 'bool', protocol: 'str') -> 'Assessment'",
+  "russian_guidelines": {
+    "api": "assess_postpartum_haemorrhage",
+    "canonical_api": "src.clinical_rules.clinical.mixed.assess_postpartum_haemorrhage.function.assess_postpartum_haemorrhage",
+    "original_disposition": "clinical",
+    "included": true,
+    "status": "documented_in_reviewed_russian_guideline",
+    "source_ids": [
+      "ru_pph_2025"
+    ],
+    "pdf_pages": [
+      5
+    ],
+    "section": "Термины и определения",
+    "role": "guideline_warning_component",
+    "reason_ru": "Российские пороги 500/1000 мл, нестабильность и окно 42 дней; не полный протокол помощи.",
+    "fixed_arguments": {
+      "protocol": "ru_2025"
+    },
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "b9fd2dcb07218cc80828dd273e16f4c1df102e625d83e9f0dbda58442f4eb403",
+    "form.yaml": "bcb512ac8a03e16b8bfffc8b21fadfc62820fd8a098ec10254d4fcd4d41de133",
+    "results.yaml": "7c0c9dd1a70f13d66e776d794a3c99ecbbdabea8a30d4b44d512acbdb9c4ccea",
+    "materials.json": "49138f61bbd01161a5b0b8c0ac2ec49ce55980999d7e1e1545a78eb3bff704ce",
+    "test_cases.json": "e58d64555f0d6436c4482d52806175f36c9699281e0500f4b52d28c8199a0604",
+    "test_function.py": "f287cb038251f77a81fad19584bbb13dc0a02ef8bc468a0abccc2a9d926b337f",
+    "example_answers.json": "2f7873b0242e3e0013b38f1b89431e55413f28e94dab83a4d03ff1a9284336f0",
+    "example_result.json": "8985d3f7816b176cfcff310ba8bd860234bdaba576ce1067319c498e96d2479a",
+    "README.md": "f48d311565688e9257ade9495fae0969e08161868a52e8ad931bd5cd26582575",
+    "AUDIT.md": "e6a97eee27a0aaa2030c4eb347901447b4f66f461fadc2d2ecc2ab62af3f6125"
+  },
+  "shared_dependency_sha256": {
+    "clinical/objective_data/_shared.py": "ed6a77d78444a6dd0fb5ebafcd8d6e8b795ae1eae118f1eeabc27e664bd3f1c9",
+    "clinical/objective_data/calculate_obstetric_shock_index/function.py": "3f3faf8a41d570f3518ed785f0d36cab96254495eea16a6b98877c02d2a178f3",
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

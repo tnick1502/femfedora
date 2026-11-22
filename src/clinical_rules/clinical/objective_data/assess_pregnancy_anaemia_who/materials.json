@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_pregnancy_anaemia_who",
+  "checked_on": "2026-11-03",
+  "assets": [
+    {
+      "path": "assets/guide.svg",
+      "label_ru": "Схема формулы и правил вывода",
+      "role": "explanatory_diagram_not_validated_scale",
+      "sha256": "fa63139129ca4ea33c71b12e20853955c2ad3dea61b1e6c1e2a3c094232ebfb9",
+      "origin": "Собственная текстовая схема алгоритма function.py, по results.yaml; не клинический атлас."
+    }
+  ],
+  "sources": [
+    {
+      "id": "who_anaemia_2024",
+      "title": "WHO: haemoglobin cutoffs, table 3, 2024",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK602183/table/fm-ch1.tab2/",
+      "checked_on": "2026-11-03",
+      "local_path": null,
+      "sha256": null,
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Первичный источник проверен через веб-поиск; полная локальная копия недоступна.",
+      "download_url": null,
+      "relative_archive_path": null,
+      "role": "algorithm_primary_source"
+    }
+  ],
+  "visual_scope_ru": "guide.svg — схема правил, не новый валидированный атлас. Архивные изображения используются только с указанной ролью и источником.",
+  "original_scale_access_url": null
+}

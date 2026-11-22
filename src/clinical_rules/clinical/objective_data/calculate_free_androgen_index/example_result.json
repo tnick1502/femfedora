@@ -1,0 +1,10 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "calculate_free_androgen_index",
+  "arguments": {
+    "testosterone_nmol_l": 2,
+    "shbg_nmol_l": 40
+  },
+  "result": 5.0,
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

@@ -1,0 +1,246 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_pregnancy_anaemia_who",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "t1_hb110",
+      "arguments": {
+        "haemoglobin_g_l": 110,
+        "trimester": 1,
+        "altitude_adjusted": true
+      },
+      "expected": {
+        "category": "normal_range",
+        "urgent": false
+      }
+    },
+    {
+      "id": "t1_hb109",
+      "arguments": {
+        "haemoglobin_g_l": 109,
+        "trimester": 1,
+        "altitude_adjusted": true
+      },
+      "expected": {
+        "category": "mild",
+        "urgent": false
+      }
+    },
+    {
+      "id": "t1_hb100",
+      "arguments": {
+        "haemoglobin_g_l": 100,
+        "trimester": 1,
+        "altitude_adjusted": true
+      },
+      "expected": {
+        "category": "mild",
+        "urgent": false
+      }
+    },
+    {
+      "id": "t1_hb99",
+      "arguments": {
+        "haemoglobin_g_l": 99,
+        "trimester": 1,
+        "altitude_adjusted": true
+      },
+      "expected": {
+        "category": "moderate",
+        "urgent": false
+      }
+    },
+    {
+      "id": "t1_hb70",
+      "arguments": {
+        "haemoglobin_g_l": 70,
+        "trimester": 1,
+        "altitude_adjusted": true
+      },
+      "expected": {
+        "category": "moderate",
+        "urgent": false
+      }
+    },
+    {
+      "id": "t1_hb69",
+      "arguments": {
+        "haemoglobin_g_l": 69,
+        "trimester": 1,
+        "altitude_adjusted": true
+      },
+      "expected": {
+        "category": "severe",
+        "urgent": true
+      }
+    },
+    {
+      "id": "t2_hb105",
+      "arguments": {
+        "haemoglobin_g_l": 105,
+        "trimester": 2,
+        "altitude_adjusted": true
+      },
+      "expected": {
+        "category": "normal_range",
+        "urgent": false
+      }
+    },
+    {
+      "id": "t2_hb104",
+      "arguments": {
+        "haemoglobin_g_l": 104,
+        "trimester": 2,
+        "altitude_adjusted": true
+      },
+      "expected": {
+        "category": "mild",
+        "urgent": false
+      }
+    },
+    {
+      "id": "t2_hb95",
+      "arguments": {
+        "haemoglobin_g_l": 95,
+        "trimester": 2,
+        "altitude_adjusted": true
+      },
+      "expected": {
+        "category": "mild",
+        "urgent": false
+      }
+    },
+    {
+      "id": "t2_hb94",
+      "arguments": {
+        "haemoglobin_g_l": 94,
+        "trimester": 2,
+        "altitude_adjusted": true
+      },
+      "expected": {
+        "category": "moderate",
+        "urgent": false
+      }
+    },
+    {
+      "id": "t2_hb70",
+      "arguments": {
+        "haemoglobin_g_l": 70,
+        "trimester": 2,
+        "altitude_adjusted": true
+      },
+      "expected": {
+        "category": "moderate",
+        "urgent": false
+      }
+    },
+    {
+      "id": "t2_hb69",
+      "arguments": {
+        "haemoglobin_g_l": 69,
+        "trimester": 2,
+        "altitude_adjusted": true
+      },
+      "expected": {
+        "category": "severe",
+        "urgent": true
+      }
+    },
+    {
+      "id": "t3_hb110",
+      "arguments": {
+        "haemoglobin_g_l": 110,
+        "trimester": 3,
+        "altitude_adjusted": true
+      },
+      "expected": {
+        "category": "normal_range",
+        "urgent": false
+      }
+    },
+    {
+      "id": "t3_hb109",
+      "arguments": {
+        "haemoglobin_g_l": 109,
+        "trimester": 3,
+        "altitude_adjusted": true
+      },
+      "expected": {
+        "category": "mild",
+        "urgent": false
+      }
+    },
+    {
+      "id": "t3_hb100",
+      "arguments": {
+        "haemoglobin_g_l": 100,
+        "trimester": 3,
+        "altitude_adjusted": true
+      },
+      "expected": {
+        "category": "mild",
+        "urgent": false
+      }
+    },
+    {
+      "id": "t3_hb99",
+      "arguments": {
+        "haemoglobin_g_l": 99,
+        "trimester": 3,
+        "altitude_adjusted": true
+      },
+      "expected": {
+        "category": "moderate",
+        "urgent": false
+      }
+    },
+    {
+      "id": "t3_hb70",
+      "arguments": {
+        "haemoglobin_g_l": 70,
+        "trimester": 3,
+        "altitude_adjusted": true
+      },
+      "expected": {
+        "category": "moderate",
+        "urgent": false
+      }
+    },
+    {
+      "id": "t3_hb69",
+      "arguments": {
+        "haemoglobin_g_l": 69,
+        "trimester": 3,
+        "altitude_adjusted": true
+      },
+      "expected": {
+        "category": "severe",
+        "urgent": true
+      }
+    },
+    {
+      "id": "adjustment",
+      "arguments": {
+        "haemoglobin_g_l": 69,
+        "trimester": 2,
+        "altitude_adjusted": false
+      },
+      "expected": {
+        "category": "adjustment_required",
+        "urgent": false
+      }
+    },
+    {
+      "id": "invalid_trimester",
+      "arguments": {
+        "haemoglobin_g_l": 110,
+        "trimester": 4,
+        "altitude_adjusted": true
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

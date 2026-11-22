@@ -1,0 +1,16 @@
+{
+  "form_id": "score_epds_response_positions",
+  "synthetic_example_only": true,
+  "answers": {
+    "response_positions_01": 0,
+    "response_positions_02": 0,
+    "response_positions_03": 0,
+    "response_positions_04": 0,
+    "response_positions_05": 0,
+    "response_positions_06": 0,
+    "response_positions_07": 0,
+    "response_positions_08": 0,
+    "response_positions_09": 0,
+    "response_positions_10": 0
+  }
+}

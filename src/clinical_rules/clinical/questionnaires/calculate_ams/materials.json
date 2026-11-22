@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_ams",
+  "checked_on": "2026-11-03",
+  "assets": [
+    {
+      "path": "assets/guide.svg",
+      "label_ru": "Схема формулы и правил вывода",
+      "role": "explanatory_diagram_not_validated_scale",
+      "sha256": "7a86a4659ca258b313cc74ea07502e325caee77c22ce14707d57409b15e2ad88",
+      "origin": "Собственная текстовая схема алгоритма function.py, по results.yaml; не клинический атлас."
+    },
+    {
+      "path": "assets/original_form.pdf",
+      "label_ru": "Архивный полный бланк шкалы; проверяйте версию и ключ",
+      "role": "original_form",
+      "sha256": "e8e4a27daa1a5d2a9463011403033bef66ab64fb4d316817a7ccfe7ae4facb46",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/docs/ams.pdf",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/docs/ams.pdf",
+      "source_id": null,
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    }
+  ],
+  "sources": [
+    {
+      "id": "ams_original",
+      "title": "Heinemann et al.: Aging Males Symptoms scale and international versions",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC155679/",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/ams_original.html",
+      "sha256": "8e8e7f861869d604733ebb913199a47c4416564dfbdc4418114bd0ee78f5cf85",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Сохранена веб-страница/страница публикации; не обязательно полный документ.",
+      "download_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC155679/",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/ams_original.html",
+      "role": "algorithm_primary_source"
+    }
+  ],
+  "visual_scope_ru": "guide.svg — схема правил, не новый валидированный атлас. Архивные изображения используются только с указанной ролью и источником.",
+  "original_scale_access_url": null
+}

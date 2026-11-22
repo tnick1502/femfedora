@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_pain_nrs",
+  "title_ru": "NRS-11: интенсивность боли",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "NRS-11, Farrar 2001, PMID 11690728: числовая самооценка боли.",
+  "verified_ru": "Проверены все 11 целых значений, запрет bool и выхода за диапазон. Автоматические степени боли и назначения не создаются.",
+  "residual_limits_ru": [
+    "Пациенту задают один определённый временной контекст.",
+    "Не заменяет наблюдательные шкалы у пациента, неспособного к самооценке."
+  ],
+  "issue_ids": [],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [],
+  "primary_source_ids": [
+    "pain_nrs_2001"
+  ],
+  "form_fields_reviewed": 1,
+  "signature": "(pain_score: 'int') -> 'int'",
+  "russian_guidelines": {
+    "api": "calculate_pain_nrs",
+    "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_pain_nrs.function.calculate_pain_nrs",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "not_confirmed_in_reviewed_sources",
+    "source_ids": [],
+    "pdf_pages": [],
+    "section": null,
+    "role": "patient_reported_measure",
+    "reason_ru": "Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "19098b700f035e844422adfd1f0847d52e3aa2db4470dd1697ce04f329eebabe",
+    "form.yaml": "5878b2d309be037a0a7f4427f5d364d81eae3a35c4d0a4520da89167ccfc5209",
+    "results.yaml": "7480202f7e46503bb220c8c05920ddfc433692a957e791d65a61345c46223140",
+    "materials.json": "f76e17ad1f90f252a7ff733d497aa8eaa5c9413e26b21be486f66faf3f6c3529",
+    "test_cases.json": "af9e09ece015bfdf664862d9906cb6b4b9cd32eea9c2086aed54cd6dc7e2ffaf",
+    "test_function.py": "ea7e8cdcb8f7643a256d4abb2c954b590df71a1dce71218ecb4d1af6a1817182",
+    "example_answers.json": "028d0391b5ab30a06038c30ec86230967127d5a5bef1cec6a76365149795f27b",
+    "example_result.json": "ee4c0925f71f4b30e77cae2dce9f94e966c3f464f8aba1c344189175a0659aa8",
+    "README.md": "ac5689bfca2f42bfcf6e36507aa3bb5432cc401d5c9c235706f675fdcbde5212",
+    "AUDIT.md": "d0987eccede705a84a2a994006f4f6a1cca66d5cd2b563b3510402a45f166ab2"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

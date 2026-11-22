@@ -1,0 +1,794 @@
+schema_version: '1.0'
+id: calculate_pfiq7
+title: 'PFIQ-7: влияние симптомов тазового дна на жизнь'
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.questionnaires.calculate_pfiq7.function.calculate_pfiq7
+  fixed_arguments: {}
+  containers:
+    urinary:
+      type: array
+      length: 7
+    colorectal:
+      type: array
+      length: 7
+    prolapse:
+      type: array
+      length: 7
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: calculate_pfiq7
+  canonical_api: src.clinical_rules.clinical.questionnaires.calculate_pfiq7.function.calculate_pfiq7
+  original_disposition: clinical
+  included: false
+  status: named_form_not_confirmed
+  source_ids:
+  - ru_prolapse_2024
+  pdf_pages: []
+  section: null
+  role: validated_questionnaire_scoring
+  reason_ru: В проверенной КР пролапса 2024 конкретный PFIQ-7 не найден.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- 21 ответ (7 строк × 3 области); это иной конструкт, чем PFDI-20, поэтому не дубль.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+- Это готовая форма переноса ответов/баллов из указанной оригинальной анкеты. Описательные подписи не являются новым
+  валидированным переводом ее полного текста.
+sources:
+- id: pelvic_short_forms_2005
+  title: 'Barber, Walters, Bump 2005: исходная валидация PFDI-20/PFIQ-7'
+  url: https://pubmed.ncbi.nlm.nih.gov/16021067/
+- id: pelvic_short_forms_scoring
+  title: 'Barber et al. 2005: полный текст с ключом PFDI-20/PFIQ-7'
+  url: https://www.patientreportedoutcomes.ca/files/2014/04/PFDI-20-PFIQ-7-Barber-20041.pdf
+- id: fomin_pfiq7
+  title: PFIQ-7.pdf — ключ подсчета в исходном PDF
+  url: https://calculator.fomin-clinic.ru/assets/docs/PFIQ-7.pdf
+- id: ru_prolapse_2024
+  title: 'КР РФ: Выпадение женских половых органов'
+  url: https://drive.google.com/file/d/1-8Jt5XpGOImtd3M3yShY8EbiAMHz4_Lk/view
+fields:
+- id: urinary_01
+  question: 'Какой балл по оригинальному ключу получен в пункте 1 «Мочевые симптомы: Домашняя работа»?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - urinary
+  - 0
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Не влияет
+    - value: 1
+      label: Незначительно влияет
+    - value: 2
+      label: Умеренно влияет
+    - value: 3
+      label: Сильно влияет
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 1
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: urinary_02
+  question: 'Какой балл по оригинальному ключу получен в пункте 2 «Мочевые симптомы: Физическая активность»?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - urinary
+  - 1
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Не влияет
+    - value: 1
+      label: Незначительно влияет
+    - value: 2
+      label: Умеренно влияет
+    - value: 3
+      label: Сильно влияет
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 2
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: urinary_03
+  question: 'Какой балл по оригинальному ключу получен в пункте 3 «Мочевые симптомы: Досуг»?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - urinary
+  - 2
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Не влияет
+    - value: 1
+      label: Незначительно влияет
+    - value: 2
+      label: Умеренно влияет
+    - value: 3
+      label: Сильно влияет
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 3
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: urinary_04
+  question: 'Какой балл по оригинальному ключу получен в пункте 4 «Мочевые симптомы: Поездки дальше чем на 30 минут
+    от дома»?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - urinary
+  - 3
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Не влияет
+    - value: 1
+      label: Незначительно влияет
+    - value: 2
+      label: Умеренно влияет
+    - value: 3
+      label: Сильно влияет
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 4
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: urinary_05
+  question: 'Какой балл по оригинальному ключу получен в пункте 5 «Мочевые симптомы: Общение вне дома»?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - urinary
+  - 4
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Не влияет
+    - value: 1
+      label: Незначительно влияет
+    - value: 2
+      label: Умеренно влияет
+    - value: 3
+      label: Сильно влияет
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 5
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: urinary_06
+  question: 'Какой балл по оригинальному ключу получен в пункте 6 «Мочевые симптомы: Эмоциональное самочувствие»?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - urinary
+  - 5
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Не влияет
+    - value: 1
+      label: Незначительно влияет
+    - value: 2
+      label: Умеренно влияет
+    - value: 3
+      label: Сильно влияет
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 6
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: urinary_07
+  question: 'Какой балл по оригинальному ключу получен в пункте 7 «Мочевые симптомы: Чувство фрустрации или разочарования»?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - urinary
+  - 6
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Не влияет
+    - value: 1
+      label: Незначительно влияет
+    - value: 2
+      label: Умеренно влияет
+    - value: 3
+      label: Сильно влияет
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 7
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: colorectal_01
+  question: 'Какой балл по оригинальному ключу получен в пункте 1 «Кишечные симптомы: Домашняя работа»?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - colorectal
+  - 0
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Не влияет
+    - value: 1
+      label: Незначительно влияет
+    - value: 2
+      label: Умеренно влияет
+    - value: 3
+      label: Сильно влияет
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 1
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: colorectal_02
+  question: 'Какой балл по оригинальному ключу получен в пункте 2 «Кишечные симптомы: Физическая активность»?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - colorectal
+  - 1
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Не влияет
+    - value: 1
+      label: Незначительно влияет
+    - value: 2
+      label: Умеренно влияет
+    - value: 3
+      label: Сильно влияет
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 2
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: colorectal_03
+  question: 'Какой балл по оригинальному ключу получен в пункте 3 «Кишечные симптомы: Досуг»?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - colorectal
+  - 2
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Не влияет
+    - value: 1
+      label: Незначительно влияет
+    - value: 2
+      label: Умеренно влияет
+    - value: 3
+      label: Сильно влияет
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 3
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: colorectal_04
+  question: 'Какой балл по оригинальному ключу получен в пункте 4 «Кишечные симптомы: Поездки дальше чем на 30 минут
+    от дома»?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - colorectal
+  - 3
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Не влияет
+    - value: 1
+      label: Незначительно влияет
+    - value: 2
+      label: Умеренно влияет
+    - value: 3
+      label: Сильно влияет
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 4
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: colorectal_05
+  question: 'Какой балл по оригинальному ключу получен в пункте 5 «Кишечные симптомы: Общение вне дома»?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - colorectal
+  - 4
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Не влияет
+    - value: 1
+      label: Незначительно влияет
+    - value: 2
+      label: Умеренно влияет
+    - value: 3
+      label: Сильно влияет
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 5
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: colorectal_06
+  question: 'Какой балл по оригинальному ключу получен в пункте 6 «Кишечные симптомы: Эмоциональное самочувствие»?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - colorectal
+  - 5
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Не влияет
+    - value: 1
+      label: Незначительно влияет
+    - value: 2
+      label: Умеренно влияет
+    - value: 3
+      label: Сильно влияет
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 6
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: colorectal_07
+  question: 'Какой балл по оригинальному ключу получен в пункте 7 «Кишечные симптомы: Чувство фрустрации или разочарования»?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - colorectal
+  - 6
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Не влияет
+    - value: 1
+      label: Незначительно влияет
+    - value: 2
+      label: Умеренно влияет
+    - value: 3
+      label: Сильно влияет
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 7
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: prolapse_01
+  question: 'Какой балл по оригинальному ключу получен в пункте 1 «Пролапс: Домашняя работа»?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - prolapse
+  - 0
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Не влияет
+    - value: 1
+      label: Незначительно влияет
+    - value: 2
+      label: Умеренно влияет
+    - value: 3
+      label: Сильно влияет
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 1
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: prolapse_02
+  question: 'Какой балл по оригинальному ключу получен в пункте 2 «Пролапс: Физическая активность»?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - prolapse
+  - 1
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Не влияет
+    - value: 1
+      label: Незначительно влияет
+    - value: 2
+      label: Умеренно влияет
+    - value: 3
+      label: Сильно влияет
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 2
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: prolapse_03
+  question: 'Какой балл по оригинальному ключу получен в пункте 3 «Пролапс: Досуг»?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - prolapse
+  - 2
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Не влияет
+    - value: 1
+      label: Незначительно влияет
+    - value: 2
+      label: Умеренно влияет
+    - value: 3
+      label: Сильно влияет
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 3
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: prolapse_04
+  question: 'Какой балл по оригинальному ключу получен в пункте 4 «Пролапс: Поездки дальше чем на 30 минут от дома»?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - prolapse
+  - 3
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Не влияет
+    - value: 1
+      label: Незначительно влияет
+    - value: 2
+      label: Умеренно влияет
+    - value: 3
+      label: Сильно влияет
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 4
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: prolapse_05
+  question: 'Какой балл по оригинальному ключу получен в пункте 5 «Пролапс: Общение вне дома»?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - prolapse
+  - 4
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Не влияет
+    - value: 1
+      label: Незначительно влияет
+    - value: 2
+      label: Умеренно влияет
+    - value: 3
+      label: Сильно влияет
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 5
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: prolapse_06
+  question: 'Какой балл по оригинальному ключу получен в пункте 6 «Пролапс: Эмоциональное самочувствие»?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - prolapse
+  - 5
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Не влияет
+    - value: 1
+      label: Незначительно влияет
+    - value: 2
+      label: Умеренно влияет
+    - value: 3
+      label: Сильно влияет
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 6
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: prolapse_07
+  question: 'Какой балл по оригинальному ключу получен в пункте 7 «Пролапс: Чувство фрустрации или разочарования»?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - prolapse
+  - 6
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Не влияет
+    - value: 1
+      label: Незначительно влияет
+    - value: 2
+      label: Умеренно влияет
+    - value: 3
+      label: Сильно влияет
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 7
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+rules:
+- id: urinary_nonempty
+  description_ru: В каждой подшкале должен быть хотя бы один известный ответ.
+  severity: error
+  assertion:
+    op: any
+    args:
+    - op: ne
+      args:
+      - answer: urinary_01
+      - value: null
+    - op: ne
+      args:
+      - answer: urinary_02
+      - value: null
+    - op: ne
+      args:
+      - answer: urinary_03
+      - value: null
+    - op: ne
+      args:
+      - answer: urinary_04
+      - value: null
+    - op: ne
+      args:
+      - answer: urinary_05
+      - value: null
+    - op: ne
+      args:
+      - answer: urinary_06
+      - value: null
+    - op: ne
+      args:
+      - answer: urinary_07
+      - value: null
+- id: colorectal_nonempty
+  description_ru: В каждой подшкале должен быть хотя бы один известный ответ.
+  severity: error
+  assertion:
+    op: any
+    args:
+    - op: ne
+      args:
+      - answer: colorectal_01
+      - value: null
+    - op: ne
+      args:
+      - answer: colorectal_02
+      - value: null
+    - op: ne
+      args:
+      - answer: colorectal_03
+      - value: null
+    - op: ne
+      args:
+      - answer: colorectal_04
+      - value: null
+    - op: ne
+      args:
+      - answer: colorectal_05
+      - value: null
+    - op: ne
+      args:
+      - answer: colorectal_06
+      - value: null
+    - op: ne
+      args:
+      - answer: colorectal_07
+      - value: null
+- id: prolapse_nonempty
+  description_ru: В каждой подшкале должен быть хотя бы один известный ответ.
+  severity: error
+  assertion:
+    op: any
+    args:
+    - op: ne
+      args:
+      - answer: prolapse_01
+      - value: null
+    - op: ne
+      args:
+      - answer: prolapse_02
+      - value: null
+    - op: ne
+      args:
+      - answer: prolapse_03
+      - value: null
+    - op: ne
+      args:
+      - answer: prolapse_04
+      - value: null
+    - op: ne
+      args:
+      - answer: prolapse_05
+      - value: null
+    - op: ne
+      args:
+      - answer: prolapse_06
+      - value: null
+    - op: ne
+      args:
+      - answer: prolapse_07
+      - value: null
+result:
+  description_ru: сумма 0–300; полностью пустая подшкала отклоняется
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/questionnaires/calculate_pfiq7/example_answers.json

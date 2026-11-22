@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_cervical_insufficiency_ru",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "none",
+      "arguments": {
+        "cervical_length_mm": 26,
+        "canal_dilation_mm": 0,
+        "gestational_age_days": 180,
+        "transvaginal": true,
+        "symptoms_of_labour": false,
+        "membranes_intact": true
+      },
+      "expected": {
+        "category": "size_criteria_not_met",
+        "urgent": false
+      }
+    },
+    {
+      "id": "equal25",
+      "arguments": {
+        "cervical_length_mm": 25,
+        "canal_dilation_mm": 0,
+        "gestational_age_days": 180,
+        "transvaginal": true,
+        "symptoms_of_labour": false,
+        "membranes_intact": true
+      },
+      "expected": {
+        "category": "size_criterion_met",
+        "urgent": false
+      }
+    },
+    {
+      "id": "equal10",
+      "arguments": {
+        "cervical_length_mm": 26,
+        "canal_dilation_mm": 10,
+        "gestational_age_days": 180,
+        "transvaginal": true,
+        "symptoms_of_labour": false,
+        "membranes_intact": true
+      },
+      "expected": {
+        "category": "size_criterion_met",
+        "urgent": false
+      }
+    },
+    {
+      "id": "unknown_dilation",
+      "arguments": {
+        "cervical_length_mm": 26,
+        "canal_dilation_mm": null,
+        "gestational_age_days": 180,
+        "transvaginal": true,
+        "symptoms_of_labour": false,
+        "membranes_intact": true
+      },
+      "expected": {
+        "category": "insufficient_data",
+        "urgent": false
+      }
+    },
+    {
+      "id": "known_short_missing",
+      "arguments": {
+        "cervical_length_mm": 25,
+        "canal_dilation_mm": null,
+        "gestational_age_days": 180,
+        "transvaginal": true,
+        "symptoms_of_labour": false,
+        "membranes_intact": true
+      },
+      "expected": {
+        "category": "size_criterion_met",
+        "urgent": false
+      }
+    },
+    {
+      "id": "non_tv",
+      "arguments": {
+        "cervical_length_mm": 26,
+        "canal_dilation_mm": 0,
+        "gestational_age_days": 180,
+        "transvaginal": false,
+        "symptoms_of_labour": false,
+        "membranes_intact": true
+      },
+      "expected": {
+        "category": "not_applicable",
+        "urgent": false
+      }
+    },
+    {
+      "id": "37weeks",
+      "arguments": {
+        "cervical_length_mm": 26,
+        "canal_dilation_mm": 0,
+        "gestational_age_days": 259,
+        "transvaginal": true,
+        "symptoms_of_labour": false,
+        "membranes_intact": true
+      },
+      "expected": {
+        "category": "not_applicable",
+        "urgent": false
+      }
+    },
+    {
+      "id": "symptoms",
+      "arguments": {
+        "cervical_length_mm": 26,
+        "canal_dilation_mm": 0,
+        "gestational_age_days": 180,
+        "transvaginal": true,
+        "symptoms_of_labour": true,
+        "membranes_intact": true
+      },
+      "expected": {
+        "category": "symptomatic_obstetric_assessment",
+        "urgent": true
+      }
+    },
+    {
+      "id": "invalid_length",
+      "arguments": {
+        "cervical_length_mm": -1,
+        "canal_dilation_mm": 0,
+        "gestational_age_days": 180,
+        "transvaginal": true,
+        "symptoms_of_labour": false,
+        "membranes_intact": true
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

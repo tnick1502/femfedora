@@ -1,0 +1,10 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "calculate_mean_arterial_pressure",
+  "arguments": {
+    "systolic_mmhg": 110,
+    "diastolic_mmhg": 70
+  },
+  "result": 83.33333333333333,
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

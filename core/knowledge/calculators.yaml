@@ -1,0 +1,83 @@
+# Калькуляторы ядра = функции из src/clinical_rules, вызываемые через их form.yaml (forms/runtime.calculate_from_form).
+# Здесь только связь «поле формы <- данные состояния». Пороги, версии протоколов, источники и проверка ввода
+# живут в функции и её форме — ядро их не дублирует.
+#
+# Источник для поля формы:
+#   lab.hb                          последнее значение концепта; derived.*; ga.days | ga.week | ga.trimester
+#   {fact: lab.ogtt, field: g0}     поле составного значения
+#   {ga_at: lab.ogtt}               срок в днях на дату этого факта
+#   {value: ...}                    константа
+#   {fact: X, eq: 0} / {symptom: headache, within_days: 1}   условие -> true / false / неизвестно
+# Поле без источника берётся из анкеты form.<form>, если её заполняли; иначе передаётся null (неизвестно).
+# Обязательное поле (nullable: false) без значения -> калькулятор не вызывается, карточка INSUFFICIENT_DATA,
+# а в списке «что сделать» появляется проверка, которая собирает этот концепт (см. checks.yaml).
+#
+# urgent_text — что показать пациентке, если функция вернула urgent: true. Текст функции пациентке не показывается.
+# ЧЕРНОВИК: все элементы требуют клинического ревью; status: reviewed ставит клиницист.
+calculators:
+  - id: calc.anaemia_who
+    version: 1
+    status: draft
+    form: assess_pregnancy_anaemia_who
+    title: "Гемоглобин: анемия по порогам ВОЗ 2024"
+    mode: RULE_ONLY
+    urgent_text: "Очень низкий гемоглобин. Свяжитесь с врачом сегодня."
+    answers:
+      haemoglobin_g_l: lab.hb
+      trimester: ga.trimester
+      altitude_adjusted: {value: true}     # высота < 1000 м: поправка не нужна. Для горных регионов брать из профиля
+
+  - id: calc.ogtt_who
+    version: 1
+    status: draft
+    form: assess_ogtt_75g
+    title: "ПГТТ 75 г: критерии ГСД (WHO 2013)"
+    mode: RULE_ONLY
+    answers:
+      fasting_mmol_l: {fact: lab.ogtt, field: g0}
+      one_hour_mmol_l: {fact: lab.ogtt, field: g60}
+      two_hour_mmol_l: {fact: lab.ogtt, field: g120}
+      gestational_age_days: {ga_at: lab.ogtt}
+      venous_plasma: {value: true}         # ПГТТ приходит из лаборатории: венозная плазма по протоколу
+      preparation_valid: {value: true}     # подготовку подтверждает лаборатория
+      protocol: {value: who_2013}
+
+  - id: calc.preeclampsia_history
+    version: 1
+    status: draft
+    form: assess_preeclampsia_history
+    title: "Анамнестические факторы преэклампсии (NICE NG133)"
+    mode: RULE_ONLY
+    answers:
+      factors_previous_preeclampsia: anamnesis.prev_preeclampsia
+      factors_chronic_hypertension: anamnesis.chronic_hypertension
+      factors_pregestational_diabetes: anamnesis.pregestational_diabetes
+      factors_chronic_kidney_disease: anamnesis.kidney_disease
+      factors_autoimmune_disease: anamnesis.autoimmune_disease
+      factors_multiple_pregnancy: {fact: pregnancy.plurality, gt: 1}
+      factors_previous_other_hypertensive_pregnancy: anamnesis.prev_gestational_hypertension
+      factors_nulliparity: {fact: anamnesis.previous_live_births, eq: 0}
+      factors_family_history_preeclampsia: anamnesis.family_history_pe
+      factors_pregnancy_interval_over_10_years: anamnesis.pregnancy_interval_over_10y
+      age_years: derived.age_at_edd
+      bmi_at_booking: derived.bmi_pre
+      protocol: {value: nice_ng133}
+
+  - id: calc.epds
+    version: 1
+    status: draft
+    form: calculate_epds
+    title: "EPDS: скрининг депрессии"
+    mode: RULE_ONLY
+    urgent_text: "Ваши ответы требуют срочного разговора со специалистом. Свяжитесь с врачом сегодня. Если тяжело прямо сейчас — звоните 112."
+    # все ответы — из анкеты form.calculate_epds
+
+  - id: calc.mean_arterial_pressure
+    version: 1
+    status: draft
+    form: calculate_mean_arterial_pressure
+    title: "Среднее АД"
+    mode: RULE_ONLY
+    answers:
+      systolic_mmhg: {fact: bp, field: sys}
+      diastolic_mmhg: {fact: bp, field: dia}

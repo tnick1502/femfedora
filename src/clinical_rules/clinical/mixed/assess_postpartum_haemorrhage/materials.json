@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_postpartum_haemorrhage",
+  "checked_on": "2026-11-03",
+  "assets": [
+    {
+      "path": "assets/guide.svg",
+      "label_ru": "Схема формулы и правил вывода",
+      "role": "explanatory_diagram_not_validated_scale",
+      "sha256": "b492d4cd4d08845fce5d0c41883b3c0e42507e644d422ed084dab338555f57bb",
+      "origin": "Собственная текстовая схема алгоритма function.py, по results.yaml; не клинический атлас."
+    }
+  ],
+  "sources": [
+    {
+      "id": "who_pph_2025",
+      "title": "WHO: consolidated postpartum haemorrhage guideline, recommendation 22, 2025",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK619233/table/ch3.tab26/",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/who_pph_2025.html",
+      "sha256": "ecfeaebb071ed2e6da65ed4ddcacfa8063ebf5d2b6a13bf60aa1fce970f34099",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Сохранена веб-страница/страница публикации; не обязательно полный документ.",
+      "download_url": "https://www.who.int/news/item/05-10-2025-global-health-agencies-issue-new-recommendations-to-help-end-deaths-from-postpartum-haemorrhage",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/who_pph_2025.html",
+      "role": "algorithm_primary_source"
+    },
+    {
+      "id": "ru_pph_2025",
+      "title": "РФ/РОАГ: послеродовое кровотечение, 2025",
+      "url": "https://drive.google.com/file/d/1IpVtg0n5Ym_HL3dYjGeyDn-t3u0zR6kw/view",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/ru_postpartum_haemorrhage.pdf",
+      "sha256": "e62b61e6553ffc4ada9fa76cec01ee7a834f07617838bb6e8711631ae861c770",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Локальная копия первичного документа.",
+      "download_url": "https://drive.google.com/uc?export=download&id=1IpVtg0n5Ym_HL3dYjGeyDn-t3u0zR6kw",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/ru_postpartum_haemorrhage.pdf",
+      "role": "algorithm_primary_source"
+    }
+  ],
+  "visual_scope_ru": "guide.svg — схема правил, не новый валидированный атлас. Архивные изображения используются только с указанной ролью и источником.",
+  "original_scale_access_url": null
+}

@@ -1,0 +1,26 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "assess_postpartum_haemorrhage",
+  "arguments": {
+    "protocol": "ru_2025",
+    "measured_blood_loss_ml": 100,
+    "heart_rate_bpm": 90,
+    "systolic_mmhg": 110,
+    "diastolic_mmhg": 70,
+    "hours_after_birth": 1,
+    "delivery_mode": "vaginal",
+    "haemodynamic_instability": false
+  },
+  "result": {
+    "value": 0.8181818181818182,
+    "category": "listed_thresholds_not_met",
+    "rule_id": "ru_2025_pph_v1",
+    "source_ids": [
+      "ru_pph_2025"
+    ],
+    "reasons": [],
+    "missing": [],
+    "urgent": false
+  },
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_ams",
+  "title_ru": "AMS: симптомы стареющего мужчины",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "Heinemann et al., AMS publication, PMC155679; архивный бланк AMS, 17 пунктов.",
+  "verified_ru": "Проверены число пунктов, 1–5, 17–85 и границы 27/37/50. Для каждой достижимой суммы проверены перестановки расположения ответов.",
+  "residual_limits_ru": [
+    "Это выраженность симптомов, а не лабораторный диагноз гипогонадизма.",
+    "Языковая валидация поставляемых кратких подписей не подтверждена."
+  ],
+  "issue_ids": [
+    "D01"
+  ],
+  "review_method_ru": "Публикация AMS, полный архивный бланк и программные границы; клиническая валидация кода не проводилась",
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+    }
+  ],
+  "primary_source_ids": [
+    "ams_original"
+  ],
+  "form_fields_reviewed": 17,
+  "signature": "(item_scores: 'Sequence[int]') -> 'Assessment'",
+  "russian_guidelines": {
+    "api": "calculate_ams",
+    "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_ams.function.calculate_ams",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "not_confirmed_in_reviewed_sources",
+    "source_ids": [],
+    "pdf_pages": [],
+    "section": null,
+    "role": "validated_questionnaire_scoring",
+    "reason_ru": "Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "fb3658ddac41fe05a4751e6e6b5552215b61c6f48fc0e29c6f7785638175bd16",
+    "form.yaml": "0338b5b0b405a1e03ddc4698df3b498d8542a046aa752909d364e68d5b8b4d4b",
+    "results.yaml": "20fb33b7dd5f9021b58eac9f4fd1877ced8b57ec59307b04697704ea5b9fb63d",
+    "materials.json": "0fdb3b903c8c153068acd073bd03e193f49f660f928012fd4852643b689205f1",
+    "test_cases.json": "921040854fd17b9caa6d10de6f12752a2011c7e4e819e057fbfa91ddb5b91172",
+    "test_function.py": "e2b8d375a425c95c2335d677f7c97866d16e30fbade0d07f0778fad1fa23d36f",
+    "example_answers.json": "e00be17ffa1bac9482b5dcf33de953f25110780b759eeb21457e7b9437c5252a",
+    "example_result.json": "e61a1bf09dbcd67238f066f04fe3d2ffd1da8c0b7da57c24423d45636e712e5c",
+    "README.md": "2e23cf8b70200cc870cef28791fb29fedaba074c70d9b71ba55425c1e698ade1",
+    "AUDIT.md": "90c7de8098302a8fd7c5b74262d2071e8994b4d95b1747bb20362a7e014d643c"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

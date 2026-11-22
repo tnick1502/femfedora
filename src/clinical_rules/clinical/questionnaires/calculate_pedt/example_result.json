@@ -1,0 +1,25 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "calculate_pedt",
+  "arguments": {
+    "item_scores": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "result": {
+    "value": 0,
+    "category": "screen_negative",
+    "rule_id": "pedt_2007_v1",
+    "source_ids": [
+      "pedt_2007"
+    ],
+    "reasons": [],
+    "missing": [],
+    "urgent": false
+  },
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

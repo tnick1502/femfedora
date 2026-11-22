@@ -1,0 +1,7 @@
+{
+  "form_id": "describe_ludwig_pattern",
+  "synthetic_example_only": true,
+  "answers": {
+    "observed_pattern": "I-1"
+  }
+}

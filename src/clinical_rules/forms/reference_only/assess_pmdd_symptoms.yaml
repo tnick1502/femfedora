@@ -1,0 +1,322 @@
+schema_version: '1.0'
+id: assess_pmdd_symptoms
+title: Структурированные симптомы ПМДР
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.reference_only.checklists.assess_pmdd_symptoms
+  fixed_arguments: {}
+  containers:
+    symptoms:
+      type: object
+      keys:
+      - mood_lability
+      - irritability
+      - depressed_mood
+      - anxiety
+      - poor_concentration
+      - appetite_change
+      - reduced_interest
+      - fatigue
+      - overwhelmed
+      - physical_symptoms
+      - sleep_change
+clinical_status: reference_only
+software_clinical_approval: false
+russian_guidelines:
+  api: assess_pmdd_symptoms
+  canonical_api: src.clinical_rules.reference_only.checklists.assess_pmdd_symptoms
+  original_disposition: reference_only
+  included: false
+  status: not_confirmed_in_reviewed_sources
+  source_ids: []
+  pdf_pages: []
+  section: null
+  role: reference_checklist
+  reason_ru: Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.
+  fixed_arguments: {}
+  software_clinical_approval: false
+instructions_ru:
+- Это не валидированный DRSP/PSST; дневник ≥2 циклов и клиническое исключение других причин не делает самодельный
+  чек-лист валидированной анкетой.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+sources:
+- id: rcog_pms
+  title: 'RCOG: Management of PMS; проспективный дневник двух циклов'
+  url: https://www.rcog.org.uk/for-the-public/browse-our-patient-information/managing-premenstrual-syndrome-pms/
+- id: fomin
+  title: 'Клиника Фомина: снимок всех 34 разделов'
+  url: https://calculator.fomin-clinic.ru/
+fields:
+- id: symptoms_mood_lability
+  question: Отмечается ли выраженная изменчивость настроения?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - symptoms
+  - mood_lability
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: symptoms_irritability
+  question: Отмечаются ли раздражительность или гнев?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - symptoms
+  - irritability
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: symptoms_depressed_mood
+  question: Отмечается ли выраженное снижение настроения?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - symptoms
+  - depressed_mood
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: symptoms_anxiety
+  question: Отмечаются ли тревога или напряжение?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - symptoms
+  - anxiety
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: symptoms_poor_concentration
+  question: Есть ли трудности концентрации внимания?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - symptoms
+  - poor_concentration
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: symptoms_appetite_change
+  question: Изменился ли аппетит?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - symptoms
+  - appetite_change
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: symptoms_reduced_interest
+  question: Снизился ли интерес к обычным занятиям?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - symptoms
+  - reduced_interest
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: symptoms_fatigue
+  question: Отмечается ли быстрая утомляемость?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - symptoms
+  - fatigue
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: symptoms_overwhelmed
+  question: Возникает ли чувство потери контроля или перегруженности?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - symptoms
+  - overwhelmed
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: symptoms_physical_symptoms
+  question: Есть ли соответствующие физические предменструальные симптомы?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - symptoms
+  - physical_symptoms
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: symptoms_sleep_change
+  question: Изменился ли сон?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - symptoms
+  - sleep_change
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: cyclical_pattern_confirmed
+  question: Подтверждена ли предменструальная цикличность симптомов с ремиссией после менструации?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - cyclical_pattern_confirmed
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: functional_impairment
+  question: Вызывают ли симптомы клинически значимое нарушение повседневного функционирования?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - functional_impairment
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: prospective_two_cycles
+  question: Есть ли проспективный дневник симптомов минимум за два цикла?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - prospective_two_cycles
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: other_causes_excluded
+  question: Исключил ли специалист другие причины и обострение другого заболевания?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - other_causes_excluded
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+rules: []
+result:
+  description_ru: критерии для клинического подтверждения, без автоматического диагноза
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: forms/examples/assess_pmdd_symptoms.json

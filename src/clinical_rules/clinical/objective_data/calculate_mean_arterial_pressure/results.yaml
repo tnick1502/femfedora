@@ -1,0 +1,25 @@
+schema_version: '1.0'
+tool_id: calculate_mean_arterial_pressure
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: (САД + 2 × ДАД)/3; САД строго больше ДАД.
+unit_ru: мм рт. ст.
+missing_data_ru: Оба измерения обязательны.
+rules:
+- condition_ru: Корректная пара АД
+  code: numeric_result
+  conclusion_ru: Получено приближённое среднее артериальное давление; это не расчёт риска преэклампсии.
+  urgent: null
+notes_ru: Для применения в FMF требуется стандартизированный протокол измерения и полный валидированный алгоритм.
+  Число не заменяет оценку исходных САД/ДАД.
+recall_period_ru: По клиническому протоколу и дате обследования
+source_ids:
+- isshp_2021
+python_return_annotation: float
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru: null
+codes_match_returned_category: false

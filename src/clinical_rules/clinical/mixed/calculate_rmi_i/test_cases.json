@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_rmi_i",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "zero_u",
+      "arguments": {
+        "ca125_u_ml": 100,
+        "menopausal_status": "premenopausal",
+        "multilocular": false,
+        "solid_areas": false,
+        "bilateral": false,
+        "ascites": false,
+        "metastases": false
+      },
+      "expected": 0
+    },
+    {
+      "id": "one_sign",
+      "arguments": {
+        "ca125_u_ml": 100,
+        "menopausal_status": "premenopausal",
+        "multilocular": true,
+        "solid_areas": false,
+        "bilateral": false,
+        "ascites": false,
+        "metastases": false
+      },
+      "expected": 100
+    },
+    {
+      "id": "two_signs",
+      "arguments": {
+        "ca125_u_ml": 100,
+        "menopausal_status": "premenopausal",
+        "multilocular": true,
+        "solid_areas": true,
+        "bilateral": false,
+        "ascites": false,
+        "metastases": false
+      },
+      "expected": 300
+    },
+    {
+      "id": "postmenopause",
+      "arguments": {
+        "ca125_u_ml": 100,
+        "menopausal_status": "postmenopausal",
+        "multilocular": true,
+        "solid_areas": true,
+        "bilateral": false,
+        "ascites": false,
+        "metastases": false
+      },
+      "expected": 900
+    },
+    {
+      "id": "exact_referral",
+      "arguments": {
+        "ca125_u_ml": 250,
+        "menopausal_status": "premenopausal",
+        "multilocular": true,
+        "solid_areas": false,
+        "bilateral": false,
+        "ascites": false,
+        "metastases": false
+      },
+      "expected": 250
+    },
+    {
+      "id": "invalid_status",
+      "arguments": {
+        "ca125_u_ml": 100,
+        "menopausal_status": "unknown",
+        "multilocular": false,
+        "solid_areas": false,
+        "bilateral": false,
+        "ascites": false,
+        "metastases": false
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

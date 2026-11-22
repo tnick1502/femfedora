@@ -1,0 +1,23 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "classify_intrapartum_ctg",
+  "arguments": {
+    "contractions": "white",
+    "baseline": "white",
+    "variability": "white",
+    "decelerations": "white",
+    "in_labour": true
+  },
+  "result": {
+    "value": null,
+    "category": "normal",
+    "rule_id": "nice_ng229_2026_combiner_v2",
+    "source_ids": [
+      "nice_ng229"
+    ],
+    "reasons": [],
+    "missing": [],
+    "urgent": false
+  },
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

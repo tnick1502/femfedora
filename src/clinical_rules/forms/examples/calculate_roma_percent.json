@@ -1,0 +1,15 @@
+{
+  "form_id": "calculate_roma_percent",
+  "synthetic_example_only": true,
+  "answers": {
+    "he4_pmol_l": {
+      "value": 70,
+      "unit": "pmol/L"
+    },
+    "ca125_u_ml": {
+      "value": 35,
+      "unit": "U/mL"
+    },
+    "menopausal_status": "premenopausal"
+  }
+}

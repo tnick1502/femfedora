@@ -1,0 +1,257 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_ams",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "total_17",
+      "arguments": {
+        "item_scores": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "value": 17,
+        "category": "minimal"
+      }
+    },
+    {
+      "id": "total_26",
+      "arguments": {
+        "item_scores": [
+          5,
+          5,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "value": 26,
+        "category": "minimal"
+      }
+    },
+    {
+      "id": "total_27",
+      "arguments": {
+        "item_scores": [
+          5,
+          5,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "value": 27,
+        "category": "mild"
+      }
+    },
+    {
+      "id": "total_36",
+      "arguments": {
+        "item_scores": [
+          5,
+          5,
+          5,
+          5,
+          4,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "value": 36,
+        "category": "mild"
+      }
+    },
+    {
+      "id": "total_37",
+      "arguments": {
+        "item_scores": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "value": 37,
+        "category": "moderate"
+      }
+    },
+    {
+      "id": "total_49",
+      "arguments": {
+        "item_scores": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "value": 49,
+        "category": "moderate"
+      }
+    },
+    {
+      "id": "total_50",
+      "arguments": {
+        "item_scores": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "value": 50,
+        "category": "severe"
+      }
+    },
+    {
+      "id": "total_85",
+      "arguments": {
+        "item_scores": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      "expected": {
+        "value": 85,
+        "category": "severe"
+      }
+    },
+    {
+      "id": "invalid_length",
+      "arguments": {
+        "item_scores": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

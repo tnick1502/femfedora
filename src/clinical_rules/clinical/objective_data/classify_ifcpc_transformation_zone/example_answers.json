@@ -1,0 +1,8 @@
+{
+  "form_id": "classify_ifcpc_transformation_zone",
+  "synthetic_example_only": true,
+  "answers": {
+    "junction_visibility": "fully_visible",
+    "endocervical_component": false
+  }
+}

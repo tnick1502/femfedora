@@ -1,0 +1,25 @@
+schema_version: '1.0'
+tool_id: calculate_due_date
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: ПДР = reference_date + (280 − gestational_age_days) календарных дней.
+unit_ru: календарная дата ISO 8601
+missing_data_ru: Требуются дата и уже установленный на эту дату срок; datetime не принимается.
+rules:
+- condition_ru: Расчёт помещается в календарь Python date
+  code: date_result
+  conclusion_ru: Получена дата достижения 40+0 по предоставленной датировке; фактическая дата родов может отличаться.
+  urgent: null
+notes_ru: Не выбирает между последней менструацией, ранним УЗИ и переносом эмбриона; метод исходной датировки должен
+  быть установлен отдельно.
+recall_period_ru: По клиническому протоколу и дате обследования
+source_ids:
+- acog_due_date
+python_return_annotation: date
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru: null
+codes_match_returned_category: false

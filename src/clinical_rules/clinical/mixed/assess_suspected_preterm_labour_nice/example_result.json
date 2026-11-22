@@ -1,0 +1,27 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "assess_suspected_preterm_labour_nice",
+  "arguments": {
+    "gestational_age_days": 210,
+    "cervical_length_mm": 30,
+    "fetal_fibronectin_ng_ml": null,
+    "symptomatic": true,
+    "membranes_intact": true,
+    "test_quality_valid": true,
+    "singleton_pregnancy": true
+  },
+  "result": {
+    "value": null,
+    "category": "test_suggests_labour_unlikely",
+    "rule_id": "nice_ng25_symptomatic_v1",
+    "source_ids": [
+      "nice_ng25_pdf"
+    ],
+    "reasons": [
+      "Результат относится к клиническому подозрению и не прогнозирует весь остаток беременности."
+    ],
+    "missing": [],
+    "urgent": false
+  },
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

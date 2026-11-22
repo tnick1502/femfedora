@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "describe_figo_fibroid_type",
+  "checked_on": "2026-11-03",
+  "assets": [
+    {
+      "path": "assets/guide.svg",
+      "label_ru": "Схема формулы и правил вывода",
+      "role": "explanatory_diagram_not_validated_scale",
+      "sha256": "859cc5ed2f04eb934294964d8cccaf443b4948ffccb9871c2f2fd1c64189925b",
+      "origin": "Собственная текстовая схема алгоритма function.py, по results.yaml; не клинический атлас."
+    },
+    {
+      "path": "assets/figo.png",
+      "label_ru": "Архивная схема локализации узлов FIGO",
+      "role": "site_atlas",
+      "sha256": "ea79b0f2c9d8a2997283060d178c1b397393fa57f9350a9199adea0c417b0114",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/figo.png",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/figo.png",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas.html",
+      "label_ru": "Галерея с русскими подписями",
+      "role": "local_gallery",
+      "sha256": "ded665d5560871ca0cf731693408dcbb2083d28414f14a020253454a55e59d6c",
+      "origin": "Локальная компоновка перечисленных исходных рисунков; сами рисунки не изменены."
+    }
+  ],
+  "sources": [
+    {
+      "id": "figo_fibroids",
+      "title": "FIGO: система классификации лейомиом",
+      "url": "https://www.figofibroids.org/leiomyoma-classification-systems",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/figo_fibroid_classification.html",
+      "sha256": "9932e6fe7cd02553e32673dbcf5bcca7c479fb8c568fd812a187029ebd7b8c89",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Локальная копия первоисточника.",
+      "download_url": "https://www.figofibroids.org/leiomyoma-classification-systems",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/figo_fibroid_classification.html",
+      "role": "algorithm_primary_source"
+    },
+    {
+      "id": "ru_fibroids_2024",
+      "title": "КР РФ: Миома матки",
+      "year": 2024,
+      "guideline_id": "257",
+      "url": "https://drive.google.com/file/d/1W57cS9Yq1DoJB8GNLmPny1hpI-pC5bXV/view",
+      "publisher_catalog_url": "https://roag-portal.ru/recommendations_gynecology",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/russian_guidelines/ru_fibroids.pdf",
+      "sha256": "344bdf366d0f53c304fcebaf5b064fefe44e7b89e6655a96694a50e4c4695f10",
+      "download_url": "https://drive.google.com/uc?export=download&id=1W57cS9Yq1DoJB8GNLmPny1hpI-pC5bXV",
+      "verification": "primary_document_from_professional_society_catalog_reviewed; no software clinical approval",
+      "archive_note": "Копия из текущего каталога РОАГ; номер/версия указаны только при наличии в документе.",
+      "review_overdue": false,
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/russian_guidelines/ru_fibroids.pdf",
+      "role": "russian_guideline_selection_review"
+    }
+  ],
+  "visual_scope_ru": "guide.svg — схема правил, не новый валидированный атлас. Архивные изображения используются только с указанной ролью и источником.",
+  "original_scale_access_url": null
+}

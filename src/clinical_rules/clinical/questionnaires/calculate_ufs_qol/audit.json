@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_ufs_qol",
+  "title_ru": "UFS-QOL: симптомы миомы и качество жизни",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "Jindal 2023, Appendix B Scoring Manual, PDF 11 / печатная 25, адаптировано из Spies 2002; исходный бланк UK 3-month.",
+  "verified_ru": "Визуально подтверждены две формулы, обратное направление HRQoL и все шесть наборов пунктов. По одному изменённому пункту проверено каждое из 37 положений. Руководство находится в приложении к статье, а не является отдельным документом.",
+  "residual_limits_ru": [
+    "Пропуски в этой реализации намеренно отклоняются, хотя первоисточник описывает частичную импутацию.",
+    "Только трёхмесячная версия; не одномесячная модификация.",
+    "Русские темы вопросов не равны валидированному полному переводу."
+  ],
+  "issue_ids": [
+    "D01",
+    "D09"
+  ],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+    },
+    {
+      "id": "D09",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "UFS-QOL: уточнено расположение руководства внутри статьи — Appendix B, PDF11/печатная25; проверена картинка таблицы."
+    }
+  ],
+  "primary_source_ids": [
+    "ufs_qol"
+  ],
+  "form_fields_reviewed": 37,
+  "signature": "(symptom_scores: 'Sequence[int]', quality_of_life_scores: 'Sequence[int]') -> 'dict[str, float]'",
+  "russian_guidelines": {
+    "api": "calculate_ufs_qol",
+    "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_ufs_qol.function.calculate_ufs_qol",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "named_form_not_confirmed",
+    "source_ids": [
+      "ru_fibroids_2024"
+    ],
+    "pdf_pages": [],
+    "section": null,
+    "role": "validated_questionnaire_scoring",
+    "reason_ru": "В проверенной КР миомы 2024 название UFS-QOL и ключ именно этой формы не подтверждены.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "029d119207fde2b6453fb65866200a472a59f30d1473900e61c7a6fabe8d4e56",
+    "form.yaml": "5a990f352806c156417f4a54190ba430fdc7e89e37793d78b4c97fce11160454",
+    "results.yaml": "20f88d88a292bfacae01865a775bcb3100cae8a567734a3cfc14328e50bc8052",
+    "materials.json": "990fd5fa7295dda4b1463b7d6da38a4e66cb215ffae77ecb013112b0963ebac5",
+    "test_cases.json": "25abb121236f3e72861dc8a71ad98d955c4a46d785aa8858ef5bf914061bcf1a",
+    "test_function.py": "85668b9a1c336d6f6ff0698fc06840a37cb779f5eaeec6d1ed20bc924f590bdf",
+    "example_answers.json": "c8f412aec737efd4aa36f89900713a5f14c91a915ec817072f8ee126c384d3a0",
+    "example_result.json": "cbc10e47dfa64a0ec8bb8ebce2634f17ed995067dd444f5fec3fa1fddeab1173",
+    "README.md": "d8a5af53d0feb6de9d536ad8e0e0b716357339843389655d677bffeb6b597ce5",
+    "AUDIT.md": "47008cc7fa27d26baf5f7796480d223576af99cdb38eb018f72a17dcfd0d61be"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_vte_risk",
+  "checked_on": "2026-11-03",
+  "assets": [
+    {
+      "path": "assets/guide.svg",
+      "label_ru": "Схема формулы и правил вывода",
+      "role": "explanatory_diagram_not_validated_scale",
+      "sha256": "d2705578661e3202aca591d0e76341e47b7e799daa7a7f4517424b13a18b6d8d",
+      "origin": "Собственная текстовая схема алгоритма function.py, по results.yaml; не клинический атлас."
+    }
+  ],
+  "sources": [
+    {
+      "id": "ru_vte_2025",
+      "title": "РФ/РОАГ: венозные осложнения, 2025; приложение Г3",
+      "url": "https://drive.google.com/file/d/1dQOuOlhcx90O5Z7Y2sVPMlrT9EEkz7TK/view",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/ru_vte.pdf",
+      "sha256": "3dbe62701a4aaa10b0528f4bbb2a303996dafc7394364235d54c0aa2d681f1d7",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Локальная копия первичного документа.",
+      "download_url": "https://drive.google.com/uc?export=download&id=1dQOuOlhcx90O5Z7Y2sVPMlrT9EEkz7TK",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/ru_vte.pdf",
+      "role": "algorithm_primary_source"
+    },
+    {
+      "id": "rcog_37a_2023",
+      "title": "RCOG GTG37a: 2015, amended 2023",
+      "url": "https://www.rcog.org.uk/media/m4mbpjwi/gtg-no37a-2015_amended-2023.pdf",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/rcog_37a_2015_amended_2023.pdf",
+      "sha256": "cffb3e2251f4a8d39e2e3d0240685714c7fa4767bc63cda0a537e815817e5a0e",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Локальная копия первичного документа.",
+      "download_url": "https://www.rcog.org.uk/media/m4mbpjwi/gtg-no37a-2015_amended-2023.pdf",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/rcog_37a_2015_amended_2023.pdf",
+      "role": "algorithm_primary_source"
+    },
+    {
+      "id": "rcog_position_2026",
+      "title": "RCOG GTG37a position statement, available 2026-11-03",
+      "url": "https://www.rcog.org.uk/media/bzkdicre/position-statement-gtg37a-final-version.pdf",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/rcog_37a_position_statement_2026.pdf",
+      "sha256": "dfe69d9100e6cdfe91925c573ee28bbe0b0474ac924d4b49f911ccff31f5026c",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Локальная копия первичного документа.",
+      "download_url": "https://www.rcog.org.uk/media/bzkdicre/position-statement-gtg37a-final-version.pdf",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/rcog_37a_position_statement_2026.pdf",
+      "role": "algorithm_primary_source"
+    }
+  ],
+  "visual_scope_ru": "guide.svg — схема правил, не новый валидированный атлас. Архивные изображения используются только с указанной ролью и источником.",
+  "original_scale_access_url": null
+}

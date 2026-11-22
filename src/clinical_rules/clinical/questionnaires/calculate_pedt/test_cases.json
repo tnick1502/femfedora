@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_pedt",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "total_0",
+      "arguments": {
+        "item_scores": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "value": 0,
+        "category": "screen_negative"
+      }
+    },
+    {
+      "id": "total_8",
+      "arguments": {
+        "item_scores": [
+          4,
+          4,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "value": 8,
+        "category": "screen_negative"
+      }
+    },
+    {
+      "id": "total_9",
+      "arguments": {
+        "item_scores": [
+          4,
+          4,
+          1,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "value": 9,
+        "category": "possible_pe"
+      }
+    },
+    {
+      "id": "total_10",
+      "arguments": {
+        "item_scores": [
+          4,
+          4,
+          2,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "value": 10,
+        "category": "possible_pe"
+      }
+    },
+    {
+      "id": "total_11",
+      "arguments": {
+        "item_scores": [
+          4,
+          4,
+          3,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "value": 11,
+        "category": "screen_positive"
+      }
+    },
+    {
+      "id": "total_20",
+      "arguments": {
+        "item_scores": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "expected": {
+        "value": 20,
+        "category": "screen_positive"
+      }
+    },
+    {
+      "id": "invalid_length",
+      "arguments": {
+        "item_scores": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "form_id": "calculate_rmi_i",
+  "synthetic_example_only": true,
+  "answers": {
+    "ca125_u_ml": {
+      "value": 35,
+      "unit": "U/mL"
+    },
+    "menopausal_status": "premenopausal",
+    "multilocular": false,
+    "solid_areas": false,
+    "bilateral": false,
+    "ascites": false,
+    "metastases": false
+  }
+}

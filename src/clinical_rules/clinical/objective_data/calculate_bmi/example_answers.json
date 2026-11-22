@@ -1,0 +1,9 @@
+{
+  "form_id": "calculate_bmi",
+  "synthetic_example_only": true,
+  "answers": {
+    "adult_patient_confirmed": true,
+    "weight_kg": 70,
+    "height_cm": 175
+  }
+}

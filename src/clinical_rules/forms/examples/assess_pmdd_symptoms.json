@@ -1,0 +1,21 @@
+{
+  "form_id": "assess_pmdd_symptoms",
+  "synthetic_example_only": true,
+  "answers": {
+    "symptoms_mood_lability": false,
+    "symptoms_irritability": false,
+    "symptoms_depressed_mood": false,
+    "symptoms_anxiety": false,
+    "symptoms_poor_concentration": false,
+    "symptoms_appetite_change": false,
+    "symptoms_reduced_interest": false,
+    "symptoms_fatigue": false,
+    "symptoms_overwhelmed": false,
+    "symptoms_physical_symptoms": false,
+    "symptoms_sleep_change": false,
+    "cyclical_pattern_confirmed": true,
+    "functional_impairment": false,
+    "prospective_two_cycles": true,
+    "other_causes_excluded": true
+  }
+}

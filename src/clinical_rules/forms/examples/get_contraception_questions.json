@@ -1,0 +1,7 @@
+{
+  "form_id": "get_contraception_questions",
+  "synthetic_example_only": true,
+  "answers": {
+    "method": "combined_hormonal"
+  }
+}

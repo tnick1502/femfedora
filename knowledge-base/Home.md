@@ -12,6 +12,8 @@
 6. [[10-project/02-roadmap-and-gates|Дорожная карта и ворота качества]] — порядок движения от baseline к shadow-режиму.
 7. [[10-project/04-target-architecture|Целевая архитектура]] и [[20-domain/07-clinical-card-contract|контракт клинических карточек]] — долгосрочная системная часть.
 8. [[10-project/06-source-traceability|Трассируемость спецификации v3.0]] — куда перенесён каждый раздел PDF и какие отличия сделаны осознанно.
+9. [[10-project/07-core-runtime-architecture|Runtime-архитектура ядра (MVP)]] и [[30-decisions/ADR-004-facts-log-and-snapshot-cache|ADR-004]] — таймлайн 41 неделя, состояние недели (есть / нет), риски, мини-консилиум; код в `core/`.
+10. [[10-project/08-core-implementation-and-consistency|Реализация ядра]] — правила согласованности и что отложено до роста.
 
 ## Канонические контракты продукта
 

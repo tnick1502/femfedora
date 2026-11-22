@@ -1,0 +1,45 @@
+schema_version: '1.0'
+tool_id: calculate_epds
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: 'Сумма десяти уже закодированных пунктов 0–3. COPE: порог 13; российский профиль 2024: порог 10.'
+unit_ru: баллы 0–30 либо null
+missing_data_ru: При любом пропуске сумма null. Сигнал пункта 10 сохраняется независимо от остальных ответов.
+rules:
+- condition_ru: Пункт 10 >0; наивысший приоритет
+  code: immediate_assessment
+  conclusion_ru: Требуется немедленная оценка безопасности и состояния специалистом; сумма не отменяет сигнал.
+  urgent: true
+- condition_ru: Пункт 10 не положителен, есть пропуски
+  code: insufficient_data
+  conclusion_ru: Анкета неполная; общая сумма и отрицательное заключение не формируются.
+  urgent: false
+- condition_ru: 'Полная анкета: ≥10 для ru_postpartum_2024 или ≥13 для cope_2023'
+  code: further_assessment
+  conclusion_ru: Достигнут порог дальнейшей оценки депрессивных симптомов по выбранной версии.
+  urgent: false
+- condition_ru: Полная анкета ниже выбранного порога
+  code: below_screening_threshold
+  conclusion_ru: Порог EPDS не достигнут; клиническая депрессия не исключена.
+  urgent: false
+notes_ru: Python по умолчанию COPE, российская YAML-форма фиксирует ru_postpartum_2024. Сигнал пункта 10 в обеих
+  версиях дополнительно основан на COPE. Это скрининг, не диагноз.
+recall_period_ru: Последние семь дней.
+source_ids:
+- cope_epds
+- ru_postpartum_care_2024
+python_return_annotation: Assessment
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru:
+  value: Числовое значение, стадия или null; смысл специфичен для функции.
+  category: Код результата; русская расшифровка в rules.
+  rule_id: Версия реализованного правила.
+  source_ids: Идентификаторы первоисточников.
+  reasons: Известные основания, не обязательно переведённые внутренние коды.
+  missing: Неизвестные/пропущенные компоненты; не равны отрицательным.
+  urgent: Сигнал срочности только внутри области данного алгоритма; False не гарантирует отсутствие срочности.
+codes_match_returned_category: true

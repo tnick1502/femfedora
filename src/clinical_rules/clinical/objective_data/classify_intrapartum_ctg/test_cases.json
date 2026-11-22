@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "classify_intrapartum_ctg",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "all_white",
+      "arguments": {
+        "contractions": "white",
+        "baseline": "white",
+        "variability": "white",
+        "decelerations": "white",
+        "in_labour": true
+      },
+      "expected": {
+        "category": "normal",
+        "urgent": false
+      }
+    },
+    {
+      "id": "one_amber",
+      "arguments": {
+        "contractions": "white",
+        "baseline": "amber",
+        "variability": "white",
+        "decelerations": "white",
+        "in_labour": true
+      },
+      "expected": {
+        "category": "suspicious",
+        "urgent": false
+      }
+    },
+    {
+      "id": "two_amber",
+      "arguments": {
+        "contractions": "white",
+        "baseline": "amber",
+        "variability": "amber",
+        "decelerations": "white",
+        "in_labour": true
+      },
+      "expected": {
+        "category": "pathological",
+        "urgent": true
+      }
+    },
+    {
+      "id": "one_red",
+      "arguments": {
+        "contractions": "white",
+        "baseline": "white",
+        "variability": "white",
+        "decelerations": "red",
+        "in_labour": true
+      },
+      "expected": {
+        "category": "pathological",
+        "urgent": true
+      }
+    },
+    {
+      "id": "antepartum",
+      "arguments": {
+        "contractions": "white",
+        "baseline": "white",
+        "variability": "white",
+        "decelerations": "white",
+        "in_labour": false
+      },
+      "raises": "ClinicalInputError"
+    },
+    {
+      "id": "red_contractions",
+      "arguments": {
+        "contractions": "red",
+        "baseline": "white",
+        "variability": "white",
+        "decelerations": "white",
+        "in_labour": true
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

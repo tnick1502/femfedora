@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "classify_confirmed_icp_rcog",
+  "title_ru": "Тяжесть подтвержденного холестаза беременности",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "RCOG Green-top 43 (2022): mild 19–39, moderate 40–99, severe ≥100.",
+  "verified_ru": "Проверены пик, клиническое подтверждение и соседние значения у 19,40,100. Неподтверждённый контекст не превращается в диагноз.",
+  "residual_limits_ru": [
+    "Зуд может требовать повторных анализов при исходно нормальном результате.",
+    "Не назначает срок родов; российская граница 100 в выбранном архиве отличается."
+  ],
+  "issue_ids": [],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [],
+  "primary_source_ids": [
+    "rcog_icp_2022"
+  ],
+  "form_fields_reviewed": 2,
+  "signature": "(peak_bile_acids_umol_l: 'float', *, icp_confirmed: 'bool') -> 'Assessment'",
+  "russian_guidelines": {
+    "api": "classify_confirmed_icp_rcog",
+    "canonical_api": "src.clinical_rules.clinical.objective_data.classify_confirmed_icp_rcog.function.classify_confirmed_icp_rcog",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "source_boundary_discrepancy",
+    "source_ids": [
+      "ru_icp_2024"
+    ],
+    "pdf_pages": [],
+    "section": null,
+    "role": "guideline_classification",
+    "reason_ru": "КР содержит те же диапазоны желчных кислот, но печатает >100 для тяжелой степени; код RCOG использует ≥100. Равенство не подменяется.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "50f1aa53eddefe7ccd5dcf457437c68e559ed2d36912dbee395c181558c32937",
+    "form.yaml": "30b566759033e68615c95f109aeea5e90a790f107fb8f9d9b176391056e3ec2e",
+    "results.yaml": "12fcd32b805f4210c31a8aea9b2c30d48587163e8c4f2d3d1b6339679e11e49e",
+    "materials.json": "18f93c02ad37f8b8cf09987a80ad4156fd1035489a4dd8734d81852b3119f15e",
+    "test_cases.json": "a463dcd986703d9119599832e1017eb78678c3a9fed2b2138aca7fb2492bd50d",
+    "test_function.py": "5363dd42eafb24c1fc18a9a9d0db8c5ccede2782c75c0bad763f99c8ea3b9129",
+    "example_answers.json": "66ecb6d6f062f6768e4f154f5a289e812f5867f30a7ef1e09077871b118def52",
+    "example_result.json": "9af0ace8d81e75b372870feb0e7899bfa7602fc8c3f015baaad0379973567db6",
+    "README.md": "a862940a37063cc9f7da84736c00a9390c4d0ff46f1df46a2a9f1c30ca2a345c",
+    "AUDIT.md": "39c5cb25c307aaccfc0433e793e53a708b7062b8bd09d990db9e506551b293a5"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

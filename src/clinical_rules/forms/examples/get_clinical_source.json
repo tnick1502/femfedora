@@ -1,0 +1,7 @@
+{
+  "form_id": "get_clinical_source",
+  "synthetic_example_only": true,
+  "answers": {
+    "source_id": "nice_ng133"
+  }
+}

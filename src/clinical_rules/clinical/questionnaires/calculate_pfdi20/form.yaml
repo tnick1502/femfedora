@@ -1,0 +1,803 @@
+schema_version: '1.0'
+id: calculate_pfdi20
+title: 'PFDI-20: симптомы тазового дна'
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.questionnaires.calculate_pfdi20.function.calculate_pfdi20
+  fixed_arguments: {}
+  containers:
+    popdi6:
+      type: array
+      length: 6
+    cradi8:
+      type: array
+      length: 8
+    udi6:
+      type: array
+      length: 6
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: calculate_pfdi20
+  canonical_api: src.clinical_rules.clinical.questionnaires.calculate_pfdi20.function.calculate_pfdi20
+  original_disposition: clinical
+  included: false
+  status: named_form_not_confirmed
+  source_ids:
+  - ru_prolapse_2024
+  pdf_pages: []
+  section: null
+  role: validated_questionnaire_scoring
+  reason_ru: В проверенной КР пролапса 2024 конкретный PFDI-20 не найден. Это не утверждение, что метод запрещен
+    или нигде в РФ не используется.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- Женщины с соответствующими симптомами; три подшкалы. Пропуски усредняются внутри подшкалы; полностью пустая подшкала
+  отклоняется.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+- Это готовая форма переноса ответов/баллов из указанной оригинальной анкеты. Описательные подписи не являются новым
+  валидированным переводом ее полного текста.
+- PFDI-20 оценивает выраженность беспокойства (bother), а не частоту симптомов. Архивный перевод сайта заменяет
+  эти якоря частотой; используйте ключ оригинала.
+sources:
+- id: pelvic_short_forms_2005
+  title: 'Barber, Walters, Bump 2005: исходная валидация PFDI-20/PFIQ-7'
+  url: https://pubmed.ncbi.nlm.nih.gov/16021067/
+- id: pelvic_short_forms_scoring
+  title: 'Barber et al. 2005: полный текст с ключом PFDI-20/PFIQ-7'
+  url: https://www.patientreportedoutcomes.ca/files/2014/04/PFDI-20-PFIQ-7-Barber-20041.pdf
+- id: fomin_pfdi20
+  title: PFDI-20.pdf — ключ подсчета в исходном PDF
+  url: https://calculator.fomin-clinic.ru/assets/docs/PFDI-20.pdf
+- id: ru_prolapse_2024
+  title: 'КР РФ: Выпадение женских половых органов'
+  url: https://drive.google.com/file/d/1-8Jt5XpGOImtd3M3yShY8EbiAMHz4_Lk/view
+fields:
+- id: popdi6_01
+  question: Какой балл по оригинальному ключу получен в пункте 1 PFDI-20 (POPDI6) «Давление внизу живота»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - popdi6
+  - 0
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Симптома нет
+    - value: 1
+      label: Симптом есть, но не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 1
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: popdi6_02
+  question: Какой балл по оригинальному ключу получен в пункте 2 PFDI-20 (POPDI6) «Тяжесть в тазу»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - popdi6
+  - 1
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Симптома нет
+    - value: 1
+      label: Симптом есть, но не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 2
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: popdi6_03
+  question: Какой балл по оригинальному ключу получен в пункте 3 PFDI-20 (POPDI6) «Ощущение выпячивания»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - popdi6
+  - 2
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Симптома нет
+    - value: 1
+      label: Симптом есть, но не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 3
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: popdi6_04
+  question: Какой балл по оригинальному ключу получен в пункте 4 PFDI-20 (POPDI6) «Помощь пальцами при дефекации»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - popdi6
+  - 3
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Симптома нет
+    - value: 1
+      label: Симптом есть, но не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 4
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: popdi6_05
+  question: Какой балл по оригинальному ключу получен в пункте 5 PFDI-20 (POPDI6) «Неполное опорожнение мочевого
+    пузыря»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - popdi6
+  - 4
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Симптома нет
+    - value: 1
+      label: Симптом есть, но не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 5
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: popdi6_06
+  question: Какой балл по оригинальному ключу получен в пункте 6 PFDI-20 (POPDI6) «Помощь пальцами при мочеиспускании»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - popdi6
+  - 5
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Симптома нет
+    - value: 1
+      label: Симптом есть, но не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 6
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: cradi8_01
+  question: Какой балл по оригинальному ключу получен в пункте 7 PFDI-20 (CRADI8) «Натуживание при дефекации»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - cradi8
+  - 0
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Симптома нет
+    - value: 1
+      label: Симптом есть, но не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 7
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: cradi8_02
+  question: Какой балл по оригинальному ключу получен в пункте 8 PFDI-20 (CRADI8) «Неполное опорожнение кишечника»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - cradi8
+  - 1
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Симптома нет
+    - value: 1
+      label: Симптом есть, но не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 8
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: cradi8_03
+  question: Какой балл по оригинальному ключу получен в пункте 9 PFDI-20 (CRADI8) «Потеря оформленного кала»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - cradi8
+  - 2
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Симптома нет
+    - value: 1
+      label: Симптом есть, но не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 9
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: cradi8_04
+  question: Какой балл по оригинальному ключу получен в пункте 10 PFDI-20 (CRADI8) «Потеря жидкого кала»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - cradi8
+  - 3
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Симптома нет
+    - value: 1
+      label: Симптом есть, но не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 10
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: cradi8_05
+  question: Какой балл по оригинальному ключу получен в пункте 11 PFDI-20 (CRADI8) «Недержание газов»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - cradi8
+  - 4
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Симптома нет
+    - value: 1
+      label: Симптом есть, но не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 11
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: cradi8_06
+  question: Какой балл по оригинальному ключу получен в пункте 12 PFDI-20 (CRADI8) «Боль при дефекации»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - cradi8
+  - 5
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Симптома нет
+    - value: 1
+      label: Симптом есть, но не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 12
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: cradi8_07
+  question: Какой балл по оригинальному ключу получен в пункте 13 PFDI-20 (CRADI8) «Срочный позыв к дефекации»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - cradi8
+  - 6
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Симптома нет
+    - value: 1
+      label: Симптом есть, но не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 13
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: cradi8_08
+  question: Какой балл по оригинальному ключу получен в пункте 14 PFDI-20 (CRADI8) «Выпячивание прямой кишки»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - cradi8
+  - 7
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Симптома нет
+    - value: 1
+      label: Симптом есть, но не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 14
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: udi6_01
+  question: Какой балл по оригинальному ключу получен в пункте 15 PFDI-20 (UDI6) «Частота мочеиспускания»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - udi6
+  - 0
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Симптома нет
+    - value: 1
+      label: Симптом есть, но не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 15
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: udi6_02
+  question: Какой балл по оригинальному ключу получен в пункте 16 PFDI-20 (UDI6) «Утечка при срочном позыве»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - udi6
+  - 1
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Симптома нет
+    - value: 1
+      label: Симптом есть, но не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 16
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: udi6_03
+  question: Какой балл по оригинальному ключу получен в пункте 17 PFDI-20 (UDI6) «Утечка при кашле или нагрузке»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - udi6
+  - 2
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Симптома нет
+    - value: 1
+      label: Симптом есть, но не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 17
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: udi6_04
+  question: Какой балл по оригинальному ключу получен в пункте 18 PFDI-20 (UDI6) «Небольшая утечка»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - udi6
+  - 3
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Симптома нет
+    - value: 1
+      label: Симптом есть, но не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 18
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: udi6_05
+  question: Какой балл по оригинальному ключу получен в пункте 19 PFDI-20 (UDI6) «Трудность опорожнения»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - udi6
+  - 4
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Симптома нет
+    - value: 1
+      label: Симптом есть, но не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 19
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: udi6_06
+  question: Какой балл по оригинальному ключу получен в пункте 20 PFDI-20 (UDI6) «Дискомфорт внизу живота или гениталиях»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - udi6
+  - 5
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Симптома нет
+    - value: 1
+      label: Симптом есть, но не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 20
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+rules:
+- id: popdi6_nonempty
+  description_ru: В каждой подшкале должен быть хотя бы один известный ответ.
+  severity: error
+  assertion:
+    op: any
+    args:
+    - op: ne
+      args:
+      - answer: popdi6_01
+      - value: null
+    - op: ne
+      args:
+      - answer: popdi6_02
+      - value: null
+    - op: ne
+      args:
+      - answer: popdi6_03
+      - value: null
+    - op: ne
+      args:
+      - answer: popdi6_04
+      - value: null
+    - op: ne
+      args:
+      - answer: popdi6_05
+      - value: null
+    - op: ne
+      args:
+      - answer: popdi6_06
+      - value: null
+- id: cradi8_nonempty
+  description_ru: В каждой подшкале должен быть хотя бы один известный ответ.
+  severity: error
+  assertion:
+    op: any
+    args:
+    - op: ne
+      args:
+      - answer: cradi8_01
+      - value: null
+    - op: ne
+      args:
+      - answer: cradi8_02
+      - value: null
+    - op: ne
+      args:
+      - answer: cradi8_03
+      - value: null
+    - op: ne
+      args:
+      - answer: cradi8_04
+      - value: null
+    - op: ne
+      args:
+      - answer: cradi8_05
+      - value: null
+    - op: ne
+      args:
+      - answer: cradi8_06
+      - value: null
+    - op: ne
+      args:
+      - answer: cradi8_07
+      - value: null
+    - op: ne
+      args:
+      - answer: cradi8_08
+      - value: null
+- id: udi6_nonempty
+  description_ru: В каждой подшкале должен быть хотя бы один известный ответ.
+  severity: error
+  assertion:
+    op: any
+    args:
+    - op: ne
+      args:
+      - answer: udi6_01
+      - value: null
+    - op: ne
+      args:
+      - answer: udi6_02
+      - value: null
+    - op: ne
+      args:
+      - answer: udi6_03
+      - value: null
+    - op: ne
+      args:
+      - answer: udi6_04
+      - value: null
+    - op: ne
+      args:
+      - answer: udi6_05
+      - value: null
+    - op: ne
+      args:
+      - answer: udi6_06
+      - value: null
+result:
+  description_ru: сумма 0–300; пропуски отмечены, полностью пустая подшкала отклоняется
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/questionnaires/calculate_pfdi20/example_answers.json

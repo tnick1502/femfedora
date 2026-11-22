@@ -1,0 +1,13 @@
+{
+  "form_id": "classify_pop_q",
+  "synthetic_example_only": true,
+  "answers": {
+    "aa_cm": -3,
+    "ba_cm": -3,
+    "c_cm": -8,
+    "ap_cm": -3,
+    "bp_cm": -3,
+    "total_vaginal_length_cm": 10,
+    "d_cm": -9
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_obstetric_shock_index",
+  "title_ru": "Акушерский шоковый индекс",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "WHO PPH 2025 Recommendation 22; КР Послеродовое кровотечение 2025, физикальное обследование.",
+  "verified_ru": "Подтверждены ЧСС/САД, обратная зависимость от давления и безразмерность. Низкое число не подписывается как исключение кровотечения.",
+  "residual_limits_ru": [
+    "Самостоятельный универсальный нормальный диапазон не назначается.",
+    "Нужны объём, динамика, симптомы и акушерский контекст."
+  ],
+  "issue_ids": [],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [],
+  "primary_source_ids": [
+    "who_pph_2025"
+  ],
+  "form_fields_reviewed": 2,
+  "signature": "(heart_rate_bpm: 'float', systolic_mmhg: 'float') -> 'float'",
+  "russian_guidelines": {
+    "api": "calculate_obstetric_shock_index",
+    "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_obstetric_shock_index.function.calculate_obstetric_shock_index",
+    "original_disposition": "clinical",
+    "included": true,
+    "status": "documented_in_reviewed_russian_guideline",
+    "source_ids": [
+      "ru_pph_2025"
+    ],
+    "pdf_pages": [
+      18
+    ],
+    "section": "2.2",
+    "role": "formula",
+    "reason_ru": "В КР непосредственно определено отношение ЧСС / САД.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "3f3faf8a41d570f3518ed785f0d36cab96254495eea16a6b98877c02d2a178f3",
+    "form.yaml": "7967e830c8236e387068bb07838df0c7af3eb7bde5db7421adb2cfa8bb1870f7",
+    "results.yaml": "3a4cfbb3c44bf16f87bbfbcd8647d9128706133674b548737e5f818a4fdeed4d",
+    "materials.json": "a4a23ad202f19eddfdaf695bb2f4b95813a27ade10b44df58ddcb8fdf91dedf3",
+    "test_cases.json": "51f4db2e23f5c4a169aec28207f05cfe9fe15c6bef474deb61d9f16e74b9bd2d",
+    "test_function.py": "8449247a586fc70bbf2e7c2e834e9f2d61897618a8e1d6d186aa489108b86c7e",
+    "example_answers.json": "7e3d802547b1960dc60a57c3aa19247ed70c8bc8d825a41b9eedac7a94955069",
+    "example_result.json": "ff4dc11eb48fa7e6c314d1ee85fe1c1189ca4bfdb5d41ba6f5e73ffaa94f25f6",
+    "README.md": "f57ea1aaad996d6eeb0fa146548cef9885d9fcd26cbe248fd1a1cf4096893322",
+    "AUDIT.md": "51727d6044c1fc0c25dff20823c5a8ccce8b0fe8c0e1a5d40d63079101abd129"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_ufs_qol",
+  "checked_on": "2026-11-03",
+  "assets": [
+    {
+      "path": "assets/guide.svg",
+      "label_ru": "Схема формулы и правил вывода",
+      "role": "explanatory_diagram_not_validated_scale",
+      "sha256": "a1816370e395f3b9f197e05766c1413152d2dc6cee8e671a4ed528d856c0e3cc",
+      "origin": "Собственная текстовая схема алгоритма function.py, по results.yaml; не клинический атлас."
+    },
+    {
+      "path": "assets/original_form.pdf",
+      "label_ru": "Архивный полный бланк шкалы; проверяйте версию и ключ",
+      "role": "original_form",
+      "sha256": "1340cf40041e7e8c12f970252aadce887a9cfcf09a9f6917690ff3935c2006f7",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/docs/qol.pdf",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/docs/qol.pdf",
+      "source_id": null,
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/scoring_manual.pdf",
+      "label_ru": "Оригинальное руководство подсчёта UFS-QOL",
+      "role": "scoring_manual",
+      "sha256": "c4f36603c4494821691ca860a94258c12258af11c9f9095d100531843675bf2d",
+      "origin_path": "research/sources/clinical_rules/guidelines/ufs_qol_scoring_manual.pdf",
+      "origin_url": "https://iris.uniroma1.it/retrieve/f07ed140-479b-4432-83a2-4be4af5e4aaf/GMIT-12-15.pdf",
+      "source_id": "ufs_qol",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/scoring_appendix_b.png",
+      "label_ru": "Appendix B: таблицы ключа и формулы, физическая страница 11 / печатная 25",
+      "role": "verified_source_page",
+      "sha256": "0225b1ea01072538e1c844223f4e71f22e03c5a0db178d0e3a3f219446bc0d60",
+      "source_id": "ufs_qol",
+      "pdf_page_1_based": 11,
+      "origin_url": "https://iris.uniroma1.it/retrieve/f07ed140-479b-4432-83a2-4be4af5e4aaf/GMIT-12-15.pdf",
+      "origin_path": "research/sources/clinical_rules/guidelines/ufs_qol_scoring_manual.pdf",
+      "rights": "Права сохраняются за правообладателями исходного документа."
+    }
+  ],
+  "sources": [
+    {
+      "id": "ufs_qol",
+      "title": "Jindal et al. 2023, Appendix B: UFS-QOL Scoring Manual, адаптировано из Spies 2002",
+      "url": "https://iris.uniroma1.it/retrieve/f07ed140-479b-4432-83a2-4be4af5e4aaf/GMIT-12-15.pdf",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/ufs_qol_scoring_manual.pdf",
+      "sha256": "c4f36603c4494821691ca860a94258c12258af11c9f9095d100531843675bf2d",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Полная статья о HIFU с руководством в приложении B: физическая страница 11 PDF, печатная 25; таблица является изображением.",
+      "download_url": "https://iris.uniroma1.it/retrieve/f07ed140-479b-4432-83a2-4be4af5e4aaf/GMIT-12-15.pdf",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/ufs_qol_scoring_manual.pdf",
+      "role": "algorithm_primary_source"
+    },
+    {
+      "id": "ru_fibroids_2024",
+      "title": "КР РФ: Миома матки",
+      "year": 2024,
+      "guideline_id": "257",
+      "url": "https://drive.google.com/file/d/1W57cS9Yq1DoJB8GNLmPny1hpI-pC5bXV/view",
+      "publisher_catalog_url": "https://roag-portal.ru/recommendations_gynecology",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/russian_guidelines/ru_fibroids.pdf",
+      "sha256": "344bdf366d0f53c304fcebaf5b064fefe44e7b89e6655a96694a50e4c4695f10",
+      "download_url": "https://drive.google.com/uc?export=download&id=1W57cS9Yq1DoJB8GNLmPny1hpI-pC5bXV",
+      "verification": "primary_document_from_professional_society_catalog_reviewed; no software clinical approval",
+      "archive_note": "Копия из текущего каталога РОАГ; номер/версия указаны только при наличии в документе.",
+      "review_overdue": false,
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/russian_guidelines/ru_fibroids.pdf",
+      "role": "russian_guideline_selection_review"
+    }
+  ],
+  "visual_scope_ru": "guide.svg — схема правил, не новый валидированный атлас. Архивные изображения используются только с указанной ролью и источником.",
+  "original_scale_access_url": null
+}

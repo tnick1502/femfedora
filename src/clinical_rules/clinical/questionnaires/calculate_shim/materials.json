@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_shim",
+  "checked_on": "2026-11-03",
+  "assets": [
+    {
+      "path": "assets/guide.svg",
+      "label_ru": "Схема формулы и правил вывода",
+      "role": "explanatory_diagram_not_validated_scale",
+      "sha256": "626318f9b6a0a586e15e828fa152938f5ed7871fd14ef3a985057f5ead0954bd",
+      "origin": "Собственная текстовая схема алгоритма function.py, по results.yaml; не клинический атлас."
+    },
+    {
+      "path": "assets/original_form.pdf",
+      "label_ru": "Архивный полный бланк шкалы; проверяйте версию и ключ",
+      "role": "original_form",
+      "sha256": "3a6c782a5e1b2e8b16f85a65dc07d917bbb15a5ef4081e5775c65877dfd4fd0a",
+      "origin_path": "research/sources/clinical_rules/guidelines/shim_original_form.pdf",
+      "origin_url": "https://aua.com.au/wp-content/uploads/2016/03/AUA-SHIM-Quiz-A5.pdf",
+      "source_id": null,
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    }
+  ],
+  "sources": [
+    {
+      "id": "shim_1999",
+      "title": "Rosen et al.: original IIEF-5/SHIM, 1999",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10637462/",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/shim_1999.html",
+      "sha256": "4a34d326ec4533cd93c4a83d4bae8e3cd8d1709e72e0c22578d726b97f76c9e4",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Сохранена веб-страница/страница публикации; не обязательно полный документ.",
+      "download_url": "https://pubmed.ncbi.nlm.nih.gov/10637462/",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/shim_1999.html",
+      "role": "algorithm_primary_source"
+    },
+    {
+      "id": "shim_form",
+      "title": "Оригинальная форма AUA SHIM, опубликованная Australian Urology Associates",
+      "url": "https://aua.com.au/wp-content/uploads/2016/03/AUA-SHIM-Quiz-A5.pdf",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/shim_original_form.pdf",
+      "sha256": "3a6c782a5e1b2e8b16f85a65dc07d917bbb15a5ef4081e5775c65877dfd4fd0a",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Локальная копия первоисточника.",
+      "download_url": "https://aua.com.au/wp-content/uploads/2016/03/AUA-SHIM-Quiz-A5.pdf",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/shim_original_form.pdf",
+      "role": "algorithm_primary_source"
+    }
+  ],
+  "visual_scope_ru": "guide.svg — схема правил, не новый валидированный атлас. Архивные изображения используются только с указанной ролью и источником.",
+  "original_scale_access_url": null
+}

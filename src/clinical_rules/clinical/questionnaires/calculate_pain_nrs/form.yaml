@@ -1,0 +1,55 @@
+schema_version: '1.0'
+id: calculate_pain_nrs
+title: 'NRS-11: интенсивность боли'
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.questionnaires.calculate_pain_nrs.function.calculate_pain_nrs
+  fixed_arguments: {}
+  containers: {}
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: calculate_pain_nrs
+  canonical_api: src.clinical_rules.clinical.questionnaires.calculate_pain_nrs.function.calculate_pain_nrs
+  original_disposition: clinical
+  included: false
+  status: not_confirmed_in_reviewed_sources
+  source_ids: []
+  pdf_pages: []
+  section: null
+  role: patient_reported_measure
+  reason_ru: Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- Пациент выбирает целое 0–10; не определяет этиологию боли и не назначает обезболивание.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+sources:
+- id: pain_nrs_2001
+  title: 'Farrar et al. 2001: 11-пунктовая NRS боли'
+  url: https://pubmed.ncbi.nlm.nih.gov/11690728/
+fields:
+- id: pain_score
+  question: Какова интенсивность боли сейчас по шкале от 0 до 10?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - pain_score
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 10
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: '1'
+    label: балл
+rules: []
+result:
+  description_ru: оценка 0–10 без автоматически назначаемого обезболивания
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/questionnaires/calculate_pain_nrs/example_answers.json

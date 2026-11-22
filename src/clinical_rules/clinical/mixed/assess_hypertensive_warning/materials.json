@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_hypertensive_warning",
+  "checked_on": "2026-11-03",
+  "assets": [
+    {
+      "path": "assets/guide.svg",
+      "label_ru": "Схема формулы и правил вывода",
+      "role": "explanatory_diagram_not_validated_scale",
+      "sha256": "720083a0b24ca74b83cb3adbf5b68618039c60e14d9f4a7af11c384b3ee09b5a",
+      "origin": "Собственная текстовая схема алгоритма function.py, по results.yaml; не клинический атлас."
+    }
+  ],
+  "sources": [
+    {
+      "id": "nice_ng133",
+      "title": "NICE NG133: hypertension in pregnancy",
+      "url": "https://www.nice.org.uk/guidance/ng133/chapter/recommendations",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/nice_ng133.html",
+      "sha256": "0cd8548f5807f03a82b3101dc56ebadf674106da9d0aa7e57955d4a823556fca",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Сохранена веб-страница/страница публикации; не обязательно полный документ.",
+      "download_url": "https://www.nice.org.uk/guidance/ng133/chapter/recommendations",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/nice_ng133.html",
+      "role": "algorithm_primary_source"
+    },
+    {
+      "id": "isshp_2021",
+      "title": "ISSHP 2021 recommendations",
+      "url": "https://isshp.org/wp-content/uploads/2023/09/ISSHP-2021-guidelines.pdf",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/isshp_2021.pdf",
+      "sha256": "746bf9c146826617d90fc74f32846672345a40f2ce39fb748b80098b748e4e8b",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Локальная копия первичного документа.",
+      "download_url": "https://isshp.org/wp-content/uploads/2023/09/ISSHP-2021-guidelines.pdf",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/isshp_2021.pdf",
+      "role": "algorithm_primary_source"
+    },
+    {
+      "id": "ru_pe_2024",
+      "title": "РФ/РОАГ: преэклампсия и эклампсия, 2024, ID637",
+      "url": "https://drive.google.com/file/d/1_XxcivLg5KpPTrNNBtExJYa83Yg29suj/view",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/ru_preeclampsia.pdf",
+      "sha256": "cf9812622fd9fc678d9e5766a4456259a25747bb7d5b0bc594eb683e2449fba1",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Локальная копия первичного документа.",
+      "download_url": "https://drive.google.com/uc?export=download&id=1_XxcivLg5KpPTrNNBtExJYa83Yg29suj",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/ru_preeclampsia.pdf",
+      "role": "russian_guideline_selection_review"
+    }
+  ],
+  "visual_scope_ru": "guide.svg — схема правил, не новый валидированный атлас. Архивные изображения используются только с указанной ролью и источником.",
+  "original_scale_access_url": null
+}

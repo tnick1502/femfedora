@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_rmi_i",
+  "title_ru": "RMI I: стратификация придаткового образования",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "NICE CG122, полный PDF редакции 2026, страница 17: Appendix RMI I; рекомендации направления ≥250.",
+  "verified_ru": "Проверены все 32 комбинации пяти УЗ-признаков, U=0/1/3, M=1/3, единицы CA-125 и граница 250. Определение менопаузы уточнено в YAML.",
+  "residual_limits_ru": [
+    "Не вероятность рака и не популяционный скрининг.",
+    "U=0 обнуляет индекс, но не исключает злокачественность.",
+    "Статус после гистерэктомии устанавливает врач по определению RMI, а не произвольному возрасту."
+  ],
+  "issue_ids": [
+    "D11"
+  ],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [
+    {
+      "id": "D11",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "RMI I: определение менопаузы дополнено точным контекстом NICE; полный первоисточник редакции 2026 сохранён."
+    }
+  ],
+  "primary_source_ids": [
+    "nice_cg122",
+    "nice_cg122_full_2026"
+  ],
+  "form_fields_reviewed": 7,
+  "signature": "(ca125_u_ml: 'float', menopausal_status: 'str', *, multilocular: 'bool', solid_areas: 'bool', bilateral: 'bool', ascites: 'bool', metastases: 'bool') -> 'float'",
+  "russian_guidelines": {
+    "api": "calculate_rmi_i",
+    "canonical_api": "src.clinical_rules.clinical.mixed.calculate_rmi_i.function.calculate_rmi_i",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "version_not_confirmed",
+    "source_ids": [
+      "ru_adnexal_mass_2025"
+    ],
+    "pdf_pages": [],
+    "section": null,
+    "role": "clinical_formula",
+    "reason_ru": "В КР названа модель RMI, но версия RMI I и ее формула/множители не приведены достаточно явно для отождествления этой реализации с КР.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "54e59b87368f40462824180ca7304017ff37a96fe7614e3ca3661f091862bb42",
+    "form.yaml": "ee67b55f70ee0dafddbd63c176fd9abd7f06c1d897c87f4f02b76b8008ac70df",
+    "results.yaml": "1b2e173d0aee292119be54f3899113004b72902dab36623b481eb92c06d5d5da",
+    "materials.json": "1960d1ced040d16074fcf932f6922b482aa3f8ce968c2eed63b6cbd027958066",
+    "test_cases.json": "be3ac3197b5a0c9ef6dc879adb21fa06cb36af3af411b4867cacc239772e3699",
+    "test_function.py": "817b49ddfbf62bf6efceb0c5655bbb10d99708b76a9b1a0223aea278f3a6fe4f",
+    "example_answers.json": "e50dd2c6ef1d2eba401fb7263ba634dffa3b6f6a0439889b8b1020b909fc0309",
+    "example_result.json": "47fd36c7a6f966e47fc694ae0d0701002201fd066cf2af6593bd897e0386603e",
+    "README.md": "05fe94133e47374c916c724ea8a36c7223c2a0ea5f4aa8979bd300371a61a32f",
+    "AUDIT.md": "ac8bccf4a04190fc7d080b45fa7e08b2c87cf959b10819093053b3e0e1a5815e"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

@@ -1,0 +1,71 @@
+schema_version: '1.0'
+id: calculate_wong_baker
+title: 'Wong-Baker FACES: самооценка боли'
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.questionnaires.calculate_wong_baker.function.calculate_wong_baker
+  fixed_arguments: {}
+  containers: {}
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: calculate_wong_baker
+  canonical_api: src.clinical_rules.clinical.questionnaires.calculate_wong_baker.function.calculate_wong_baker
+  original_disposition: clinical
+  included: false
+  status: not_confirmed_in_reviewed_sources
+  source_ids: []
+  pdf_pages: []
+  section: null
+  role: patient_reported_measure
+  reason_ru: Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- Лицо выбирает сам пациент по инструкции; не наблюдательная оценка выражения лица. Права на изображения отдельно
+  не проверены.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+- Оригинал предназначен для понимающего самооценку пациента, обычно от 3 лет. Отсутствие возможности самоотчёта
+  не кодируется нулём.
+sources:
+- id: wong_baker
+  title: 'Wong-Baker FACES Foundation: инструкции для самооценки пациента'
+  url: https://wongbakerfaces.org/instructions-use/
+fields:
+- id: face_score
+  question: Какое лицо пациент самостоятельно выбрал в оригинальной шкале Wong-Baker FACES?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - face_score
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 10
+    options:
+    - value: 0
+      label: '0'
+    - value: 2
+      label: '2'
+    - value: 4
+      label: '4'
+    - value: 6
+      label: '6'
+    - value: 8
+      label: '8'
+    - value: 10
+      label: '10'
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: '1'
+    label: балл
+rules: []
+result:
+  description_ru: соответствующая оценка; выбор лица выполняет пациент
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/questionnaires/calculate_wong_baker/example_answers.json

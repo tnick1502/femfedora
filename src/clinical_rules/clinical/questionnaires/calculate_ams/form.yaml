@@ -1,0 +1,554 @@
+schema_version: '1.0'
+id: calculate_ams
+title: 'AMS: симптомы стареющего мужчины'
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.questionnaires.calculate_ams.function.calculate_ams
+  fixed_arguments: {}
+  containers:
+    item_scores:
+      type: array
+      length: 17
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: calculate_ams
+  canonical_api: src.clinical_rules.clinical.questionnaires.calculate_ams.function.calculate_ams
+  original_disposition: clinical
+  included: false
+  status: not_confirmed_in_reviewed_sources
+  source_ids: []
+  pdf_pages: []
+  section: null
+  role: validated_questionnaire_scoring
+  reason_ru: Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- 17 вопросов; не диагностирует гипогонадизм и не заменяет гормональное обследование.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+- Это готовая форма переноса ответов/баллов из указанной оригинальной анкеты. Описательные подписи не являются новым
+  валидированным переводом ее полного текста.
+sources:
+- id: ams_original
+  title: 'Heinemann et al.: Aging Males Symptoms scale and international versions'
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC155679/
+fields:
+- id: item_scores_01
+  question: Какой балл по оригинальному ключу получен в пункте 1 «Самочувствие в целом»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 0
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Незначительно
+    - value: 3
+      label: Умеренно
+    - value: 4
+      label: Сильно
+    - value: 5
+      label: Очень сильно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 1
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_02
+  question: Какой балл по оригинальному ключу получен в пункте 2 «Боли в мышцах и суставах»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 1
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Незначительно
+    - value: 3
+      label: Умеренно
+    - value: 4
+      label: Сильно
+    - value: 5
+      label: Очень сильно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 2
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_03
+  question: Какой балл по оригинальному ключу получен в пункте 3 «Потливость»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 2
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Незначительно
+    - value: 3
+      label: Умеренно
+    - value: 4
+      label: Сильно
+    - value: 5
+      label: Очень сильно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 3
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_04
+  question: Какой балл по оригинальному ключу получен в пункте 4 «Нарушения сна»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 3
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Незначительно
+    - value: 3
+      label: Умеренно
+    - value: 4
+      label: Сильно
+    - value: 5
+      label: Очень сильно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 4
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_05
+  question: Какой балл по оригинальному ключу получен в пункте 5 «Потребность во сне и усталость»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 4
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Незначительно
+    - value: 3
+      label: Умеренно
+    - value: 4
+      label: Сильно
+    - value: 5
+      label: Очень сильно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 5
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_06
+  question: Какой балл по оригинальному ключу получен в пункте 6 «Раздражительность»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 5
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Незначительно
+    - value: 3
+      label: Умеренно
+    - value: 4
+      label: Сильно
+    - value: 5
+      label: Очень сильно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 6
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_07
+  question: Какой балл по оригинальному ключу получен в пункте 7 «Нервозность»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 6
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Незначительно
+    - value: 3
+      label: Умеренно
+    - value: 4
+      label: Сильно
+    - value: 5
+      label: Очень сильно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 7
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_08
+  question: Какой балл по оригинальному ключу получен в пункте 8 «Тревога»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 7
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Незначительно
+    - value: 3
+      label: Умеренно
+    - value: 4
+      label: Сильно
+    - value: 5
+      label: Очень сильно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 8
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_09
+  question: Какой балл по оригинальному ключу получен в пункте 9 «Физическое истощение»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 8
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Незначительно
+    - value: 3
+      label: Умеренно
+    - value: 4
+      label: Сильно
+    - value: 5
+      label: Очень сильно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 9
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_10
+  question: Какой балл по оригинальному ключу получен в пункте 10 «Мышечная сила»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 9
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Незначительно
+    - value: 3
+      label: Умеренно
+    - value: 4
+      label: Сильно
+    - value: 5
+      label: Очень сильно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 10
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_11
+  question: Какой балл по оригинальному ключу получен в пункте 11 «Сниженное настроение»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 10
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Незначительно
+    - value: 3
+      label: Умеренно
+    - value: 4
+      label: Сильно
+    - value: 5
+      label: Очень сильно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 11
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_12
+  question: Какой балл по оригинальному ключу получен в пункте 12 «Ощущение снижения возможностей»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 11
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Незначительно
+    - value: 3
+      label: Умеренно
+    - value: 4
+      label: Сильно
+    - value: 5
+      label: Очень сильно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 12
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_13
+  question: Какой балл по оригинальному ключу получен в пункте 13 «Ощущение опустошенности»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 12
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Незначительно
+    - value: 3
+      label: Умеренно
+    - value: 4
+      label: Сильно
+    - value: 5
+      label: Очень сильно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 13
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_14
+  question: Какой балл по оригинальному ключу получен в пункте 14 «Рост волос на лице»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 13
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Незначительно
+    - value: 3
+      label: Умеренно
+    - value: 4
+      label: Сильно
+    - value: 5
+      label: Очень сильно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 14
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_15
+  question: Какой балл по оригинальному ключу получен в пункте 15 «Частота и возможность половой жизни»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 14
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Незначительно
+    - value: 3
+      label: Умеренно
+    - value: 4
+      label: Сильно
+    - value: 5
+      label: Очень сильно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 15
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_16
+  question: Какой балл по оригинальному ключу получен в пункте 16 «Утренние эрекции»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 15
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Незначительно
+    - value: 3
+      label: Умеренно
+    - value: 4
+      label: Сильно
+    - value: 5
+      label: Очень сильно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 16
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_17
+  question: Какой балл по оригинальному ключу получен в пункте 17 «Половое влечение»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 16
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Незначительно
+    - value: 3
+      label: Умеренно
+    - value: 4
+      label: Сильно
+    - value: 5
+      label: Очень сильно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 17
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+rules: []
+result:
+  description_ru: 'сумма 17–85 и выраженность: minimal, mild, moderate или severe'
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/questionnaires/calculate_ams/example_answers.json

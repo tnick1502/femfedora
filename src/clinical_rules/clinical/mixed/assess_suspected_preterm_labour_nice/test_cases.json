@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_suspected_preterm_labour_nice",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "length_negative",
+      "arguments": {
+        "gestational_age_days": 210,
+        "cervical_length_mm": 16,
+        "fetal_fibronectin_ng_ml": null,
+        "symptomatic": true,
+        "membranes_intact": true,
+        "test_quality_valid": true,
+        "singleton_pregnancy": true
+      },
+      "expected": {
+        "category": "test_suggests_labour_unlikely"
+      }
+    },
+    {
+      "id": "equal15",
+      "arguments": {
+        "gestational_age_days": 210,
+        "cervical_length_mm": 15,
+        "fetal_fibronectin_ng_ml": null,
+        "symptomatic": true,
+        "membranes_intact": true,
+        "test_quality_valid": true,
+        "singleton_pregnancy": true
+      },
+      "expected": {
+        "category": "preterm_labour_test_criterion_met"
+      }
+    },
+    {
+      "id": "ffn_equal50",
+      "arguments": {
+        "gestational_age_days": 210,
+        "cervical_length_mm": null,
+        "fetal_fibronectin_ng_ml": 50,
+        "symptomatic": true,
+        "membranes_intact": true,
+        "test_quality_valid": true,
+        "singleton_pregnancy": true
+      },
+      "expected": {
+        "category": "test_suggests_labour_unlikely"
+      }
+    },
+    {
+      "id": "ffn_above50",
+      "arguments": {
+        "gestational_age_days": 210,
+        "cervical_length_mm": null,
+        "fetal_fibronectin_ng_ml": 50.1,
+        "symptomatic": true,
+        "membranes_intact": true,
+        "test_quality_valid": true,
+        "singleton_pregnancy": true
+      },
+      "expected": {
+        "category": "preterm_labour_test_criterion_met"
+      }
+    },
+    {
+      "id": "before30",
+      "arguments": {
+        "gestational_age_days": 209,
+        "cervical_length_mm": 16,
+        "fetal_fibronectin_ng_ml": null,
+        "symptomatic": true,
+        "membranes_intact": true,
+        "test_quality_valid": true,
+        "singleton_pregnancy": true
+      },
+      "expected": {
+        "category": "clinical_assessment_without_test_exclusion"
+      }
+    },
+    {
+      "id": "rupture",
+      "arguments": {
+        "gestational_age_days": 210,
+        "cervical_length_mm": 16,
+        "fetal_fibronectin_ng_ml": null,
+        "symptomatic": true,
+        "membranes_intact": false,
+        "test_quality_valid": true,
+        "singleton_pregnancy": true
+      },
+      "expected": {
+        "category": "ruptured_membranes_assessment"
+      }
+    },
+    {
+      "id": "not_singleton",
+      "arguments": {
+        "gestational_age_days": 210,
+        "cervical_length_mm": 16,
+        "fetal_fibronectin_ng_ml": null,
+        "symptomatic": true,
+        "membranes_intact": true,
+        "test_quality_valid": true,
+        "singleton_pregnancy": false
+      },
+      "expected": {
+        "category": "not_applicable"
+      }
+    },
+    {
+      "id": "no_symptoms",
+      "arguments": {
+        "gestational_age_days": 210,
+        "cervical_length_mm": 16,
+        "fetal_fibronectin_ng_ml": null,
+        "symptomatic": false,
+        "membranes_intact": true,
+        "test_quality_valid": true,
+        "singleton_pregnancy": true
+      },
+      "expected": {
+        "category": "not_applicable"
+      }
+    },
+    {
+      "id": "missing_test",
+      "arguments": {
+        "gestational_age_days": 210,
+        "cervical_length_mm": null,
+        "fetal_fibronectin_ng_ml": null,
+        "symptomatic": true,
+        "membranes_intact": true,
+        "test_quality_valid": true,
+        "singleton_pregnancy": true
+      },
+      "expected": {
+        "category": "insufficient_data"
+      }
+    },
+    {
+      "id": "invalid_quality",
+      "arguments": {
+        "gestational_age_days": 210,
+        "cervical_length_mm": 16,
+        "fetal_fibronectin_ng_ml": null,
+        "symptomatic": true,
+        "membranes_intact": true,
+        "test_quality_valid": false,
+        "singleton_pregnancy": true
+      },
+      "expected": {
+        "category": "insufficient_data"
+      }
+    },
+    {
+      "id": "two_tests",
+      "arguments": {
+        "gestational_age_days": 210,
+        "cervical_length_mm": 16,
+        "fetal_fibronectin_ng_ml": 20,
+        "symptomatic": true,
+        "membranes_intact": true,
+        "test_quality_valid": true,
+        "singleton_pregnancy": true
+      },
+      "raises": "ClinicalInputError"
+    },
+    {
+      "id": "exactly_37weeks_not_applicable",
+      "arguments": {
+        "gestational_age_days": 259,
+        "cervical_length_mm": 16,
+        "fetal_fibronectin_ng_ml": null,
+        "symptomatic": true,
+        "membranes_intact": true,
+        "test_quality_valid": true,
+        "singleton_pregnancy": true
+      },
+      "expected": {
+        "category": "not_applicable"
+      }
+    }
+  ]
+}

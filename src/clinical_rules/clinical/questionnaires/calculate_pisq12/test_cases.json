@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_pisq12",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "all_0",
+      "arguments": {
+        "item_scores": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sexually_active": true
+      },
+      "expected": {
+        "value": 0,
+        "category": "complete"
+      }
+    },
+    {
+      "id": "all_4",
+      "arguments": {
+        "item_scores": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "sexually_active": true
+      },
+      "expected": {
+        "value": 48,
+        "category": "complete"
+      }
+    },
+    {
+      "id": "two_missing",
+      "arguments": {
+        "item_scores": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          null,
+          null
+        ],
+        "sexually_active": true
+      },
+      "expected": {
+        "value": 24,
+        "category": "prorated"
+      }
+    },
+    {
+      "id": "three_missing",
+      "arguments": {
+        "item_scores": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          null,
+          null,
+          null
+        ],
+        "sexually_active": true
+      },
+      "expected": {
+        "value": null,
+        "category": "insufficient_data"
+      }
+    },
+    {
+      "id": "not_active",
+      "arguments": {
+        "item_scores": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "sexually_active": false
+      },
+      "expected": {
+        "value": null,
+        "category": "not_applicable"
+      }
+    },
+    {
+      "id": "invalid_score",
+      "arguments": {
+        "item_scores": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "sexually_active": true
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

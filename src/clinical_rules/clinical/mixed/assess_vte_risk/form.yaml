@@ -1,0 +1,613 @@
+schema_version: '1.0'
+id: assess_vte_risk
+title: Акушерская оценка ВТЭО РФ 2025 / RCOG 2026
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.mixed.assess_vte_risk.function.assess_vte_risk
+  fixed_arguments:
+    protocol: ru_vte_2025
+  containers:
+    factors:
+      type: object
+      keys:
+      - medical_comorbidity
+      - family_history
+      - smoking
+      - gross_varicose_veins
+      - preeclampsia
+      - art_ivf
+      - multiple_pregnancy
+      - prolonged_labour
+      - postpartum_haemorrhage
+      - preterm_birth
+      - stillbirth
+      - other_surgery
+      - hyperemesis
+      - ohss
+      - systemic_infection
+      - immobility_dehydration
+      - hospital_admission
+      - active_bleeding
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: assess_vte_risk
+  canonical_api: src.clinical_rules.clinical.mixed.assess_vte_risk.function.assess_vte_risk
+  original_disposition: clinical
+  included: true
+  status: documented_in_reviewed_russian_guideline
+  source_ids:
+  - ru_vte_2025
+  pdf_pages:
+  - 84
+  - 85
+  - 86
+  section: Приложение Г3
+  role: guideline_score_component
+  reason_ru: Только российская версия; не диагностика острого тромбоза, не выбор дозы НМГ.
+  fixed_arguments:
+    protocol: ru_vte_2025
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- Две версии сохранены раздельно, включая срок и фазу. Не диагностика острого ВТЭО; не подбор препарата/дозы/длительности;
+  особые состояния требуют врача.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+- Определения сопутствующих заболеваний, инфекции, иммобилизации и прочих факторов проверяет врач по приложению
+  Г3; бытовой ответ без этого контекста не считается подтверждением фактора.
+sources:
+- id: ru_vte_2025
+  title: 'РФ/РОАГ: венозные осложнения, 2025; приложение Г3'
+  url: https://drive.google.com/file/d/1dQOuOlhcx90O5Z7Y2sVPMlrT9EEkz7TK/view
+- id: rcog_37a_2023
+  title: 'RCOG GTG37a: 2015, amended 2023'
+  url: https://www.rcog.org.uk/media/m4mbpjwi/gtg-no37a-2015_amended-2023.pdf
+- id: rcog_position_2026
+  title: RCOG GTG37a position statement, available 2026-11-03
+  url: https://www.rcog.org.uk/media/bzkdicre/position-statement-gtg37a-final-version.pdf
+fields:
+- id: factors_medical_comorbidity
+  question: Есть ли заболевание из перечня значимых сопутствующих состояний выбранного протокола ВТЭО?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - medical_comorbidity
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_family_history
+  question: Был ли неспровоцированный или эстроген-связанный ВТЭО у родственника первой степени?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - family_history
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_smoking
+  question: Курит ли пациентка в настоящее время?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - smoking
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_gross_varicose_veins
+  question: Есть ли выраженное варикозное расширение вен по критериям протокола?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - gross_varicose_veins
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_preeclampsia
+  question: Подтверждена ли преэклампсия в текущей беременности?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - preeclampsia
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_art_ivf
+  question: Наступила ли текущая беременность после ВРТ/ЭКО?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - art_ivf
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_multiple_pregnancy
+  question: Подтверждена ли многоплодная беременность?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - multiple_pregnancy
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_prolonged_labour
+  question: Продолжались ли текущие роды более 24 часов?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - prolonged_labour
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_postpartum_haemorrhage
+  question: Была ли после текущих родов кровопотеря более 1 л или необходимость гемотрансфузии?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - postpartum_haemorrhage
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_preterm_birth
+  question: Произошли ли текущие роды до 37+0 недель?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - preterm_birth
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_stillbirth
+  question: Завершились ли текущие роды мертворождением?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - stillbirth
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_other_surgery
+  question: Была ли операция при беременности или после родов, кроме кесарева сечения и ушивания промежности?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - other_surgery
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_hyperemesis
+  question: Диагностирована ли чрезмерная рвота беременных, соответствующая критерию протокола?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - hyperemesis
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_ohss
+  question: Подтвержден ли синдром гиперстимуляции яичников в первом триместре?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - ohss
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_systemic_infection
+  question: Есть ли системная инфекция по критерию выбранного протокола?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - systemic_infection
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_immobility_dehydration
+  question: Есть ли обездвиженность или обезвоживание по критерию выбранного протокола?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - immobility_dehydration
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_hospital_admission
+  question: Находится ли пациентка в стационаре с необходимостью отдельной оценки профилактики ВТЭО?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - hospital_admission
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_active_bleeding
+  question: Есть ли активное кровотечение, влияющее на безопасность профилактики?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - active_bleeding
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: age_years
+  question: Каков возраст пациентки на момент оценки?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - age_years
+  answer:
+    type: number
+    required: true
+    nullable: false
+    minimum: 10
+    maximum: 65
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: a
+    label: лет
+- id: bmi_at_booking
+  question: Каков ИМТ при постановке на учет или исходный ИМТ по выбранному протоколу?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - bmi_at_booking
+  answer:
+    type: number
+    required: true
+    nullable: false
+    minimum: 10
+    maximum: 100
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: kg/m2
+    label: кг/м²
+- id: parity
+  question: Сколько родов было к моменту оценки, включая текущие роды в послеродовом периоде?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - parity
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 30
+  range_kind: software_input_range_not_reference_interval
+- id: previous_vte
+  question: Какой вариант предшествующего венозного тромбоэмболического осложнения установлен?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - previous_vte
+  answer:
+    type: string
+    required: true
+    nullable: false
+    options:
+    - value: none
+      label: Нет
+    - value: single_major_surgery
+      label: Единственный ВТЭО после большого хирургического вмешательства
+    - value: other
+      label: Другой предшествующий ВТЭО
+- id: thrombophilia
+  question: Какую категорию тромбофилии установил специалист?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - thrombophilia
+  answer:
+    type: string
+    required: true
+    nullable: false
+    options:
+    - value: none
+      label: Нет
+    - value: low
+      label: Тромбофилия низкого риска без предшествующего ВТЭО
+    - value: high
+      label: Тромбофилия высокого риска
+  help_ru: Если низкая тромбофилия сочетается с предшествующим ВТЭО, этот профиль не рассчитывается автоматически.
+    Не заменяйте реальный анамнез вариантом «нет» ради получения балла; требуется индивидуальная оценка специалиста.
+- id: delivery_mode
+  question: Каков фактический способ родоразрешения на момент оценки?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - delivery_mode
+  answer:
+    type: string
+    required: true
+    nullable: false
+    options:
+    - value: undelivered
+      label: Роды еще не произошли
+    - value: vaginal
+      label: Вагинальные роды
+    - value: operative_midcavity_or_rotational
+      label: 'Инструментальные вагинальные роды: среднеполостные или ротационные'
+    - value: operative_vaginal_other
+      label: Другие инструментальные вагинальные роды
+    - value: caesarean_in_labour
+      label: Кесарево сечение в родах
+    - value: caesarean_before_labour
+      label: Кесарево сечение до начала родов
+- id: gestational_age_days
+  question: Каков установленный акушерский срок в целых днях?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - gestational_age_days
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 315
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: d
+    label: день
+- id: phase
+  question: В какой период проводится оценка риска?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - phase
+  answer:
+    type: string
+    required: true
+    nullable: false
+    options:
+    - value: antenatal
+      label: Во время беременности
+    - value: postpartum
+      label: После родов
+- id: postpartum_days
+  question: Сколько полных суток прошло после родов?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - postpartum_days
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 42
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: d
+    label: сутки
+  visible_when:
+    answer: phase
+    equals: postpartum
+  inactive_value_required: true
+  inactive_value: null
+rules:
+- id: antenatal_context
+  description_ru: До родов способ родоразрешения — «роды еще не произошли», число послеродовых суток — null.
+  severity: error
+  assertion:
+    op: implies
+    args:
+    - &id001
+      op: eq
+      args:
+      - answer: phase
+      - value: antenatal
+    - op: all
+      args:
+      - op: eq
+        args:
+        - answer: delivery_mode
+        - value: undelivered
+      - op: eq
+        args:
+        - answer: postpartum_days
+        - value: null
+- id: postpartum_context
+  description_ru: После родов укажите состоявшийся способ родоразрешения, число суток и parity не меньше 1.
+  severity: error
+  assertion:
+    op: implies
+    args:
+    - op: not
+      args:
+      - *id001
+    - op: all
+      args:
+      - op: ne
+        args:
+        - answer: delivery_mode
+        - value: undelivered
+      - op: ne
+        args:
+        - answer: postpartum_days
+        - value: null
+      - op: gte
+        args:
+        - answer: parity
+        - value: 1
+- id: low_thrombophilia_scope
+  description_ru: Тромбофилия низкого риска в этой шкале учитывается только без предшествующего ВТЭО.
+  severity: error
+  assertion:
+    op: implies
+    args:
+    - op: eq
+      args:
+      - answer: thrombophilia
+      - value: low
+    - op: eq
+      args:
+      - answer: previous_vte
+      - value: none
+result:
+  description_ru: сумма при полных данных, основания, категория пересмотра и пропуски
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/mixed/assess_vte_risk/example_answers.json

@@ -1,0 +1,29 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "assess_musa_features",
+  "arguments": {
+    "signs": {
+      "myometrial_cysts": false,
+      "hyperechogenic_islands": false,
+      "subendometrial_lines_or_buds": false,
+      "globular_uterus": false,
+      "asymmetrical_thickening": false,
+      "fan_shaped_shadowing": false,
+      "translesional_vascularity": false,
+      "irregular_junctional_zone": false,
+      "interrupted_junctional_zone": false
+    }
+  },
+  "result": {
+    "value": null,
+    "category": "no_features_endorsed",
+    "rule_id": "musa_2022_v2",
+    "source_ids": [
+      "musa_2022"
+    ],
+    "reasons": [],
+    "missing": [],
+    "urgent": false
+  },
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

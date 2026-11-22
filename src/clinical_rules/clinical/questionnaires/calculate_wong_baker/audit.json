@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_wong_baker",
+  "title_ru": "Wong-Baker FACES: самооценка боли",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "Wong–Baker FACES Foundation, Instructions for Use и главная страница: self-assessment, обычно от 3 лет.",
+  "verified_ru": "Проверены только 0,2,4,6,8,10 и запрет наблюдательной подмены самооценки. Уточнены понимание инструкции и возрастной контекст.",
+  "residual_limits_ru": [
+    "Оригинальное изображение правообладателя не включено; схему расчёта нельзя предъявлять вместо лиц.",
+    "Права и язык конкретного оригинального материала требуют отдельного подтверждения."
+  ],
+  "issue_ids": [
+    "D13"
+  ],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [
+    {
+      "id": "D13",
+      "severity": "P2",
+      "status": "documented_limit",
+      "description_ru": "Wong–Baker: зафиксированы самооценка, понимание инструкции и официальный оригинал; самодельный атлас не создавался."
+    }
+  ],
+  "primary_source_ids": [
+    "wong_baker"
+  ],
+  "form_fields_reviewed": 1,
+  "signature": "(face_score: 'int') -> 'int'",
+  "russian_guidelines": {
+    "api": "calculate_wong_baker",
+    "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_wong_baker.function.calculate_wong_baker",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "not_confirmed_in_reviewed_sources",
+    "source_ids": [],
+    "pdf_pages": [],
+    "section": null,
+    "role": "patient_reported_measure",
+    "reason_ru": "Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "457d4e3a4eb9987f6357722f8380b4a0cd096f1d5830e9cbab0ebee5bfc8fd8c",
+    "form.yaml": "83467e84aa82c098f56f74732cfb1d0c1e3a610f86eb42f4e8a0556b624e3f80",
+    "results.yaml": "1013f50eb9b157ddfeeaa7fd5a0d0ee9a0e649172a533ed52d871b5196514b80",
+    "materials.json": "50d995d60d6c12eceb3a430df4a0e7b3c99f718dd1cb9aeb7b68f279d54aa0dc",
+    "test_cases.json": "12557df6508c1d3a59024babd2ea55106b837f78bdb6b60ccb96d26e0f9bfe98",
+    "test_function.py": "8989bbf01fa641809237ab7d36e0d6c37483858b3b76944612d574e89113dc31",
+    "example_answers.json": "e6174cb7008294d5108ee96f6348ff4453b216f7edd2c9224edfb9a60a52abfc",
+    "example_result.json": "1b44a65b346ada4eb8265a17fe5e1e8500d4ae6ce653fbed58b41c36c1e721c2",
+    "README.md": "0b6e7d7b45603aaf8990776836836ff8fd21ff2ec4a5e8d29df1a574b878d42d",
+    "AUDIT.md": "93f1486d49bbe40b4558ba0b97a6f4a69b054816f494d14a268700f738cd4ac1"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

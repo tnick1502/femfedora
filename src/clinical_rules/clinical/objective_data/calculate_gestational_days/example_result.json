@@ -1,0 +1,10 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "calculate_gestational_days",
+  "arguments": {
+    "weeks": 20,
+    "days": 0
+  },
+  "result": 140,
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

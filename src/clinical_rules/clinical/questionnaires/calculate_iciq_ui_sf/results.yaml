@@ -1,0 +1,26 @@
+schema_version: '1.0'
+tool_id: calculate_iciq_ui_sf
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: Частота 0–5 + объём из {0,2,4,6} + влияние 0–10.
+unit_ru: баллы 0–21
+missing_data_ru: Все три оценки обязательны.
+rules:
+- condition_ru: 0–21
+  code: numeric_result
+  conclusion_ru: Более высокий балл отражает большую выраженность проблемы; универсальные степени тяжести этой функцией
+    не назначаются.
+  urgent: null
+notes_ru: 'Описательный пункт о ситуациях утечки не входит в сумму. В архивной форме сайта пропущен вариант 0 для
+  влияния: код использует стандартный 0–10.'
+recall_period_ru: Последние четыре недели по оригинальной форме.
+source_ids:
+- iciq_ui_sf
+python_return_annotation: int
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru: null
+codes_match_returned_category: false

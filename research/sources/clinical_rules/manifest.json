@@ -1,0 +1,1756 @@
+[
+  {
+    "url": "https://calculator.fomin-clinic.ru/",
+    "path": "research/sources/clinical_rules/fomin/index.html",
+    "status": "downloaded",
+    "sha256": "1839f59856a372684a1fcf40cc38d95ee1b6ba84976a09317f2bcb38c9b31a1f",
+    "bytes": 1139,
+    "content_type": "text/html",
+    "final_url": "https://calculator.fomin-clinic.ru/",
+    "downloaded_at": "2026-11-03T13:41:03.658381+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/js/app.js",
+    "path": "research/sources/clinical_rules/fomin/app.js",
+    "status": "downloaded",
+    "sha256": "35fc6d59393cb34a6c3084e8444e981e47fc0c0ef4edb6cb5b7058d042e97764",
+    "bytes": 344518,
+    "content_type": "application/javascript",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/js/app.js",
+    "downloaded_at": "2026-11-03T13:41:03.732762+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/css/app.css",
+    "path": "research/sources/clinical_rules/fomin/assets/css/app.css",
+    "status": "downloaded",
+    "sha256": "adf0d9c2234865473d3bf535bdf612aa019323b2f24f794edb30acf022385955",
+    "bytes": 70435,
+    "content_type": "text/css",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/css/app.css",
+    "downloaded_at": "2026-11-03T13:41:03.808641+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/docs/ICIQ–SF.pdf",
+    "path": "research/sources/clinical_rules/fomin/assets/docs/ICIQ–SF.pdf",
+    "status": "downloaded",
+    "sha256": "234f59c9fd6778253e927d3dd256e58eb4ae38aed174ef989a9097f003562bd7",
+    "bytes": 240521,
+    "content_type": "application/pdf",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/docs/ICIQ%E2%80%93SF.pdf",
+    "downloaded_at": "2026-11-03T13:41:03.825627+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/docs/PFDI-20.pdf",
+    "path": "research/sources/clinical_rules/fomin/assets/docs/PFDI-20.pdf",
+    "status": "downloaded",
+    "sha256": "4b769334849ed34b599c6f6632c338961fff90e5efe83f59cbe606caf2c6e200",
+    "bytes": 102670,
+    "content_type": "application/pdf",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/docs/PFDI-20.pdf",
+    "downloaded_at": "2026-11-03T13:41:03.812971+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/docs/PFIQ-7.pdf",
+    "path": "research/sources/clinical_rules/fomin/assets/docs/PFIQ-7.pdf",
+    "status": "downloaded",
+    "sha256": "06f9e973f9ef76c9814c8580385d2b537e7c2926a4698ea908a3fd2f9162f326",
+    "bytes": 195918,
+    "content_type": "application/pdf",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/docs/PFIQ-7.pdf",
+    "downloaded_at": "2026-11-03T13:41:03.819450+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/docs/PISQ12.pdf",
+    "path": "research/sources/clinical_rules/fomin/assets/docs/PISQ12.pdf",
+    "status": "downloaded",
+    "sha256": "41eec07eae1a30c082515f99907a1a6a64239e1f78aa2e6538d1dd091866dd3f",
+    "bytes": 178531,
+    "content_type": "application/pdf",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/docs/PISQ12.pdf",
+    "downloaded_at": "2026-11-03T13:41:03.816974+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/docs/ams.pdf",
+    "path": "research/sources/clinical_rules/fomin/assets/docs/ams.pdf",
+    "status": "downloaded",
+    "sha256": "e8e4a27daa1a5d2a9463011403033bef66ab64fb4d316817a7ccfe7ae4facb46",
+    "bytes": 61394,
+    "content_type": "application/pdf",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/docs/ams.pdf",
+    "downloaded_at": "2026-11-03T13:41:03.817938+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/docs/combined-hormonal-contraceptives.pdf",
+    "path": "research/sources/clinical_rules/fomin/assets/docs/combined-hormonal-contraceptives.pdf",
+    "status": "downloaded",
+    "sha256": "4f1ea7d1e242fffe457ce30c47e6feb89108b6b5d92c9b5946a0c9fbb479a5ff",
+    "bytes": 49812,
+    "content_type": "application/pdf",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/docs/combined-hormonal-contraceptives.pdf",
+    "downloaded_at": "2026-11-03T13:41:03.863646+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/docs/injection-contraception-usage-questioner.pdf",
+    "path": "research/sources/clinical_rules/fomin/assets/docs/injection-contraception-usage-questioner.pdf",
+    "status": "downloaded",
+    "sha256": "bfe3734b8979dee9465fabe86f640ecc866196a3456948a193839b74ae11b90c",
+    "bytes": 39675,
+    "content_type": "application/pdf",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/docs/injection-contraception-usage-questioner.pdf",
+    "downloaded_at": "2026-11-03T13:41:03.868786+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/docs/lng-vms.pdf",
+    "path": "research/sources/clinical_rules/fomin/assets/docs/lng-vms.pdf",
+    "status": "downloaded",
+    "sha256": "2eac8ec05eea2abc57eb47c8ae6bc76857e1c33fb07f5038eaf07fb5b0fc6190",
+    "bytes": 33123,
+    "content_type": "application/pdf",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/docs/lng-vms.pdf",
+    "downloaded_at": "2026-11-03T13:41:03.868647+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/docs/metall-containing-vmk.pdf",
+    "path": "research/sources/clinical_rules/fomin/assets/docs/metall-containing-vmk.pdf",
+    "status": "downloaded",
+    "sha256": "1f27cb088e5bbd94741a18c0a9d646de1872331940bce5e229738fcbac23beb9",
+    "bytes": 24658,
+    "content_type": "application/pdf",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/docs/metall-containing-vmk.pdf",
+    "downloaded_at": "2026-11-03T13:41:03.871056+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/docs/mief.pdf",
+    "path": "research/sources/clinical_rules/fomin/assets/docs/mief.pdf",
+    "status": "downloaded",
+    "sha256": "1ef3688255fd1c34224b254999b9cb9e1271210f9598dbc9f2450cd69d5669cc",
+    "bytes": 54612,
+    "content_type": "application/pdf",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/docs/mief.pdf",
+    "downloaded_at": "2026-11-03T13:41:03.879686+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/docs/omk.pdf",
+    "path": "research/sources/clinical_rules/fomin/assets/docs/omk.pdf",
+    "status": "downloaded",
+    "sha256": "596c03cc00f461a0f56395b7c347b904cd0e467e79d3f0f945a5be827cd8cb8f",
+    "bytes": 20357,
+    "content_type": "application/pdf",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/docs/omk.pdf",
+    "downloaded_at": "2026-11-03T13:41:03.878527+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/docs/pedt.pdf",
+    "path": "research/sources/clinical_rules/fomin/assets/docs/pedt.pdf",
+    "status": "downloaded",
+    "sha256": "116a10ff53deab371f24e94993c7ec70b6c401d1bfa775f4c633d02fb7b58b1e",
+    "bytes": 56013,
+    "content_type": "application/pdf",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/docs/pedt.pdf",
+    "downloaded_at": "2026-11-03T13:41:03.928573+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/docs/pelvis_pain.pdf",
+    "path": "research/sources/clinical_rules/fomin/assets/docs/pelvis_pain.pdf",
+    "status": "downloaded",
+    "sha256": "e58f37999ed2edac11902875ec9f1d5891f1fa858fb6f6bd8adb0a4466c90fe6",
+    "bytes": 533327,
+    "content_type": "application/pdf",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/docs/pelvis_pain.pdf",
+    "downloaded_at": "2026-11-03T13:41:04.023775+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/docs/postnatal-depression.pdf",
+    "path": "research/sources/clinical_rules/fomin/assets/docs/postnatal-depression.pdf",
+    "status": "downloaded",
+    "sha256": "dff6b8107137097336dd0d18a36dac75a16b9b54de4c19f973cd1f17b757d47b",
+    "bytes": 27248,
+    "content_type": "application/pdf",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/docs/postnatal-depression.pdf",
+    "downloaded_at": "2026-11-03T13:41:03.922447+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/docs/progestin-implant.pdf",
+    "path": "research/sources/clinical_rules/fomin/assets/docs/progestin-implant.pdf",
+    "status": "downloaded",
+    "sha256": "6e8429c05bb7f82342c1552ef3f81d7406336961d0ce9456a71a8c26545e9bb2",
+    "bytes": 56829,
+    "content_type": "application/pdf",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/docs/progestin-implant.pdf",
+    "downloaded_at": "2026-11-03T13:41:03.934470+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/docs/progestin-oral-contraceptives.pdf",
+    "path": "research/sources/clinical_rules/fomin/assets/docs/progestin-oral-contraceptives.pdf",
+    "status": "downloaded",
+    "sha256": "3db65b380e0e2441011b2181345886f7114873ac1d90ed80035256a3caf857c8",
+    "bytes": 31595,
+    "content_type": "application/pdf",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/docs/progestin-oral-contraceptives.pdf",
+    "downloaded_at": "2026-11-03T13:41:03.927189+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/docs/qol.pdf",
+    "path": "research/sources/clinical_rules/fomin/assets/docs/qol.pdf",
+    "status": "downloaded",
+    "sha256": "1340cf40041e7e8c12f970252aadce887a9cfcf09a9f6917690ff3935c2006f7",
+    "bytes": 52542,
+    "content_type": "application/pdf",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/docs/qol.pdf",
+    "downloaded_at": "2026-11-03T13:41:03.943100+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/Advanced.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/Advanced.svg",
+    "status": "downloaded",
+    "sha256": "bcf8d7f011657f668b860d6a0ba2db172026803a1a9e74391584006ad04a489a",
+    "bytes": 2387,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/Advanced.svg",
+    "downloaded_at": "2026-11-03T13:41:03.967943+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/Frontal.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/Frontal.svg",
+    "status": "downloaded",
+    "sha256": "4426817703873e964275ca8170fe52a8ee5405b20edf07d79d38f9ccd5ecd459",
+    "bytes": 2385,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/Frontal.svg",
+    "downloaded_at": "2026-11-03T13:41:03.973682+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/I-1.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/I-1.svg",
+    "status": "downloaded",
+    "sha256": "7e29ae23f3ef5d03c52fdc508057d9964089c3aad6797289df76b5ff12c2f216",
+    "bytes": 2610,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/I-1.svg",
+    "downloaded_at": "2026-11-03T13:41:03.973709+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/I-2.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/I-2.svg",
+    "status": "downloaded",
+    "sha256": "2fdaf88e09473371537eb4f2611208b8b9badb05414cb3efe0e3c598e10ebcd8",
+    "bytes": 2617,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/I-2.svg",
+    "downloaded_at": "2026-11-03T13:41:03.978856+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/I-3.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/I-3.svg",
+    "status": "downloaded",
+    "sha256": "4f1d61462435be86c2d6eba6af4d25d01a30592bffb67952476053d63a0972e0",
+    "bytes": 2623,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/I-3.svg",
+    "downloaded_at": "2026-11-03T13:41:03.984539+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/I-4.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/I-4.svg",
+    "status": "downloaded",
+    "sha256": "b37d581a69fd9edbadf578c6527b2fdfad41b091c28c4ca5562933145d3821f3",
+    "bytes": 2625,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/I-4.svg",
+    "downloaded_at": "2026-11-03T13:41:04.010386+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/II-1.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/II-1.svg",
+    "status": "downloaded",
+    "sha256": "c40a76a8fc8d80b9a8b99d1b0e002c3720a6f7da57df348ee831e2c5f393d59c",
+    "bytes": 2610,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/II-1.svg",
+    "downloaded_at": "2026-11-03T13:41:04.015895+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/II-2.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/II-2.svg",
+    "status": "downloaded",
+    "sha256": "5e26cb182752758b0c8a4c757a58f31395207f5472c15dd47a3d863008df521d",
+    "bytes": 2645,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/II-2.svg",
+    "downloaded_at": "2026-11-03T13:41:04.014074+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/III.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/III.svg",
+    "status": "downloaded",
+    "sha256": "9aaf3352d23ab1e24e0e10289eb4bcc0ccd271401e550f47db8cedbb7abf7350",
+    "bytes": 2389,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/III.svg",
+    "downloaded_at": "2026-11-03T13:41:04.020252+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/1.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/adenomioz/1.svg",
+    "status": "downloaded",
+    "sha256": "4f0cd0b1ee8972bd1b769ed2c812a734e3fe981fec76b882e7afe90e8e18788d",
+    "bytes": 11272,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/1.svg",
+    "downloaded_at": "2026-11-03T13:41:04.034887+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/10.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/adenomioz/10.svg",
+    "status": "downloaded",
+    "sha256": "6649befe6f733d9efd8b099433a20acd1c5310a5fda044a8baab2dd6d40a258d",
+    "bytes": 12705,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/10.svg",
+    "downloaded_at": "2026-11-03T13:41:04.060849+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/2.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/adenomioz/2.svg",
+    "status": "downloaded",
+    "sha256": "a38409a9cf2f57e248cccb6576519d31891977f5897d1ed954695d79d29fa897",
+    "bytes": 13097,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/2.svg",
+    "downloaded_at": "2026-11-03T13:41:04.072776+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/3.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/adenomioz/3.svg",
+    "status": "downloaded",
+    "sha256": "ddb7b2033a7ddb7a25febfab790ebbb5b337845ea0dc12e86ff824704cf64f0d",
+    "bytes": 14151,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/3.svg",
+    "downloaded_at": "2026-11-03T13:41:04.072796+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/4.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/adenomioz/4.svg",
+    "status": "downloaded",
+    "sha256": "e05d12126aed531a36cc3d4c9e73dea8772ec1a28bac61eb8fa639063b1fe8db",
+    "bytes": 12121,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/4.svg",
+    "downloaded_at": "2026-11-03T13:41:04.075457+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/5.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/adenomioz/5.svg",
+    "status": "downloaded",
+    "sha256": "d4ce9bdd9403fe4e06431c5366d4a57359a5dadcab1d40c3c96bbcc69d020079",
+    "bytes": 12614,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/5.svg",
+    "downloaded_at": "2026-11-03T13:41:04.077577+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/6.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/adenomioz/6.svg",
+    "status": "downloaded",
+    "sha256": "a1cef77bcb2f00ac2de5b85fcf6c6bcbd1f6bdc1acefa6d44a7382ef0ca53789",
+    "bytes": 14484,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/6.svg",
+    "downloaded_at": "2026-11-03T13:41:04.085661+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/8.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/adenomioz/8.svg",
+    "status": "downloaded",
+    "sha256": "d67d1ead36216a6b97ff382c46a0b692942826e045227c829902261f133530ef",
+    "bytes": 13297,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/8.svg",
+    "downloaded_at": "2026-11-03T13:41:04.123763+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/9.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/adenomioz/9.svg",
+    "status": "downloaded",
+    "sha256": "c44fe4ee3cae4eea096ff61063d8e9a761b42fe2bc0dc93fb905e80141e33d0e",
+    "bytes": 13763,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/9.svg",
+    "downloaded_at": "2026-11-03T13:41:04.124108+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/arrow_top.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/arrow_top.svg",
+    "status": "downloaded",
+    "sha256": "b9d23a702d49284a0bc4e354e5d8149d58205cde9c7417296b4637f86a2352e9",
+    "bytes": 206,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/arrow_top.svg",
+    "downloaded_at": "2026-11-03T13:41:04.120492+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/back.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/back.svg",
+    "status": "downloaded",
+    "sha256": "b1bd7b1ecc5fb8a5d3dc02a9b079b9878accd7d017c948a4a79dd5547da21a40",
+    "bytes": 353,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/back.svg",
+    "downloaded_at": "2026-11-03T13:41:04.122911+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/back/01.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/back/01.svg",
+    "status": "downloaded",
+    "sha256": "3f42d7cf466278ee80cf3b3f140bb2c32725e9dd0d1b9b46842596f4743fe85c",
+    "bytes": 2917,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/back/01.svg",
+    "downloaded_at": "2026-11-03T13:41:04.137495+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/back/02.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/back/02.svg",
+    "status": "downloaded",
+    "sha256": "871ba388de1e6ca43b0dbdd45503f73ecbe81c321b99ba203d6e3eb5028e5043",
+    "bytes": 4528,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/back/02.svg",
+    "downloaded_at": "2026-11-03T13:41:04.135532+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/back/03.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/back/03.svg",
+    "status": "downloaded",
+    "sha256": "fd65c4f059a15363fd94aac16b732199af7910ed74e2c94276cd985e74b0bf71",
+    "bytes": 6965,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/back/03.svg",
+    "downloaded_at": "2026-11-03T13:41:04.197344+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/back/04.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/back/04.svg",
+    "status": "downloaded",
+    "sha256": "953cbd462302c4382f3fbe481145f0e1ed10339dca995e77b18ab4a300d65bad",
+    "bytes": 11032,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/back/04.svg",
+    "downloaded_at": "2026-11-03T13:41:04.203732+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/belly/01.png",
+    "path": "research/sources/clinical_rules/fomin/assets/img/belly/01.png",
+    "status": "downloaded",
+    "sha256": "d4285adb30f8aa19b01636bfea32d82963bfef9640f422c59ef9970b90117852",
+    "bytes": 1173,
+    "content_type": "image/png",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/belly/01.png",
+    "downloaded_at": "2026-11-03T13:41:04.203811+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/belly/02.png",
+    "path": "research/sources/clinical_rules/fomin/assets/img/belly/02.png",
+    "status": "downloaded",
+    "sha256": "433afb98b638f9e0de9d78c824098d64fd0c9a21604b70a2d4626485190c859f",
+    "bytes": 1179,
+    "content_type": "image/png",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/belly/02.png",
+    "downloaded_at": "2026-11-03T13:41:04.213764+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/belly/03.png",
+    "path": "research/sources/clinical_rules/fomin/assets/img/belly/03.png",
+    "status": "downloaded",
+    "sha256": "8e71d675eb64e42153f4b9511105de82cf3ef34088274bc0929ad80dd6e42678",
+    "bytes": 1222,
+    "content_type": "image/png",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/belly/03.png",
+    "downloaded_at": "2026-11-03T13:41:04.218869+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/belly/04.png",
+    "path": "research/sources/clinical_rules/fomin/assets/img/belly/04.png",
+    "status": "downloaded",
+    "sha256": "d4a854c36300d01f0027f68e63843e4f62a4b96055c6059b20630a2f1b45e35e",
+    "bytes": 1280,
+    "content_type": "image/png",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/belly/04.png",
+    "downloaded_at": "2026-11-03T13:41:04.227040+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/front/lvl1.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/breast-dev/front/lvl1.svg",
+    "status": "downloaded",
+    "sha256": "d087bb0d2e6ca4db0505bc7026b2de58e8cb696a2d5c7e851571f0b1e998b4cb",
+    "bytes": 3303,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/front/lvl1.svg",
+    "downloaded_at": "2026-11-03T13:41:04.240965+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/front/lvl2.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/breast-dev/front/lvl2.svg",
+    "status": "downloaded",
+    "sha256": "da6ab23a807bc2cfef1a03bffc395a2fe4476f2740b1bd1dd900b6dc60677c24",
+    "bytes": 3774,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/front/lvl2.svg",
+    "downloaded_at": "2026-11-03T13:41:04.253993+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/front/lvl3.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/breast-dev/front/lvl3.svg",
+    "status": "downloaded",
+    "sha256": "a800b84c6179409ae116a9e14f38e9e94e28d01724757ee161bd76d8d2f2d928",
+    "bytes": 4653,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/front/lvl3.svg",
+    "downloaded_at": "2026-11-03T13:41:04.247473+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/front/lvl4.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/breast-dev/front/lvl4.svg",
+    "status": "downloaded",
+    "sha256": "442ef9e05925f337e0a505200369cd3adba53d48ff16198d0ca832292fc0af0a",
+    "bytes": 5017,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/front/lvl4.svg",
+    "downloaded_at": "2026-11-03T13:41:04.253937+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/front/lvl5.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/breast-dev/front/lvl5.svg",
+    "status": "downloaded",
+    "sha256": "ab72f1c02d0734ef0b10d10d635fbdd2a7e404050aca5e94e640ee432ada0e05",
+    "bytes": 5314,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/front/lvl5.svg",
+    "downloaded_at": "2026-11-03T13:41:04.261186+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/profile/lvl1.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/breast-dev/profile/lvl1.svg",
+    "status": "downloaded",
+    "sha256": "f14525ce6d926735cb45e23268387cea75990ce4cfda0e354cbb9fd5fc8dddc8",
+    "bytes": 2698,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/profile/lvl1.svg",
+    "downloaded_at": "2026-11-03T13:41:04.270678+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/profile/lvl2.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/breast-dev/profile/lvl2.svg",
+    "status": "downloaded",
+    "sha256": "1245571141d0a85f9e4e8261e63733553700e884efa38870a812232d5522d628",
+    "bytes": 3194,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/profile/lvl2.svg",
+    "downloaded_at": "2026-11-03T13:41:04.293141+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/profile/lvl3.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/breast-dev/profile/lvl3.svg",
+    "status": "downloaded",
+    "sha256": "9a5b4c51cba387a088d26deb13e3187afaad4a926e56d255550c2051aca41504",
+    "bytes": 3366,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/profile/lvl3.svg",
+    "downloaded_at": "2026-11-03T13:41:04.293228+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/profile/lvl4.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/breast-dev/profile/lvl4.svg",
+    "status": "downloaded",
+    "sha256": "b8ffb9358d94972f115b93db59bde12125ad6fa48ac44b2a7a08ac25ced55597",
+    "bytes": 3247,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/profile/lvl4.svg",
+    "downloaded_at": "2026-11-03T13:41:04.297998+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/profile/lvl5.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/breast-dev/profile/lvl5.svg",
+    "status": "downloaded",
+    "sha256": "30a008c2916593586df4a9dc7c1639daf90a5a358cb9a49b4f18ae5961408c73",
+    "bytes": 3212,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/breast-dev/profile/lvl5.svg",
+    "downloaded_at": "2026-11-03T13:41:04.305628+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/breast/01.png",
+    "path": "research/sources/clinical_rules/fomin/assets/img/breast/01.png",
+    "status": "downloaded",
+    "sha256": "b67fb0f07cca2cc17fba0c48fbed3ad82c9751612133ab04fc6db6b0543c46d4",
+    "bytes": 1153,
+    "content_type": "image/png",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/breast/01.png",
+    "downloaded_at": "2026-11-03T13:41:04.305726+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/breast/02.png",
+    "path": "research/sources/clinical_rules/fomin/assets/img/breast/02.png",
+    "status": "downloaded",
+    "sha256": "ce862913315659c11962aeff73eb3ddca8b5594848c7fed197dd01b0dec6b780",
+    "bytes": 1176,
+    "content_type": "image/png",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/breast/02.png",
+    "downloaded_at": "2026-11-03T13:41:04.316949+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/breast/03.png",
+    "path": "research/sources/clinical_rules/fomin/assets/img/breast/03.png",
+    "status": "downloaded",
+    "sha256": "2c38ffca5e81e9f63dfabd990a556fe4745415f4a73c81c0535c5b880e559e4f",
+    "bytes": 1215,
+    "content_type": "image/png",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/breast/03.png",
+    "downloaded_at": "2026-11-03T13:41:04.346594+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/breast/04.png",
+    "path": "research/sources/clinical_rules/fomin/assets/img/breast/04.png",
+    "status": "downloaded",
+    "sha256": "d928431b7403a24bf63e7271f17b0121bcbbed67b20d99fb492f2b22009c0337",
+    "bytes": 1265,
+    "content_type": "image/png",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/breast/04.png",
+    "downloaded_at": "2026-11-03T13:41:04.345730+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/calc.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/calc.svg",
+    "status": "downloaded",
+    "sha256": "9ee5dfe0bc5b85db92a726e820ae2c7b6d2a3fc918a619114020aa95baeb336b",
+    "bytes": 742,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/calc.svg",
+    "downloaded_at": "2026-11-03T13:41:04.345867+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/chin/01.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/chin/01.svg",
+    "status": "downloaded",
+    "sha256": "b72c6a33300e9188b81dd446b3dec7f024a1fe849d71b8e1ae094ed7118e85aa",
+    "bytes": 3052,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/chin/01.svg",
+    "downloaded_at": "2026-11-03T13:41:04.354174+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/chin/02.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/chin/02.svg",
+    "status": "downloaded",
+    "sha256": "6ef9853731354dbea92ad37424923c7e5e9bd9c134e2aad6b91d4d33ac8c4f18",
+    "bytes": 3429,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/chin/02.svg",
+    "downloaded_at": "2026-11-03T13:41:04.354107+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/chin/03.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/chin/03.svg",
+    "status": "downloaded",
+    "sha256": "58255128f3c8477324fa98918f41eaabb510edec643a7c855ea7569399facae6",
+    "bytes": 4838,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/chin/03.svg",
+    "downloaded_at": "2026-11-03T13:41:04.367626+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/chin/04.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/chin/04.svg",
+    "status": "downloaded",
+    "sha256": "07057052a4e8a7e557d97a9c31f7721b3f73c449992e8a43f84a837ccb637707",
+    "bytes": 7867,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/chin/04.svg",
+    "downloaded_at": "2026-11-03T13:41:04.447978+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/close.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/close.svg",
+    "status": "downloaded",
+    "sha256": "7aadafab4642afa11a30b7d48f474aefcec112155161a350af8f091698345610",
+    "bytes": 220,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/close.svg",
+    "downloaded_at": "2026-11-03T13:41:04.448280+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/copy.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/copy.svg",
+    "status": "downloaded",
+    "sha256": "5f2fd329dd5b15ccc52a01e10c2b13c9d0cdb3475c21c2f87da0984ef269ae6d",
+    "bytes": 682,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/copy.svg",
+    "downloaded_at": "2026-11-03T13:41:04.456429+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/doctor.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/doctor.svg",
+    "status": "downloaded",
+    "sha256": "fe435ed34bdde68016561b7174cb7b0caaae154b0ea4100535299a82e1cb159d",
+    "bytes": 296,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/doctor.svg",
+    "downloaded_at": "2026-11-03T13:41:04.456454+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/figo.png",
+    "path": "research/sources/clinical_rules/fomin/assets/img/figo.png",
+    "status": "downloaded",
+    "sha256": "ea79b0f2c9d8a2997283060d178c1b397393fa57f9350a9199adea0c417b0114",
+    "bytes": 272175,
+    "content_type": "image/png",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/figo.png",
+    "downloaded_at": "2026-11-03T13:41:04.477765+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/form.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/form.svg",
+    "status": "downloaded",
+    "sha256": "3a50c29982a16f3dd2c07fa2e50033d00db04b9b0b0f3a6829c440efd2bdab2a",
+    "bytes": 727,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/form.svg",
+    "downloaded_at": "2026-11-03T13:41:04.446996+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/forward.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/forward.svg",
+    "status": "downloaded",
+    "sha256": "7f8489ba17514b459cc776fb985a9271c8cf0aca02ff1b6e52e407d479dbf60b",
+    "bytes": 216,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/forward.svg",
+    "downloaded_at": "2026-11-03T13:41:04.487801+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/hands/01.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/hands/01.svg",
+    "status": "downloaded",
+    "sha256": "89c62e1fb9898cbb342ce8438a5ea7f066640a06ec16e089abd8c7f5a7c942ec",
+    "bytes": 4089,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/hands/01.svg",
+    "downloaded_at": "2026-11-03T13:41:04.497810+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/hands/02.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/hands/02.svg",
+    "status": "downloaded",
+    "sha256": "535c8b328cb9d365e8be497fdac703cc48a23feb09b2552d267f5ee743ac55a6",
+    "bytes": 5083,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/hands/02.svg",
+    "downloaded_at": "2026-11-03T13:41:04.496883+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/hands/03.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/hands/03.svg",
+    "status": "downloaded",
+    "sha256": "ac8600a1c31bc26b114db050172ba5a21fe79e423cae9693efcad0b9cb742308",
+    "bytes": 5579,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/hands/03.svg",
+    "downloaded_at": "2026-11-03T13:41:04.509673+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/hands/04.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/hands/04.svg",
+    "status": "downloaded",
+    "sha256": "9bd73f85f13bd1e2f087610e205a674eff4b331e6caf1c55168db7fed384bea9",
+    "bytes": 7789,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/hands/04.svg",
+    "downloaded_at": "2026-11-03T13:41:04.505363+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/high_back/01.png",
+    "path": "research/sources/clinical_rules/fomin/assets/img/high_back/01.png",
+    "status": "downloaded",
+    "sha256": "204dadc45da25127c2a0b44791ca55e561303de5d7cd67c2e410ccef2438204d",
+    "bytes": 1756,
+    "content_type": "image/png",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/high_back/01.png",
+    "downloaded_at": "2026-11-03T13:41:04.521686+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/high_back/02.png",
+    "path": "research/sources/clinical_rules/fomin/assets/img/high_back/02.png",
+    "status": "downloaded",
+    "sha256": "00c120f793cb595ef66419424b19eedbc88d9d275394a788b0e627d797bb2ee1",
+    "bytes": 1889,
+    "content_type": "image/png",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/high_back/02.png",
+    "downloaded_at": "2026-11-03T13:41:04.538508+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/high_back/03.png",
+    "path": "research/sources/clinical_rules/fomin/assets/img/high_back/03.png",
+    "status": "downloaded",
+    "sha256": "a3799760a239f9628170b64d66ec60660cb5259cbdc3fe70c2c33b864e26ca50",
+    "bytes": 2114,
+    "content_type": "image/png",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/high_back/03.png",
+    "downloaded_at": "2026-11-03T13:41:04.542442+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/high_back/04.png",
+    "path": "research/sources/clinical_rules/fomin/assets/img/high_back/04.png",
+    "status": "downloaded",
+    "sha256": "4e7c7e25ed830d01184f5e1711f853f5edfdcacb1ca6e4ca2cae30f158c23ea1",
+    "bytes": 2277,
+    "content_type": "image/png",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/high_back/04.png",
+    "downloaded_at": "2026-11-03T13:41:04.545822+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/legs/01.png",
+    "path": "research/sources/clinical_rules/fomin/assets/img/legs/01.png",
+    "status": "downloaded",
+    "sha256": "64df2723cf78aff6cb11d4466f0cc8c7789c8f252535c751c0f061945af6794f",
+    "bytes": 1352,
+    "content_type": "image/png",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/legs/01.png",
+    "downloaded_at": "2026-11-03T13:41:04.555781+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/legs/02.png",
+    "path": "research/sources/clinical_rules/fomin/assets/img/legs/02.png",
+    "status": "downloaded",
+    "sha256": "3db5855ce73575f0d1913e164696595e076fbe8a8e047723d73f58f26f5ff1f5",
+    "bytes": 1386,
+    "content_type": "image/png",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/legs/02.png",
+    "downloaded_at": "2026-11-03T13:41:04.557262+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/legs/03.png",
+    "path": "research/sources/clinical_rules/fomin/assets/img/legs/03.png",
+    "status": "downloaded",
+    "sha256": "60ca70dd29804595247374ae5bbcf30b4b2469dc64e32165d3721f910f37e6c3",
+    "bytes": 1476,
+    "content_type": "image/png",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/legs/03.png",
+    "downloaded_at": "2026-11-03T13:41:04.566842+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/legs/04.png",
+    "path": "research/sources/clinical_rules/fomin/assets/img/legs/04.png",
+    "status": "downloaded",
+    "sha256": "6237d4bc81dc6aa39992aeeda6e86dc666725a17373de0ee90ea94c3eff2bb6a",
+    "bytes": 1560,
+    "content_type": "image/png",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/legs/04.png",
+    "downloaded_at": "2026-11-03T13:41:04.587577+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/lips/01.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/lips/01.svg",
+    "status": "downloaded",
+    "sha256": "28a6004bf56e93a77eee3569515d353443153fa555307002679ddf564a7a69e8",
+    "bytes": 3067,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/lips/01.svg",
+    "downloaded_at": "2026-11-03T13:41:04.587706+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/lips/02.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/lips/02.svg",
+    "status": "downloaded",
+    "sha256": "a63dfd9a38bd0c177b02bd79cdb68f998d58863d308a466e300ef1bd3e6812db",
+    "bytes": 3491,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/lips/02.svg",
+    "downloaded_at": "2026-11-03T13:41:04.596943+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/lips/03.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/lips/03.svg",
+    "status": "downloaded",
+    "sha256": "013e356590203bdaeb396de69d8fdd3bb5f8ee54cbaa459d0604e872fba14c00",
+    "bytes": 4314,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/lips/03.svg",
+    "downloaded_at": "2026-11-03T13:41:04.613182+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/lips/04.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/lips/04.svg",
+    "status": "downloaded",
+    "sha256": "cbf4258203fe98f891dbec57e0e07df35ebcc8881c5d07bcea7bf438c14dfb63",
+    "bytes": 6518,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/lips/04.svg",
+    "downloaded_at": "2026-11-03T13:41:04.615227+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/logo.png",
+    "path": "research/sources/clinical_rules/fomin/assets/img/logo.png",
+    "status": "downloaded",
+    "sha256": "24d39128f55e16b83578a4d803daf5ce790b8bc899b165fb5d0f23569b105fd3",
+    "bytes": 3357,
+    "content_type": "image/png",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/logo.png",
+    "downloaded_at": "2026-11-03T13:41:04.618034+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/logo_mob.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/logo_mob.svg",
+    "status": "downloaded",
+    "sha256": "682aa79e790e6935b8c4da7d0942dcd430e794a5ae7eb614f238471b32ef4165",
+    "bytes": 2278,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/logo_mob.svg",
+    "downloaded_at": "2026-11-03T13:41:04.659438+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/loop.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/loop.svg",
+    "status": "downloaded",
+    "sha256": "38bc01bbbfeed365f112defefa1ff4f79729197e644f8f42bc696db851e133dd",
+    "bytes": 455,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/loop.svg",
+    "downloaded_at": "2026-11-03T13:41:04.645187+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/mild-pain.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/mild-pain.svg",
+    "status": "downloaded",
+    "sha256": "72a21022ae0d408c41f19bf1d3f61972a16b98bae35c72517b28f85b02a77bdc",
+    "bytes": 1428,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/mild-pain.svg",
+    "downloaded_at": "2026-11-03T13:41:04.659654+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/mild-pain2.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/mild-pain2.svg",
+    "status": "downloaded",
+    "sha256": "59034835e8d1fe66d2f423b0de03d2ce2d7e378413ed98e9e12fb4dd5b38e619",
+    "bytes": 1581,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/mild-pain2.svg",
+    "downloaded_at": "2026-11-03T13:41:04.674855+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/no-pain.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/no-pain.svg",
+    "status": "downloaded",
+    "sha256": "ab3059c5355666b948b0a0018c34cf1cbf24d8e78a3d8ffdeb5bf6d989ab0d15",
+    "bytes": 1690,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/no-pain.svg",
+    "downloaded_at": "2026-11-03T13:41:04.670553+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/pain-scale_mobile.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/pain-scale_mobile.svg",
+    "status": "downloaded",
+    "sha256": "c298a9f13197f2b0d3c4104606b815d10dd341e641c80309bcc15d6ae31392b3",
+    "bytes": 5336,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/pain-scale_mobile.svg",
+    "downloaded_at": "2026-11-03T13:41:04.690812+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/pdf.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/pdf.svg",
+    "status": "downloaded",
+    "sha256": "f133c426e7acebe4a29c3e5bbf1ee12b733143ca08eb3d6cc023087ddc7cc21f",
+    "bytes": 1148,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/pdf.svg",
+    "downloaded_at": "2026-11-03T13:41:04.713865+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/pto1.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/pto1.svg",
+    "status": "downloaded",
+    "sha256": "8edc268e9dc746640116e3087938888c11cf8d226ccc7b8f22a56a57fb6c7e43",
+    "bytes": 199678,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/pto1.svg",
+    "downloaded_at": "2026-11-03T13:41:04.825532+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/pto2.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/pto2.svg",
+    "status": "downloaded",
+    "sha256": "d49f2840114d6cf0c61f24eae0ae68733fa8203269839bbf3a82c1be5d442016",
+    "bytes": 29314,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/pto2.svg",
+    "downloaded_at": "2026-11-03T13:41:04.752251+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/pubic/01.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/pubic/01.svg",
+    "status": "downloaded",
+    "sha256": "5e177df5c6a6f2682554845f82ad79411a93e40aa73a837ec8e8fab7ab5b6024",
+    "bytes": 3059,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/pubic/01.svg",
+    "downloaded_at": "2026-11-03T13:41:04.741787+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/pubic/02.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/pubic/02.svg",
+    "status": "downloaded",
+    "sha256": "0ee1d7666596cfcb69c69d474129514080c16f0df7ef01da7909153a320d4239",
+    "bytes": 3556,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/pubic/02.svg",
+    "downloaded_at": "2026-11-03T13:41:04.739032+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/pubic/03.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/pubic/03.svg",
+    "status": "downloaded",
+    "sha256": "1dcce4e739f4075e579d624caadd44a7a20abf3031dca4f9dee209c28d4a0d1d",
+    "bytes": 4092,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/pubic/03.svg",
+    "downloaded_at": "2026-11-03T13:41:04.752164+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/pubic/04.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/pubic/04.svg",
+    "status": "downloaded",
+    "sha256": "10cd2366ea1088396b4e0bb3f1d76523af7ae098817dccd0cac5d4d33760e773",
+    "bytes": 5208,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/pubic/04.svg",
+    "downloaded_at": "2026-11-03T13:41:04.800900+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/send.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/send.svg",
+    "status": "downloaded",
+    "sha256": "706c1ab170efbf0486770b7c51817b73b9107d2879618c724126f80224c3c848",
+    "bytes": 1230,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/send.svg",
+    "downloaded_at": "2026-11-03T13:41:04.828523+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/slight-pain.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/slight-pain.svg",
+    "status": "downloaded",
+    "sha256": "6fb3dbf92d1f82dd0143a747d5b9b37aa10cb63a07d1f3f6a9c10f741b5e816f",
+    "bytes": 1578,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/slight-pain.svg",
+    "downloaded_at": "2026-11-03T13:41:04.837074+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/strong-pain.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/strong-pain.svg",
+    "status": "downloaded",
+    "sha256": "023f79062ca18b618ab1adfaa04eadcd19ede04c739a2bbcd7a820ee732e11e0",
+    "bytes": 2091,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/strong-pain.svg",
+    "downloaded_at": "2026-11-03T13:41:05.808769+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/swipe.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/swipe.svg",
+    "status": "downloaded",
+    "sha256": "88bd70da00a6060470347d81c04728aa54ca021de15930719b973b2cc1e44147",
+    "bytes": 1328,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/swipe.svg",
+    "downloaded_at": "2026-11-03T13:41:04.853651+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/table.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/table.svg",
+    "status": "downloaded",
+    "sha256": "c7979fa5267971cd29e5b712bd30cea9a34fa9ed16c8fb9cb72c8674d1fa838c",
+    "bytes": 253,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/table.svg",
+    "downloaded_at": "2026-11-03T13:41:04.890135+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/uterus/pads/1.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/uterus/pads/1.svg",
+    "status": "downloaded",
+    "sha256": "73415c8de5d8a0a92e2cbe4e0b5dde899fe553674ce83af6e14b342e59700d2f",
+    "bytes": 4548,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/uterus/pads/1.svg",
+    "downloaded_at": "2026-11-03T13:41:04.908683+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/uterus/pads/2.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/uterus/pads/2.svg",
+    "status": "downloaded",
+    "sha256": "f9d1c4806701bd885c9e3ced368df9172755da6cd3513c9cda06155479f66af5",
+    "bytes": 4456,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/uterus/pads/2.svg",
+    "downloaded_at": "2026-11-03T13:41:04.908590+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/uterus/pads/3.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/uterus/pads/3.svg",
+    "status": "downloaded",
+    "sha256": "43731a74ed0de951131f65bf8524592ed2633b5f9a6a360b65123c70643a4f2b",
+    "bytes": 4429,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/uterus/pads/3.svg",
+    "downloaded_at": "2026-11-03T13:41:04.912131+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/uterus/pads/4.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/uterus/pads/4.svg",
+    "status": "downloaded",
+    "sha256": "97932125bbd9fcfb03ff0f69915aa4108240460df5c18f997596c4db84a2a318",
+    "bytes": 4530,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/uterus/pads/4.svg",
+    "downloaded_at": "2026-11-03T13:41:04.919982+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/uterus/pads/5.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/uterus/pads/5.svg",
+    "status": "downloaded",
+    "sha256": "9b96acb4223b9f3a5d8e10a3b98fea5e93f18c31be242b42ca1dc638cce3e61d",
+    "bytes": 4584,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/uterus/pads/5.svg",
+    "downloaded_at": "2026-11-03T13:41:04.935507+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/uterus/tampon/1.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/uterus/tampon/1.svg",
+    "status": "downloaded",
+    "sha256": "35f6c56fdde24c86e55269c8c82092479f58418914c42c174dddcac6b0c5283c",
+    "bytes": 2384,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/uterus/tampon/1.svg",
+    "downloaded_at": "2026-11-03T13:41:04.959992+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/uterus/tampon/2.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/uterus/tampon/2.svg",
+    "status": "downloaded",
+    "sha256": "e584f9206752b4a3e79d6757a9b46a495016cbdd7910005f3d0e3e36a4d8bcf5",
+    "bytes": 2444,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/uterus/tampon/2.svg",
+    "downloaded_at": "2026-11-03T13:41:04.958868+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/uterus/tampon/3.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/uterus/tampon/3.svg",
+    "status": "downloaded",
+    "sha256": "89c0bfd69fab581440e83b74de37b764fe7d1b7f592ef006e5963d849dd6ebd7",
+    "bytes": 2447,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/uterus/tampon/3.svg",
+    "downloaded_at": "2026-11-03T13:41:04.966791+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/uterus/tampon/4.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/uterus/tampon/4.svg",
+    "status": "downloaded",
+    "sha256": "fd3006b0ead8898458569980e749174d24501241722e41e2cc2894ecec63599e",
+    "bytes": 2433,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/uterus/tampon/4.svg",
+    "downloaded_at": "2026-11-03T13:41:04.968660+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/very-strong-pain.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/very-strong-pain.svg",
+    "status": "downloaded",
+    "sha256": "f39336bb9fc96f7e0826398c3f8174930f3ca107ccafa135d89ee665e6b7e6ee",
+    "bytes": 2690,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/very-strong-pain.svg",
+    "downloaded_at": "2026-11-03T13:41:04.974941+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/img/wait.svg",
+    "path": "research/sources/clinical_rules/fomin/assets/img/wait.svg",
+    "status": "downloaded",
+    "sha256": "33eb9298f2bb81a2599cddcaf80f1b2cf76c11255f5ccbad56aa127481de447a",
+    "bytes": 1056,
+    "content_type": "image/svg+xml",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/img/wait.svg",
+    "downloaded_at": "2026-11-03T13:41:05.002008+00:00"
+  },
+  {
+    "url": "https://calculator.fomin-clinic.ru/assets/js/vendors.js",
+    "path": "research/sources/clinical_rules/fomin/assets/js/vendors.js",
+    "status": "downloaded",
+    "sha256": "400a0d9ffc4ae7b261ce2fd9433667bfbbeb13d1b5db86e9a4066b52b22500fb",
+    "bytes": 265168,
+    "content_type": "application/javascript",
+    "final_url": "https://calculator.fomin-clinic.ru/assets/js/vendors.js",
+    "downloaded_at": "2026-11-03T13:41:05.025950+00:00"
+  },
+  {
+    "url": "https://www.rcog.org.uk/media/m4mbpjwi/gtg-no37a-2015_amended-2023.pdf",
+    "path": "research/sources/clinical_rules/guidelines/rcog_37a_2015_amended_2023.pdf",
+    "status": "downloaded",
+    "sha256": "cffb3e2251f4a8d39e2e3d0240685714c7fa4767bc63cda0a537e815817e5a0e",
+    "bytes": 679695,
+    "content_type": "application/pdf",
+    "final_url": "https://www.rcog.org.uk/media/m4mbpjwi/gtg-no37a-2015_amended-2023.pdf",
+    "downloaded_at": "2026-11-03T13:41:08.238637+00:00"
+  },
+  {
+    "url": "https://www.rcog.org.uk/media/bzkdicre/position-statement-gtg37a-final-version.pdf",
+    "path": "research/sources/clinical_rules/guidelines/rcog_37a_position_statement_2026.pdf",
+    "status": "downloaded",
+    "sha256": "dfe69d9100e6cdfe91925c573ee28bbe0b0474ac924d4b49f911ccff31f5026c",
+    "bytes": 399073,
+    "content_type": "application/pdf",
+    "final_url": "https://www.rcog.org.uk/media/bzkdicre/position-statement-gtg37a-final-version.pdf",
+    "downloaded_at": "2026-11-03T13:41:07.692715+00:00"
+  },
+  {
+    "url": "https://isshp.org/wp-content/uploads/2023/09/ISSHP-2021-guidelines.pdf",
+    "path": "research/sources/clinical_rules/guidelines/isshp_2021.pdf",
+    "status": "downloaded",
+    "sha256": "746bf9c146826617d90fc74f32846672345a40f2ce39fb748b80098b748e4e8b",
+    "bytes": 3367997,
+    "content_type": "application/pdf",
+    "final_url": "https://isshp.org/wp-content/uploads/2023/09/ISSHP-2021-guidelines.pdf",
+    "downloaded_at": "2026-11-03T13:41:08.698060+00:00"
+  },
+  {
+    "url": "https://www.nice.org.uk/guidance/ng133/chapter/recommendations",
+    "path": "research/sources/clinical_rules/guidelines/nice_ng133.html",
+    "status": "downloaded",
+    "sha256": "0cd8548f5807f03a82b3101dc56ebadf674106da9d0aa7e57955d4a823556fca",
+    "bytes": 158398,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://www.nice.org.uk/guidance/ng133/chapter/recommendations",
+    "downloaded_at": "2026-11-03T13:41:09.168560+00:00"
+  },
+  {
+    "url": "https://www.nice.org.uk/guidance/ng25/chapter/Recommendations",
+    "path": "research/sources/clinical_rules/guidelines/nice_ng25.html",
+    "status": "downloaded",
+    "sha256": "24b8222b5325c6a86a6f518d6013f8765a98404ad3b346776d3c286104adc5d1",
+    "bytes": 90261,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://www.nice.org.uk/guidance/ng25/chapter/Recommendations",
+    "downloaded_at": "2026-11-03T13:41:09.021656+00:00"
+  },
+  {
+    "url": "https://www.nice.org.uk/guidance/ng229/chapter/recommendations",
+    "path": "research/sources/clinical_rules/guidelines/nice_ng229.html",
+    "status": "downloaded",
+    "sha256": "45b318b7e34f13b83debfb005fd627b1009e553b5b2a3693db08c262ff5fcc81",
+    "bytes": 123947,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://www.nice.org.uk/guidance/ng229/chapter/recommendations",
+    "downloaded_at": "2026-11-03T13:41:09.247619+00:00"
+  },
+  {
+    "url": "https://www.nice.org.uk/guidance/cg122/chapter/recommendations",
+    "path": "research/sources/clinical_rules/guidelines/nice_cg122.html",
+    "status": "downloaded",
+    "sha256": "e3a3993dad75727c78202e8b98008e20ea1665148ff465da65f58328856e77ca",
+    "bytes": 52320,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://www.nice.org.uk/guidance/cg122/chapter/recommendations",
+    "downloaded_at": "2026-11-03T13:41:10.121817+00:00"
+  },
+  {
+    "url": "https://www.cope.org.au/health-professionals/screening-and-assessment-tools/using-the-epds-as-a-screening-tool",
+    "path": "research/sources/clinical_rules/guidelines/cope_epds.html",
+    "status": "failed",
+    "error": "Command '['curl', '--fail', '--silent', '--show-error', '--location', '--max-time', '30', '--max-filesize', '20971520', '--output', '/Users/nick/Desktop/projects/femfedora/research/sources/clinical_rules/guidelines/cope_epds.html.download', '--write-out', '%{url_effective}\\n%{content_type}', 'https://www.cope.org.au/health-professionals/screening-and-assessment-tools/using-the-epds-as-a-screening-tool']' returned non-zero exit status 56."
+  },
+  {
+    "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf15/K153607.pdf",
+    "path": "research/sources/clinical_rules/guidelines/fda_roma_elecsys.pdf",
+    "status": "downloaded",
+    "sha256": "973165bdd1bff972919b12db940ce485f563d14fefae2f208fa2ef105222a019",
+    "bytes": 162634,
+    "content_type": "application/pdf",
+    "final_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf15/K153607.pdf",
+    "downloaded_at": "2026-11-03T13:41:10.471864+00:00"
+  },
+  {
+    "url": "https://roag-portal.ru/recommendations_obstetrics",
+    "path": "research/sources/clinical_rules/guidelines/roag_catalog.html",
+    "status": "downloaded",
+    "sha256": "ac24dae87b3dd50d12abf563dc085b88e2335bc390082b0d16d5d2a9d0077ae2",
+    "bytes": 275756,
+    "content_type": "text/html; charset=UTF-8",
+    "final_url": "https://roag-portal.ru/recommendations_obstetrics",
+    "downloaded_at": "2026-11-03T13:41:09.126115+00:00"
+  },
+  {
+    "url": "https://drive.google.com/uc?export=download&id=1wY4larPpgCJINGcC3iT81Ovkj9VtnuV4",
+    "path": "research/sources/clinical_rules/guidelines/ru_fgr.pdf",
+    "status": "downloaded",
+    "sha256": "cd3dd04a85806dc3be53156656a698663237486932482d1f89a69442d5d0170b",
+    "bytes": 703895,
+    "content_type": "application/octet-stream",
+    "final_url": "https://drive.usercontent.google.com/download?id=1wY4larPpgCJINGcC3iT81Ovkj9VtnuV4&export=download",
+    "downloaded_at": "2026-11-03T13:41:14.203108+00:00"
+  },
+  {
+    "url": "https://drive.google.com/uc?export=download&id=1dQOuOlhcx90O5Z7Y2sVPMlrT9EEkz7TK",
+    "path": "research/sources/clinical_rules/guidelines/ru_vte.pdf",
+    "status": "downloaded",
+    "sha256": "3dbe62701a4aaa10b0528f4bbb2a303996dafc7394364235d54c0aa2d681f1d7",
+    "bytes": 1653180,
+    "content_type": "application/octet-stream",
+    "final_url": "https://drive.usercontent.google.com/download?id=1dQOuOlhcx90O5Z7Y2sVPMlrT9EEkz7TK&export=download",
+    "downloaded_at": "2026-11-03T13:41:14.442540+00:00"
+  },
+  {
+    "url": "https://drive.google.com/uc?export=download&id=1VsGbb6LQ1kfiG4wHYwoAbK56z0L8Ik9s",
+    "path": "research/sources/clinical_rules/guidelines/ru_gdm.pdf",
+    "status": "downloaded",
+    "sha256": "3ca2c2498f22a15915b8b02fa13d271ec9768e690df1d9e5c13772d8306d3e67",
+    "bytes": 1622609,
+    "content_type": "application/octet-stream",
+    "final_url": "https://drive.usercontent.google.com/download?id=1VsGbb6LQ1kfiG4wHYwoAbK56z0L8Ik9s&export=download",
+    "downloaded_at": "2026-11-03T13:41:14.583556+00:00"
+  },
+  {
+    "url": "https://drive.google.com/uc?export=download&id=1_XxcivLg5KpPTrNNBtExJYa83Yg29suj",
+    "path": "research/sources/clinical_rules/guidelines/ru_preeclampsia.pdf",
+    "status": "downloaded",
+    "sha256": "cf9812622fd9fc678d9e5766a4456259a25747bb7d5b0bc594eb683e2449fba1",
+    "bytes": 1174681,
+    "content_type": "application/octet-stream",
+    "final_url": "https://drive.usercontent.google.com/download?id=1_XxcivLg5KpPTrNNBtExJYa83Yg29suj&export=download",
+    "downloaded_at": "2026-11-03T13:41:14.846894+00:00"
+  },
+  {
+    "url": "https://drive.google.com/uc?export=download&id=1vA-xh3SsaUMCPr0eafhD8iAtS1OK1KbL",
+    "path": "research/sources/clinical_rules/guidelines/ru_preterm.pdf",
+    "status": "downloaded",
+    "sha256": "0aa313f028cebbef53e65967db57f8cc344c4d3fced8519fcdb26ac4b8b5ecbb",
+    "bytes": 1223567,
+    "content_type": "application/octet-stream",
+    "final_url": "https://drive.usercontent.google.com/download?id=1vA-xh3SsaUMCPr0eafhD8iAtS1OK1KbL&export=download",
+    "downloaded_at": "2026-11-03T13:41:15.462558+00:00"
+  },
+  {
+    "url": "https://drive.google.com/uc?export=download&id=1kvUL0_ETu7eXtZJUN22xAUXy2XY9RvEW",
+    "path": "research/sources/clinical_rules/guidelines/ru_cervical_insufficiency.pdf",
+    "status": "downloaded",
+    "sha256": "f7b1fcbd87f4205bc04dae378ebb340143696bf83ac18fbdd702679d96f62a7c",
+    "bytes": 1163368,
+    "content_type": "application/octet-stream",
+    "final_url": "https://drive.usercontent.google.com/download?id=1kvUL0_ETu7eXtZJUN22xAUXy2XY9RvEW&export=download",
+    "downloaded_at": "2026-11-03T13:41:15.049553+00:00"
+  },
+  {
+    "url": "https://drive.google.com/uc?export=download&id=1IpVtg0n5Ym_HL3dYjGeyDn-t3u0zR6kw",
+    "path": "research/sources/clinical_rules/guidelines/ru_postpartum_haemorrhage.pdf",
+    "status": "downloaded",
+    "sha256": "e62b61e6553ffc4ada9fa76cec01ee7a834f07617838bb6e8711631ae861c770",
+    "bytes": 2707141,
+    "content_type": "application/octet-stream",
+    "final_url": "https://drive.usercontent.google.com/download?id=1IpVtg0n5Ym_HL3dYjGeyDn-t3u0zR6kw&export=download",
+    "downloaded_at": "2026-11-03T13:41:19.544293+00:00"
+  },
+  {
+    "url": "https://www.who.int/publications/i/item/WHO-NMH-MND-13.2",
+    "path": "research/sources/clinical_rules/guidelines/who_gdm_2013.html",
+    "status": "downloaded",
+    "sha256": "9444b1250ff54b2d005a66372e6feadfe69b00cfe87ecfd38cd190f443a17c9d",
+    "bytes": 87991,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://www.who.int/publications/i/item/WHO-NMH-MND-13.2",
+    "downloaded_at": "2026-11-03T13:55:22.922648+00:00"
+  },
+  {
+    "url": "https://iris.who.int/bitstream/handle/10665/85975/WHO_NMH_MND_13.2_eng.pdf",
+    "path": "research/sources/clinical_rules/guidelines/who_gdm_2013.pdf",
+    "status": "failed",
+    "error": "Вместо PDF получен HTML или другой формат"
+  },
+  {
+    "url": "https://www.who.int/news/item/05-10-2025-global-health-agencies-issue-new-recommendations-to-help-end-deaths-from-postpartum-haemorrhage",
+    "path": "research/sources/clinical_rules/guidelines/who_pph_2025.html",
+    "status": "downloaded",
+    "sha256": "ecfeaebb071ed2e6da65ed4ddcacfa8063ebf5d2b6a13bf60aa1fce970f34099",
+    "bytes": 106758,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://www.who.int/news/item/05-10-2025-global-health-agencies-issue-new-recommendations-to-help-end-deaths-from-postpartum-haemorrhage",
+    "downloaded_at": "2026-11-03T13:55:22.945429+00:00"
+  },
+  {
+    "url": "https://iris.who.int/bitstream/handle/10665/376196/9789240088542-eng.pdf",
+    "path": "research/sources/clinical_rules/guidelines/who_anaemia_2024.pdf",
+    "status": "failed",
+    "error": "Вместо PDF получен HTML или другой формат"
+  },
+  {
+    "url": "https://www.who.int/publications/i/item/9789240115583",
+    "path": "research/sources/clinical_rules/guidelines/who_mec_2025.html",
+    "status": "downloaded",
+    "sha256": "6d62d55a40f062b688012f0a96e92905d10584fde1e364e9ef594ace7b700b18",
+    "bytes": 89354,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://www.who.int/publications/i/item/9789240115583",
+    "downloaded_at": "2026-11-03T13:55:23.195560+00:00"
+  },
+  {
+    "url": "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/intrahepatic-cholestasis-of-pregnancy-green-top-guideline-no-43/",
+    "path": "research/sources/clinical_rules/guidelines/rcog_icp_2022.html",
+    "status": "downloaded",
+    "sha256": "03926941256b58013f04754e836c23e6636394b861213c0e7c9e5f05ea045c86",
+    "bytes": 41263,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/intrahepatic-cholestasis-of-pregnancy-green-top-guideline-no-43/",
+    "downloaded_at": "2026-11-03T13:55:23.270485+00:00"
+  },
+  {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9328356/",
+    "path": "research/sources/clinical_rules/guidelines/musa_2022.html",
+    "status": "downloaded",
+    "sha256": "4d89be38e9330572ccda839413193dd531ba93e14c3fe6bab8a9c910c158295d",
+    "bytes": 247206,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9328356/",
+    "downloaded_at": "2026-11-03T13:55:24.356830+00:00"
+  },
+  {
+    "url": "https://iciq.net/iciq-ui-sf",
+    "path": "research/sources/clinical_rules/guidelines/iciq_ui_sf.html",
+    "status": "downloaded",
+    "sha256": "2ca17cf73229b96db48c609e08b71f1bca13772ef9dbc38106044709cb5ab778",
+    "bytes": 352100,
+    "content_type": "text/html; charset=UTF-8",
+    "final_url": "https://iciq.net/iciq-ui-sf",
+    "downloaded_at": "2026-11-03T13:55:25.604621+00:00"
+  },
+  {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17275165/",
+    "path": "research/sources/clinical_rules/guidelines/pedt_2007.html",
+    "status": "downloaded",
+    "sha256": "e1853d568606541c7ec75981893db65b51bcba93b5e1502284b9f5c94023f4f1",
+    "bytes": 132175,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://pubmed.ncbi.nlm.nih.gov/17275165/",
+    "downloaded_at": "2026-11-03T13:55:25.207688+00:00"
+  },
+  {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10637462/",
+    "path": "research/sources/clinical_rules/guidelines/shim_1999.html",
+    "status": "downloaded",
+    "sha256": "4a34d326ec4533cd93c4a83d4bae8e3cd8d1709e72e0c22578d726b97f76c9e4",
+    "bytes": 136273,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://pubmed.ncbi.nlm.nih.gov/10637462/",
+    "downloaded_at": "2026-11-03T13:55:25.059711+00:00"
+  },
+  {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10902785/",
+    "path": "research/sources/clinical_rules/guidelines/quicki_2000.html",
+    "status": "downloaded",
+    "sha256": "782f1f76ba87885950006dd73f07a6382ecfe0393b0ffa9351c35be2ceb35d9d",
+    "bytes": 145985,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://pubmed.ncbi.nlm.nih.gov/10902785/",
+    "downloaded_at": "2026-11-03T13:55:25.322114+00:00"
+  },
+  {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC155679/",
+    "path": "research/sources/clinical_rules/guidelines/ams_original.html",
+    "status": "downloaded",
+    "sha256": "8e8e7f861869d604733ebb913199a47c4416564dfbdc4418114bd0ee78f5cf85",
+    "bytes": 144300,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC155679/",
+    "downloaded_at": "2026-11-03T13:55:25.273202+00:00"
+  },
+  {
+    "url": "https://www.ics.org/Wasabi/Documents/DocumentsDownload.aspx?DocumentID=5120",
+    "path": "research/sources/clinical_rules/guidelines/ics_popq.pdf",
+    "status": "downloaded",
+    "sha256": "492a878eaa9a6b3da7d6a48eb68597824330aabf0ae93693354c02d1d760bf68",
+    "bytes": 1565469,
+    "content_type": "application/pdf",
+    "final_url": "https://www.ics.org/Wasabi/Documents/DocumentsDownload.aspx?DocumentID=5120",
+    "downloaded_at": "2026-11-03T13:55:28.389922+00:00"
+  },
+  {
+    "url": "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/managing-premenstrual-syndrome-pms/",
+    "path": "research/sources/clinical_rules/guidelines/rcog_pms.html",
+    "status": "downloaded",
+    "sha256": "b32c9b5f12f2b248a102b131f4b291fd3116daaf2b18f0bd0e5621f23ed572f8",
+    "bytes": 66706,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/managing-premenstrual-syndrome-pms/",
+    "downloaded_at": "2026-11-03T13:55:27.576915+00:00"
+  },
+  {
+    "url": "https://iris.uniroma1.it/retrieve/f07ed140-479b-4432-83a2-4be4af5e4aaf/GMIT-12-15.pdf",
+    "path": "research/sources/clinical_rules/guidelines/ufs_qol_scoring_manual.pdf",
+    "status": "downloaded",
+    "sha256": "c4f36603c4494821691ca860a94258c12258af11c9f9095d100531843675bf2d",
+    "bytes": 2999573,
+    "content_type": "application/pdf;charset=UTF-8",
+    "final_url": "https://iris.uniroma1.it/retrieve/f07ed140-479b-4432-83a2-4be4af5e4aaf/GMIT-12-15.pdf",
+    "downloaded_at": "2026-11-03T14:15:08.289460+00:00"
+  },
+  {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3513374/",
+    "path": "research/sources/clinical_rules/guidelines/sf_mpq2_validation.html",
+    "status": "downloaded",
+    "sha256": "187387a3414c10cd3183bc165b39e84a19a85c6757531670f3d7e1d58af04350",
+    "bytes": 187993,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3513374/",
+    "downloaded_at": "2026-11-03T14:15:10.350000+00:00"
+  },
+  {
+    "url": "https://integration.asrm.org/globalassets/_asrm/practice-guidance/practice-guidelines/pdf/recommendations_from_the_2023_int_evidence-based_guideline_on_pcos.pdf",
+    "path": "research/sources/clinical_rules/guidelines/asrm_pcos_2023.pdf",
+    "status": "downloaded",
+    "sha256": "5948a98d7e8ddc7b2c0be35ebbc429426e2f039e18c95abd8dee2d9570706e39",
+    "bytes": 553383,
+    "content_type": "application/pdf",
+    "final_url": "https://integration.asrm.org/globalassets/_asrm/practice-guidance/practice-guidelines/pdf/recommendations_from_the_2023_int_evidence-based_guideline_on_pcos.pdf",
+    "downloaded_at": "2026-11-03T16:32:53.604207+00:00"
+  },
+  {
+    "url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
+    "path": "research/sources/clinical_rules/guidelines/who_bmi.html",
+    "status": "downloaded",
+    "sha256": "e4e2b6b3aea818b35ba7daa9516f47cdebb330595bcd3267297b451e2b02a075",
+    "bytes": 125818,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
+    "downloaded_at": "2026-11-03T16:32:53.264175+00:00"
+  },
+  {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16021067/",
+    "path": "research/sources/clinical_rules/guidelines/pelvic_short_forms_2005.html",
+    "status": "downloaded",
+    "sha256": "e792cadcd0e354a41e3672eee666705d10f1261e3904e92faa828c783b395c88",
+    "bytes": 5590,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://pubmed.ncbi.nlm.nih.gov/16021067/",
+    "downloaded_at": "2026-11-03T16:32:53.767261+00:00"
+  },
+  {
+    "url": "https://www.patientreportedoutcomes.ca/files/2014/04/PISQ-12-SF-Rogers-20031.pdf",
+    "path": "research/sources/clinical_rules/guidelines/pisq12_original.pdf",
+    "status": "downloaded",
+    "sha256": "9ba80d4d2e680601a031ae43a444f66a5e21f4ad49ebc149491d9e53e3913015",
+    "bytes": 291288,
+    "content_type": "application/pdf",
+    "final_url": "https://www.patientreportedoutcomes.ca/files/2014/04/PISQ-12-SF-Rogers-20031.pdf",
+    "downloaded_at": "2026-11-03T16:32:53.488043+00:00"
+  },
+  {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11690728/",
+    "path": "research/sources/clinical_rules/guidelines/pain_nrs_2001.html",
+    "status": "downloaded",
+    "sha256": "8b40b1199e1b0318a10cbcfa549845d99e81dd0e31b229028896adf0e5b20fb4",
+    "bytes": 5590,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://pubmed.ncbi.nlm.nih.gov/11690728/",
+    "downloaded_at": "2026-11-03T16:32:53.440034+00:00"
+  },
+  {
+    "url": "https://wongbakerfaces.org/instructions-use/",
+    "path": "research/sources/clinical_rules/guidelines/wong_baker_instructions.html",
+    "status": "downloaded",
+    "sha256": "a42b07ee3837dab20f8e3145adfda2eb80ccd79b763b62918ac3365a2d1a143a",
+    "bytes": 47738,
+    "content_type": "text/html; charset=UTF-8",
+    "final_url": "https://wongbakerfaces.org/instructions-use/",
+    "downloaded_at": "2026-11-03T16:32:54.012196+00:00"
+  },
+  {
+    "url": "https://screening.iarc.fr/atlascolpodetail.php?Index=10",
+    "path": "research/sources/clinical_rules/guidelines/iarc_transformation_zone.html",
+    "status": "downloaded",
+    "sha256": "d548bd99b5725cd2a06ec22003bf9bffcd1fba9502c55fb0f67313cba51cd054",
+    "bytes": 1397,
+    "content_type": "text/html; charset=utf-8",
+    "final_url": "https://screening.iarc.fr/atlascolpodetail.php?Index=10",
+    "downloaded_at": "2026-11-03T16:32:55.552790+00:00"
+  },
+  {
+    "url": "https://www.figofibroids.org/leiomyoma-classification-systems",
+    "path": "research/sources/clinical_rules/guidelines/figo_fibroid_classification.html",
+    "status": "downloaded",
+    "sha256": "9932e6fe7cd02553e32673dbcf5bcca7c479fb8c568fd812a187029ebd7b8c89",
+    "bytes": 79855,
+    "content_type": "text/html;charset=utf-8",
+    "final_url": "https://www.figofibroids.org/leiomyoma-classification-systems",
+    "downloaded_at": "2026-11-03T16:32:55.499605+00:00"
+  },
+  {
+    "url": "https://adc.bmj.com/content/archdischild/44/235/291.full.pdf",
+    "path": "research/sources/clinical_rules/guidelines/tanner_1969.pdf",
+    "status": "failed",
+    "error": "Command '['curl', '--fail', '--silent', '--show-error', '--location', '--proto', '=https', '--proto-redir', '=https', '--max-time', '30', '--max-filesize', '20971520', '--output', '/Users/nick/Desktop/projects/femfedora/research/sources/clinical_rules/guidelines/tanner_1969.pdf.download', '--write-out', '%{url_effective}\\n%{content_type}', 'https://adc.bmj.com/content/archdischild/44/235/291.full.pdf']' returned non-zero exit status 56."
+  },
+  {
+    "url": "https://www.nice.org.uk/guidance/ng25/resources/preterm-labour-and-birth-pdf-1837333576645",
+    "path": "research/sources/clinical_rules/guidelines/nice_ng25_recommendations.pdf",
+    "status": "downloaded",
+    "sha256": "bb03c2e3107e9d3e4cce9156df6485b41dc5b6c643ed981d3179649bc5e3ee3f",
+    "bytes": 203385,
+    "content_type": "application/pdf",
+    "final_url": "https://www.nice.org.uk/guidance/ng25/resources/preterm-labour-and-birth-pdf-1837333576645",
+    "downloaded_at": "2026-11-03T16:32:56.111914+00:00"
+  },
+  {
+    "url": "https://www.patientreportedoutcomes.ca/files/2014/04/PFDI-20-PFIQ-7-Barber-20041.pdf",
+    "path": "research/sources/clinical_rules/guidelines/pelvic_short_forms_original.pdf",
+    "status": "downloaded",
+    "sha256": "07c6a67bd44c2c8e74eb214a2c535ca96b3db8f5e0eb2f4d42466e426e113353",
+    "bytes": 370639,
+    "content_type": "application/pdf",
+    "final_url": "https://www.patientreportedoutcomes.ca/files/2014/04/PFDI-20-PFIQ-7-Barber-20041.pdf",
+    "downloaded_at": "2026-11-03T16:32:55.622930+00:00"
+  },
+  {
+    "url": "https://aua.com.au/wp-content/uploads/2016/03/AUA-SHIM-Quiz-A5.pdf",
+    "path": "research/sources/clinical_rules/guidelines/shim_original_form.pdf",
+    "status": "downloaded",
+    "sha256": "3a6c782a5e1b2e8b16f85a65dc07d917bbb15a5ef4081e5775c65877dfd4fd0a",
+    "bytes": 103095,
+    "content_type": "application/pdf",
+    "final_url": "https://aua.com.au/wp-content/uploads/2016/03/AUA-SHIM-Quiz-A5.pdf",
+    "downloaded_at": "2026-11-03T16:32:56.054596+00:00"
+  },
+  {
+    "url": "https://drive.google.com/uc?export=download&id=1XL1aIw_I3Jw80pzHpaU2ansODfUElry-",
+    "path": "research/sources/clinical_rules/russian_guidelines/ru_urinary_incontinence.pdf",
+    "status": "downloaded",
+    "sha256": "27325d65af8ef07939b5a4e4bf5dc61604e4696c5f15149653b5ca95a7c82e1c",
+    "bytes": 1808011,
+    "content_type": "application/octet-stream",
+    "final_url": "https://drive.usercontent.google.com/download?id=1XL1aIw_I3Jw80pzHpaU2ansODfUElry-&export=download",
+    "downloaded_at": "2026-11-03T16:49:19.921695+00:00"
+  },
+  {
+    "url": "https://drive.google.com/uc?export=download&id=1W57cS9Yq1DoJB8GNLmPny1hpI-pC5bXV",
+    "path": "research/sources/clinical_rules/russian_guidelines/ru_fibroids.pdf",
+    "status": "downloaded",
+    "sha256": "344bdf366d0f53c304fcebaf5b064fefe44e7b89e6655a96694a50e4c4695f10",
+    "bytes": 838760,
+    "content_type": "application/octet-stream",
+    "final_url": "https://drive.usercontent.google.com/download?id=1W57cS9Yq1DoJB8GNLmPny1hpI-pC5bXV&export=download",
+    "downloaded_at": "2026-11-03T16:49:19.462367+00:00"
+  },
+  {
+    "url": "https://drive.google.com/uc?export=download&id=1-8Jt5XpGOImtd3M3yShY8EbiAMHz4_Lk",
+    "path": "research/sources/clinical_rules/russian_guidelines/ru_prolapse.pdf",
+    "status": "downloaded",
+    "sha256": "37ba98c3d548b38cba80cc7bed446972cc7f0a00a6772b0c8b5f92ff299b5e20",
+    "bytes": 1174316,
+    "content_type": "application/octet-stream",
+    "final_url": "https://drive.usercontent.google.com/download?id=1-8Jt5XpGOImtd3M3yShY8EbiAMHz4_Lk&export=download",
+    "downloaded_at": "2026-11-03T16:49:19.670279+00:00"
+  },
+  {
+    "url": "https://drive.google.com/uc?export=download&id=13EufwAcG9bPhJq18-LVeyUVVCszUuIdv",
+    "path": "research/sources/clinical_rules/russian_guidelines/ru_pcos.pdf",
+    "status": "downloaded",
+    "sha256": "0b3e8db5f2a82a73ee56ab177de6daf0003cdf7e66683f94f4b468351682e2d5",
+    "bytes": 2048995,
+    "content_type": "application/octet-stream",
+    "final_url": "https://drive.usercontent.google.com/download?id=13EufwAcG9bPhJq18-LVeyUVVCszUuIdv&export=download",
+    "downloaded_at": "2026-11-03T16:49:19.834954+00:00"
+  },
+  {
+    "url": "https://drive.google.com/uc?export=download&id=1gPndCAAaF38_Ok3TgdKu7LdCPbBoPyL7",
+    "path": "research/sources/clinical_rules/russian_guidelines/ru_adnexal_mass.pdf",
+    "status": "downloaded",
+    "sha256": "d19c6610a1867db9b7033ef86d188e2b53c2a0df8c31f87f2978545c9db5c075",
+    "bytes": 1136181,
+    "content_type": "application/octet-stream",
+    "final_url": "https://drive.usercontent.google.com/download?id=1gPndCAAaF38_Ok3TgdKu7LdCPbBoPyL7&export=download",
+    "downloaded_at": "2026-11-03T16:49:19.356131+00:00"
+  },
+  {
+    "url": "https://drive.google.com/uc?export=download&id=14IHQPkUfbnUDFvHa5o-gIgr-2qGQZfsY",
+    "path": "research/sources/clinical_rules/russian_guidelines/ru_cervix.pdf",
+    "status": "downloaded",
+    "sha256": "7e3e28d2a8a2d1ad45e131084ab4c7e2e9cdc7f41dd9115c6d9591967095b375",
+    "bytes": 2099105,
+    "content_type": "application/octet-stream",
+    "final_url": "https://drive.usercontent.google.com/download?id=14IHQPkUfbnUDFvHa5o-gIgr-2qGQZfsY&export=download",
+    "downloaded_at": "2026-11-03T16:49:25.069075+00:00"
+  },
+  {
+    "url": "https://drive.google.com/uc?export=download&id=1JKKkMW9tjGUhyqD2_vudCWIAQwvXV7Sl",
+    "path": "research/sources/clinical_rules/russian_guidelines/ru_icp.pdf",
+    "status": "downloaded",
+    "sha256": "59d86a3d1d40c7bd05051290c06d4b6816fc1ff1b9f8718383e46388c0b8ee8f",
+    "bytes": 922881,
+    "content_type": "application/octet-stream",
+    "final_url": "https://drive.usercontent.google.com/download?id=1JKKkMW9tjGUhyqD2_vudCWIAQwvXV7Sl&export=download",
+    "downloaded_at": "2026-11-03T16:49:24.231070+00:00"
+  },
+  {
+    "url": "https://drive.google.com/uc?export=download&id=1phzHAPdlAJszo0kyR-nkzCLM4bCXRoa-",
+    "path": "research/sources/clinical_rules/russian_guidelines/ru_normal_pregnancy.pdf",
+    "status": "downloaded",
+    "sha256": "8bfacd2d4e582081e9073e3c5876a739c44590d41d0428e1dd53b1f08384cfef",
+    "bytes": 2031127,
+    "content_type": "application/octet-stream",
+    "final_url": "https://drive.usercontent.google.com/download?id=1phzHAPdlAJszo0kyR-nkzCLM4bCXRoa-&export=download",
+    "downloaded_at": "2026-11-03T16:49:25.805343+00:00"
+  },
+  {
+    "url": "https://drive.google.com/uc?export=download&id=1p-cpmWJEEHf9CCUIMF-f2HaaJya-V3oz",
+    "path": "research/sources/clinical_rules/russian_guidelines/ru_postpartum_care.pdf",
+    "status": "downloaded",
+    "sha256": "dc100eacd3c7ef230e4378e8c330d979347ca5826e451e71771392b3c36f5649",
+    "bytes": 1069504,
+    "content_type": "application/octet-stream",
+    "final_url": "https://drive.usercontent.google.com/download?id=1p-cpmWJEEHf9CCUIMF-f2HaaJya-V3oz&export=download",
+    "downloaded_at": "2026-11-03T16:49:24.301513+00:00"
+  },
+  {
+    "url": "https://headaches.org/resources/headache-tests",
+    "path": "research/sources/clinical_rules/deep_audit/id_migraine_nhf.html",
+    "status": "downloaded",
+    "sha256": "bbbe7e6de9a82d3f67f61e7ad92740bc069b030959a7fb91efc9e4bf10aec4a7",
+    "bytes": 327502,
+    "content_type": "text/html",
+    "final_url": "https://headaches.org/resources/headache-tests",
+    "downloaded_at": "2026-11-03T19:06:08.754650+00:00"
+  },
+  {
+    "url": "https://www.nice.org.uk/guidance/cg122/resources/ovarian-cancer-recognition-and-initial-management-pdf-35109446543557",
+    "path": "research/sources/clinical_rules/deep_audit/nice_cg122_full.pdf",
+    "status": "downloaded",
+    "sha256": "cd5ee931c2dda4ad2510023ccb7788d89f523e4f0aaaa5e93ef8c5924a1efa25",
+    "bytes": 120956,
+    "content_type": "application/pdf",
+    "final_url": "https://www.nice.org.uk/guidance/cg122/resources/ovarian-cancer-recognition-and-initial-management-pdf-35109446543557",
+    "downloaded_at": "2026-11-03T19:06:08.754650+00:00"
+  },
+  {
+    "url": "https://link.springer.com/content/pdf/10.1007/s00192-004-1167-3.pdf",
+    "path": "research/sources/clinical_rules/deep_audit/pisq12_erratum.pdf",
+    "status": "downloaded",
+    "sha256": "334eb258f17da9e5b3f5621ae1137c4eb1c4001908ec0a5d8d6c1eb50aa8d761",
+    "bytes": 116996,
+    "content_type": "application/pdf",
+    "final_url": "https://link.springer.com/content/pdf/10.1007/s00192-004-1167-3.pdf",
+    "downloaded_at": "2026-11-03T19:06:08.754650+00:00"
+  }
+]

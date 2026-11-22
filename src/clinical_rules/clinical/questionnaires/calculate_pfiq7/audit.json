@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_pfiq7",
+  "title_ru": "PFIQ-7: влияние симптомов тазового дна на жизнь",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "Barber, Walters, Bump 2005: приложение PFIQ-7, PDF 10 / печатная 112.",
+  "verified_ru": "Подтверждены 7 ситуаций ×3 области, 0–3, mean×100/3 и сумма 0–300. Уточнены поездки дальше 30 минут от дома и тема разочарования. Приложена оригинальная страница.",
+  "residual_limits_ru": [
+    "Пропуски усредняются только внутри своей подшкалы.",
+    "Отсутствие ответа не равно нулевому влиянию.",
+    "Нет общего диагностического порога; русский перенос не заменяет валидированный оригинал."
+  ],
+  "issue_ids": [
+    "D01",
+    "D12"
+  ],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+    },
+    {
+      "id": "D12",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "PFIQ-7: уточнены порог поездок дальше 30 минут от дома и тема разочарования."
+    }
+  ],
+  "primary_source_ids": [
+    "pelvic_short_forms_2005",
+    "pelvic_short_forms_scoring",
+    "fomin_pfiq7"
+  ],
+  "form_fields_reviewed": 21,
+  "signature": "(urinary: 'Sequence[int | None]', colorectal: 'Sequence[int | None]', prolapse: 'Sequence[int | None]') -> 'Assessment'",
+  "russian_guidelines": {
+    "api": "calculate_pfiq7",
+    "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_pfiq7.function.calculate_pfiq7",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "named_form_not_confirmed",
+    "source_ids": [
+      "ru_prolapse_2024"
+    ],
+    "pdf_pages": [],
+    "section": null,
+    "role": "validated_questionnaire_scoring",
+    "reason_ru": "В проверенной КР пролапса 2024 конкретный PFIQ-7 не найден.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "06cfae4891a21eeb91589c6adccf85623fe0d1d53d3a62bbbf1755ecb76afaa3",
+    "form.yaml": "d199cb1eb51446e0d5e8708a6126bf78883dd2267c9bbeaa8e2713ba204a83dc",
+    "results.yaml": "7448c9dd26839311f6523927b178c174f9c833e103b393fc4b2a16da65746e66",
+    "materials.json": "6dd5bc9ad2e437a3944d8b2131a78e3fade64d6dff9bb8088c1436a986c095ea",
+    "test_cases.json": "e9de032a4d43c3dd4595a61916b5d8015114e5aaab8cdfcb4da55a291d248f71",
+    "test_function.py": "844642a6457583c62238f2b55b4b96aeaea47f74af13231b8ee6d1dc6e33c762",
+    "example_answers.json": "058ead8028d15e0f19004768c32017d3c3e9c62cd8b4815837f300786585f85d",
+    "example_result.json": "52a7f6f19aee0ee20b39826f89f438c19261d221940ded03a183f03d8615ef46",
+    "README.md": "aaf9de3c16b10d054f173e1b790eb560f6cc1e15e2968ba4c90ac8a5a3f693df",
+    "AUDIT.md": "d10888696e8570879b0fcd43b30487462d2147effb5d414865654c11d2462a61"
+  },
+  "shared_dependency_sha256": {
+    "clinical/questionnaires/_shared.py": "14f573756f0860af07fcb8411151f1b07cc55b086e0c35ef28e1dcd8ac3fd773",
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

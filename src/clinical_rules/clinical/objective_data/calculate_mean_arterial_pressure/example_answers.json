@@ -1,0 +1,8 @@
+{
+  "form_id": "calculate_mean_arterial_pressure",
+  "synthetic_example_only": true,
+  "answers": {
+    "systolic_mmhg": 110,
+    "diastolic_mmhg": 70
+  }
+}

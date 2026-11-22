@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "classify_pop_q",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "zero",
+      "arguments": {
+        "aa_cm": -3,
+        "ba_cm": -3,
+        "c_cm": -8,
+        "ap_cm": -3,
+        "bp_cm": -3,
+        "total_vaginal_length_cm": 10,
+        "d_cm": null
+      },
+      "expected": {
+        "value": 0,
+        "category": "stage_0"
+      }
+    },
+    {
+      "id": "one",
+      "arguments": {
+        "aa_cm": -2,
+        "ba_cm": -2,
+        "c_cm": -8,
+        "ap_cm": -3,
+        "bp_cm": -3,
+        "total_vaginal_length_cm": 10,
+        "d_cm": null
+      },
+      "expected": {
+        "value": 1,
+        "category": "stage_1"
+      }
+    },
+    {
+      "id": "minus_one",
+      "arguments": {
+        "aa_cm": -1,
+        "ba_cm": -1,
+        "c_cm": -8,
+        "ap_cm": -3,
+        "bp_cm": -3,
+        "total_vaginal_length_cm": 10,
+        "d_cm": null
+      },
+      "expected": {
+        "value": 2,
+        "category": "stage_2"
+      }
+    },
+    {
+      "id": "plus_one",
+      "arguments": {
+        "aa_cm": 1,
+        "ba_cm": 1,
+        "c_cm": -8,
+        "ap_cm": -3,
+        "bp_cm": -3,
+        "total_vaginal_length_cm": 10,
+        "d_cm": null
+      },
+      "expected": {
+        "value": 2,
+        "category": "stage_2"
+      }
+    },
+    {
+      "id": "above_one",
+      "arguments": {
+        "aa_cm": 1,
+        "ba_cm": 1.01,
+        "c_cm": -8,
+        "ap_cm": -3,
+        "bp_cm": -3,
+        "total_vaginal_length_cm": 10,
+        "d_cm": null
+      },
+      "expected": {
+        "value": 3,
+        "category": "stage_3"
+      }
+    },
+    {
+      "id": "tvl_minus_two",
+      "arguments": {
+        "aa_cm": 3,
+        "ba_cm": 8,
+        "c_cm": -8,
+        "ap_cm": -3,
+        "bp_cm": -3,
+        "total_vaginal_length_cm": 10,
+        "d_cm": null
+      },
+      "expected": {
+        "value": 4,
+        "category": "stage_4"
+      }
+    },
+    {
+      "id": "inconsistent_points",
+      "arguments": {
+        "aa_cm": 0,
+        "ba_cm": -1,
+        "c_cm": -8,
+        "ap_cm": -3,
+        "bp_cm": -3,
+        "total_vaginal_length_cm": 10,
+        "d_cm": null
+      },
+      "raises": "ClinicalInputError"
+    },
+    {
+      "id": "discordant_c_d_manual_staging",
+      "arguments": {
+        "aa_cm": -3,
+        "ba_cm": -3,
+        "c_cm": -5,
+        "ap_cm": -3,
+        "bp_cm": -3,
+        "total_vaginal_length_cm": 10,
+        "d_cm": -8
+      },
+      "raises": "ClinicalInputError"
+    },
+    {
+      "id": "both_apical_points_exact_stage_zero_boundary",
+      "arguments": {
+        "aa_cm": -3,
+        "ba_cm": -3,
+        "c_cm": -8,
+        "ap_cm": -3,
+        "bp_cm": -3,
+        "total_vaginal_length_cm": 10,
+        "d_cm": -8
+      },
+      "expected": {
+        "value": 0,
+        "category": "stage_0"
+      }
+    }
+  ]
+}

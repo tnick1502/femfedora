@@ -1,0 +1,223 @@
+schema_version: '1.0'
+id: calculate_shim
+title: Оригинальный SHIM/IIEF-5
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.questionnaires.calculate_shim.function.calculate_shim
+  fixed_arguments: {}
+  containers:
+    item_scores:
+      type: array
+      length: 5
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: calculate_shim
+  canonical_api: src.clinical_rules.clinical.questionnaires.calculate_shim.function.calculate_shim
+  original_disposition: clinical
+  included: false
+  status: form_version_not_confirmed
+  source_ids: []
+  pdf_pages: []
+  section: null
+  role: validated_questionnaire_scoring
+  reason_ru: МИЭФ-5/IIEF-5 встречается в российских материалах, но точное совпадение используемой здесь формы SHIM
+    и границ с выбранной действующей КР не подтверждено.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- 'Последние 6 месяцев; вопрос 1: 1–5, вопросы 2–5: 0–5. При нуле или недостаточной активности категория не интерпретируется.'
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+- Это готовая форма переноса ответов/баллов из указанной оригинальной анкеты. Описательные подписи не являются новым
+  валидированным переводом ее полного текста.
+- Нулевой ответ в пунктах 2–5 означает отсутствие активности/попытки; тяжесть дисфункции по такой форме не интерпретируется.
+sources:
+- id: shim_1999
+  title: 'Rosen et al.: original IIEF-5/SHIM, 1999'
+  url: https://pubmed.ncbi.nlm.nih.gov/10637462/
+- id: shim_form
+  title: Оригинальная форма AUA SHIM, опубликованная Australian Urology Associates
+  url: https://aua.com.au/wp-content/uploads/2016/03/AUA-SHIM-Quiz-A5.pdf
+fields:
+- id: item_scores_01
+  question: Какой балл по оригинальному ключу получен в пункте 1 «Уверенность в достижении и поддержании эрекции»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 0
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Очень низкая уверенность
+    - value: 2
+      label: Низкая уверенность
+    - value: 3
+      label: Средняя уверенность
+    - value: 4
+      label: Высокая уверенность
+    - value: 5
+      label: Очень высокая уверенность
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 1
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_02
+  question: Какой балл по оригинальному ключу получен в пункте 2 «Твердость эрекции при стимуляции»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 1
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 5
+    options:
+    - value: 0
+      label: Активности или попытки не было
+    - value: 1
+      label: Почти никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Часто
+    - value: 5
+      label: Почти всегда
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 2
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_03
+  question: Какой балл по оригинальному ключу получен в пункте 3 «Сохранение эрекции после проникновения»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 2
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 5
+    options:
+    - value: 0
+      label: Активности или попытки не было
+    - value: 1
+      label: Почти никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Часто
+    - value: 5
+      label: Почти всегда
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 3
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_04
+  question: Какой балл по оригинальному ключу получен в пункте 4 «Трудность сохранения эрекции до завершения акта»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 3
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 5
+    options:
+    - value: 0
+      label: Попытки полового акта не было
+    - value: 1
+      label: Крайне трудно
+    - value: 2
+      label: Очень трудно
+    - value: 3
+      label: Трудно
+    - value: 4
+      label: Немного трудно
+    - value: 5
+      label: Не трудно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 4
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_05
+  question: Какой балл по оригинальному ключу получен в пункте 5 «Удовлетворенность половым актом»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 4
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 5
+    options:
+    - value: 0
+      label: Активности или попытки не было
+    - value: 1
+      label: Почти никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Часто
+    - value: 5
+      label: Почти всегда
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 5
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: sexual_activity_assessable
+  question: Подтверждено ли, что активности и попыток за период SHIM достаточно для интерпретации?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - sexual_activity_assessable
+  answer:
+    type: boolean
+    required: true
+    nullable: false
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+rules: []
+result:
+  description_ru: сумма 1–25; при интерпретируемой активности границы 8, 12, 17, 22
+  calculation_owner: python_function
+  automatic_treatment: false
+recall_period_ru: Последние 6 месяцев
+example_path: clinical/questionnaires/calculate_shim/example_answers.json

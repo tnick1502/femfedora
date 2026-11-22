@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_due_date",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "forty_weeks",
+      "arguments": {
+        "reference_date": {
+          "__date__": "2026-11-03"
+        },
+        "gestational_age_days": 280
+      },
+      "expected": "2026-11-03"
+    },
+    {
+      "id": "leap_year",
+      "arguments": {
+        "reference_date": {
+          "__date__": "2024-02-28"
+        },
+        "gestational_age_days": 279
+      },
+      "expected": "2024-02-29"
+    },
+    {
+      "id": "date_overflow",
+      "arguments": {
+        "reference_date": {
+          "__date__": "9999-12-31"
+        },
+        "gestational_age_days": 0
+      },
+      "raises": "ClinicalInputError"
+    },
+    {
+      "id": "string_date_rejected",
+      "arguments": {
+        "reference_date": "2026-11-03",
+        "gestational_age_days": 280
+      },
+      "raises": "TypeError"
+    }
+  ]
+}

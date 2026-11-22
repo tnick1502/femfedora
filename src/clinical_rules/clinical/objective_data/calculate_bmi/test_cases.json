@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_bmi",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "manual_arithmetic",
+      "arguments": {
+        "weight_kg": 70,
+        "height_cm": 175
+      },
+      "expected": 22.857142857142858
+    },
+    {
+      "id": "invalid_range",
+      "arguments": {
+        "weight_kg": 70,
+        "height_cm": 0
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

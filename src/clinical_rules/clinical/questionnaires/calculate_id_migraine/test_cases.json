@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_id_migraine",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "yes_0",
+      "arguments": {
+        "answers": [
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "value": 0,
+        "category": "screen_negative"
+      }
+    },
+    {
+      "id": "yes_1",
+      "arguments": {
+        "answers": [
+          true,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "value": 1,
+        "category": "screen_negative"
+      }
+    },
+    {
+      "id": "yes_2",
+      "arguments": {
+        "answers": [
+          true,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "value": 2,
+        "category": "screen_positive"
+      }
+    },
+    {
+      "id": "yes_3",
+      "arguments": {
+        "answers": [
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "value": 3,
+        "category": "screen_positive"
+      }
+    },
+    {
+      "id": "numeric_not_bool",
+      "arguments": {
+        "answers": [
+          1,
+          false,
+          false
+        ]
+      },
+      "raises": "TypeError"
+    }
+  ]
+}

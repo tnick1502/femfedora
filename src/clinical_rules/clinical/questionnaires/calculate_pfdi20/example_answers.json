@@ -1,0 +1,26 @@
+{
+  "form_id": "calculate_pfdi20",
+  "synthetic_example_only": true,
+  "answers": {
+    "popdi6_01": 0,
+    "popdi6_02": 0,
+    "popdi6_03": 0,
+    "popdi6_04": 0,
+    "popdi6_05": 0,
+    "popdi6_06": 0,
+    "cradi8_01": 0,
+    "cradi8_02": 0,
+    "cradi8_03": 0,
+    "cradi8_04": 0,
+    "cradi8_05": 0,
+    "cradi8_06": 0,
+    "cradi8_07": 0,
+    "cradi8_08": 0,
+    "udi6_01": 0,
+    "udi6_02": 0,
+    "udi6_03": 0,
+    "udi6_04": 0,
+    "udi6_05": 0,
+    "udi6_06": 0
+  }
+}

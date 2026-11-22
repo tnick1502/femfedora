@@ -1,0 +1,13 @@
+{
+  "form_id": "assess_suspected_preterm_labour_nice",
+  "synthetic_example_only": true,
+  "answers": {
+    "gestational_age_days": 210,
+    "cervical_length_mm": 30,
+    "fetal_fibronectin_ng_ml": null,
+    "symptomatic": true,
+    "membranes_intact": true,
+    "test_quality_valid": true,
+    "singleton_pregnancy": true
+  }
+}

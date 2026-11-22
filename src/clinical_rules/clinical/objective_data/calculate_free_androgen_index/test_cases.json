@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_free_androgen_index",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "manual_arithmetic",
+      "arguments": {
+        "testosterone_nmol_l": 2,
+        "shbg_nmol_l": 40
+      },
+      "expected": 5
+    },
+    {
+      "id": "invalid_range",
+      "arguments": {
+        "testosterone_nmol_l": 2,
+        "shbg_nmol_l": 0
+      },
+      "raises": "ClinicalInputError"
+    },
+    {
+      "id": "finite_inputs_overflow_result_rejected",
+      "arguments": {
+        "testosterone_nmol_l": 200,
+        "shbg_nmol_l": 5e-324
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

@@ -1,0 +1,3217 @@
+{
+  "schema_version": "1.0",
+  "review_date": "2026-11-03",
+  "record_count": 40,
+  "review_type": "source_and_software_audit",
+  "reviewed_by_licensed_clinician": false,
+  "independent_clinical_validation": false,
+  "clinical_deployment_approved": false,
+  "issues": [
+    {
+      "id": "D01",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+    },
+    {
+      "id": "D02",
+      "severity": "P1",
+      "status": "fixed",
+      "description_ru": "MUSA: косвенная находка при неизвестном прямом признаке ошибочно называлась «только косвенные»; теперь сохраняется insufficient_data."
+    },
+    {
+      "id": "D03",
+      "severity": "P1",
+      "status": "fixed",
+      "description_ru": "ID Migraine: восстановлен отсутствовавший в YAML порог ограничения деятельности на один день или более."
+    },
+    {
+      "id": "D04",
+      "severity": "P1",
+      "status": "mitigated",
+      "description_ru": "PEDT: строгие знаки >11/<8 архивного сайта несовместимы с первичным ключом; бланк явно архивный, код остаётся ≤8/9–10/≥11."
+    },
+    {
+      "id": "D05",
+      "severity": "P1",
+      "status": "mitigated",
+      "description_ru": "EPDS: порог 12 и трактовка пункта 10 в PDF сайта не соответствуют выбранным версиям; бланк не служит эталоном."
+    },
+    {
+      "id": "D06",
+      "severity": "P1",
+      "status": "mitigated",
+      "description_ru": "PFDI-20: архивный перевод частоты не заменяет исходный bother; добавлен оригинальный ключ и предупреждение."
+    },
+    {
+      "id": "D07",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "ICIQ: варианты частоты/объёма расшифрованы; отсутствие нуля в архивном PDF явно отмечено."
+    },
+    {
+      "id": "D08",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "PISQ-12: найден и применён официальный erratum 2004 для вариантов первого пункта; исправление приложено."
+    },
+    {
+      "id": "D09",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "UFS-QOL: уточнено расположение руководства внутри статьи — Appendix B, PDF11/печатная25; проверена картинка таблицы."
+    },
+    {
+      "id": "D10",
+      "severity": "P1",
+      "status": "mitigated_requires_expert_resolution",
+      "description_ru": "POP-Q: спорный апикальный критерий C/D не разрешён догадкой; такой ввод блокируется для ручного стадирования."
+    },
+    {
+      "id": "D11",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "RMI I: определение менопаузы дополнено точным контекстом NICE; полный первоисточник редакции 2026 сохранён."
+    },
+    {
+      "id": "D12",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "PFIQ-7: уточнены порог поездок дальше 30 минут от дома и тема разочарования."
+    },
+    {
+      "id": "D13",
+      "severity": "P2",
+      "status": "documented_limit",
+      "description_ru": "Wong–Baker: зафиксированы самооценка, понимание инструкции и официальный оригинал; самодельный атлас не создавался."
+    },
+    {
+      "id": "D14",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "КТГ: docstring больше не предлагает недопустимую красную категорию схваток."
+    },
+    {
+      "id": "D15",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "Симптоматическая ветвь ПР NICE: в русском выводе явно указан горизонт ближайших 48 часов."
+    }
+  ],
+  "records": [
+    {
+      "schema_version": "1.0",
+      "tool_id": "calculate_bmi",
+      "title_ru": "ИМТ взрослого человека",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "WHO Obesity and overweight: определение BMI; КР Нормальная беременность, раздел физикального обследования.",
+      "verified_ru": "Проверены кг/см, квадрат роста в метрах, отсутствие округления, обе границы входа и типы. Классы ожирения в результат не добавляются.",
+      "residual_limits_ru": [
+        "Только взрослый ИМТ; не детский BMI-for-age.",
+        "Для акушерских критериев требуется исходный вес по выбранному протоколу."
+      ],
+      "issue_ids": [],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [],
+      "primary_source_ids": [
+        "who_bmi"
+      ],
+      "form_fields_reviewed": 3,
+      "signature": "(weight_kg: 'float', height_cm: 'float') -> 'float'",
+      "russian_guidelines": {
+        "api": "calculate_bmi",
+        "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_bmi.function.calculate_bmi",
+        "original_disposition": "clinical",
+        "included": true,
+        "status": "documented_in_reviewed_russian_guideline",
+        "source_ids": [
+          "ru_normal_pregnancy_2023"
+        ],
+        "pdf_pages": [
+          16
+        ],
+        "section": "2.2",
+        "role": "supporting_calculation",
+        "reason_ru": "ИМТ используется в рекомендациях; программная область этой функции — взрослые. Документ 2023, плановый срок пересмотра 2025 уже прошел.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "9a89c2f0406ba5feb5293778e8f6d0b3b3bf21a615738d3fee4c08cad4bfd6d2",
+        "form.yaml": "ccd11b8b6ef08ef1bf3dfd18d271d794ae667be2c4769c14ae5b716b7bf84399",
+        "results.yaml": "60883759ae59a3aaf474ee7515dfb155a2a457727459763d28474d50285817fe",
+        "materials.json": "08a9bc96a155039142bbe5b9dcfd0b77a26e368e7825986e956110b1dd3562a6",
+        "test_cases.json": "b5ddc3ea831109b9c332648ee13a00a8969ad0ffad74498285b53eac68fe8018",
+        "test_function.py": "0952814bffc0eb054ab99194432f2cd4c79124e17b3df05ad21c92956c8a0e95",
+        "example_answers.json": "5085f6d625ab381cd86ffbf9fda7bfd3cb448ad45b054329bf6af0c8bcc2275f",
+        "example_result.json": "829a5da3ff9503f5e670eab63263d05e2cd7fef4498cc92db94a6ccfd85d6218",
+        "README.md": "b1d329cf67c619179cc2bd1762f760ce39c973bd033df769f75d95394301d03b",
+        "AUDIT.md": "5e07319df6f5e8c6dc2d45b1e0aa60f21596daf4ec0a709cc0456f1625154d5f"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "calculate_free_androgen_index",
+      "title_ru": "Индекс свободных андрогенов",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "ASRM/International PCOS guideline 2023: biochemical hyperandrogenism; КР СПЯ 2025, раздел 2.3.",
+      "verified_ru": "Формула 100×T/SHBG и одинаковые нмоль/л подтверждены. Нулевой знаменатель, NaN, бесконечность и переполнение результата отклоняются.",
+      "residual_limits_ru": [
+        "Не измеренная концентрация свободного тестостерона.",
+        "Лабораторный метод, низкий ГСПГ и референсы ограничивают интерпретацию; единого порога нет."
+      ],
+      "issue_ids": [],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [],
+      "primary_source_ids": [
+        "asrm_pcos_2023"
+      ],
+      "form_fields_reviewed": 2,
+      "signature": "(testosterone_nmol_l: 'float', shbg_nmol_l: 'float') -> 'float'",
+      "russian_guidelines": {
+        "api": "calculate_free_androgen_index",
+        "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_free_androgen_index.function.calculate_free_androgen_index",
+        "original_disposition": "clinical",
+        "included": true,
+        "status": "documented_in_reviewed_russian_guideline",
+        "source_ids": [
+          "ru_pcos_2025"
+        ],
+        "pdf_pages": [
+          11,
+          12
+        ],
+        "section": "2.3",
+        "role": "formula",
+        "reason_ru": "Формула 100 × общий тестостерон / ГСПГ в одинаковых единицах.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "printed_pages": [
+          12,
+          13
+        ],
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "41c3c3950c513326d09074bd1421b6acbf46820e6c9f0bf13361afe1c0cf6bb7",
+        "form.yaml": "7ff9b17c14e64a9611f6e89ef6fc876cfe03fbd52f05d041e6c9c66a7057f302",
+        "results.yaml": "42ce47ee265d47271e76347ca25de354afbede9399e3181e207fdacaf02dca0c",
+        "materials.json": "32e7ce9b73cb0b6ac3ee1d383378483d07858ef88dfd776deefbeaabe452c255",
+        "test_cases.json": "df1da54d8334ecc97e1eed3ef95abafd893162c20303c372fe5f24180f7d5d88",
+        "test_function.py": "edabb1ccbaed5922f2c7f1a396833618995a3f2850a1842f2ca5ff9e5baddeed",
+        "example_answers.json": "b605452003ed473e85eb8ce0344040f5be9271f3bb25fb3ceaebc695caa4de83",
+        "example_result.json": "61601e4307d59e72a9628195505d2ed9a10b7b9841e9fbc306bbdf67f0181289",
+        "README.md": "812d8ffb984a83e7049e65efd46c1adf9c7f42d5a2cd6cfe7e8fbe24acd3a490",
+        "AUDIT.md": "8b1e265b2269e87416b2ceac43f7211d3d3cf83aaeebdf0cffd2d7bed58019c2"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "calculate_rmi_i",
+      "title_ru": "RMI I: стратификация придаткового образования",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "NICE CG122, полный PDF редакции 2026, страница 17: Appendix RMI I; рекомендации направления ≥250.",
+      "verified_ru": "Проверены все 32 комбинации пяти УЗ-признаков, U=0/1/3, M=1/3, единицы CA-125 и граница 250. Определение менопаузы уточнено в YAML.",
+      "residual_limits_ru": [
+        "Не вероятность рака и не популяционный скрининг.",
+        "U=0 обнуляет индекс, но не исключает злокачественность.",
+        "Статус после гистерэктомии устанавливает врач по определению RMI, а не произвольному возрасту."
+      ],
+      "issue_ids": [
+        "D11"
+      ],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [
+        {
+          "id": "D11",
+          "severity": "P2",
+          "status": "fixed",
+          "description_ru": "RMI I: определение менопаузы дополнено точным контекстом NICE; полный первоисточник редакции 2026 сохранён."
+        }
+      ],
+      "primary_source_ids": [
+        "nice_cg122",
+        "nice_cg122_full_2026"
+      ],
+      "form_fields_reviewed": 7,
+      "signature": "(ca125_u_ml: 'float', menopausal_status: 'str', *, multilocular: 'bool', solid_areas: 'bool', bilateral: 'bool', ascites: 'bool', metastases: 'bool') -> 'float'",
+      "russian_guidelines": {
+        "api": "calculate_rmi_i",
+        "canonical_api": "src.clinical_rules.clinical.mixed.calculate_rmi_i.function.calculate_rmi_i",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "version_not_confirmed",
+        "source_ids": [
+          "ru_adnexal_mass_2025"
+        ],
+        "pdf_pages": [],
+        "section": null,
+        "role": "clinical_formula",
+        "reason_ru": "В КР названа модель RMI, но версия RMI I и ее формула/множители не приведены достаточно явно для отождествления этой реализации с КР.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "54e59b87368f40462824180ca7304017ff37a96fe7614e3ca3661f091862bb42",
+        "form.yaml": "ee67b55f70ee0dafddbd63c176fd9abd7f06c1d897c87f4f02b76b8008ac70df",
+        "results.yaml": "1b2e173d0aee292119be54f3899113004b72902dab36623b481eb92c06d5d5da",
+        "materials.json": "1960d1ced040d16074fcf932f6922b482aa3f8ce968c2eed63b6cbd027958066",
+        "test_cases.json": "be3ac3197b5a0c9ef6dc879adb21fa06cb36af3af411b4867cacc239772e3699",
+        "test_function.py": "817b49ddfbf62bf6efceb0c5655bbb10d99708b76a9b1a0223aea278f3a6fe4f",
+        "example_answers.json": "e50dd2c6ef1d2eba401fb7263ba634dffa3b6f6a0439889b8b1020b909fc0309",
+        "example_result.json": "47fd36c7a6f966e47fc694ae0d0701002201fd066cf2af6593bd897e0386603e",
+        "README.md": "05fe94133e47374c916c724ea8a36c7223c2a0ea5f4aa8979bd300371a61a32f",
+        "AUDIT.md": "ac8bccf4a04190fc7d080b45fa7e08b2c87cf959b10819093053b3e0e1a5815e"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "calculate_ferriman_gallwey",
+      "title_ru": "Модифицированная шкала Ферримана–Галлвея",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "ASRM PCOS 2023, clinical hyperandrogenism; КР СПЯ 2025 приложение Г1, PDF 63 / печатная 64.",
+      "verified_ru": "Девять названных областей, 0–4, сумма 0–36 и порядок привязки YAML сверены. Полный атлас проверен визуально, 36 рисунков сайта имеют отдельные подписи.",
+      "residual_limits_ru": [
+        "Терминальные волосы оценивает специалист; удаление волос влияет на результат.",
+        "Порог этнически зависим; универсальная степень гирсутизма и диагноз СПЯ не выводятся."
+      ],
+      "issue_ids": [
+        "D01"
+      ],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [
+        {
+          "id": "D01",
+          "severity": "P2",
+          "status": "fixed",
+          "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+        }
+      ],
+      "primary_source_ids": [
+        "asrm_pcos_2023"
+      ],
+      "form_fields_reviewed": 10,
+      "signature": "(site_scores: 'Sequence[int]') -> 'int'",
+      "russian_guidelines": {
+        "api": "calculate_ferriman_gallwey",
+        "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_ferriman_gallwey.function.calculate_ferriman_gallwey",
+        "original_disposition": "clinical",
+        "included": true,
+        "status": "documented_in_reviewed_russian_guideline",
+        "source_ids": [
+          "ru_pcos_2025"
+        ],
+        "pdf_pages": [
+          9,
+          10,
+          63
+        ],
+        "section": "2.2 и приложение Г1",
+        "role": "clinician_scored_measure",
+        "reason_ru": "Сумма девяти областей; в КР не адаптирована для детей. Программный профиль требует взрослую пациентку.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "printed_pages": [
+          10,
+          11,
+          64
+        ],
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "042e59ea470bb6164dc0687baab672ddbdcd175d023940ae5c1c93a3285a8d4c",
+        "form.yaml": "04ddf2502342762305731336a71b9fd5a507c3ee563d1a4b733a1ac3a08c40ca",
+        "results.yaml": "877efdd32898a79cf52267599598a2e9e89bf26bed56282fe124e5c37d9f6b21",
+        "materials.json": "7afd0fcd072d33310dfed5a5477b5be2412d4930fe84edc5804541af7435c6c3",
+        "test_cases.json": "317089a498256b2c286d48857e633cf19b79957849a35cfec132a4e5fe88e32a",
+        "test_function.py": "e154d448a8381cc3d35e75199c6090f7d815cbdfd5dbe38bb9b5b3389469fe56",
+        "example_answers.json": "659e75675f5f6f12bb871b97e8384e5573892b272b9c6c9cff4550819623eac1",
+        "example_result.json": "b8bac70f49cfe2b5030adc74782ddf19f718be5a8205738d3ad40df3e9fd77c7",
+        "README.md": "564b5a77ad3eea1915e13c28b34a9941e68f520cd529ca180593471274e7025d",
+        "AUDIT.md": "da1379ba5b0411ca52d7eb7c383bd3833f30c03f41ff3bcf18a99c6074b662ae"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "calculate_pedt",
+      "title_ru": "PEDT: выраженность признаков преждевременной эякуляции",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "Symonds 2007, PMID 17275165, раздел Results: ≤8, 9–10, ≥11; сопоставление с архивным PDF сайта.",
+      "verified_ru": "Сумма и включающие границы подтверждены исходной публикацией. Перебраны все 5^5 ответов. Архивный PDF с >11 и <8 помечен как неэталонный.",
+      "residual_limits_ru": [
+        "Скрининг пяти закодированных ответов; не самостоятельный диагноз.",
+        "Полный валидированный русский вариант и права использования нужно подтверждать отдельно."
+      ],
+      "issue_ids": [
+        "D01",
+        "D04"
+      ],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [
+        {
+          "id": "D01",
+          "severity": "P2",
+          "status": "fixed",
+          "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+        },
+        {
+          "id": "D04",
+          "severity": "P1",
+          "status": "mitigated",
+          "description_ru": "PEDT: строгие знаки >11/<8 архивного сайта несовместимы с первичным ключом; бланк явно архивный, код остаётся ≤8/9–10/≥11."
+        }
+      ],
+      "primary_source_ids": [
+        "pedt_2007"
+      ],
+      "form_fields_reviewed": 5,
+      "signature": "(item_scores: 'Sequence[int]') -> 'Assessment'",
+      "russian_guidelines": {
+        "api": "calculate_pedt",
+        "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_pedt.function.calculate_pedt",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "approved_version_not_confirmed",
+        "source_ids": [],
+        "pdf_pages": [],
+        "section": null,
+        "role": "validated_questionnaire_scoring",
+        "reason_ru": "Найден документ РОУ 2025 со статусом обсуждения; проект не считается утвержденной КР.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "5dd1cae902ddbe638f43dc0847a3867c415fdeb98bfadb82228f0eb07e89d481",
+        "form.yaml": "35420a3193145dde611253baa4672c982ab27af5a02b6993d85f2a5e6cbb788e",
+        "results.yaml": "76fe1348fcbcf01e06b7fe5a22ed735d54f373c4f8d3d71e4ba86af4d3da2d56",
+        "materials.json": "1a04fdd5c52602f33e0301f0c1b32daa2f92ff68a4d1962f4605923d422ed6c2",
+        "test_cases.json": "94955626d9c243d9afeb922ff08f4ccab9ac4c96c717e2c70f7e8724d3625bf8",
+        "test_function.py": "2a049aa6ab56da9edc58aa65a867471ad108ef315bfd39211b2baec78baacc9b",
+        "example_answers.json": "cdbe89631d2f1afa266f33b47782825d1367197138eed6255f4e9de70f05c7b9",
+        "example_result.json": "05876d4949563df4ff5d78f316c3ad34d4e9971f4dded35148995ff2f857f9ce",
+        "README.md": "e51f666fb43ae4e06db6f8673b4a9c6cc5923f7980f2be354ec99fb25350fb76",
+        "AUDIT.md": "fb06e1b3662d2cd8d5ceddf0e5322663a12cec87da03ae5d7b57a70fa8fc3be9"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "calculate_ams",
+      "title_ru": "AMS: симптомы стареющего мужчины",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "Heinemann et al., AMS publication, PMC155679; архивный бланк AMS, 17 пунктов.",
+      "verified_ru": "Проверены число пунктов, 1–5, 17–85 и границы 27/37/50. Для каждой достижимой суммы проверены перестановки расположения ответов.",
+      "residual_limits_ru": [
+        "Это выраженность симптомов, а не лабораторный диагноз гипогонадизма.",
+        "Языковая валидация поставляемых кратких подписей не подтверждена."
+      ],
+      "issue_ids": [
+        "D01"
+      ],
+      "review_method_ru": "Публикация AMS, полный архивный бланк и программные границы; клиническая валидация кода не проводилась",
+      "findings": [
+        {
+          "id": "D01",
+          "severity": "P2",
+          "status": "fixed",
+          "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+        }
+      ],
+      "primary_source_ids": [
+        "ams_original"
+      ],
+      "form_fields_reviewed": 17,
+      "signature": "(item_scores: 'Sequence[int]') -> 'Assessment'",
+      "russian_guidelines": {
+        "api": "calculate_ams",
+        "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_ams.function.calculate_ams",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "not_confirmed_in_reviewed_sources",
+        "source_ids": [],
+        "pdf_pages": [],
+        "section": null,
+        "role": "validated_questionnaire_scoring",
+        "reason_ru": "Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "fb3658ddac41fe05a4751e6e6b5552215b61c6f48fc0e29c6f7785638175bd16",
+        "form.yaml": "0338b5b0b405a1e03ddc4698df3b498d8542a046aa752909d364e68d5b8b4d4b",
+        "results.yaml": "20fb33b7dd5f9021b58eac9f4fd1877ced8b57ec59307b04697704ea5b9fb63d",
+        "materials.json": "0fdb3b903c8c153068acd073bd03e193f49f660f928012fd4852643b689205f1",
+        "test_cases.json": "921040854fd17b9caa6d10de6f12752a2011c7e4e819e057fbfa91ddb5b91172",
+        "test_function.py": "e2b8d375a425c95c2335d677f7c97866d16e30fbade0d07f0778fad1fa23d36f",
+        "example_answers.json": "e00be17ffa1bac9482b5dcf33de953f25110780b759eeb21457e7b9437c5252a",
+        "example_result.json": "e61a1bf09dbcd67238f066f04fe3d2ffd1da8c0b7da57c24423d45636e712e5c",
+        "README.md": "2e23cf8b70200cc870cef28791fb29fedaba074c70d9b71ba55425c1e698ade1",
+        "AUDIT.md": "90c7de8098302a8fd7c5b74262d2071e8994b4d95b1747bb20362a7e014d643c"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "calculate_shim",
+      "title_ru": "Оригинальный SHIM/IIEF-5",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "Rosen 1999, PMID 10637462; оригинальный AUA-SHIM-Quiz-A5.pdf.",
+      "verified_ru": "Проверены пункт 1:1–5, пункты 2–5:0–5, шесть месяцев и границы 8/12/17/22. Перебраны все 6480 допустимых векторов. Любой ноль не превращается в тяжёлую дисфункцию.",
+      "residual_limits_ru": [
+        "Нужна достаточная сексуальная активность для интерпретации.",
+        "Изменённая МИЭФ сайта несовместима с этим ключом; ответы автоматически не мигрируют."
+      ],
+      "issue_ids": [
+        "D01"
+      ],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [
+        {
+          "id": "D01",
+          "severity": "P2",
+          "status": "fixed",
+          "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+        }
+      ],
+      "primary_source_ids": [
+        "shim_1999",
+        "shim_form"
+      ],
+      "form_fields_reviewed": 6,
+      "signature": "(item_scores: 'Sequence[int]', *, sexual_activity_assessable: 'bool') -> 'Assessment'",
+      "russian_guidelines": {
+        "api": "calculate_shim",
+        "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_shim.function.calculate_shim",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "form_version_not_confirmed",
+        "source_ids": [],
+        "pdf_pages": [],
+        "section": null,
+        "role": "validated_questionnaire_scoring",
+        "reason_ru": "МИЭФ-5/IIEF-5 встречается в российских материалах, но точное совпадение используемой здесь формы SHIM и границ с выбранной действующей КР не подтверждено.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "99133b68c6d4af39228c0f9e21bd1a89800173a36fbd081c71c9850dce9f4842",
+        "form.yaml": "dcb91fdd44c80533d9dfc1ca812863101fc6e68fd135203379463752b1cd5b78",
+        "results.yaml": "de7b4b3a09febe43b0f5ada2ae25f4476025983da2eaebb8f3bb1d4c14c70aae",
+        "materials.json": "df9dd16ccc6e4c1b8ca661a226cb05f5e1ed4a42d87a715181b7f915903f11af",
+        "test_cases.json": "11a632f5b9f8a9db71d3ad4706d093aea610cb86a27bf11be391c692000b8c3c",
+        "test_function.py": "771e2b3ea8aae1e731de77b82bc935015ad3d3a0e8480942d52f1d9203f215a1",
+        "example_answers.json": "59fe72ed492e54757de87dee07dbfcdda8d1dcff192b9123d49d73c99783c8d1",
+        "example_result.json": "4e9a76944145c4c4af0ef87525343ac64292b80978e3f569582587f8e9cf702f",
+        "README.md": "07152d4c3350528a7e01ccc9730be5926ea2c35986e74c92e81cb716225f1892",
+        "AUDIT.md": "59d8e10ec32597ac0457728ec8c442b4c3b0b566125a5919bfe75cacd1d2aa0d"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "calculate_id_migraine",
+      "title_ru": "ID Migraine: скрининг мигрени",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "Lipton 2003, PMID 12913201; National Headache Foundation, Self-Screeners / ID Migraine.",
+      "verified_ru": "Тошнота, светобоязнь и ограничение деятельности не менее одного дня за три месяца; ≥2 положительных. В YAML восстановлена отсутствовавшая длительность ограничения.",
+      "residual_limits_ru": [
+        "Скрининг в популяции с головной болью; не проверка всех вторичных причин.",
+        "Порядок Python: тошнота, светобоязнь, ограничение; порядок на внешнем сайте может отличаться."
+      ],
+      "issue_ids": [
+        "D01",
+        "D03"
+      ],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [
+        {
+          "id": "D01",
+          "severity": "P2",
+          "status": "fixed",
+          "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+        },
+        {
+          "id": "D03",
+          "severity": "P1",
+          "status": "fixed",
+          "description_ru": "ID Migraine: восстановлен отсутствовавший в YAML порог ограничения деятельности на один день или более."
+        }
+      ],
+      "primary_source_ids": [
+        "id_migraine_2003",
+        "id_migraine_form"
+      ],
+      "form_fields_reviewed": 3,
+      "signature": "(answers: 'Sequence[bool]') -> 'Assessment'",
+      "russian_guidelines": {
+        "api": "calculate_id_migraine",
+        "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_id_migraine.function.calculate_id_migraine",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "not_confirmed_in_reviewed_sources",
+        "source_ids": [],
+        "pdf_pages": [],
+        "section": null,
+        "role": "validated_questionnaire_scoring",
+        "reason_ru": "Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "69b950ae54cc925de69207fd7543fcaab7c0d979728cae5c0c1d8c96447c751b",
+        "form.yaml": "66e306b1b2e00b4cd4fd28d82dbc7fdfaf5991716220b1de28ac98caab04f5ce",
+        "results.yaml": "ffafa861fe5761ba6dfd226fc1c61d0c3fc9c061d21e009f91780801f20faf60",
+        "materials.json": "558b08b148ab9dbe08e8f8019598202a7236bb1c8e0f05c1dfc444b6663dfb5c",
+        "test_cases.json": "22cdaaa593bdf4f275ac1ae69cf4e8a8af3ef176939074723e1a00e06205f993",
+        "test_function.py": "d3ead93a9878b0acf51b5216c2ab0970f80a6719d1e7f57d108e7079c7b6cc2e",
+        "example_answers.json": "9a6712b274c77b487b9655897308c63ec5a874e4a830a596bc6ffc4e11ce4cc1",
+        "example_result.json": "e419d39b6835333c5f1cf30ec1801e0c9da93c59c751c25f55dc7401ebd41021",
+        "README.md": "cbb3c7227184fad4423b08f7fdb9aa6abeec0cce99f6816796dac66b0d4ec601",
+        "AUDIT.md": "2e05f5de3383acf61be4667c367299d3dccf3f89d9ad35e98c094580b21a1a0b"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "calculate_epds",
+      "title_ru": "EPDS: скрининг перинатальной депрессии",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "COPE, Using the EPDS as a screening tool; КР Нормальный послеродовый период 2024, приложение Г1, PDF 41–42.",
+      "verified_ru": "Подтверждены десять баллов 0–3, семь дней, COPE≥13 и РФ≥10. Пункт 10>0 сохраняет срочность при любой сумме и пропусках. Перебраны все полные векторы обоих протоколов; пропуски проверены отдельно.",
+      "residual_limits_ru": [
+        "Русские подписи переноса баллов не объявлены новым валидированным переводом.",
+        "PDF сайта имеет иной порог 12 и небезопасную для выбранного профиля трактовку пункта 10; он архивный.",
+        "Проценты диагноза 86/100 из российской таблицы не превращаются в индивидуальный риск."
+      ],
+      "issue_ids": [
+        "D01",
+        "D05"
+      ],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [
+        {
+          "id": "D01",
+          "severity": "P2",
+          "status": "fixed",
+          "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+        },
+        {
+          "id": "D05",
+          "severity": "P1",
+          "status": "mitigated",
+          "description_ru": "EPDS: порог 12 и трактовка пункта 10 в PDF сайта не соответствуют выбранным версиям; бланк не служит эталоном."
+        }
+      ],
+      "primary_source_ids": [
+        "cope_epds",
+        "ru_postpartum_care_2024"
+      ],
+      "form_fields_reviewed": 10,
+      "signature": "(item_scores: 'Sequence[int | None]', *, protocol: 'str' = 'cope_2023') -> 'Assessment'",
+      "russian_guidelines": {
+        "api": "calculate_epds",
+        "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_epds.function.calculate_epds",
+        "original_disposition": "clinical",
+        "included": true,
+        "status": "documented_in_reviewed_russian_guideline",
+        "source_ids": [
+          "ru_postpartum_care_2024"
+        ],
+        "pdf_pages": [
+          40,
+          41,
+          42
+        ],
+        "section": "Приложение Г1",
+        "role": "questionnaire_protocol",
+        "reason_ru": "Российский порог направления ≥10; положительный пункт 10 сохраняет срочность.",
+        "fixed_arguments": {
+          "protocol": "ru_postpartum_2024"
+        },
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "2561c58310497296eef0ecd64e868679367f1be96e54b42a3a965d79a48f9dae",
+        "form.yaml": "89abbcba99c6643baf7abe1a1232a01fac4f45398a6856695c227d79329d044a",
+        "results.yaml": "422fcde841d1eb451a87cf5f01d805cd322f52e273996091559223053b0d9faf",
+        "materials.json": "f3267ef5d147ab95447deb1ca3ae99d26e41f6884384aa5040f761b00433669f",
+        "test_cases.json": "5417d07fbaf3db5c7ba2870925cfe663739249189267d85ac5d18ee48d933765",
+        "test_function.py": "7fe295f2e2122783c74842426f4ff8df734285a08f1efd4bc38c1415c626a202",
+        "example_answers.json": "931c112f4f8fba52b4f73949b924b3ae63194bd67ad17372ce78a5cce5cf3e25",
+        "example_result.json": "72e9cf5dddfe12ec953b4393d5eb26d7d50d554c224a9a4137e0b1757456d360",
+        "README.md": "55a9cc51ab37ca0c2211fc3f9b187d1bf913cc23cce153423541b6ef8682a5fd",
+        "AUDIT.md": "ccd0f750abcbba3e0119e1254d5c90a6f5366a6f418a1f73ddf616b718cc61d3"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "score_epds_response_positions",
+      "title_ru": "Кодирование стандартной формы EPDS",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "COPE и КР послеродового периода 2024: пункты 1,2,4 прямо, 3,5–10 обратно.",
+      "verified_ru": "Перебраны все 4^10 позиций исходной формы. Проверена точная обратная индексация и последующее соответствие обеим версиям EPDS.",
+      "residual_limits_ru": [
+        "Это адаптер кодирования, не отдельный медицинский тест и не проверка срочности.",
+        "Неприменим к форме с переставленными вариантами или к уже закодированным баллам."
+      ],
+      "issue_ids": [
+        "D01"
+      ],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [
+        {
+          "id": "D01",
+          "severity": "P2",
+          "status": "fixed",
+          "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+        }
+      ],
+      "primary_source_ids": [
+        "cope_epds"
+      ],
+      "form_fields_reviewed": 10,
+      "signature": "(response_positions: 'Sequence[int]') -> 'tuple[int, ...]'",
+      "russian_guidelines": {
+        "api": "score_epds_response_positions",
+        "canonical_api": "src.clinical_rules.clinical.questionnaires.score_epds_response_positions.function.score_epds_response_positions",
+        "original_disposition": "clinical",
+        "included": true,
+        "status": "documented_in_reviewed_russian_guideline",
+        "source_ids": [
+          "ru_postpartum_care_2024"
+        ],
+        "pdf_pages": [
+          40,
+          41,
+          42
+        ],
+        "section": "Приложение Г1",
+        "role": "response_coding_adapter",
+        "reason_ru": "Кодирование вариантов той же EPDS; не самостоятельная шкала.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "f5d178fddcb60468ec233fa81fb423bdea908d84b7dac5f604c5687c281397f3",
+        "form.yaml": "362629f337968d67c8a8d26b54e804cf1a83a9055870345cdfd5b65ba30cf5f4",
+        "results.yaml": "45f33d5de6e819f9e24d90c564d9efbd388745d0d05ae87b0e657b770ff1185e",
+        "materials.json": "c33e30893b3df56b74cc7b220dc5154103c6668d95ecfb1f8fe7113b0c481f5b",
+        "test_cases.json": "b49e5847e57f02b9acad73d4d7427fd34d005fb4378f30ebbf0fb3dd9f6dd656",
+        "test_function.py": "02e881d1bfd26c99fa6beb50dd591e0801c894c795ae308604abaab6df6fec28",
+        "example_answers.json": "43900606b4e7b44e3be06709bca807c24ab5ec2cb57c2cbfc979a436bf65eb05",
+        "example_result.json": "4fdd2afef74d27e456d96207ca26ab3341210052c804993df1d976d943300980",
+        "README.md": "978a4190251c816e5a156422f1660391f5aba6fca8c643a5d532559156401d28",
+        "AUDIT.md": "4c966dc1b1426bf7cdd8b9cf8a7085c7fac0be25add18ab9be6cd8d0fe1658e0"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "calculate_iciq_ui_sf",
+      "title_ru": "ICIQ-UI SF: выраженность недержания мочи",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "ICIQ official module ICIQ-UI SF; архивный PDF сайта для сопоставления.",
+      "verified_ru": "Проверены частота 0–5, объём 0/2/4/6, влияние 0–10, сумма 0–21 и все 264 комбинации. Варианты получили русские подписи вместо голых чисел.",
+      "residual_limits_ru": [
+        "Описательный вопрос о ситуациях не суммируется.",
+        "PDF сайта не содержит нуля влияния и не служит эталоном интерпретации.",
+        "Дополнительные степени тяжести не добавлены в код без отдельной версии источника."
+      ],
+      "issue_ids": [
+        "D07"
+      ],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [
+        {
+          "id": "D07",
+          "severity": "P2",
+          "status": "fixed",
+          "description_ru": "ICIQ: варианты частоты/объёма расшифрованы; отсутствие нуля в архивном PDF явно отмечено."
+        }
+      ],
+      "primary_source_ids": [
+        "iciq_ui_sf"
+      ],
+      "form_fields_reviewed": 3,
+      "signature": "(frequency_score: 'int', amount_score: 'int', impact_score: 'int') -> 'int'",
+      "russian_guidelines": {
+        "api": "calculate_iciq_ui_sf",
+        "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_iciq_ui_sf.function.calculate_iciq_ui_sf",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "named_form_not_confirmed",
+        "source_ids": [
+          "ru_urinary_incontinence_2024"
+        ],
+        "pdf_pages": [],
+        "section": null,
+        "role": "validated_questionnaire_scoring",
+        "reason_ru": "В проверенной КР недержания мочи 2024 представлены OAB-q/SF и другой опросник; общая рекомендация использовать анкеты не доказывает включение именно ICIQ-UI SF.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "d9528e3b9d67a13522414b3cc26027613d0d07b27b4ee7088e90df7980dfb522",
+        "form.yaml": "a783bf84f4e0f8865af497ddc0dcd59bf2a71f2cdd536b871d77437129d22ad3",
+        "results.yaml": "cde08db5799d6db3e744e86ef64ac5b4ea9f0d0e1b9630e76bfb6ee283b5b7d7",
+        "materials.json": "3001528dce112fcf374436bcfe0ead542f1046d70ee8f7c0f42a769b78611771",
+        "test_cases.json": "858bdfe4b114122da087f3f84b1cf5a9f00beb6e4b1db36f66be1a30ac1b6cb9",
+        "test_function.py": "c2286a2e4e3e94bfd7d20aa9cd3c6acad8167c09b64aebac38776c1f1458186d",
+        "example_answers.json": "6ef5302a4a3027caaf06568cfeb87f28f92c1df849f14daad19968e6c7ee4cec",
+        "example_result.json": "7f7dfc315e11f8eff8ad844c7a0ece12b81d59a0982d0500572b3fb3c13e65af",
+        "README.md": "a8a3cefbab078368957ffa7c003ed0e8573e3ced368b6a201773da806dba356f",
+        "AUDIT.md": "fb580852b2839038c28245f3846069d68379d29ff2c2322e2302d4b86e44f426"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "calculate_pfdi20",
+      "title_ru": "PFDI-20: симптомы тазового дна",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "Barber, Walters, Bump 2005: приложение PFDI-20, PDF 11 / печатная 113; формула mean×25.",
+      "verified_ru": "Подтверждены порядок 6+8+6, якоря bother, три средних и сумма 0–300. Изображение первичной страницы приложено. Архивная замена выраженности беспокойства частотой помечена как расхождение.",
+      "residual_limits_ru": [
+        "Полностью пустая подшкала отклоняется; нет произвольной импутации между подшкалами.",
+        "Нет универсального порога операции.",
+        "Краткие русские подписи не являются валидированной полной анкетой."
+      ],
+      "issue_ids": [
+        "D01",
+        "D06"
+      ],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [
+        {
+          "id": "D01",
+          "severity": "P2",
+          "status": "fixed",
+          "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+        },
+        {
+          "id": "D06",
+          "severity": "P1",
+          "status": "mitigated",
+          "description_ru": "PFDI-20: архивный перевод частоты не заменяет исходный bother; добавлен оригинальный ключ и предупреждение."
+        }
+      ],
+      "primary_source_ids": [
+        "pelvic_short_forms_2005",
+        "pelvic_short_forms_scoring",
+        "fomin_pfdi20"
+      ],
+      "form_fields_reviewed": 20,
+      "signature": "(popdi6: 'Sequence[int | None]', cradi8: 'Sequence[int | None]', udi6: 'Sequence[int | None]') -> 'Assessment'",
+      "russian_guidelines": {
+        "api": "calculate_pfdi20",
+        "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_pfdi20.function.calculate_pfdi20",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "named_form_not_confirmed",
+        "source_ids": [
+          "ru_prolapse_2024"
+        ],
+        "pdf_pages": [],
+        "section": null,
+        "role": "validated_questionnaire_scoring",
+        "reason_ru": "В проверенной КР пролапса 2024 конкретный PFDI-20 не найден. Это не утверждение, что метод запрещен или нигде в РФ не используется.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "a7f576343a006a2d35de1a5b11e6be03c52b0d95e96558892edfbf48fcc8462c",
+        "form.yaml": "4c155ccb30d4b3a1a28f393edbfcdb5d38840ea15c338aca35dbf25b6fad1c1d",
+        "results.yaml": "e620f7ec0e058322faffa9b75f9eba87bd7254a5b835152a31a4c7897e131faa",
+        "materials.json": "47e30e4687b1569a02b4e918634af17fe8f5035fdb79f040508629d2148f17d4",
+        "test_cases.json": "2ff276b81f83b916cadc24435ddfde8997544c480bfea2403faf126797ce389f",
+        "test_function.py": "4c40ad0543e12bfd921e3b24661c3652e9c31c7844ae525ef8acf16af8929e4c",
+        "example_answers.json": "3d62baab524d83b31983f627243531d3db8e7dcca4fe277869d138825af24afc",
+        "example_result.json": "bfa4da416a55a0025ae32ee4f68a041eba909a2770f0b54a832117317c0f7cff",
+        "README.md": "d786f8f59a8da4b077fd6ebc14414d77a7b428564deb1076a8e6795e76ffe863",
+        "AUDIT.md": "af4781635f3d5e55ae655b3b37289fb9918d643508801a1728075b7099d8da54"
+      },
+      "shared_dependency_sha256": {
+        "clinical/questionnaires/_shared.py": "14f573756f0860af07fcb8411151f1b07cc55b086e0c35ef28e1dcd8ac3fd773",
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "calculate_pfiq7",
+      "title_ru": "PFIQ-7: влияние симптомов тазового дна на жизнь",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "Barber, Walters, Bump 2005: приложение PFIQ-7, PDF 10 / печатная 112.",
+      "verified_ru": "Подтверждены 7 ситуаций ×3 области, 0–3, mean×100/3 и сумма 0–300. Уточнены поездки дальше 30 минут от дома и тема разочарования. Приложена оригинальная страница.",
+      "residual_limits_ru": [
+        "Пропуски усредняются только внутри своей подшкалы.",
+        "Отсутствие ответа не равно нулевому влиянию.",
+        "Нет общего диагностического порога; русский перенос не заменяет валидированный оригинал."
+      ],
+      "issue_ids": [
+        "D01",
+        "D12"
+      ],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [
+        {
+          "id": "D01",
+          "severity": "P2",
+          "status": "fixed",
+          "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+        },
+        {
+          "id": "D12",
+          "severity": "P2",
+          "status": "fixed",
+          "description_ru": "PFIQ-7: уточнены порог поездок дальше 30 минут от дома и тема разочарования."
+        }
+      ],
+      "primary_source_ids": [
+        "pelvic_short_forms_2005",
+        "pelvic_short_forms_scoring",
+        "fomin_pfiq7"
+      ],
+      "form_fields_reviewed": 21,
+      "signature": "(urinary: 'Sequence[int | None]', colorectal: 'Sequence[int | None]', prolapse: 'Sequence[int | None]') -> 'Assessment'",
+      "russian_guidelines": {
+        "api": "calculate_pfiq7",
+        "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_pfiq7.function.calculate_pfiq7",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "named_form_not_confirmed",
+        "source_ids": [
+          "ru_prolapse_2024"
+        ],
+        "pdf_pages": [],
+        "section": null,
+        "role": "validated_questionnaire_scoring",
+        "reason_ru": "В проверенной КР пролапса 2024 конкретный PFIQ-7 не найден.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "06cfae4891a21eeb91589c6adccf85623fe0d1d53d3a62bbbf1755ecb76afaa3",
+        "form.yaml": "d199cb1eb51446e0d5e8708a6126bf78883dd2267c9bbeaa8e2713ba204a83dc",
+        "results.yaml": "7448c9dd26839311f6523927b178c174f9c833e103b393fc4b2a16da65746e66",
+        "materials.json": "6dd5bc9ad2e437a3944d8b2131a78e3fade64d6dff9bb8088c1436a986c095ea",
+        "test_cases.json": "e9de032a4d43c3dd4595a61916b5d8015114e5aaab8cdfcb4da55a291d248f71",
+        "test_function.py": "844642a6457583c62238f2b55b4b96aeaea47f74af13231b8ee6d1dc6e33c762",
+        "example_answers.json": "058ead8028d15e0f19004768c32017d3c3e9c62cd8b4815837f300786585f85d",
+        "example_result.json": "52a7f6f19aee0ee20b39826f89f438c19261d221940ded03a183f03d8615ef46",
+        "README.md": "aaf9de3c16b10d054f173e1b790eb560f6cc1e15e2968ba4c90ac8a5a3f693df",
+        "AUDIT.md": "d10888696e8570879b0fcd43b30487462d2147effb5d414865654c11d2462a61"
+      },
+      "shared_dependency_sha256": {
+        "clinical/questionnaires/_shared.py": "14f573756f0860af07fcb8411151f1b07cc55b086e0c35ef28e1dcd8ac3fd773",
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "calculate_pisq12",
+      "title_ru": "PISQ-12: сексуальная функция при пролапсе/недержании",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "Rogers 2003 + официальный erratum 2004, DOI 10.1007/s00192-004-1167-3; ключ архивного PDF.",
+      "verified_ru": "Проверены готовые направленные баллы 0–4, сумма 0–48, максимум два пропуска. Первый пункт исправлен на частоты ежедневно/еженедельно/ежемесячно/реже/никогда по erratum; переключатель применимости перемещён перед вопросами.",
+      "residual_limits_ru": [
+        "Исходная популяция — сексуально активные гетеросексуальные женщины с UI/POP.",
+        "Код принимает готовые баллы и не выполняет повторное обращение пунктов 1–4.",
+        "PISQ-IR не взаимозаменяем с PISQ-12; русский PDF сайта имеет старый якорь первого пункта."
+      ],
+      "issue_ids": [
+        "D01",
+        "D08"
+      ],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [
+        {
+          "id": "D01",
+          "severity": "P2",
+          "status": "fixed",
+          "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+        },
+        {
+          "id": "D08",
+          "severity": "P2",
+          "status": "fixed",
+          "description_ru": "PISQ-12: найден и применён официальный erratum 2004 для вариантов первого пункта; исправление приложено."
+        }
+      ],
+      "primary_source_ids": [
+        "pisq12_original",
+        "fomin_pisq12",
+        "pisq12_erratum_2004"
+      ],
+      "form_fields_reviewed": 13,
+      "signature": "(item_scores: 'Sequence[int | None]', *, sexually_active: 'bool') -> 'Assessment'",
+      "russian_guidelines": {
+        "api": "calculate_pisq12",
+        "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_pisq12.function.calculate_pisq12",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "named_form_not_confirmed",
+        "source_ids": [
+          "ru_prolapse_2024"
+        ],
+        "pdf_pages": [],
+        "section": null,
+        "role": "validated_questionnaire_scoring",
+        "reason_ru": "В проверенной КР пролапса 2024 конкретный PISQ-12 не найден.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "e0bcd9b0bc51bc6cffb20de2e311dc798867d89b1001536613e445a77ceedb8c",
+        "form.yaml": "561d14dfab637575a16f1b1f9d9a3c5a5002f1822dca109acea5087d848a6af8",
+        "results.yaml": "d2a20d21811c22de74863349a8b618c0a7dd6eaa33213e1851e78b6b796333eb",
+        "materials.json": "d94d2425f7f63edf3ae93afdfb1f7c284860155a55cc0cec2f0ecd4dc7e68a46",
+        "test_cases.json": "5a25ad08c1c02dff02f144a6b9c093ffa3d9dffe30c761ee7699d57dba71e7a2",
+        "test_function.py": "f34d6724bc6d2735d558e959fdf348847bb6bac1fcf4543bb9f8699436f0832e",
+        "example_answers.json": "b047be909d5f407c65bce550e596569bc9edd945bda5c0bc1dde040fcd6fd4c7",
+        "example_result.json": "dd6c684102e203ecf2b73f8c3d6830fd928d597d26a1c3d32d8262724fc2f3c8",
+        "README.md": "90a866867fbffdfe0910e553e5383bbf7859e6690b6671fe5d3470b8b8584dec",
+        "AUDIT.md": "ce97730ff2f678c855d5a64263c9d5eb9e769cca4c4484301bba0ba0639370de"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "calculate_pain_nrs",
+      "title_ru": "NRS-11: интенсивность боли",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "NRS-11, Farrar 2001, PMID 11690728: числовая самооценка боли.",
+      "verified_ru": "Проверены все 11 целых значений, запрет bool и выхода за диапазон. Автоматические степени боли и назначения не создаются.",
+      "residual_limits_ru": [
+        "Пациенту задают один определённый временной контекст.",
+        "Не заменяет наблюдательные шкалы у пациента, неспособного к самооценке."
+      ],
+      "issue_ids": [],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [],
+      "primary_source_ids": [
+        "pain_nrs_2001"
+      ],
+      "form_fields_reviewed": 1,
+      "signature": "(pain_score: 'int') -> 'int'",
+      "russian_guidelines": {
+        "api": "calculate_pain_nrs",
+        "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_pain_nrs.function.calculate_pain_nrs",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "not_confirmed_in_reviewed_sources",
+        "source_ids": [],
+        "pdf_pages": [],
+        "section": null,
+        "role": "patient_reported_measure",
+        "reason_ru": "Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "19098b700f035e844422adfd1f0847d52e3aa2db4470dd1697ce04f329eebabe",
+        "form.yaml": "5878b2d309be037a0a7f4427f5d364d81eae3a35c4d0a4520da89167ccfc5209",
+        "results.yaml": "7480202f7e46503bb220c8c05920ddfc433692a957e791d65a61345c46223140",
+        "materials.json": "f76e17ad1f90f252a7ff733d497aa8eaa5c9413e26b21be486f66faf3f6c3529",
+        "test_cases.json": "af9e09ece015bfdf664862d9906cb6b4b9cd32eea9c2086aed54cd6dc7e2ffaf",
+        "test_function.py": "ea7e8cdcb8f7643a256d4abb2c954b590df71a1dce71218ecb4d1af6a1817182",
+        "example_answers.json": "028d0391b5ab30a06038c30ec86230967127d5a5bef1cec6a76365149795f27b",
+        "example_result.json": "ee4c0925f71f4b30e77cae2dce9f94e966c3f464f8aba1c344189175a0659aa8",
+        "README.md": "ac5689bfca2f42bfcf6e36507aa3bb5432cc401d5c9c235706f675fdcbde5212",
+        "AUDIT.md": "d0987eccede705a84a2a994006f4f6a1cca66d5cd2b563b3510402a45f166ab2"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "calculate_wong_baker",
+      "title_ru": "Wong-Baker FACES: самооценка боли",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "Wong–Baker FACES Foundation, Instructions for Use и главная страница: self-assessment, обычно от 3 лет.",
+      "verified_ru": "Проверены только 0,2,4,6,8,10 и запрет наблюдательной подмены самооценки. Уточнены понимание инструкции и возрастной контекст.",
+      "residual_limits_ru": [
+        "Оригинальное изображение правообладателя не включено; схему расчёта нельзя предъявлять вместо лиц.",
+        "Права и язык конкретного оригинального материала требуют отдельного подтверждения."
+      ],
+      "issue_ids": [
+        "D13"
+      ],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [
+        {
+          "id": "D13",
+          "severity": "P2",
+          "status": "documented_limit",
+          "description_ru": "Wong–Baker: зафиксированы самооценка, понимание инструкции и официальный оригинал; самодельный атлас не создавался."
+        }
+      ],
+      "primary_source_ids": [
+        "wong_baker"
+      ],
+      "form_fields_reviewed": 1,
+      "signature": "(face_score: 'int') -> 'int'",
+      "russian_guidelines": {
+        "api": "calculate_wong_baker",
+        "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_wong_baker.function.calculate_wong_baker",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "not_confirmed_in_reviewed_sources",
+        "source_ids": [],
+        "pdf_pages": [],
+        "section": null,
+        "role": "patient_reported_measure",
+        "reason_ru": "Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "457d4e3a4eb9987f6357722f8380b4a0cd096f1d5830e9cbab0ebee5bfc8fd8c",
+        "form.yaml": "83467e84aa82c098f56f74732cfb1d0c1e3a610f86eb42f4e8a0556b624e3f80",
+        "results.yaml": "1013f50eb9b157ddfeeaa7fd5a0d0ee9a0e649172a533ed52d871b5196514b80",
+        "materials.json": "50d995d60d6c12eceb3a430df4a0e7b3c99f718dd1cb9aeb7b68f279d54aa0dc",
+        "test_cases.json": "12557df6508c1d3a59024babd2ea55106b837f78bdb6b60ccb96d26e0f9bfe98",
+        "test_function.py": "8989bbf01fa641809237ab7d36e0d6c37483858b3b76944612d574e89113dc31",
+        "example_answers.json": "e6174cb7008294d5108ee96f6348ff4453b216f7edd2c9224edfb9a60a52abfc",
+        "example_result.json": "1b44a65b346ada4eb8265a17fe5e1e8500d4ae6ce653fbed58b41c36c1e721c2",
+        "README.md": "0b6e7d7b45603aaf8990776836836ff8fd21ff2ec4a5e8d29df1a574b878d42d",
+        "AUDIT.md": "93f1486d49bbe40b4558ba0b97a6f4a69b054816f494d14a268700f738cd4ac1"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "calculate_ufs_qol",
+      "title_ru": "UFS-QOL: симптомы миомы и качество жизни",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "Jindal 2023, Appendix B Scoring Manual, PDF 11 / печатная 25, адаптировано из Spies 2002; исходный бланк UK 3-month.",
+      "verified_ru": "Визуально подтверждены две формулы, обратное направление HRQoL и все шесть наборов пунктов. По одному изменённому пункту проверено каждое из 37 положений. Руководство находится в приложении к статье, а не является отдельным документом.",
+      "residual_limits_ru": [
+        "Пропуски в этой реализации намеренно отклоняются, хотя первоисточник описывает частичную импутацию.",
+        "Только трёхмесячная версия; не одномесячная модификация.",
+        "Русские темы вопросов не равны валидированному полному переводу."
+      ],
+      "issue_ids": [
+        "D01",
+        "D09"
+      ],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [
+        {
+          "id": "D01",
+          "severity": "P2",
+          "status": "fixed",
+          "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+        },
+        {
+          "id": "D09",
+          "severity": "P2",
+          "status": "fixed",
+          "description_ru": "UFS-QOL: уточнено расположение руководства внутри статьи — Appendix B, PDF11/печатная25; проверена картинка таблицы."
+        }
+      ],
+      "primary_source_ids": [
+        "ufs_qol"
+      ],
+      "form_fields_reviewed": 37,
+      "signature": "(symptom_scores: 'Sequence[int]', quality_of_life_scores: 'Sequence[int]') -> 'dict[str, float]'",
+      "russian_guidelines": {
+        "api": "calculate_ufs_qol",
+        "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_ufs_qol.function.calculate_ufs_qol",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "named_form_not_confirmed",
+        "source_ids": [
+          "ru_fibroids_2024"
+        ],
+        "pdf_pages": [],
+        "section": null,
+        "role": "validated_questionnaire_scoring",
+        "reason_ru": "В проверенной КР миомы 2024 название UFS-QOL и ключ именно этой формы не подтверждены.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "029d119207fde2b6453fb65866200a472a59f30d1473900e61c7a6fabe8d4e56",
+        "form.yaml": "5a990f352806c156417f4a54190ba430fdc7e89e37793d78b4c97fce11160454",
+        "results.yaml": "20f88d88a292bfacae01865a775bcb3100cae8a567734a3cfc14328e50bc8052",
+        "materials.json": "990fd5fa7295dda4b1463b7d6da38a4e66cb215ffae77ecb013112b0963ebac5",
+        "test_cases.json": "25abb121236f3e72861dc8a71ad98d955c4a46d785aa8858ef5bf914061bcf1a",
+        "test_function.py": "85668b9a1c336d6f6ff0698fc06840a37cb779f5eaeec6d1ed20bc924f590bdf",
+        "example_answers.json": "c8f412aec737efd4aa36f89900713a5f14c91a915ec817072f8ee126c384d3a0",
+        "example_result.json": "cbc10e47dfa64a0ec8bb8ebce2634f17ed995067dd444f5fec3fa1fddeab1173",
+        "README.md": "d8a5af53d0feb6de9d536ad8e0e0b716357339843389655d677bffeb6b597ce5",
+        "AUDIT.md": "47008cc7fa27d26baf5f7796480d223576af99cdb38eb018f72a17dcfd0d61be"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "calculate_sf_mpq2",
+      "title_ru": "SF-MPQ-2: характеристики боли",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "Lovejoy et al., PMC3513374: Methods / Measures; архивная форма 22 пунктов.",
+      "verified_ru": "Подтверждены 22 ответа 0–10 за неделю, среднее total и четыре состава подшкал. Проверены все 22 отдельные позиции. Пункты 23–24 архивного PDF не суммируются.",
+      "residual_limits_ru": [
+        "Подшкала neuropathic не устанавливает механизм боли.",
+        "Полная форма обязательна; пропуски не импутируются.",
+        "Краткие русские дескрипторы не являются подтверждённым валидированным переводом."
+      ],
+      "issue_ids": [
+        "D01"
+      ],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [
+        {
+          "id": "D01",
+          "severity": "P2",
+          "status": "fixed",
+          "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+        }
+      ],
+      "primary_source_ids": [
+        "sf_mpq2"
+      ],
+      "form_fields_reviewed": 22,
+      "signature": "(item_scores: 'Sequence[float]') -> 'dict[str, float]'",
+      "russian_guidelines": {
+        "api": "calculate_sf_mpq2",
+        "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_sf_mpq2.function.calculate_sf_mpq2",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "not_confirmed_in_reviewed_sources",
+        "source_ids": [],
+        "pdf_pages": [],
+        "section": null,
+        "role": "validated_questionnaire_scoring",
+        "reason_ru": "Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "e8ae83857c874167d1d10429bdf4835e8fbedcf34b0d8db6f7781107b822cdc3",
+        "form.yaml": "3fde1751ec7e829db3d506ddb90171de4c3240f9631af000f5cc6d3a7cd592df",
+        "results.yaml": "981b5b54f80f0f3e9f7603861c84db3dba1072bb28a3910973219581f57e29c0",
+        "materials.json": "930f3562158c06d680c7c792e9ff9cd63916d1d3e26cb79b1fce24fd76549778",
+        "test_cases.json": "4bf806d4db1a94323a3e1885db34775fa648598d35edbdfc49db2a25c8693f39",
+        "test_function.py": "958f791a23d80c46ba72699bb2613b61f1d38f1969f57efb8da557c8295671d5",
+        "example_answers.json": "b863913ae38b1e70a53b83a5c808fad27039a6d23e56bd986b5b5976e3455476",
+        "example_result.json": "2d0f3cce3078a9987d3a65ca2e96329db7c7da4c44f0de37dfe0687f18ab7ead",
+        "README.md": "fcb20efa44e82952b03a3acb02e6ea79294da4892a137ab1795ac6c7e831d8e9",
+        "AUDIT.md": "8f0c9197eef51aab6a5d94c4bf5dfdd4b9ef87fbc7c39ba22ef8ecece204d229"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "calculate_gestational_days",
+      "title_ru": "Срок недели+дни → дни",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "ACOG Methods for Estimating the Due Date; КР Нормальная беременность: датировка в неделях и днях.",
+      "verified_ru": "Проверены все пары 0–45 недель ×0–6 дней, включая запрет 45+1 и дробных/логических значений.",
+      "residual_limits_ru": [
+        "Арифметика по уже установленному сроку, не способ датировки.",
+        "Вход 12+6 не является десятичным 12,6."
+      ],
+      "issue_ids": [],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [],
+      "primary_source_ids": [
+        "acog_due_date"
+      ],
+      "form_fields_reviewed": 2,
+      "signature": "(weeks: 'int', days: 'int') -> 'int'",
+      "russian_guidelines": {
+        "api": "calculate_gestational_days",
+        "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_gestational_days.function.calculate_gestational_days",
+        "original_disposition": "clinical",
+        "included": true,
+        "status": "documented_in_reviewed_russian_guideline",
+        "source_ids": [
+          "ru_normal_pregnancy_2023"
+        ],
+        "pdf_pages": [
+          17
+        ],
+        "section": "2.2",
+        "role": "supporting_unit_conversion",
+        "reason_ru": "Служебный перевод срока недели+дни в дни для расчетов; не отдельная рекомендованная шкала.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "0e79fd9eea4be2bf3dec420485bee26e87d09fae08cb1054ab5da68ce5d85c54",
+        "form.yaml": "19d9e9f0078bd8f7413d69514b080df2df9f6d43304e4e0ca58cbee52b46d6f3",
+        "results.yaml": "ae78f718b5265a65150f3acf1f492353e5bac525d83b2e8cc4e8f5de9a014504",
+        "materials.json": "410a10950ad981d2284739c9b0fa0adb560a9fe227866dbfeb997d6c6bd4cb6a",
+        "test_cases.json": "17e7b95837022641e201e5d4a80c067f9fd71471496666684a44fefd8311f889",
+        "test_function.py": "c2bc050f864fc925946d6b65ea02de0b45024cde9f263268f74a9c3ce88246f0",
+        "example_answers.json": "af1d79039a7f6459ebaa7726607f9a56b6ed00b910bb8bbe3bb664f8e3929a0d",
+        "example_result.json": "8d8d4736f8526a5a7e0c6fe3342bb0e87a57af09a26930a0948d6ec582696dd3",
+        "README.md": "49d9529bd8fafc505e054d9817962e92b752952d57f2a763a24a3b30ffd6160f",
+        "AUDIT.md": "62a7ce9fe7a46734285de280adcb6bf56b6c2a11a409a097572f2ea74286767c"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "calculate_due_date",
+      "title_ru": "ПДР по уже установленной датировке",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "ACOG Methods for Estimating the Due Date; КР Нормальная беременность, раздел 2.2.",
+      "verified_ru": "Проверены 280−GA, високосный год, границы date, запрет datetime и календарное переполнение.",
+      "residual_limits_ru": [
+        "Не выбирает между ПМ, ранним УЗИ и датой переноса.",
+        "Значение ПДР не прогнозирует фактический день родов."
+      ],
+      "issue_ids": [],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [],
+      "primary_source_ids": [
+        "acog_due_date"
+      ],
+      "form_fields_reviewed": 2,
+      "signature": "(reference_date: 'date', gestational_age_days: 'int') -> 'date'",
+      "russian_guidelines": {
+        "api": "calculate_due_date",
+        "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_due_date.function.calculate_due_date",
+        "original_disposition": "clinical",
+        "included": true,
+        "status": "documented_in_reviewed_russian_guideline",
+        "source_ids": [
+          "ru_normal_pregnancy_2023"
+        ],
+        "pdf_pages": [
+          17
+        ],
+        "section": "2.2",
+        "role": "supporting_calendar_calculation",
+        "reason_ru": "ПДР по уже установленному сроку до 40+0; выбор способа датировки находится вне функции.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "7dc6b6546d1107c337ff761c37c5ee6dc80087411c8a5c789ac02db423802861",
+        "form.yaml": "c584c2981ffec12953d4f2413a17214be8d8144beb159a660bb0df08b08a7f30",
+        "results.yaml": "336aba29d344f6737d9e39b47acb4e479b213db275459a22088054095c68abec",
+        "materials.json": "4a1b9055aa5ba5d8f0c8553aba0b28151761dc7d8ea3549ba7d124b233e5b315",
+        "test_cases.json": "0146ba16a2a6a04c271412e6fbda9cc5e24cf32182a314a71b4cbe69bdb89860",
+        "test_function.py": "14445e4fd01aac75c7daebc531455440bdba3e1aff9f5d240f5538a2cfc8ea7f",
+        "example_answers.json": "e8417cd9fd306f4fa8da12c2670a412de7ae74151477ceab2e4a7c2911e44276",
+        "example_result.json": "9ab17eff9998743072d01bba4483b7fc3e6f9b092cd27adaeee0155853919544",
+        "README.md": "8b364bd6c9ae6423a0de608485ac9385f1d4484f01ab258e738c7d6556130cd2",
+        "AUDIT.md": "424c6bdbd4e5d3c6e5ea3799fdfae461e919372d2dcb5670f319c01af7e92e36"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "calculate_mean_arterial_pressure",
+      "title_ru": "Приближенное среднее артериальное давление",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "ISSHP 2021; приближение DBP+(SBP−DBP)/3.",
+      "verified_ru": "Проверены мм рт. ст., САД>ДАД, обе границы и алгебраически эквивалентная формула.",
+      "residual_limits_ru": [
+        "Не интегральное среднее по кривой давления.",
+        "Не FMF и не самостоятельный риск ПЭ; стандартизированный протокол измерения обязателен вне функции."
+      ],
+      "issue_ids": [],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [],
+      "primary_source_ids": [
+        "isshp_2021"
+      ],
+      "form_fields_reviewed": 2,
+      "signature": "(systolic_mmhg: 'float', diastolic_mmhg: 'float') -> 'float'",
+      "russian_guidelines": {
+        "api": "calculate_mean_arterial_pressure",
+        "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_mean_arterial_pressure.function.calculate_mean_arterial_pressure",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "formula_not_confirmed",
+        "source_ids": [
+          "ru_pe_2024"
+        ],
+        "pdf_pages": [],
+        "section": null,
+        "role": "clinical_formula",
+        "reason_ru": "Наличие измерений АД не подтверждает включение именно формулы (САД+2ДАД)/3 в проверенную КР.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "c5ec88bbb97c20fe7de73858ffe2b906ee9d5fb881378b6593e58a9592c3ea31",
+        "form.yaml": "f5cb24213814df166beb40951f85b9cf043f2bd701b179da19dc9b5fd0824aaf",
+        "results.yaml": "c9041cb9c85ac55e4886b8a9caf6efb70b040849882404ebb3a94d9d2260160c",
+        "materials.json": "e6a512bbf910d8c9d63871c6401abe4ce6d71a648ccbea6d7698ddbca3f6e102",
+        "test_cases.json": "741d84d5e04125ed69b8553fc8d1f0516604a73f9bdea7142732548ca7487292",
+        "test_function.py": "0eaa70c9693827c09939b4247c9ff1356c17268a36ec969bb9e0a8588f8a6628",
+        "example_answers.json": "78ce800aade0b6d659db4f507a6f6ae988a51bd1ff6d0f4f126bedf5e942e21d",
+        "example_result.json": "f6c0d80e8ae262acb94f31c4d5b77dd1ea19b558b0dadbedc57efa324a4d2989",
+        "README.md": "43a18faad31c01ee45149a8c1d4dc5f9eba4d2c52fba4eceae55df62896386fc",
+        "AUDIT.md": "d0e6d8a5446624a7dd2b4c4b3464904b2ede231e7c700408b0c4d9764df32aa0"
+      },
+      "shared_dependency_sha256": {
+        "clinical/objective_data/_shared.py": "ed6a77d78444a6dd0fb5ebafcd8d6e8b795ae1eae118f1eeabc27e664bd3f1c9",
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "calculate_urine_protein_creatinine_ratio",
+      "title_ru": "Белок/креатинин мочи",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "NICE NG133, Assessment of proteinuria; общий белок/креатинин в разовой моче.",
+      "verified_ru": "Подтверждены мг/л и ммоль/л одной порции, результат мг/ммоль. Ноль/подмена единиц/переполнение отклоняются.",
+      "residual_limits_ru": [
+        "Не ACR альбумина, не мг/г и не г/сутки.",
+        "Само отношение не устанавливает преэклампсию; порог задаёт отдельная клиническая ветвь."
+      ],
+      "issue_ids": [],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [],
+      "primary_source_ids": [
+        "nice_ng133"
+      ],
+      "form_fields_reviewed": 2,
+      "signature": "(protein_mg_l: 'float', creatinine_mmol_l: 'float') -> 'float'",
+      "russian_guidelines": {
+        "api": "calculate_urine_protein_creatinine_ratio",
+        "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_urine_protein_creatinine_ratio.function.calculate_urine_protein_creatinine_ratio",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "different_analyte_and_units",
+        "source_ids": [
+          "ru_pe_2024"
+        ],
+        "pdf_pages": [],
+        "section": null,
+        "role": "clinical_formula",
+        "reason_ru": "В проверенном российском документе указано альбумин/креатинин в мг/г; эта функция считает общий белок/креатинин в мг/ммоль. Их нельзя считать одним тестом.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "e9ffcd5c963e8bf86be6ff3f42e6ca45b07a82f7ade9b6bff6413b1c1bce804e",
+        "form.yaml": "dcafaabc0dcbf2ea7388d6409451f8f67b5e2df7a9aec80841c0bb264c9ede02",
+        "results.yaml": "3351092d9f64e89193f6996ff44b3b1c88cf454c14b120d4279323fe50f1199b",
+        "materials.json": "4cec9a067e39d1b1295b0c80beed3eb146e102f020b43c06acf29ca5c6f1efde",
+        "test_cases.json": "79809340a0b866b528abff791c295821d4d3b83ad31e1f6278bf04fdcaccdc66",
+        "test_function.py": "8510c19d8683a302a1d1ea6a9b74d1dd11a5003753fe01262bb30a3f54bfd7c1",
+        "example_answers.json": "8a3f5946b096507a49ba1f373bba47f0c97b98b208709b1af94c9dd989ac8f29",
+        "example_result.json": "9615c8bcbd6dfb472fad66809cccf518874018c4467b335ceed2bc19407ff23c",
+        "README.md": "c04400530c6cecada0c4d84da24cb45da519f64674cbbb52f34687f1ae7d3f56",
+        "AUDIT.md": "7f9b2016ff32031edac293f7a0f50fcc100a82ce45e696a0010ae60d6a694da8"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "assess_hypertensive_warning",
+      "title_ru": "Предупреждающие признаки гипертензивного осложнения",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "NICE NG133; ISSHP 2021: ≥140/90, тяжёлое ≥160/110, PCR≥30 мг/ммоль, контекст после 20 недель.",
+      "verified_ru": "Проверены сочетания АД, опасных симптомов, срока, PCR и пропусков. Срочное известное основание не зависит от получения мочи.",
+      "residual_limits_ru": [
+        "Составленный компонент предупреждения не является отдельно валидированным триажем.",
+        "Одна пара АД не ставит диагноз; послеродовые состояния требуют другого контекста."
+      ],
+      "issue_ids": [],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [],
+      "primary_source_ids": [
+        "nice_ng133",
+        "isshp_2021"
+      ],
+      "form_fields_reviewed": 11,
+      "signature": "(systolic_mmhg: 'float', diastolic_mmhg: 'float', gestational_age_days: 'int', urine_pcr_mg_mmol: 'float | None', factors: 'Mapping[str, bool | None]') -> 'Assessment'",
+      "russian_guidelines": {
+        "api": "assess_hypertensive_warning",
+        "canonical_api": "src.clinical_rules.clinical.mixed.assess_hypertensive_warning.function.assess_hypertensive_warning",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "author_combination_not_official_score",
+        "source_ids": [
+          "ru_pe_2024"
+        ],
+        "pdf_pages": [],
+        "section": null,
+        "role": "guideline_warning_component",
+        "reason_ru": "Авторский компонент предупреждений по NICE/ISSHP; не самостоятельная российская утвержденная шкала.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "806566fd18aa7df5d2e9f40037eb8e496191f4a5b73705c18d5a98c374167750",
+        "form.yaml": "d780c5d31ae2a0ed4d4a0e85b0a60ed53450a8eade84dbe18cf8e6c411b32443",
+        "results.yaml": "72bb539c3ed1ada2c7ef790d371ac772f68b8a97915a1490fb8c74c53f8f4e16",
+        "materials.json": "03db4bd202be6c33f58c78dcc0c8a7a8aeaa8420687b3e962d161038ee16954a",
+        "test_cases.json": "387665fc9a561185006cb2b8f596e0a252e9ddb84232e9608c1428102ba836d7",
+        "test_function.py": "833f0090c447e2daf95b602dbefaa6904c0d025462498010b0c49ac03ff7314f",
+        "example_answers.json": "87ae7f0a988934779abd7585f00cd1ddaa2a9c981841f5cfee5322f30f5c0af8",
+        "example_result.json": "be3e2e55b8cc1aca62934165e82c069897d5711583bdaa0affae03fc5efd3291",
+        "README.md": "c0450376c4a9b798dad6a38ef1d5bbd817be2c770575b820b772be293068b592",
+        "AUDIT.md": "9a3d1d7fe910e665018f27f29b0b3e7079d262ca77cb96c0633c2a58c8394098"
+      },
+      "shared_dependency_sha256": {
+        "clinical/mixed/_constants.py": "13957e3e3e38ad1d29e2cd51c7a7eaabab50509be41f0e2af2dc44349a542801",
+        "clinical/objective_data/_shared.py": "ed6a77d78444a6dd0fb5ebafcd8d6e8b795ae1eae118f1eeabc27e664bd3f1c9",
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "assess_ogtt_75g",
+      "title_ru": "Пороги 75-г ПГТТ WHO 2013 при беременности",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "WHO 2013, Diagnostic Criteria and Classification of Hyperglycaemia First Detected in Pregnancy.",
+      "verified_ru": "Проверены включающие границы 5,1/10/8,5 и приоритет 7/11,1, венозная плазма, подготовка, известный положительный критерий при пропусках. Российская неоднозначная ветвь не включена.",
+      "residual_limits_ru": [
+        "Отрицательный результат требует всех трёх измерений.",
+        "Не глюкометр; один час сам по себе не классифицирует манифестный диабет.",
+        "Вне 24+0–28+6 добавляется контекст, а не гарантия отсутствия последующего ГСД."
+      ],
+      "issue_ids": [],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [],
+      "primary_source_ids": [
+        "who_gdm_2013"
+      ],
+      "form_fields_reviewed": 7,
+      "signature": "(fasting_mmol_l: 'float | None', one_hour_mmol_l: 'float | None', two_hour_mmol_l: 'float | None', gestational_age_days: 'int', *, venous_plasma: 'bool', preparation_valid: 'bool', protocol: 'str') -> 'Assessment'",
+      "russian_guidelines": {
+        "api": "assess_ogtt_75g",
+        "canonical_api": "src.clinical_rules.clinical.objective_data.assess_ogtt_75g.function.assess_ogtt_75g",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "source_boundary_discrepancy",
+        "source_ids": [
+          "ru_gdm_pdf"
+        ],
+        "pdf_pages": [],
+        "section": null,
+        "role": "guideline_criteria_component",
+        "reason_ru": "Исполняемая версия WHO 2013; неоднозначные строгие знаки в российском PDF не разрешены. Российский профиль не создан.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "c294a6e2322b531fd97c84a2e6c6b1bbe8ce8bbee04620144da3d3061f34086d",
+        "form.yaml": "d8ef9b7b2ce8d50221f44353ef0d372cdf9b6b5e29ec93caebf995c6c4433d44",
+        "results.yaml": "6bf8d6eb5c8586c6ecb92eb22fe9a3bf87f80c0e38dface140a35a6b37149133",
+        "materials.json": "bb1e9a55ef3092a07d8275bd5e14335c633039e80b7dde12d4851a8de73f38f6",
+        "test_cases.json": "fcf4fedf79d17a8219c6ad6cd7409cac39f2ffb2f8ef64d8175fd59b13d983a6",
+        "test_function.py": "cbe2eaab58db682ea9651077a1c0a9fe7c86a50c0f78fd502d7f8bd68c3d2ca9",
+        "example_answers.json": "4a70c7dd91fb6f154135c78d757b19709f030d8bd774789af0d43cb61f9bb2dd",
+        "example_result.json": "421982cf97a0afd187713556a9796bfe4a02d19c7a64b6634f552ec19b78662d",
+        "README.md": "f9a01d45ccc6bd0209a4b335a66bf968ce42ed6b2e91ae89847ddbbdbc65a0aa",
+        "AUDIT.md": "2318a28ba6ca7087c7decb4ce7d9c0a4b80542f745a1eabb3a11d553118b8761"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "assess_cervical_insufficiency_ru",
+      "title_ru": "Размерные критерии ИЦН РФ 2024",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "КР ИЦН 2024, определения и диагностика, PDF 4–5,8.",
+      "verified_ru": "Проверены ≤25 мм и полное расширение ≥10 мм, трансвагинальный метод и граница 37+0. Симптомы/разрыв оболочек имеют приоритет срочной акушерской оценки.",
+      "residual_limits_ru": [
+        "Не прогноз всего риска ПР и не выбор прогестерона/серкляжа/пессария.",
+        "Воронкообразование не тождественно расширению канала на всём протяжении."
+      ],
+      "issue_ids": [],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [],
+      "primary_source_ids": [
+        "ru_icn_2024"
+      ],
+      "form_fields_reviewed": 6,
+      "signature": "(cervical_length_mm: 'float', canal_dilation_mm: 'float | None', gestational_age_days: 'int', *, transvaginal: 'bool', symptoms_of_labour: 'bool', membranes_intact: 'bool') -> 'Assessment'",
+      "russian_guidelines": {
+        "api": "assess_cervical_insufficiency_ru",
+        "canonical_api": "src.clinical_rules.clinical.mixed.assess_cervical_insufficiency_ru.function.assess_cervical_insufficiency_ru",
+        "original_disposition": "clinical",
+        "included": true,
+        "status": "documented_in_reviewed_russian_guideline",
+        "source_ids": [
+          "ru_icn_2024"
+        ],
+        "pdf_pages": [
+          4,
+          5,
+          8
+        ],
+        "section": "Определение и диагностика",
+        "role": "guideline_criteria_component",
+        "reason_ru": "Реализованы размерные критерии ИЦН с проверкой метода/срока/симптомов; не выбор лечения.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "b67fd9ceeaf6e8f7a8752b629f5308634c2baecde43a71fa3d15c9d7637e6883",
+        "form.yaml": "3e2bb1041eb9960396bbe5ca2d427bfc30c2cbf96ea5e16f552aeb22ea8a3254",
+        "results.yaml": "6693dabfe5131beb85752eeeddddaf9a24fe74406ac2e1d27e744d8f627c7945",
+        "materials.json": "146f4c0d762e2e9583a02dcf029c682080747cff817ed3ed8f1f962b6d2c3c33",
+        "test_cases.json": "cb16b6ffb6f6e1fa1ecec04fb22c31c7b875daa044faeacfc9e75b5b90d6a754",
+        "test_function.py": "598128887cecd57c4c0ba95fce9dd039462b1865a890c24d1c1f4db278127e28",
+        "example_answers.json": "649f1a1264adcc50aa5eb89d4728794b5b4689589c41f06f16eb9a9033e74502",
+        "example_result.json": "4422ecfe6fc9fb5ca9cdddee6cf3dc2aeab12abedb550725555f40262eb9edb0",
+        "README.md": "f15ccae12add9e20d6bf7ad21fd8ef7169c500b4722761887c6f2c5f7178fffd",
+        "AUDIT.md": "88c814c99692965a919a098bfba6f8208baa40daeabd9f0af9a767194a6d69e3"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "assess_suspected_preterm_labour_nice",
+      "title_ru": "NICE NG25: диагностическая ветвь при симптомах ПР",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "NICE NG25, раздел Diagnosing preterm labour for women with intact membranes.",
+      "verified_ru": "Проверены одноплодие, симптомы, оболочки, границы 30+0/37+0, длина ≤15 мм и fFN>50, причём ровно 50 не положительно. Уточнён горизонт отрицательной ветви — ближайшие 48 часов.",
+      "residual_limits_ru": [
+        "Только один из двух тестов; fFN при недоступности/неприемлемости цервикометрии.",
+        "Отрицательный тест не исключает ПР за весь остаток беременности и не отменяет повторного обращения при симптомах."
+      ],
+      "issue_ids": [
+        "D15"
+      ],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [
+        {
+          "id": "D15",
+          "severity": "P2",
+          "status": "fixed",
+          "description_ru": "Симптоматическая ветвь ПР NICE: в русском выводе явно указан горизонт ближайших 48 часов."
+        }
+      ],
+      "primary_source_ids": [
+        "nice_ng25_pdf"
+      ],
+      "form_fields_reviewed": 7,
+      "signature": "(gestational_age_days: 'int', cervical_length_mm: 'float | None', fetal_fibronectin_ng_ml: 'float | None', *, symptomatic: 'bool', membranes_intact: 'bool', test_quality_valid: 'bool', singleton_pregnancy: 'bool') -> 'Assessment'",
+      "russian_guidelines": {
+        "api": "assess_suspected_preterm_labour_nice",
+        "canonical_api": "src.clinical_rules.clinical.mixed.assess_suspected_preterm_labour_nice.function.assess_suspected_preterm_labour_nice",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "foreign_protocol",
+        "source_ids": [
+          "ru_ptl_2024"
+        ],
+        "pdf_pages": [],
+        "section": null,
+        "role": "guideline_criteria_component",
+        "reason_ru": "Реализована диагностическая ветвь NICE NG25, а не российский протокол.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "9e4936453fb3705b9868cac2e1187aa82ac502ba04b405acb33f864b1e229247",
+        "form.yaml": "66535af68c2de058ef4db6c3d12518ff2c39e36a72602c2bcc585ca480f7901e",
+        "results.yaml": "cb631802bd52e4f36fe080577eb5c3794efa2383bf5d3df3d7d8a51700d23069",
+        "materials.json": "885ed8cbba388892eb61db3500bd1d348c6993517a536ec02717cb3a7dbba932",
+        "test_cases.json": "9b9668e89ed37277df75108877dcafb9fb3a91eeb2f51420b3a8534f862be7ce",
+        "test_function.py": "35239067cf09c688fd3102e649e8316fe5140f77882115f6a547380273372fef",
+        "example_answers.json": "9e47aa470c45be189964c91e56c42f22010deeb9f4b27643e08dec886dc373b6",
+        "example_result.json": "fb56786b87c9972bae93187ce5979c831cadb62ef7beae85a6670da9bd4d38a5",
+        "README.md": "7c41458b20ef59b7e349ca9bf3ffb81b6de2652abe69af631c354a1067b75462",
+        "AUDIT.md": "3a67f434e1e8af44e4083bdfb16a98a046df62bfba7d43514f53bf301513d4fc"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "assess_fetal_growth_ru",
+      "title_ru": "Отдельные критерии ЗРП РФ 2025",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "КР ЗРП 2025, таблица 2 на PDF 10–11.",
+      "verified_ru": "Проверены <3, <10+патологический допплер, подтверждённое серийное замедление, границы ровно 3/10 и неизвестные компоненты. Ссылки уточнены с учётом переноса таблицы на следующую страницу.",
+      "residual_limits_ru": [
+        "Центили и их стандарт приходят извне; функция их не вычисляет.",
+        "Не полная диагностика/классификация степени ЗРП, не выбор срока родов."
+      ],
+      "issue_ids": [],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [],
+      "primary_source_ids": [
+        "ru_fgr_2025"
+      ],
+      "form_fields_reviewed": 5,
+      "signature": "(efw_centile: 'float | None', abdominal_circumference_centile: 'float | None', *, reference_standard: 'str', abnormal_doppler: 'bool | None', growth_deceleration: 'bool | None') -> 'Assessment'",
+      "russian_guidelines": {
+        "api": "assess_fetal_growth_ru",
+        "canonical_api": "src.clinical_rules.clinical.mixed.assess_fetal_growth_ru.function.assess_fetal_growth_ru",
+        "original_disposition": "clinical",
+        "included": true,
+        "status": "documented_in_reviewed_russian_guideline",
+        "source_ids": [
+          "ru_fgr_2025"
+        ],
+        "pdf_pages": [
+          10,
+          11
+        ],
+        "section": "Таблица 2",
+        "role": "guideline_criteria_component",
+        "reason_ru": "Проверяется часть признаков из таблицы; центильные стандарты и изменения роста подтверждает врач.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "63929c0ad02077d0a8f6c7875a8ae1864d357b2734b10b72af00aed9532c9b1f",
+        "form.yaml": "b9eddd4355c960a6ab7c045e064685dcb500f434a251830a3635d7b889a57d40",
+        "results.yaml": "b07a1488dfa1dc62bd014b3a825b38d15e990947dd5a78f4d3a73cae32d4ca93",
+        "materials.json": "e7e95427a0d9cabcbe670fa6ad2cbe5eb4598c62f778e5f1209b0cb634cb6947",
+        "test_cases.json": "1bf4457c104695f45f005f6f2769350d0b6b4af269aa023c765125a7ec843bf1",
+        "test_function.py": "4acdb03ff84a6d1dbcc7fb979acd0b1e75320a340bc05881b4d42dcf0550bd8d",
+        "example_answers.json": "dde2953f60b9e38da60d2e02bbf7f75a2f1adb59cdbe552d491700222413e95e",
+        "example_result.json": "57fb1b6630ccdafa1d7d90bb0eeaf9180be18f83cc43be81d238de5e54d03061",
+        "README.md": "c3be56621f0f48d5f02978abeb3c731f036286ac85c5f366d77f3cc7fc12bddb",
+        "AUDIT.md": "e1692af15ee2635bd037a9564280f83acc4c27200d4303b47617d7038121fec8"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "calculate_cerebroplacental_ratio",
+      "title_ru": "Цереброплацентарное отношение",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "КР ЗРП 2025, допплерометрия: MCA PI / UA PI.",
+      "verified_ru": "Проверены положительные PI, направление отношения, отсутствие процентов, нуль знаменателя и переполнение.",
+      "residual_limits_ru": [
+        "Центиль зависит от срока и конкретного стандарта; универсальный порог 1,0 не присваивается.",
+        "Техническое качество допплера подтверждается специалистом."
+      ],
+      "issue_ids": [],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [],
+      "primary_source_ids": [
+        "ru_fgr_2025"
+      ],
+      "form_fields_reviewed": 2,
+      "signature": "(mca_pulsatility_index: 'float', ua_pulsatility_index: 'float') -> 'float'",
+      "russian_guidelines": {
+        "api": "calculate_cerebroplacental_ratio",
+        "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_cerebroplacental_ratio.function.calculate_cerebroplacental_ratio",
+        "original_disposition": "clinical",
+        "included": true,
+        "status": "documented_in_reviewed_russian_guideline",
+        "source_ids": [
+          "ru_fgr_2025"
+        ],
+        "pdf_pages": [
+          16
+        ],
+        "section": "2.4",
+        "role": "recommended_measurement_component",
+        "reason_ru": "В КР используется ЦПО; отношение PI СМА / PI АП не заменяет центиль по сроку.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "6e051b861946d901c11fb870a2825d1e31d4eb2df8a9125409bbfe0ab7fed521",
+        "form.yaml": "c9221be4036e593b62037a06ce01113e3467972e81a5c129e878b08146beb7f5",
+        "results.yaml": "2549948910699ab9ed37c0cb2609ea57f6c49c1adb62250ccb34e7dd42bfeba8",
+        "materials.json": "0fd68354af18f7b9f8c0e14ef3ec608b7dac24908daaf64dfb8a66953e180338",
+        "test_cases.json": "f73b81027a64578c19755421976d1192b263467d0197a2232a8289e15cfc130e",
+        "test_function.py": "fb1ff646f696cfba68ec56e0905a2353da1dc403bd3e51eb35a007c2f5ef9442",
+        "example_answers.json": "6d9bd6b2d5ee8c12429fbc92bb46f8fddaf66bcea02e690ea02bdacd7735daee",
+        "example_result.json": "cbc929f37da93a28c38a8746b50041fa586b718dda4510f6e3735fb9fdabeeee",
+        "README.md": "5dcbf60b847016c56def4dfd0321802e17d2297208b39ef966736e53bfffe6ab",
+        "AUDIT.md": "2bcfe8e93f459d23bc4a7617bca60f011ac4cb9ed224d69a9ea0c9c47c0ce398"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "classify_intrapartum_ctg",
+      "title_ru": "NICE NG229: объединение экспертных категорий КТГ",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "NICE NG229, рекомендации 1.4.10–1.4.31: четыре признака и общая категория.",
+      "verified_ru": "Перебраны все 54 допустимые комбинации цветов; ≥1 red или ≥2 amber дают pathological. Документация схваток исправлена: white/amber, без red.",
+      "residual_limits_ru": [
+        "Не анализ сигнала; признаки уже категоризированы врачом с учётом длительности и формы.",
+        "Только в родах; острые клинические события могут требовать действий независимо от агрегированной категории."
+      ],
+      "issue_ids": [
+        "D14"
+      ],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [
+        {
+          "id": "D14",
+          "severity": "P2",
+          "status": "fixed",
+          "description_ru": "КТГ: docstring больше не предлагает недопустимую красную категорию схваток."
+        }
+      ],
+      "primary_source_ids": [
+        "nice_ng229"
+      ],
+      "form_fields_reviewed": 5,
+      "signature": "(contractions: 'str', baseline: 'str', variability: 'str', decelerations: 'str', *, in_labour: 'bool') -> 'Assessment'",
+      "russian_guidelines": {
+        "api": "classify_intrapartum_ctg",
+        "canonical_api": "src.clinical_rules.clinical.objective_data.classify_intrapartum_ctg.function.classify_intrapartum_ctg",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "foreign_protocol",
+        "source_ids": [],
+        "pdf_pages": [],
+        "section": null,
+        "role": "guideline_criteria_component",
+        "reason_ru": "Используются экспертные категории и правило NICE NG229; российское применение КТГ не подтверждает именно этот алгоритм.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "2485af79d9028610c452798da5de184ca38b56c511bb488dcf1a1063096cacdc",
+        "form.yaml": "9488efc0b9e47797eab9e00465b6228cb280076e8a322ae6a6ab63d0a443ffe2",
+        "results.yaml": "59062b6ecd92a82a9e50e7f7cb6b3905f7095608b9a9352d95b51347be1ac3ae",
+        "materials.json": "d2e1ce078e325141a850bd08fb5b16e8422210183c6e42daf98170ceb5cae0dc",
+        "test_cases.json": "745355745e03341850a32dbc6906347b841ca77f8b0b709697d9830124c29981",
+        "test_function.py": "519f63c0e52e3e061376811688a006d53709a528281a39213d312864163accea",
+        "example_answers.json": "b8f769f957d1d920400581c96b13474cf1018d72e988ed91922267c0c07a2a16",
+        "example_result.json": "10804daf658186ff924668c1f2946a9eba0d207e70d4f9b959e0e3cd6b5c3f1d",
+        "README.md": "756439ffb1db5b7c473c0ef4637b66f2d18191fbb8925ea251eabaed470276b0",
+        "AUDIT.md": "6f8e7d231951938876d9ba772dc3f4e5d7f094676232bd855f2daa94a4eed33c"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "calculate_obstetric_shock_index",
+      "title_ru": "Акушерский шоковый индекс",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "WHO PPH 2025 Recommendation 22; КР Послеродовое кровотечение 2025, физикальное обследование.",
+      "verified_ru": "Подтверждены ЧСС/САД, обратная зависимость от давления и безразмерность. Низкое число не подписывается как исключение кровотечения.",
+      "residual_limits_ru": [
+        "Самостоятельный универсальный нормальный диапазон не назначается.",
+        "Нужны объём, динамика, симптомы и акушерский контекст."
+      ],
+      "issue_ids": [],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [],
+      "primary_source_ids": [
+        "who_pph_2025"
+      ],
+      "form_fields_reviewed": 2,
+      "signature": "(heart_rate_bpm: 'float', systolic_mmhg: 'float') -> 'float'",
+      "russian_guidelines": {
+        "api": "calculate_obstetric_shock_index",
+        "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_obstetric_shock_index.function.calculate_obstetric_shock_index",
+        "original_disposition": "clinical",
+        "included": true,
+        "status": "documented_in_reviewed_russian_guideline",
+        "source_ids": [
+          "ru_pph_2025"
+        ],
+        "pdf_pages": [
+          18
+        ],
+        "section": "2.2",
+        "role": "formula",
+        "reason_ru": "В КР непосредственно определено отношение ЧСС / САД.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "3f3faf8a41d570f3518ed785f0d36cab96254495eea16a6b98877c02d2a178f3",
+        "form.yaml": "7967e830c8236e387068bb07838df0c7af3eb7bde5db7421adb2cfa8bb1870f7",
+        "results.yaml": "3a4cfbb3c44bf16f87bbfbcd8647d9128706133674b548737e5f818a4fdeed4d",
+        "materials.json": "a4a23ad202f19eddfdaf695bb2f4b95813a27ade10b44df58ddcb8fdf91dedf3",
+        "test_cases.json": "51f4db2e23f5c4a169aec28207f05cfe9fe15c6bef474deb61d9f16e74b9bd2d",
+        "test_function.py": "8449247a586fc70bbf2e7c2e834e9f2d61897618a8e1d6d186aa489108b86c7e",
+        "example_answers.json": "7e3d802547b1960dc60a57c3aa19247ed70c8bc8d825a41b9eedac7a94955069",
+        "example_result.json": "ff4dc11eb48fa7e6c314d1ee85fe1c1189ca4bfdb5d41ba6f5e73ffaa94f25f6",
+        "README.md": "f57ea1aaad996d6eeb0fa146548cef9885d9fcd26cbe248fd1a1cf4096893322",
+        "AUDIT.md": "51727d6044c1fc0c25dff20823c5a8ccce8b0fe8c0e1a5d40d63079101abd129"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "assess_postpartum_haemorrhage",
+      "title_ru": "Пороговые признаки послеродового кровотечения WHO / РФ 2025",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "WHO 2025 Recommendation 22; КР РФ ПРК 2025, определения.",
+      "verified_ru": "Проверены WHO ≥500 или ≥300+строгие витальные границы, 24 часа; РФ ≥500 вагинально/≥1000 КС до 42 суток. Нестабильность сохраняет срочность вне окна WHO.",
+      "residual_limits_ru": [
+        "Объём объективно измеренный; не суммарные обычные лохии за 42 дня.",
+        "Не полная экстренная помощь, не дозы препаратов или трансфузии.",
+        "WHO и РФ остаются разными версиями."
+      ],
+      "issue_ids": [],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [],
+      "primary_source_ids": [
+        "who_pph_2025",
+        "ru_pph_2025"
+      ],
+      "form_fields_reviewed": 7,
+      "signature": "(measured_blood_loss_ml: 'float', heart_rate_bpm: 'float', systolic_mmhg: 'float', diastolic_mmhg: 'float', hours_after_birth: 'float', delivery_mode: 'str', *, haemodynamic_instability: 'bool', protocol: 'str') -> 'Assessment'",
+      "russian_guidelines": {
+        "api": "assess_postpartum_haemorrhage",
+        "canonical_api": "src.clinical_rules.clinical.mixed.assess_postpartum_haemorrhage.function.assess_postpartum_haemorrhage",
+        "original_disposition": "clinical",
+        "included": true,
+        "status": "documented_in_reviewed_russian_guideline",
+        "source_ids": [
+          "ru_pph_2025"
+        ],
+        "pdf_pages": [
+          5
+        ],
+        "section": "Термины и определения",
+        "role": "guideline_warning_component",
+        "reason_ru": "Российские пороги 500/1000 мл, нестабильность и окно 42 дней; не полный протокол помощи.",
+        "fixed_arguments": {
+          "protocol": "ru_2025"
+        },
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "b9fd2dcb07218cc80828dd273e16f4c1df102e625d83e9f0dbda58442f4eb403",
+        "form.yaml": "bcb512ac8a03e16b8bfffc8b21fadfc62820fd8a098ec10254d4fcd4d41de133",
+        "results.yaml": "7c0c9dd1a70f13d66e776d794a3c99ecbbdabea8a30d4b44d512acbdb9c4ccea",
+        "materials.json": "49138f61bbd01161a5b0b8c0ac2ec49ce55980999d7e1e1545a78eb3bff704ce",
+        "test_cases.json": "e58d64555f0d6436c4482d52806175f36c9699281e0500f4b52d28c8199a0604",
+        "test_function.py": "f287cb038251f77a81fad19584bbb13dc0a02ef8bc468a0abccc2a9d926b337f",
+        "example_answers.json": "2f7873b0242e3e0013b38f1b89431e55413f28e94dab83a4d03ff1a9284336f0",
+        "example_result.json": "8985d3f7816b176cfcff310ba8bd860234bdaba576ce1067319c498e96d2479a",
+        "README.md": "f48d311565688e9257ade9495fae0969e08161868a52e8ad931bd5cd26582575",
+        "AUDIT.md": "e6a97eee27a0aaa2030c4eb347901447b4f66f461fadc2d2ecc2ab62af3f6125"
+      },
+      "shared_dependency_sha256": {
+        "clinical/objective_data/_shared.py": "ed6a77d78444a6dd0fb5ebafcd8d6e8b795ae1eae118f1eeabc27e664bd3f1c9",
+        "clinical/objective_data/calculate_obstetric_shock_index/function.py": "3f3faf8a41d570f3518ed785f0d36cab96254495eea16a6b98877c02d2a178f3",
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "assess_pregnancy_anaemia_who",
+      "title_ru": "Анемия при беременности: WHO 2024",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "WHO 2024, таблица cutoffs to define anaemia and severity: I/III 110/100/70, II 105/95/70 г/л.",
+      "verified_ru": "Проверены все целые Hb 20–250 во всех триместрах, точные границы и коррекция высоты. Hb<70 сохраняет сигнал срочности при применимости.",
+      "residual_limits_ru": [
+        "Не диагноз железодефицита и не доза железа.",
+        "Флаг коррекции не выполняет пересчёт высоты автоматически."
+      ],
+      "issue_ids": [],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [],
+      "primary_source_ids": [
+        "who_anaemia_2024"
+      ],
+      "form_fields_reviewed": 3,
+      "signature": "(haemoglobin_g_l: 'float', trimester: 'int', *, altitude_adjusted: 'bool') -> 'Assessment'",
+      "russian_guidelines": {
+        "api": "assess_pregnancy_anaemia_who",
+        "canonical_api": "src.clinical_rules.clinical.objective_data.assess_pregnancy_anaemia_who.function.assess_pregnancy_anaemia_who",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "foreign_protocol",
+        "source_ids": [],
+        "pdf_pages": [],
+        "section": null,
+        "role": "guideline_classification",
+        "reason_ru": "WHO 2024 нельзя объявить российской классификацией без подтверждения всех триместровых порогов и степеней в КР РФ.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "b72ec38e6f6639a51edd2800653d078eeadce83d524da9b56f9d6ff078a862d1",
+        "form.yaml": "0886fa77dad0683d541ccd28441890251dbf2dbce93c58d815ea00dcf80f97d6",
+        "results.yaml": "27a5075c3c28497d34fcf16fb6355d60f05f38d2ee018321639e6c3da850c5d1",
+        "materials.json": "04a9ba8638ae17dbc71501ab957bc75b61cebff1e78952ccd1c9139d5ca9db5b",
+        "test_cases.json": "10007c2abcdd3e22a4d176d30b7dadd6decd751fbcf6c333b67787865c903d3b",
+        "test_function.py": "9f7b77336f3ddc1127fe53baabe473a8a35fcd3353427536af50315f856773bf",
+        "example_answers.json": "61f1e3470ef834d59ed09d9b535cae01d611b05294b2b4ab897bdc437fc2e421",
+        "example_result.json": "9bb814a5b1f0d784f4521bf2e23f14398a7745822679d1a7ca8a7a847a9f88f3",
+        "README.md": "cd88e7ca7fe95bf8d387dc6fd9063332b48d0477c68875e77e68d4072eb869d9",
+        "AUDIT.md": "3243e9c7e8e60bc2fe80c8407fe303a21c6c770aecf3e725a1546bace1bc9571"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "classify_confirmed_icp_rcog",
+      "title_ru": "Тяжесть подтвержденного холестаза беременности",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "RCOG Green-top 43 (2022): mild 19–39, moderate 40–99, severe ≥100.",
+      "verified_ru": "Проверены пик, клиническое подтверждение и соседние значения у 19,40,100. Неподтверждённый контекст не превращается в диагноз.",
+      "residual_limits_ru": [
+        "Зуд может требовать повторных анализов при исходно нормальном результате.",
+        "Не назначает срок родов; российская граница 100 в выбранном архиве отличается."
+      ],
+      "issue_ids": [],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [],
+      "primary_source_ids": [
+        "rcog_icp_2022"
+      ],
+      "form_fields_reviewed": 2,
+      "signature": "(peak_bile_acids_umol_l: 'float', *, icp_confirmed: 'bool') -> 'Assessment'",
+      "russian_guidelines": {
+        "api": "classify_confirmed_icp_rcog",
+        "canonical_api": "src.clinical_rules.clinical.objective_data.classify_confirmed_icp_rcog.function.classify_confirmed_icp_rcog",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "source_boundary_discrepancy",
+        "source_ids": [
+          "ru_icp_2024"
+        ],
+        "pdf_pages": [],
+        "section": null,
+        "role": "guideline_classification",
+        "reason_ru": "КР содержит те же диапазоны желчных кислот, но печатает >100 для тяжелой степени; код RCOG использует ≥100. Равенство не подменяется.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "50f1aa53eddefe7ccd5dcf457437c68e559ed2d36912dbee395c181558c32937",
+        "form.yaml": "30b566759033e68615c95f109aeea5e90a790f107fb8f9d9b176391056e3ec2e",
+        "results.yaml": "12fcd32b805f4210c31a8aea9b2c30d48587163e8c4f2d3d1b6339679e11e49e",
+        "materials.json": "18f93c02ad37f8b8cf09987a80ad4156fd1035489a4dd8734d81852b3119f15e",
+        "test_cases.json": "a463dcd986703d9119599832e1017eb78678c3a9fed2b2138aca7fb2492bd50d",
+        "test_function.py": "5363dd42eafb24c1fc18a9a9d0db8c5ccede2782c75c0bad763f99c8ea3b9129",
+        "example_answers.json": "66ecb6d6f062f6768e4f154f5a289e812f5867f30a7ef1e09077871b118def52",
+        "example_result.json": "9af0ace8d81e75b372870feb0e7899bfa7602fc8c3f015baaad0379973567db6",
+        "README.md": "a862940a37063cc9f7da84736c00a9390c4d0ff46f1df46a2a9f1c30ca2a345c",
+        "AUDIT.md": "39c5cb25c307aaccfc0433e793e53a708b7062b8bd09d990db9e506551b293a5"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "classify_pop_q",
+      "title_ru": "Стадия POP-Q",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "restricted_pending_expert_protocol_resolution",
+      "source_anchor_ru": "ICS POP-Q teaching document, stage 0 and I–IV; сопоставление с ICS Standards и КР пролапса.",
+      "verified_ru": "Проверены −1/+1/TVL−2, согласованность точек и D≤C. Выявлена неоднозначность стадии 0 при сохранённой D и более низкой C. Такой вход теперь отклоняется для ручного стадирования.",
+      "residual_limits_ru": [
+        "Реализация намеренно не разрешает спорный критерий C/D самостоятельно; требуется экспертное закрепление выбранного протокола.",
+        "TVL 4–20 — программная область, не универсальная анатомическая норма.",
+        "В российской подборке функция отсутствует из-за несовпадения точной версии критерия."
+      ],
+      "issue_ids": [
+        "D10"
+      ],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [
+        {
+          "id": "D10",
+          "severity": "P1",
+          "status": "mitigated_requires_expert_resolution",
+          "description_ru": "POP-Q: спорный апикальный критерий C/D не разрешён догадкой; такой ввод блокируется для ручного стадирования."
+        }
+      ],
+      "primary_source_ids": [
+        "ics_popq"
+      ],
+      "form_fields_reviewed": 7,
+      "signature": "(aa_cm: 'float', ba_cm: 'float', c_cm: 'float', ap_cm: 'float', bp_cm: 'float', total_vaginal_length_cm: 'float', d_cm: 'float | None') -> 'Assessment'",
+      "russian_guidelines": {
+        "api": "classify_pop_q",
+        "canonical_api": "src.clinical_rules.clinical.objective_data.classify_pop_q.function.classify_pop_q",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "source_boundary_discrepancy",
+        "source_ids": [
+          "ru_prolapse_2024"
+        ],
+        "pdf_pages": [],
+        "section": null,
+        "role": "standardized_examination_classification",
+        "reason_ru": "POP-Q прямо описан в КР, но в тексте IV стадия указана >TVL−2, в реализации ICS ≥TVL−2. На спорной границе соответствие не объявляется.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "ca2d1d3e4a6d0b3b897286bdcd72f028595b7e2763fe645e0727ed6b826ef857",
+        "form.yaml": "e7c6e85644d4129f1e34c1458d1725464eb7126c6312b53ee9a71f8891d0a7c8",
+        "results.yaml": "9bd30390ef42df51d72d9ddcc84d070796f548dd3744f91298e7c7486e57b328",
+        "materials.json": "b7946b2d4adcd2e741f3b3d9c8c6a15e262d2e91ea9f44b85fbc32af21e8d25a",
+        "test_cases.json": "30245f1f8bfeeb2b49033c9d0e1b050c21f17c960b3e6c51d4b85ecff656ed88",
+        "test_function.py": "63c116cd7d10cb3866e2cdbfc3043ed0c329ce364b6764c3a5c4dda4db7d5a2c",
+        "example_answers.json": "28f192d24c09054db2ab87637ccf3b177621110643c08e6aee3d4161da07e4d2",
+        "example_result.json": "cb6621fc8b9005f1d460d84c113be15b41dedac49be52537555a31d0b3615059",
+        "README.md": "f8ebbb19a779c56286cbda64bb6a4624f5203f5fd1ad858647fdc0c14228d951",
+        "AUDIT.md": "bececa8293fed0be4bcbd8c7271774aa3dcdfbc17b3a17d58e3d9f4f82d8421f"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "describe_tanner_breast_stage",
+      "title_ru": "Стадия молочных желез Tanner B1–B5",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "Tanner/Marshall 1969; КР СПЯ 2025, раздел 2.2 и приложение Г2, PDF 64–65 / печатные 65–66.",
+      "verified_ru": "Все пять описаний сопоставлены с таблицей: бугорок, увеличение, вторичное возвышение, зрелый контур. Проверены B1–B5 и запрет иных значений.",
+      "residual_limits_ru": [
+        "Функция описывает установленную стадию молочных желез; возраст и лобковое оволосение не выводятся.",
+        "Рисунки не заменяют осмотр/пальпацию и не являются автоматическим распознаванием."
+      ],
+      "issue_ids": [],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [],
+      "primary_source_ids": [
+        "tanner_1969"
+      ],
+      "form_fields_reviewed": 1,
+      "signature": "(observed_stage: 'int') -> 'str'",
+      "russian_guidelines": {
+        "api": "describe_tanner_breast_stage",
+        "canonical_api": "src.clinical_rules.clinical.objective_data.describe_tanner_breast_stage.function.describe_tanner_breast_stage",
+        "original_disposition": "clinical",
+        "included": true,
+        "status": "documented_in_reviewed_russian_guideline",
+        "source_ids": [
+          "ru_pcos_2025"
+        ],
+        "pdf_pages": [
+          10,
+          64,
+          65
+        ],
+        "section": "2.2; приложение Г2",
+        "role": "manual_classification_component",
+        "reason_ru": "Рекомендована оценка по Tanner; функция описывает только молочные железы, не полное половое развитие.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "printed_pages": [
+          11,
+          65,
+          66
+        ],
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "77af7c068d25a8a648a7925d477faa947ff5a2820adb19930370cae031b01b55",
+        "form.yaml": "5004e4c75a297f8f80be2f3accba25e70c263babce69039036c1c08ae3f09281",
+        "results.yaml": "1420fb023981593d117ed8fc986a3565027c6c69ab950e006501281f1c84b922",
+        "materials.json": "b17aabc04684e11225d11645cb09f120852272e1016d8003a17e2b3814fee51c",
+        "test_cases.json": "d2e58f5c6f578a5a07d16ff956827ea7459b7f78fcf8b0842934160c9aaab0ae",
+        "test_function.py": "13c9f32169edf937cc39765e1c12710414245671c4475e6bfda6ebfe509080c3",
+        "example_answers.json": "03d634b548feee2000a9ef0cd0f9f6f76c0421429c0ee35ee625243c5344b07c",
+        "example_result.json": "a8f89f0f9b7115940722ca1f7b9d31863c9b881da39a815ebb59b932347d8544",
+        "README.md": "e7934fb8126756caf5aa90447d5ec75c797f8ce8bf56d5767d599977142b937b",
+        "AUDIT.md": "5b3c5e5e4567ae5f341021a9ba4779f9fbfacfd863b073c7bfd27927081d4918"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "describe_figo_fibroid_type",
+      "title_ru": "FIGO: локализация миоматозного узла",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "FIGO Leiomyoma Classification Systems, revisions 2011/2018; КР Миома матки 2024, раздел 1.5.",
+      "verified_ru": "Все типы 0–8 и 2-5 сопоставлены с отношением к эндометрию и серозе, включая обе границы 50%. Проверена строковая типизация.",
+      "residual_limits_ru": [
+        "Другие гибриды, включая 3-5, сейчас не поддержаны и отклоняются, а не преобразуются автоматически.",
+        "Тип задаёт специалист по визуализации; он не является риском рака."
+      ],
+      "issue_ids": [],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [],
+      "primary_source_ids": [
+        "figo_fibroids"
+      ],
+      "form_fields_reviewed": 1,
+      "signature": "(observed_type: 'str') -> 'str'",
+      "russian_guidelines": {
+        "api": "describe_figo_fibroid_type",
+        "canonical_api": "src.clinical_rules.clinical.objective_data.describe_figo_fibroid_type.function.describe_figo_fibroid_type",
+        "original_disposition": "clinical",
+        "included": true,
+        "status": "documented_in_reviewed_russian_guideline",
+        "source_ids": [
+          "ru_fibroids_2024"
+        ],
+        "pdf_pages": [
+          10,
+          11
+        ],
+        "section": "1.5",
+        "role": "manual_classification",
+        "reason_ru": "Тип FIGO устанавливает специалист по данным визуализации; поддерживаются 0–8 и 2-5.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "7e8b341ea4d235807f6bd15557dce8a6393542c64bc08154ab32c246dc22677c",
+        "form.yaml": "d982426d278e8730e744648b95c030e2ed8d88b06dc47ab865cbd768bf9f47a5",
+        "results.yaml": "20a370128f7abe6703a3e816db90a7d5216f7824a9ca7cfbf3b8a8fb53726375",
+        "materials.json": "a8e1b373388bfb5133f81d96e3b0ed4ffb011b8c97a4cefa17fe5d1b569ef722",
+        "test_cases.json": "e1eb6d69142ee897254dbd94005f523ae441dd7af92159f8cc22679ba4c8f8d5",
+        "test_function.py": "5cd1ddb4a124177f21867b9fbc34ef583cd373497641c405233aeb94a630d0b3",
+        "example_answers.json": "06607e6f617df6bf63dcdb665b2f4e90ccd66146fb0967526b9a0c4f2a06d270",
+        "example_result.json": "615a59e26959a89093f2054579ed9ab5f838449a4cc7eba5abbc122faebf49f6",
+        "README.md": "0c85061cbcb11cc82c14128f89f58b8aa143db9263807f3cda82e52660e7e677",
+        "AUDIT.md": "414fd492ec0d0b94d36ea962124d604a25cc13bd14c94daaa575e7dcc829680d"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "assess_musa_features",
+      "title_ru": "MUSA 2022: признаки аденомиоза",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "Revised MUSA definitions 2022, PMC9328356: 3 direct and 6 indirect features.",
+      "verified_ru": "Проверены все 3^9 сочетаний True/False/None. Исправлена категория «только косвенные» при неизвестных прямых: теперь insufficient_data с сохранением известных косвенных находок.",
+      "residual_limits_ru": [
+        "Прямой положительный признак сохраняется при других неизвестных.",
+        "Нет вероятностной модели диагноза и автоматического распознавания УЗИ."
+      ],
+      "issue_ids": [
+        "D02"
+      ],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [
+        {
+          "id": "D02",
+          "severity": "P1",
+          "status": "fixed",
+          "description_ru": "MUSA: косвенная находка при неизвестном прямом признаке ошибочно называлась «только косвенные»; теперь сохраняется insufficient_data."
+        }
+      ],
+      "primary_source_ids": [
+        "musa_2022"
+      ],
+      "form_fields_reviewed": 9,
+      "signature": "(signs: 'Mapping[str, bool | None]') -> 'Assessment'",
+      "russian_guidelines": {
+        "api": "assess_musa_features",
+        "canonical_api": "src.clinical_rules.clinical.objective_data.assess_musa_features.function.assess_musa_features",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "named_algorithm_not_confirmed",
+        "source_ids": [],
+        "pdf_pages": [],
+        "section": null,
+        "role": "standardized_feature_summary",
+        "reason_ru": "Сводка MUSA 2022 не является автоматически российской диагностической шкалой.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "bc5378b99883b6309a5fcb007597a77f7dba88cf459728cedd828da62a803e39",
+        "form.yaml": "94a27fdddd3953246420cdeedc49a818bc51a098e622e0ec8d6a42f4f45890ab",
+        "results.yaml": "c0ab8aa7c612d87ed5c3f38737c9783cd9088979306425aa36335e99b910fc6b",
+        "materials.json": "0bd74495b22e9f1e28bad12c788d0418dd52e52df9b16124d5d5c0c1c4be5836",
+        "test_cases.json": "e96e44d34046e5605364eaca4643f615ced8ba621984ec96eb1afa45c9a32cdc",
+        "test_function.py": "799837ff2ac9e79cdf301c03d641d75b0f7b94b2b00109a996fe08c0666b9314",
+        "example_answers.json": "68e9ffc5b01a456069837393ba9773d4f94e0950fcf342633cfeecff8fb78f54",
+        "example_result.json": "46f425aec6f6d66e5f0042e4a11a92180459ec66a23fd5e04ae149270cd7b66f",
+        "README.md": "7828873fa85f02e0f4e98363c63ae08ab34c840b51c894e86ccde5854d450a37",
+        "AUDIT.md": "24f567941959418057e3f96788b145ae1ee6c18aa61a197594f13fabb826f279"
+      },
+      "shared_dependency_sha256": {
+        "clinical/objective_data/_constants.py": "e54aba0dcb7b980cb83df57da96d87593c92e832877412448c24658b4cd143db",
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "classify_ifcpc_transformation_zone",
+      "title_ru": "IFCPC: тип зоны трансформации",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "IARC Colposcopy Atlas, IFCPC 2011: transformation zones 1/2/3.",
+      "verified_ru": "Проверены все сочетания видимости и эндоцервикального компонента, включая запрет внутренне несогласованного ввода.",
+      "residual_limits_ru": [
+        "Не классификация CIN и не оценка инвазии.",
+        "Нужны экспертная кольпоскопия и возможность оценить стык."
+      ],
+      "issue_ids": [],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [],
+      "primary_source_ids": [
+        "iarc_ifcpc"
+      ],
+      "form_fields_reviewed": 2,
+      "signature": "(junction_visibility: 'str', *, endocervical_component: 'bool') -> 'int'",
+      "russian_guidelines": {
+        "api": "classify_ifcpc_transformation_zone",
+        "canonical_api": "src.clinical_rules.clinical.objective_data.classify_ifcpc_transformation_zone.function.classify_ifcpc_transformation_zone",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "full_algorithm_not_confirmed",
+        "source_ids": [
+          "ru_cervix_2024"
+        ],
+        "pdf_pages": [],
+        "section": null,
+        "role": "standardized_examination_classification",
+        "reason_ru": "В КР упомянуты IFCPC и типы ЗТ; полное совпадение всех ветвей данной функции по проверенному тексту не подтверждено.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "591bddacbf1017e5bbe81f31d2c2b103938e75c28a218d128b31b3dc2087399d",
+        "form.yaml": "11dd79f08e22433ce64003a88a9f462ef760a7015da1da165f22c503b48ff2d5",
+        "results.yaml": "b7351b3a22731f89d0c8634c1da76f08908cdbe0ffd68670ea174b5ec777b408",
+        "materials.json": "9747cfd94b2213be41251d91f43100ce91ea2051dce44b0066179bc74e944062",
+        "test_cases.json": "cf297140dd420f25ddfb868f4256f162b6366ffb3e82882d8291ea265c5013c8",
+        "test_function.py": "9a84d41a815a81ee265a581c12bfaa7eecf057a09280f9a94eafa9ff273eb3a4",
+        "example_answers.json": "0e80d08e681cd0a3a9ab2cd59bec33ce00920861b75515077551c7672cddf86b",
+        "example_result.json": "c49a0aea521b2da209f28d5577f3f87978234b785469f890eaaec60aae1b1af3",
+        "README.md": "14e6305a574b6adb6a650222ebc10f7f81ad8bfea00df8c330c5e202d6b062f0",
+        "AUDIT.md": "028afffcd5f377c3df0a9aff1dd96ec6e5be1ee75834b3127f7c87318b1e6f88"
+      },
+      "shared_dependency_sha256": {
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "assess_preeclampsia_history",
+      "title_ru": "Анамнестический порог NICE для обсуждения профилактики ПЭ",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "NICE NG133 1.1.2–1.1.3: высокий фактор или более одного умеренного.",
+      "verified_ru": "Проверены все бинарные комбинации анамнеза при возрастных/ИМТ границах: ≥40, ≥35, многоплодие умеренное, предыдущее гипертензивное заболевание высокое. Пропуски не выдают отрицательный результат.",
+      "residual_limits_ru": [
+        "Не FMF, не абсолютная вероятность и не назначение аспирина.",
+        "Не объявляется российским правилом по одному совпадению темы."
+      ],
+      "issue_ids": [],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [],
+      "primary_source_ids": [
+        "nice_ng133"
+      ],
+      "form_fields_reviewed": 13,
+      "signature": "(age_years: 'float', bmi_at_booking: 'float', factors: 'Mapping[str, bool | None]', *, protocol: 'str') -> 'Assessment'",
+      "russian_guidelines": {
+        "api": "assess_preeclampsia_history",
+        "canonical_api": "src.clinical_rules.clinical.mixed.assess_preeclampsia_history.function.assess_preeclampsia_history",
+        "original_disposition": "clinical",
+        "included": false,
+        "status": "foreign_protocol",
+        "source_ids": [
+          "ru_pe_2024"
+        ],
+        "pdf_pages": [],
+        "section": null,
+        "role": "guideline_criteria_component",
+        "reason_ru": "Реализован NICE NG133; совпадение темы не означает совпадения возраста, ИМТ и состава факторов с КР РФ.",
+        "fixed_arguments": {},
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "267689f5f5973bed872d20bd8db2c100b7f9f8942e6c525f9241ea0ccf35d447",
+        "form.yaml": "fef781e654fcb4c1d7484b61172d8f28565d58f9457b9282013e8832416b4017",
+        "results.yaml": "35244317701e9555847734d239919d917f3b358f275a74d7559ba8bf17d53d73",
+        "materials.json": "cbff25bdf54465bd1a108348b670b15f06775f844e3fa60aa5d42129e2a8130d",
+        "test_cases.json": "5c555aa5d380cf438204efd412175d8eccecae9440c69f068ecf6156a3ddb856",
+        "test_function.py": "ca8ace5ddff9750d280bcff29cfcd23dfb198e2c187d316c7985f4dfbd2fef2c",
+        "example_answers.json": "a47f2204031916de5c0ccb4f2e038561fc68ab8a2ed2c274b609950c7166a87f",
+        "example_result.json": "7649d64aa3dd06d4cd4cb9a406f857cdfacee220da00e94e3b81442a106df141",
+        "README.md": "cb8239077feb927d68ae794d29520cbafc6019ed047991a76e7e6647b9023277",
+        "AUDIT.md": "c003ff9bdca26c541a6217904812e7c9eb867a73c261570b0e843e6dc91af227"
+      },
+      "shared_dependency_sha256": {
+        "clinical/mixed/_constants.py": "13957e3e3e38ad1d29e2cd51c7a7eaabab50509be41f0e2af2dc44349a542801",
+        "clinical/mixed/_shared.py": "e88c0c53abfc6a96a30436bf09e7ff5aaaab6c22388fa66cd418f6b3dc1383b4",
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "tool_id": "assess_vte_risk",
+      "title_ru": "Акушерская оценка ВТЭО РФ 2025 / RCOG 2026",
+      "review_date": "2026-11-03",
+      "review_type": "source_and_software_audit",
+      "status": "reviewed_with_documented_limits",
+      "source_anchor_ru": "КР ВТЭО 2025 приложение Г3, PDF 84–85; RCOG 37a amended 2023 и position statement 2026, таблица Appendix I.",
+      "verified_ru": "Каждый фактор сопоставлен в обеих версиях; проверены BMI/возраст/паритет/фаза/срок, способы родоразрешения, тромбофилия и госпитализация. Дополнены случаи всех ранее не покрытых строк реализации.",
+      "residual_limits_ru": [
+        "Низкая тромбофилия вместе с ВТЭО требует индивидуальной оценки и отклоняется; нельзя подменять реальный анамнез вариантом «нет».",
+        "Баллы ЭКО/СГЯ не применяются после родов; флаги не являются безвременным анамнезом.",
+        "Активное кровотечение не вычитается из риска; дозы и длительности профилактики не рассчитываются."
+      ],
+      "issue_ids": [],
+      "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+      "findings": [],
+      "primary_source_ids": [
+        "ru_vte_2025",
+        "rcog_37a_2023",
+        "rcog_position_2026"
+      ],
+      "form_fields_reviewed": 27,
+      "signature": "(age_years: 'float', bmi_at_booking: 'float', parity: 'int', previous_vte: 'str', thrombophilia: 'str', delivery_mode: 'str', gestational_age_days: 'int', phase: 'str', postpartum_days: 'int | None', factors: 'Mapping[str, bool | None]', *, protocol: 'str') -> 'Assessment'",
+      "russian_guidelines": {
+        "api": "assess_vte_risk",
+        "canonical_api": "src.clinical_rules.clinical.mixed.assess_vte_risk.function.assess_vte_risk",
+        "original_disposition": "clinical",
+        "included": true,
+        "status": "documented_in_reviewed_russian_guideline",
+        "source_ids": [
+          "ru_vte_2025"
+        ],
+        "pdf_pages": [
+          84,
+          85,
+          86
+        ],
+        "section": "Приложение Г3",
+        "role": "guideline_score_component",
+        "reason_ru": "Только российская версия; не диагностика острого тромбоза, не выбор дозы НМГ.",
+        "fixed_arguments": {
+          "protocol": "ru_vte_2025"
+        },
+        "software_clinical_approval": false,
+        "pdf_page_numbering": "physical_1_based"
+      },
+      "scope_of_review_ru": [
+        "Публикация, версия и конкретное место подтверждения",
+        "Популяция, условия применения, временной контекст",
+        "Формула, направление балла, включающие/строгие границы",
+        "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+        "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+        "Положительный/срочный сигнал при неполных данных",
+        "Источники изображений, расхождения архивных PDF и контрольные суммы",
+        "Ручные ожидаемые результаты и расширенные проверки"
+      ],
+      "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+      "independent_clinical_validation": false,
+      "software_clinical_approval": false,
+      "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+      "artefact_sha256": {
+        "function.py": "e9b5fd4e6a0603df2951b2e6489704de128ab5776113c3971871eb43c4e408f1",
+        "form.yaml": "2e29be0c6d2f814f76c2202982e5d526f5c8f3a5815ea287b8996b988c234e29",
+        "results.yaml": "3c3c19f97722b44b3367b2f9e3cd36bc9adb3ffcfe5db50f3b18e2c166bcd739",
+        "materials.json": "7ef81834785936a7e2fab0fd339c086a7d0b589eddbd1cf6db016499ea90d002",
+        "test_cases.json": "709592cb71fb2cd47d17f7a9b27e989633c08133371e572963bf7e45ff491de6",
+        "test_function.py": "4efd0b1f23e75de65931d07f0a51f9d216c914cdf16fcab2f02010a46a714eb0",
+        "example_answers.json": "563f1f6bdd74d97660eab72c5d61b80e7a6e04ccceba79475119edaa41ba119d",
+        "example_result.json": "c70824c423489ccb5fc2c7867477cb07f577810957de0377100860346ecd6174",
+        "README.md": "6d2f7f56796b42f8b8f6bb1d5391b4184d64f940b2fad4f44f2e4c1f99ae0dba",
+        "AUDIT.md": "b0471e56665a53c3cefe5ba82346bed91bfab1a6e8ec9d4f2c0333710ab1d36c"
+      },
+      "shared_dependency_sha256": {
+        "clinical/mixed/_constants.py": "13957e3e3e38ad1d29e2cd51c7a7eaabab50509be41f0e2af2dc44349a542801",
+        "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+        "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+        "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+      }
+    }
+  ],
+  "release_constraints_ru": [
+    "Требуется независимое врачебное рецензирование клинической реализации.",
+    "Краткие русские подписи анкет не заменяют проверенную языковую версию.",
+    "POP-Q: спорные входы C/D требуют ручного стадирования до экспертного закрепления протокола.",
+    "Wong–Baker: нужен оригинальный материал правообладателя.",
+    "Принадлежность к выбранной редакции российских КР не доказывает актуальность её статуса в государственном реестре на любую будущую дату."
+  ],
+  "source_access_notes_ru": [
+    "COPE доступен через веб-поиск первичной страницы, прямое архивирование повторно вернуло HTTP 403; локальной полной копии нет.",
+    "UFS-QOL и PFDI/PFIQ: таблицы в приложениях визуальные; выполнена проверка страниц, а не только извлечённого текста.",
+    "Новые полные первоисточники: erratum PISQ-12, NICE CG122 2026, вопросы ID Migraine от NHF."
+  ]
+}

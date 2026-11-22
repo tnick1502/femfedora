@@ -1,0 +1,16 @@
+{
+  "form_id": "calculate_epds",
+  "synthetic_example_only": true,
+  "answers": {
+    "item_scores_01": 0,
+    "item_scores_02": 0,
+    "item_scores_03": 0,
+    "item_scores_04": 0,
+    "item_scores_05": 0,
+    "item_scores_06": 0,
+    "item_scores_07": 0,
+    "item_scores_08": 0,
+    "item_scores_09": 0,
+    "item_scores_10": 0
+  }
+}

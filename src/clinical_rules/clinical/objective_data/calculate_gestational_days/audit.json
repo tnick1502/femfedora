@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_gestational_days",
+  "title_ru": "Срок недели+дни → дни",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "ACOG Methods for Estimating the Due Date; КР Нормальная беременность: датировка в неделях и днях.",
+  "verified_ru": "Проверены все пары 0–45 недель ×0–6 дней, включая запрет 45+1 и дробных/логических значений.",
+  "residual_limits_ru": [
+    "Арифметика по уже установленному сроку, не способ датировки.",
+    "Вход 12+6 не является десятичным 12,6."
+  ],
+  "issue_ids": [],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [],
+  "primary_source_ids": [
+    "acog_due_date"
+  ],
+  "form_fields_reviewed": 2,
+  "signature": "(weeks: 'int', days: 'int') -> 'int'",
+  "russian_guidelines": {
+    "api": "calculate_gestational_days",
+    "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_gestational_days.function.calculate_gestational_days",
+    "original_disposition": "clinical",
+    "included": true,
+    "status": "documented_in_reviewed_russian_guideline",
+    "source_ids": [
+      "ru_normal_pregnancy_2023"
+    ],
+    "pdf_pages": [
+      17
+    ],
+    "section": "2.2",
+    "role": "supporting_unit_conversion",
+    "reason_ru": "Служебный перевод срока недели+дни в дни для расчетов; не отдельная рекомендованная шкала.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "0e79fd9eea4be2bf3dec420485bee26e87d09fae08cb1054ab5da68ce5d85c54",
+    "form.yaml": "19d9e9f0078bd8f7413d69514b080df2df9f6d43304e4e0ca58cbee52b46d6f3",
+    "results.yaml": "ae78f718b5265a65150f3acf1f492353e5bac525d83b2e8cc4e8f5de9a014504",
+    "materials.json": "410a10950ad981d2284739c9b0fa0adb560a9fe227866dbfeb997d6c6bd4cb6a",
+    "test_cases.json": "17e7b95837022641e201e5d4a80c067f9fd71471496666684a44fefd8311f889",
+    "test_function.py": "c2bc050f864fc925946d6b65ea02de0b45024cde9f263268f74a9c3ce88246f0",
+    "example_answers.json": "af1d79039a7f6459ebaa7726607f9a56b6ed00b910bb8bbe3bb664f8e3929a0d",
+    "example_result.json": "8d8d4736f8526a5a7e0c6fe3342bb0e87a57af09a26930a0948d6ec582696dd3",
+    "README.md": "49d9529bd8fafc505e054d9817962e92b752952d57f2a763a24a3b30ffd6160f",
+    "AUDIT.md": "62a7ce9fe7a46734285de280adcb6bf56b6c2a11a409a097572f2ea74286767c"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

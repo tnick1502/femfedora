@@ -1,0 +1,10 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "calculate_obstetric_shock_index",
+  "arguments": {
+    "heart_rate_bpm": 90,
+    "systolic_mmhg": 110
+  },
+  "result": 0.8181818181818182,
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

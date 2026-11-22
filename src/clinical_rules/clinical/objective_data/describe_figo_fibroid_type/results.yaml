@@ -1,0 +1,61 @@
+schema_version: '1.0'
+tool_id: describe_figo_fibroid_type
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: Сопоставить экспертно установленный тип узла с классификацией FIGO.
+unit_ru: строковое описание
+missing_data_ru: Тип обязателен; допустимые строки 0–8 и 2-5.
+rules:
+- condition_ru: '0'
+  code: type_0
+  conclusion_ru: Внутриполостной узел на ножке.
+  urgent: null
+- condition_ru: '1'
+  code: type_1
+  conclusion_ru: Субмукозный, интрамуральная часть <50%.
+  urgent: null
+- condition_ru: '2'
+  code: type_2
+  conclusion_ru: Субмукозный, интрамуральная часть ≥50%.
+  urgent: null
+- condition_ru: '3'
+  code: type_3
+  conclusion_ru: Полностью интрамуральный, контактирует с эндометрием.
+  urgent: null
+- condition_ru: '4'
+  code: type_4
+  conclusion_ru: Интрамуральный без контакта с эндометрием/серозой.
+  urgent: null
+- condition_ru: '5'
+  code: type_5
+  conclusion_ru: Субсерозный, интрамуральная часть ≥50%.
+  urgent: null
+- condition_ru: '6'
+  code: type_6
+  conclusion_ru: Субсерозный, интрамуральная часть <50%.
+  urgent: null
+- condition_ru: '7'
+  code: type_7
+  conclusion_ru: Субсерозный на ножке.
+  urgent: null
+- condition_ru: '8'
+  code: type_8
+  conclusion_ru: Иная локализация, например шеечная или паразитарная.
+  urgent: null
+- condition_ru: 2-5
+  code: type_2_5
+  conclusion_ru: 'Гибрид: отношение к эндометрию типа 2, к серозе типа 5.'
+  urgent: null
+notes_ru: Текущая функция поддерживает только показанный гибрид 2-5, а не все возможные комбинации FIGO. Требуется
+  визуализация; не рассчитывает вероятность злокачественности, кровотечения или бесплодия.
+recall_period_ru: По клиническому протоколу и дате обследования
+source_ids:
+- figo_fibroids
+python_return_annotation: str
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru: null
+codes_match_returned_category: false

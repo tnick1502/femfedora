@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_iciq_ui_sf",
+  "title_ru": "ICIQ-UI SF: выраженность недержания мочи",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "ICIQ official module ICIQ-UI SF; архивный PDF сайта для сопоставления.",
+  "verified_ru": "Проверены частота 0–5, объём 0/2/4/6, влияние 0–10, сумма 0–21 и все 264 комбинации. Варианты получили русские подписи вместо голых чисел.",
+  "residual_limits_ru": [
+    "Описательный вопрос о ситуациях не суммируется.",
+    "PDF сайта не содержит нуля влияния и не служит эталоном интерпретации.",
+    "Дополнительные степени тяжести не добавлены в код без отдельной версии источника."
+  ],
+  "issue_ids": [
+    "D07"
+  ],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [
+    {
+      "id": "D07",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "ICIQ: варианты частоты/объёма расшифрованы; отсутствие нуля в архивном PDF явно отмечено."
+    }
+  ],
+  "primary_source_ids": [
+    "iciq_ui_sf"
+  ],
+  "form_fields_reviewed": 3,
+  "signature": "(frequency_score: 'int', amount_score: 'int', impact_score: 'int') -> 'int'",
+  "russian_guidelines": {
+    "api": "calculate_iciq_ui_sf",
+    "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_iciq_ui_sf.function.calculate_iciq_ui_sf",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "named_form_not_confirmed",
+    "source_ids": [
+      "ru_urinary_incontinence_2024"
+    ],
+    "pdf_pages": [],
+    "section": null,
+    "role": "validated_questionnaire_scoring",
+    "reason_ru": "В проверенной КР недержания мочи 2024 представлены OAB-q/SF и другой опросник; общая рекомендация использовать анкеты не доказывает включение именно ICIQ-UI SF.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "d9528e3b9d67a13522414b3cc26027613d0d07b27b4ee7088e90df7980dfb522",
+    "form.yaml": "a783bf84f4e0f8865af497ddc0dcd59bf2a71f2cdd536b871d77437129d22ad3",
+    "results.yaml": "cde08db5799d6db3e744e86ef64ac5b4ea9f0d0e1b9630e76bfb6ee283b5b7d7",
+    "materials.json": "3001528dce112fcf374436bcfe0ead542f1046d70ee8f7c0f42a769b78611771",
+    "test_cases.json": "858bdfe4b114122da087f3f84b1cf5a9f00beb6e4b1db36f66be1a30ac1b6cb9",
+    "test_function.py": "c2286a2e4e3e94bfd7d20aa9cd3c6acad8167c09b64aebac38776c1f1458186d",
+    "example_answers.json": "6ef5302a4a3027caaf06568cfeb87f28f92c1df849f14daad19968e6c7ee4cec",
+    "example_result.json": "7f7dfc315e11f8eff8ad844c7a0ece12b81d59a0982d0500572b3fb3c13e65af",
+    "README.md": "a8a3cefbab078368957ffa7c003ed0e8573e3ced368b6a201773da806dba356f",
+    "AUDIT.md": "fb580852b2839038c28245f3846069d68379d29ff2c2322e2302d4b86e44f426"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

@@ -1,0 +1,64 @@
+# Красные флаги. trigger должен быть истинным; when (необязательно) подтверждает.
+# when неизвестно (нет свежего измерения) + if_unknown -> ядро просит измерить, а не молчит.
+# {fact: bp, field: sys, within_days: 1, gte: 140} — любое измерение за 1 календарный день.
+# Пороги и формулировки — ЧЕРНОВИК для проверки структуры, не клинический протокол.
+alerts:
+  - id: rf.bp_severe
+    version: 1
+    status: draft
+    level: emergency
+    trigger:
+      any:
+        - {fact: bp, field: sys, within_days: 0, gte: 160}
+        - {fact: bp, field: dia, within_days: 0, gte: 110}
+    patient_text: "Очень высокое давление. Вызовите скорую помощь: 103 или 112."
+    source_refs: [{source: internal_draft}]
+
+  - id: rf.bp_high_after_20w
+    version: 1
+    status: draft
+    level: urgent
+    trigger:
+      all:
+        - {ga: {gte: 20w0d}}
+        - any:
+            - {fact: bp, field: sys, within_days: 1, gte: 140}
+            - {fact: bp, field: dia, within_days: 1, gte: 90}
+    patient_text: "Давление выше 140/90. Свяжитесь с врачом сегодня."
+    source_refs: [{source: internal_draft}]
+
+  - id: rf.headache_after_20w
+    version: 1
+    status: draft
+    level: urgent
+    trigger:
+      all:
+        - {ga: {gte: 20w0d}}
+        - any:
+            - {symptom: headache, within_days: 1}
+            - {symptom: vision, within_days: 1}
+    when:
+      any:
+        - {fact: bp, field: sys, within_days: 0, gte: 140}
+        - {fact: bp, field: dia, within_days: 0, gte: 90}
+    if_unknown:
+      action: measure_bp
+      patient_text: "Головная боль после 20 недель: измерьте давление сейчас и внесите результат."
+    patient_text: "Головная боль и давление выше 140/90. Свяжитесь с врачом сегодня."
+    source_refs: [{source: internal_draft}]
+
+  - id: rf.bleeding
+    version: 1
+    status: draft
+    level: urgent
+    trigger: {symptom: bleeding, within_days: 1}
+    patient_text: "Кровянистые выделения. Свяжитесь с врачом; при обильном кровотечении вызовите скорую."
+    source_refs: [{source: internal_draft}]
+
+  - id: rf.nausea_severe
+    version: 1
+    status: draft
+    level: contact_doctor
+    trigger: {symptom: nausea, within_days: 2, min_severity: 3}
+    patient_text: "Сильная тошнота или рвота. Если не удаётся пить, обратитесь к врачу."
+    source_refs: [{source: internal_draft}]

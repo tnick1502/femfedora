@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_free_androgen_index",
+  "title_ru": "Индекс свободных андрогенов",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "ASRM/International PCOS guideline 2023: biochemical hyperandrogenism; КР СПЯ 2025, раздел 2.3.",
+  "verified_ru": "Формула 100×T/SHBG и одинаковые нмоль/л подтверждены. Нулевой знаменатель, NaN, бесконечность и переполнение результата отклоняются.",
+  "residual_limits_ru": [
+    "Не измеренная концентрация свободного тестостерона.",
+    "Лабораторный метод, низкий ГСПГ и референсы ограничивают интерпретацию; единого порога нет."
+  ],
+  "issue_ids": [],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [],
+  "primary_source_ids": [
+    "asrm_pcos_2023"
+  ],
+  "form_fields_reviewed": 2,
+  "signature": "(testosterone_nmol_l: 'float', shbg_nmol_l: 'float') -> 'float'",
+  "russian_guidelines": {
+    "api": "calculate_free_androgen_index",
+    "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_free_androgen_index.function.calculate_free_androgen_index",
+    "original_disposition": "clinical",
+    "included": true,
+    "status": "documented_in_reviewed_russian_guideline",
+    "source_ids": [
+      "ru_pcos_2025"
+    ],
+    "pdf_pages": [
+      11,
+      12
+    ],
+    "section": "2.3",
+    "role": "formula",
+    "reason_ru": "Формула 100 × общий тестостерон / ГСПГ в одинаковых единицах.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "printed_pages": [
+      12,
+      13
+    ],
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "41c3c3950c513326d09074bd1421b6acbf46820e6c9f0bf13361afe1c0cf6bb7",
+    "form.yaml": "7ff9b17c14e64a9611f6e89ef6fc876cfe03fbd52f05d041e6c9c66a7057f302",
+    "results.yaml": "42ce47ee265d47271e76347ca25de354afbede9399e3181e207fdacaf02dca0c",
+    "materials.json": "32e7ce9b73cb0b6ac3ee1d383378483d07858ef88dfd776deefbeaabe452c255",
+    "test_cases.json": "df1da54d8334ecc97e1eed3ef95abafd893162c20303c372fe5f24180f7d5d88",
+    "test_function.py": "edabb1ccbaed5922f2c7f1a396833618995a3f2850a1842f2ca5ff9e5baddeed",
+    "example_answers.json": "b605452003ed473e85eb8ce0344040f5be9271f3bb25fb3ceaebc695caa4de83",
+    "example_result.json": "61601e4307d59e72a9628195505d2ed9a10b7b9841e9fbc306bbdf67f0181289",
+    "README.md": "812d8ffb984a83e7049e65efd46c1adf9c7f42d5a2cd6cfe7e8fbe24acd3a490",
+    "AUDIT.md": "8b1e265b2269e87416b2ceac43f7211d3d3cf83aaeebdf0cffd2d7bed58019c2"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

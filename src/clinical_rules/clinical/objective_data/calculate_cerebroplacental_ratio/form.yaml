@@ -1,0 +1,73 @@
+schema_version: '1.0'
+id: calculate_cerebroplacental_ratio
+title: Цереброплацентарное отношение
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.objective_data.calculate_cerebroplacental_ratio.function.calculate_cerebroplacental_ratio
+  fixed_arguments: {}
+  containers: {}
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: calculate_cerebroplacental_ratio
+  canonical_api: src.clinical_rules.clinical.objective_data.calculate_cerebroplacental_ratio.function.calculate_cerebroplacental_ratio
+  original_disposition: clinical
+  included: true
+  status: documented_in_reviewed_russian_guideline
+  source_ids:
+  - ru_fgr_2025
+  pdf_pages:
+  - 16
+  section: '2.4'
+  role: recommended_measurement_component
+  reason_ru: В КР используется ЦПО; отношение PI СМА / PI АП не заменяет центиль по сроку.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- MCA PI / UA PI; патологический центиль требует внешнего стандарта с учетом срока, универсальный порог не назначен.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+sources:
+- id: ru_fgr_2025
+  title: 'РФ/РОАГ: задержка роста плода, 2025; таблица 2'
+  url: https://drive.google.com/file/d/1wY4larPpgCJINGcC3iT81Ovkj9VtnuV4/view
+fields:
+- id: mca_pulsatility_index
+  question: Каков пульсационный индекс средней мозговой артерии плода?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - mca_pulsatility_index
+  answer:
+    type: number
+    required: true
+    nullable: false
+    maximum: 10
+    exclusive_minimum: 0
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: '1'
+    label: безразмерный индекс
+- id: ua_pulsatility_index
+  question: Каков пульсационный индекс артерии пуповины?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - ua_pulsatility_index
+  answer:
+    type: number
+    required: true
+    nullable: false
+    maximum: 10
+    exclusive_minimum: 0
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: '1'
+    label: безразмерный индекс
+rules: []
+result:
+  description_ru: безразмерное отношение; центиль требует отдельного стандарта по сроку
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/objective_data/calculate_cerebroplacental_ratio/example_answers.json

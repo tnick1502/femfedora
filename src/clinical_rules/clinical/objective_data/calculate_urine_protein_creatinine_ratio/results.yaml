@@ -1,0 +1,25 @@
+schema_version: '1.0'
+tool_id: calculate_urine_protein_creatinine_ratio
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: Белок мочи, мг/л / креатинин той же мочи, ммоль/л.
+unit_ru: мг/ммоль
+missing_data_ru: Оба анализа обязательны; знаменатель строго >0.
+rules:
+- condition_ru: Расчётное отношение
+  code: numeric_result
+  conclusion_ru: Получено отношение общий белок/креатинин мочи. Дальнейший порог зависит от клинического алгоритма.
+  urgent: null
+notes_ru: Это PCR общего белка, не ACR альбумина и не суточная экскреция. NICE использует ≥30 мг/ммоль в соответствующем
+  алгоритме, но одна формула диагноз не ставит.
+recall_period_ru: По клиническому протоколу и дате обследования
+source_ids:
+- nice_ng133
+python_return_annotation: float
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru: null
+codes_match_returned_category: false

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_urine_protein_creatinine_ratio",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "manual_arithmetic",
+      "arguments": {
+        "protein_mg_l": 300,
+        "creatinine_mmol_l": 10
+      },
+      "expected": 30
+    },
+    {
+      "id": "invalid_range",
+      "arguments": {
+        "protein_mg_l": 300,
+        "creatinine_mmol_l": 0
+      },
+      "raises": "ClinicalInputError"
+    },
+    {
+      "id": "finite_inputs_overflow_result_rejected",
+      "arguments": {
+        "protein_mg_l": 100000,
+        "creatinine_mmol_l": 5e-324
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

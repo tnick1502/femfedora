@@ -1,0 +1,33 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "assess_preeclampsia_history",
+  "arguments": {
+    "factors": {
+      "previous_preeclampsia": false,
+      "chronic_hypertension": false,
+      "pregestational_diabetes": false,
+      "chronic_kidney_disease": false,
+      "autoimmune_disease": false,
+      "multiple_pregnancy": false,
+      "previous_other_hypertensive_pregnancy": false,
+      "nulliparity": false,
+      "family_history_preeclampsia": false,
+      "pregnancy_interval_over_10_years": false
+    },
+    "age_years": 30,
+    "bmi_at_booking": 24,
+    "protocol": "nice_ng133"
+  },
+  "result": {
+    "value": null,
+    "category": "criteria_not_met",
+    "rule_id": "nice_ng133_history_v1",
+    "source_ids": [
+      "nice_ng133"
+    ],
+    "reasons": [],
+    "missing": [],
+    "urgent": false
+  },
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

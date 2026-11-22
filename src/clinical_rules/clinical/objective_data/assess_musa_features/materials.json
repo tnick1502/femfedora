@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_musa_features",
+  "checked_on": "2026-11-03",
+  "assets": [
+    {
+      "path": "assets/guide.svg",
+      "label_ru": "Схема формулы и правил вывода",
+      "role": "explanatory_diagram_not_validated_scale",
+      "sha256": "ef52156c6ecc949ac7138c04d7af80b8947ec693fc4781d50ed396ff555c01fe",
+      "origin": "Собственная текстовая схема алгоритма function.py, по results.yaml; не клинический атлас."
+    },
+    {
+      "path": "assets/musa_2.svg",
+      "label_ru": "Кисты миометрия",
+      "role": "site_schematic_not_ultrasound",
+      "sha256": "a38409a9cf2f57e248cccb6576519d31891977f5897d1ed954695d79d29fa897",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/adenomioz/2.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/2.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/musa_3.svg",
+      "label_ru": "Гиперэхогенные островки",
+      "role": "site_schematic_not_ultrasound",
+      "sha256": "ddb7b2033a7ddb7a25febfab790ebbb5b337845ea0dc12e86ff824704cf64f0d",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/adenomioz/3.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/3.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/musa_5.svg",
+      "label_ru": "Субэндометриальные линии",
+      "role": "site_schematic_not_ultrasound",
+      "sha256": "d4ce9bdd9403fe4e06431c5366d4a57359a5dadcab1d40c3c96bbcc69d020079",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/adenomioz/5.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/5.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/musa_1.svg",
+      "label_ru": "Асимметричное утолщение",
+      "role": "site_schematic_not_ultrasound",
+      "sha256": "4f0cd0b1ee8972bd1b769ed2c812a734e3fe981fec76b882e7afe90e8e18788d",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/adenomioz/1.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/1.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/musa_4.svg",
+      "label_ru": "Веерообразные тени",
+      "role": "site_schematic_not_ultrasound",
+      "sha256": "e05d12126aed531a36cc3d4c9e73dea8772ec1a28bac61eb8fa639063b1fe8db",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/adenomioz/4.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/4.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/musa_6.svg",
+      "label_ru": "Транслезионные сосуды",
+      "role": "site_schematic_not_ultrasound",
+      "sha256": "a1cef77bcb2f00ac2de5b85fcf6c6bcbd1f6bdc1acefa6d44a7382ef0ca53789",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/adenomioz/6.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/6.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/musa_8.svg",
+      "label_ru": "Прерванная переходная зона",
+      "role": "site_schematic_not_ultrasound",
+      "sha256": "d67d1ead36216a6b97ff382c46a0b692942826e045227c829902261f133530ef",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/adenomioz/8.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/8.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/musa_9.svg",
+      "label_ru": "Нерегулярная переходная зона",
+      "role": "site_schematic_not_ultrasound",
+      "sha256": "c44fe4ee3cae4eea096ff61063d8e9a761b42fe2bc0dc93fb905e80141e33d0e",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/adenomioz/9.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/9.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/musa_10.svg",
+      "label_ru": "Шаровидная матка",
+      "role": "site_schematic_not_ultrasound",
+      "sha256": "6649befe6f733d9efd8b099433a20acd1c5310a5fda044a8baab2dd6d40a258d",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/adenomioz/10.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/adenomioz/10.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas.html",
+      "label_ru": "Галерея с русскими подписями",
+      "role": "local_gallery",
+      "sha256": "219d5f94e61e13fee24ac898bbfeb3e164d00bdd2cf5df4fdfd52a0a84f8e469",
+      "origin": "Локальная компоновка перечисленных исходных рисунков; сами рисунки не изменены."
+    }
+  ],
+  "sources": [
+    {
+      "id": "musa_2022",
+      "title": "MUSA consensus, revised definitions of adenomyosis, 2022",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9328356/",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/musa_2022.html",
+      "sha256": "4d89be38e9330572ccda839413193dd531ba93e14c3fe6bab8a9c910c158295d",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Сохранена веб-страница/страница публикации; не обязательно полный документ.",
+      "download_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9328356/",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/musa_2022.html",
+      "role": "algorithm_primary_source"
+    }
+  ],
+  "visual_scope_ru": "guide.svg — схема правил, не новый валидированный атлас. Архивные изображения используются только с указанной ролью и источником.",
+  "original_scale_access_url": null
+}

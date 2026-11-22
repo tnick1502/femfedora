@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "describe_tanner_breast_stage",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "B1",
+      "arguments": {
+        "observed_stage": 1
+      },
+      "expected": "B1: препубертатная стадия."
+    },
+    {
+      "id": "B2",
+      "arguments": {
+        "observed_stage": 2
+      },
+      "expected": "B2: формирование железистого бугорка."
+    },
+    {
+      "id": "B3",
+      "arguments": {
+        "observed_stage": 3
+      },
+      "expected": "B3: дальнейшее увеличение без разделения контуров."
+    },
+    {
+      "id": "B4",
+      "arguments": {
+        "observed_stage": 4
+      },
+      "expected": "B4: ареола и сосок формируют вторичное возвышение."
+    },
+    {
+      "id": "B5",
+      "arguments": {
+        "observed_stage": 5
+      },
+      "expected": "B5: зрелый контур молочной железы."
+    },
+    {
+      "id": "invalid_stage",
+      "arguments": {
+        "observed_stage": 6
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

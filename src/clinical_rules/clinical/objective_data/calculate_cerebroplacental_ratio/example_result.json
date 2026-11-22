@@ -1,0 +1,10 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "calculate_cerebroplacental_ratio",
+  "arguments": {
+    "mca_pulsatility_index": 1.5,
+    "ua_pulsatility_index": 1
+  },
+  "result": 1.5,
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

@@ -1,0 +1,41 @@
+schema_version: '1.0'
+tool_id: describe_tanner_breast_stage
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: Сопоставить экспертно установленную стадию B1–B5 с описанием.
+unit_ru: строковое описание
+missing_data_ru: Обязательна стадия осмотра, а не возраст.
+rules:
+- condition_ru: '1'
+  code: B1
+  conclusion_ru: Препубертатная стадия.
+  urgent: null
+- condition_ru: '2'
+  code: B2
+  conclusion_ru: Формирование железистого бугорка.
+  urgent: null
+- condition_ru: '3'
+  code: B3
+  conclusion_ru: Дальнейшее увеличение без разделения контуров.
+  urgent: null
+- condition_ru: '4'
+  code: B4
+  conclusion_ru: Ареола и сосок формируют вторичное возвышение.
+  urgent: null
+- condition_ru: '5'
+  code: B5
+  conclusion_ru: Зрелый контур молочной железы.
+  urgent: null
+notes_ru: Только молочные железы; не стадия лобкового оволосения. Автоматического вывода о норме по возрасту нет.
+  Иллюстрации — ориентир для профессионального осмотра, не распознавание изображений.
+recall_period_ru: По клиническому протоколу и дате обследования
+source_ids:
+- tanner_1969
+python_return_annotation: str
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru: null
+codes_match_returned_category: false

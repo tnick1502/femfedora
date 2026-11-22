@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_fetal_growth_ru",
+  "title_ru": "Отдельные критерии ЗРП РФ 2025",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "КР ЗРП 2025, таблица 2 на PDF 10–11.",
+  "verified_ru": "Проверены <3, <10+патологический допплер, подтверждённое серийное замедление, границы ровно 3/10 и неизвестные компоненты. Ссылки уточнены с учётом переноса таблицы на следующую страницу.",
+  "residual_limits_ru": [
+    "Центили и их стандарт приходят извне; функция их не вычисляет.",
+    "Не полная диагностика/классификация степени ЗРП, не выбор срока родов."
+  ],
+  "issue_ids": [],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [],
+  "primary_source_ids": [
+    "ru_fgr_2025"
+  ],
+  "form_fields_reviewed": 5,
+  "signature": "(efw_centile: 'float | None', abdominal_circumference_centile: 'float | None', *, reference_standard: 'str', abnormal_doppler: 'bool | None', growth_deceleration: 'bool | None') -> 'Assessment'",
+  "russian_guidelines": {
+    "api": "assess_fetal_growth_ru",
+    "canonical_api": "src.clinical_rules.clinical.mixed.assess_fetal_growth_ru.function.assess_fetal_growth_ru",
+    "original_disposition": "clinical",
+    "included": true,
+    "status": "documented_in_reviewed_russian_guideline",
+    "source_ids": [
+      "ru_fgr_2025"
+    ],
+    "pdf_pages": [
+      10,
+      11
+    ],
+    "section": "Таблица 2",
+    "role": "guideline_criteria_component",
+    "reason_ru": "Проверяется часть признаков из таблицы; центильные стандарты и изменения роста подтверждает врач.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "63929c0ad02077d0a8f6c7875a8ae1864d357b2734b10b72af00aed9532c9b1f",
+    "form.yaml": "b9eddd4355c960a6ab7c045e064685dcb500f434a251830a3635d7b889a57d40",
+    "results.yaml": "b07a1488dfa1dc62bd014b3a825b38d15e990947dd5a78f4d3a73cae32d4ca93",
+    "materials.json": "e7e95427a0d9cabcbe670fa6ad2cbe5eb4598c62f778e5f1209b0cb634cb6947",
+    "test_cases.json": "1bf4457c104695f45f005f6f2769350d0b6b4af269aa023c765125a7ec843bf1",
+    "test_function.py": "4acdb03ff84a6d1dbcc7fb979acd0b1e75320a340bc05881b4d42dcf0550bd8d",
+    "example_answers.json": "dde2953f60b9e38da60d2e02bbf7f75a2f1adb59cdbe552d491700222413e95e",
+    "example_result.json": "57fb1b6630ccdafa1d7d90bb0eeaf9180be18f83cc43be81d238de5e54d03061",
+    "README.md": "c3be56621f0f48d5f02978abeb3c731f036286ac85c5f366d77f3cc7fc12bddb",
+    "AUDIT.md": "e1692af15ee2635bd037a9564280f83acc4c27200d4303b47617d7038121fec8"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

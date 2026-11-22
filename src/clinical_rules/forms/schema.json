@@ -1,0 +1,483 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:femfedora:clinical-form:1.0",
+  "title": "Русскоязычная форма ввода клинических данных",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "language",
+    "form_kind",
+    "function",
+    "clinical_status",
+    "software_clinical_approval",
+    "russian_guidelines",
+    "instructions_ru",
+    "sources",
+    "fields",
+    "rules",
+    "result",
+    "example_path"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "const": "ru"
+    },
+    "form_kind": {
+      "enum": [
+        "clinical_data_entry",
+        "service_query"
+      ]
+    },
+    "function": {
+      "type": "object",
+      "required": [
+        "import_path",
+        "fixed_arguments",
+        "containers"
+      ],
+      "properties": {
+        "import_path": {
+          "type": "string",
+          "pattern": "^src\\.clinical_rules\\."
+        },
+        "fixed_arguments": {
+          "type": "object"
+        },
+        "containers": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "clinical_status": {
+      "enum": [
+        "clinical",
+        "restricted",
+        "reference_only",
+        "common"
+      ]
+    },
+    "software_clinical_approval": {
+      "const": false
+    },
+    "russian_guidelines": {
+      "type": "object",
+      "required": [
+        "api",
+        "included",
+        "status",
+        "source_ids",
+        "fixed_arguments",
+        "software_clinical_approval"
+      ]
+    },
+    "instructions_ru": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "recall_period_ru": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "url"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "question",
+          "data_kind",
+          "respondent",
+          "binding",
+          "answer"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "question": {
+            "type": "string",
+            "minLength": 5
+          },
+          "data_kind": {
+            "enum": [
+              "questionnaire",
+              "laboratory_analysis",
+              "measurement",
+              "clinical_assessment",
+              "clinical_history",
+              "clinical_examination",
+              "service"
+            ]
+          },
+          "respondent": {
+            "enum": [
+              "patient",
+              "clinician",
+              "laboratory_record"
+            ]
+          },
+          "binding": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": [
+                      "string",
+                      "integer"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "answer": {
+            "type": "object",
+            "required": [
+              "type",
+              "required",
+              "nullable"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "boolean",
+                  "integer",
+                  "number",
+                  "string",
+                  "date"
+                ]
+              },
+              "required": {
+                "const": true
+              },
+              "nullable": {
+                "type": "boolean"
+              },
+              "minimum": {
+                "type": "number"
+              },
+              "maximum": {
+                "type": "number"
+              },
+              "exclusive_minimum": {
+                "type": "number"
+              },
+              "format": {
+                "const": "YYYY-MM-DD"
+              },
+              "min_length": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "strip_for_validation": {
+                "type": "boolean"
+              },
+              "options": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "value",
+                    "label"
+                  ],
+                  "properties": {
+                    "value": {
+                      "type": [
+                        "string",
+                        "integer",
+                        "number",
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "unit": {
+            "type": "object",
+            "required": [
+              "code",
+              "label"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "analysis": {
+            "type": "object",
+            "required": [
+              "name_ru",
+              "specimen_ru",
+              "is_laboratory_test",
+              "reference_interval",
+              "source_required",
+              "unit_submission_required"
+            ],
+            "properties": {
+              "name_ru": {
+                "type": "string"
+              },
+              "specimen_ru": {
+                "type": "string"
+              },
+              "is_laboratory_test": {
+                "const": true
+              },
+              "reference_interval": {
+                "type": "null"
+              },
+              "source_required": {
+                "const": true
+              },
+              "unit_submission_required": {
+                "const": true
+              }
+            },
+            "additionalProperties": false
+          },
+          "submission_format": {
+            "const": "quantity"
+          },
+          "range_kind": {
+            "const": "software_input_range_not_reference_interval"
+          },
+          "help_ru": {
+            "type": "string"
+          },
+          "original_item_number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "wording_status": {
+            "const": "coded_result_entry_from_original_form"
+          },
+          "original_question_reference": {
+            "type": "object",
+            "required": [
+              "method",
+              "question_code",
+              "source_file"
+            ]
+          },
+          "visible_when": {
+            "type": "object",
+            "required": [
+              "answer",
+              "equals"
+            ],
+            "properties": {
+              "answer": {
+                "type": "string"
+              },
+              "equals": {}
+            },
+            "additionalProperties": false
+          },
+          "inactive_value_required": {
+            "const": true
+          },
+          "inactive_value": {}
+        },
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "data_kind": {
+                  "const": "laboratory_analysis"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "analysis",
+                "unit",
+                "submission_format"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "description_ru",
+          "severity",
+          "assertion"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "description_ru": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "error",
+              "applicability"
+            ]
+          },
+          "assertion": {
+            "$ref": "#/$defs/expression"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "description_ru",
+        "calculation_owner",
+        "automatic_treatment"
+      ],
+      "properties": {
+        "description_ru": {
+          "type": "string"
+        },
+        "calculation_owner": {
+          "const": "python_function"
+        },
+        "automatic_treatment": {
+          "const": false
+        },
+        "safety_rule_ru": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "example_path": {
+      "type": "string",
+      "pattern": "^(forms/examples/[a-z0-9_]+\\.json|clinical/(questionnaires|objective_data|mixed)/[a-z0-9_]+/example_answers\\.json)$"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "expression": {
+      "type": "object",
+      "oneOf": [
+        {
+          "required": [
+            "answer"
+          ]
+        },
+        {
+          "required": [
+            "value"
+          ]
+        },
+        {
+          "required": [
+            "op",
+            "args"
+          ]
+        }
+      ],
+      "properties": {
+        "answer": {
+          "type": "string"
+        },
+        "value": {},
+        "op": {
+          "enum": [
+            "all",
+            "any",
+            "not",
+            "implies",
+            "eq",
+            "ne",
+            "gt",
+            "gte",
+            "lt",
+            "lte",
+            "add",
+            "mul",
+            "sub",
+            "max"
+          ]
+        },
+        "args": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/expression"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

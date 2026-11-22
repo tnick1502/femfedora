@@ -1,0 +1,216 @@
+schema_version: '1.0'
+id: assess_musa_features
+title: 'MUSA 2022: признаки аденомиоза'
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.objective_data.assess_musa_features.function.assess_musa_features
+  fixed_arguments: {}
+  containers:
+    signs:
+      type: object
+      keys:
+      - myometrial_cysts
+      - hyperechogenic_islands
+      - subendometrial_lines_or_buds
+      - globular_uterus
+      - asymmetrical_thickening
+      - fan_shaped_shadowing
+      - translesional_vascularity
+      - irregular_junctional_zone
+      - interrupted_junctional_zone
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: assess_musa_features
+  canonical_api: src.clinical_rules.clinical.objective_data.assess_musa_features.function.assess_musa_features
+  original_disposition: clinical
+  included: false
+  status: named_algorithm_not_confirmed
+  source_ids: []
+  pdf_pages: []
+  section: null
+  role: standardized_feature_summary
+  reason_ru: Сводка MUSA 2022 не является автоматически российской диагностической шкалой.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- Прямые и косвенные УЗ-признаки вводит специалист; их объединение не является валидированной вероятностной моделью
+  диагноза.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+- Категория «только косвенные» требует, чтобы все три прямых признака были оценены и отсутствовали. Неизвестный
+  прямой признак сохраняет недостаточность данных.
+sources:
+- id: musa_2022
+  title: MUSA consensus, revised definitions of adenomyosis, 2022
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9328356/
+fields:
+- id: signs_myometrial_cysts
+  question: Выявлены ли кисты миометрия?
+  data_kind: clinical_examination
+  respondent: clinician
+  binding:
+  - signs
+  - myometrial_cysts
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: signs_hyperechogenic_islands
+  question: Выявлены ли гиперэхогенные островки в миометрии?
+  data_kind: clinical_examination
+  respondent: clinician
+  binding:
+  - signs
+  - hyperechogenic_islands
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: signs_subendometrial_lines_or_buds
+  question: Выявлены ли субэндометриальные эхогенные линии или почки?
+  data_kind: clinical_examination
+  respondent: clinician
+  binding:
+  - signs
+  - subendometrial_lines_or_buds
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: signs_globular_uterus
+  question: Имеет ли матка шаровидную форму?
+  data_kind: clinical_examination
+  respondent: clinician
+  binding:
+  - signs
+  - globular_uterus
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: signs_asymmetrical_thickening
+  question: Есть ли асимметрия толщины стенок миометрия?
+  data_kind: clinical_examination
+  respondent: clinician
+  binding:
+  - signs
+  - asymmetrical_thickening
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: signs_fan_shaped_shadowing
+  question: Есть ли веерообразные акустические тени?
+  data_kind: clinical_examination
+  respondent: clinician
+  binding:
+  - signs
+  - fan_shaped_shadowing
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: signs_translesional_vascularity
+  question: Есть ли сосуды, проходящие через измененный участок?
+  data_kind: clinical_examination
+  respondent: clinician
+  binding:
+  - signs
+  - translesional_vascularity
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: signs_irregular_junctional_zone
+  question: Есть ли неровность переходной зоны?
+  data_kind: clinical_examination
+  respondent: clinician
+  binding:
+  - signs
+  - irregular_junctional_zone
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: signs_interrupted_junctional_zone
+  question: Есть ли прерывистость переходной зоны?
+  data_kind: clinical_examination
+  respondent: clinician
+  binding:
+  - signs
+  - interrupted_junctional_zone
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+rules: []
+result:
+  description_ru: список находок; косвенные признаки без прямых не подтверждают аденомиоз
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/objective_data/assess_musa_features/example_answers.json

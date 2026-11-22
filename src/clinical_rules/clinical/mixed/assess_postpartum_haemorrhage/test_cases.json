@@ -1,0 +1,278 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_postpartum_haemorrhage",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "below300",
+      "arguments": {
+        "measured_blood_loss_ml": 299,
+        "heart_rate_bpm": 100,
+        "systolic_mmhg": 110,
+        "diastolic_mmhg": 70,
+        "hours_after_birth": 2,
+        "delivery_mode": "vaginal",
+        "haemodynamic_instability": false,
+        "protocol": "who_2025"
+      },
+      "expected": {
+        "category": "listed_thresholds_not_met",
+        "urgent": false
+      }
+    },
+    {
+      "id": "300_normal",
+      "arguments": {
+        "measured_blood_loss_ml": 300,
+        "heart_rate_bpm": 100,
+        "systolic_mmhg": 110,
+        "diastolic_mmhg": 70,
+        "hours_after_birth": 2,
+        "delivery_mode": "vaginal",
+        "haemodynamic_instability": false,
+        "protocol": "who_2025"
+      },
+      "expected": {
+        "category": "listed_thresholds_not_met",
+        "urgent": false
+      }
+    },
+    {
+      "id": "300_tachy",
+      "arguments": {
+        "measured_blood_loss_ml": 300,
+        "heart_rate_bpm": 101,
+        "systolic_mmhg": 110,
+        "diastolic_mmhg": 70,
+        "hours_after_birth": 2,
+        "delivery_mode": "vaginal",
+        "haemodynamic_instability": false,
+        "protocol": "who_2025"
+      },
+      "expected": {
+        "category": "urgent_assessment",
+        "urgent": true
+      }
+    },
+    {
+      "id": "equal500",
+      "arguments": {
+        "measured_blood_loss_ml": 500,
+        "heart_rate_bpm": 100,
+        "systolic_mmhg": 110,
+        "diastolic_mmhg": 70,
+        "hours_after_birth": 2,
+        "delivery_mode": "vaginal",
+        "haemodynamic_instability": false,
+        "protocol": "who_2025"
+      },
+      "expected": {
+        "category": "urgent_assessment",
+        "urgent": true
+      }
+    },
+    {
+      "id": "24hours",
+      "arguments": {
+        "measured_blood_loss_ml": 500,
+        "heart_rate_bpm": 100,
+        "systolic_mmhg": 110,
+        "diastolic_mmhg": 70,
+        "hours_after_birth": 24,
+        "delivery_mode": "vaginal",
+        "haemodynamic_instability": false,
+        "protocol": "who_2025"
+      },
+      "expected": {
+        "category": "urgent_assessment",
+        "urgent": true
+      }
+    },
+    {
+      "id": "after24",
+      "arguments": {
+        "measured_blood_loss_ml": 500,
+        "heart_rate_bpm": 100,
+        "systolic_mmhg": 110,
+        "diastolic_mmhg": 70,
+        "hours_after_birth": 24.1,
+        "delivery_mode": "vaginal",
+        "haemodynamic_instability": false,
+        "protocol": "who_2025"
+      },
+      "expected": {
+        "category": "outside_rule_window",
+        "urgent": false
+      }
+    },
+    {
+      "id": "late_unstable",
+      "arguments": {
+        "measured_blood_loss_ml": 299,
+        "heart_rate_bpm": 100,
+        "systolic_mmhg": 110,
+        "diastolic_mmhg": 70,
+        "hours_after_birth": 48,
+        "delivery_mode": "vaginal",
+        "haemodynamic_instability": true,
+        "protocol": "who_2025"
+      },
+      "expected": {
+        "category": "urgent_assessment",
+        "urgent": true
+      }
+    },
+    {
+      "id": "ru_vaginal500",
+      "arguments": {
+        "measured_blood_loss_ml": 500,
+        "heart_rate_bpm": 100,
+        "systolic_mmhg": 110,
+        "diastolic_mmhg": 70,
+        "hours_after_birth": 2,
+        "delivery_mode": "vaginal",
+        "haemodynamic_instability": false,
+        "protocol": "ru_2025"
+      },
+      "expected": {
+        "category": "urgent_assessment",
+        "urgent": true
+      }
+    },
+    {
+      "id": "ru_cs999",
+      "arguments": {
+        "measured_blood_loss_ml": 999,
+        "heart_rate_bpm": 100,
+        "systolic_mmhg": 110,
+        "diastolic_mmhg": 70,
+        "hours_after_birth": 2,
+        "delivery_mode": "caesarean",
+        "haemodynamic_instability": false,
+        "protocol": "ru_2025"
+      },
+      "expected": {
+        "category": "listed_thresholds_not_met",
+        "urgent": false
+      }
+    },
+    {
+      "id": "ru_cs1000",
+      "arguments": {
+        "measured_blood_loss_ml": 1000,
+        "heart_rate_bpm": 100,
+        "systolic_mmhg": 110,
+        "diastolic_mmhg": 70,
+        "hours_after_birth": 2,
+        "delivery_mode": "caesarean",
+        "haemodynamic_instability": false,
+        "protocol": "ru_2025"
+      },
+      "expected": {
+        "category": "urgent_assessment",
+        "urgent": true
+      }
+    },
+    {
+      "id": "outside_42days",
+      "arguments": {
+        "measured_blood_loss_ml": 299,
+        "heart_rate_bpm": 100,
+        "systolic_mmhg": 110,
+        "diastolic_mmhg": 70,
+        "hours_after_birth": 1009,
+        "delivery_mode": "vaginal",
+        "haemodynamic_instability": false,
+        "protocol": "who_2025"
+      },
+      "raises": "ClinicalInputError"
+    },
+    {
+      "id": "all_vital_equalities_not_abnormal",
+      "arguments": {
+        "measured_blood_loss_ml": 300,
+        "heart_rate_bpm": 100,
+        "systolic_mmhg": 100,
+        "diastolic_mmhg": 60,
+        "hours_after_birth": 2,
+        "delivery_mode": "vaginal",
+        "haemodynamic_instability": false,
+        "protocol": "who_2025"
+      },
+      "expected": {
+        "category": "listed_thresholds_not_met",
+        "urgent": false
+      }
+    },
+    {
+      "id": "isolated_sbp_equal100",
+      "arguments": {
+        "measured_blood_loss_ml": 300,
+        "heart_rate_bpm": 80,
+        "systolic_mmhg": 100,
+        "diastolic_mmhg": 70,
+        "hours_after_birth": 2,
+        "delivery_mode": "vaginal",
+        "haemodynamic_instability": false,
+        "protocol": "who_2025"
+      },
+      "expected": {
+        "category": "listed_thresholds_not_met",
+        "urgent": false
+      }
+    },
+    {
+      "id": "isolated_sbp_below100",
+      "arguments": {
+        "measured_blood_loss_ml": 300,
+        "heart_rate_bpm": 80,
+        "systolic_mmhg": 99.99,
+        "diastolic_mmhg": 70,
+        "hours_after_birth": 2,
+        "delivery_mode": "vaginal",
+        "haemodynamic_instability": false,
+        "protocol": "who_2025"
+      },
+      "expected": {
+        "category": "urgent_assessment",
+        "urgent": true
+      }
+    },
+    {
+      "id": "isolated_dbp_equal60",
+      "arguments": {
+        "measured_blood_loss_ml": 300,
+        "heart_rate_bpm": 80,
+        "systolic_mmhg": 120,
+        "diastolic_mmhg": 60,
+        "hours_after_birth": 2,
+        "delivery_mode": "vaginal",
+        "haemodynamic_instability": false,
+        "protocol": "who_2025"
+      },
+      "expected": {
+        "category": "listed_thresholds_not_met",
+        "urgent": false
+      }
+    },
+    {
+      "id": "isolated_dbp_below60",
+      "arguments": {
+        "measured_blood_loss_ml": 300,
+        "heart_rate_bpm": 80,
+        "systolic_mmhg": 120,
+        "diastolic_mmhg": 59.99,
+        "hours_after_birth": 2,
+        "delivery_mode": "vaginal",
+        "haemodynamic_instability": false,
+        "protocol": "who_2025"
+      },
+      "expected": {
+        "category": "urgent_assessment",
+        "urgent": true
+      }
+    }
+  ]
+}

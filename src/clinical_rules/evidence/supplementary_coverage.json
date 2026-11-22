@@ -1,0 +1,67 @@
+[
+  {
+    "id": "caro",
+    "title": "Индекс Caro",
+    "python_api": [
+      "src.clinical_rules.restricted.research_indices.calculate_caro_index"
+    ],
+    "source": "https://calculator.fomin-clinic.ru/assets/js/app.js",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "calculate_caro_index": "restricted"
+    }
+  },
+  {
+    "id": "homa",
+    "title": "HOMA1-IR",
+    "python_api": [
+      "src.clinical_rules.restricted.research_indices.calculate_homa_ir"
+    ],
+    "source": "https://calculator.fomin-clinic.ru/assets/js/app.js",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "calculate_homa_ir": "restricted"
+    }
+  },
+  {
+    "id": "quicki",
+    "title": "QUICKI",
+    "python_api": [
+      "src.clinical_rules.restricted.research_indices.calculate_quicki"
+    ],
+    "source": "https://calculator.fomin-clinic.ru/assets/js/app.js",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "calculate_quicki": "restricted"
+    }
+  },
+  {
+    "id": "qol",
+    "title": "UFS-QOL: исходная PDF-анкета",
+    "python_api": [
+      "src.clinical_rules.clinical.questionnaires.scales.calculate_ufs_qol"
+    ],
+    "source": "https://calculator.fomin-clinic.ru/assets/js/app.js",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "calculate_ufs_qol": "clinical"
+    }
+  },
+  {
+    "id": "pelvis-pain",
+    "title": "Анкета тазовой боли: исходный PDF",
+    "python_api": [
+      "src.clinical_rules.clinical.questionnaires.scales.calculate_sf_mpq2"
+    ],
+    "source": "https://calculator.fomin-clinic.ru/assets/js/app.js",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "calculate_sf_mpq2": "clinical"
+    }
+  }
+]

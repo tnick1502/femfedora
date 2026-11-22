@@ -1,0 +1,49 @@
+schema_version: '1.0'
+tool_id: assess_pregnancy_anaemia_who
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: 'WHO 2024: I/III триместр ≥110 норма, 100–<110 лёгкая; II ≥105 норма, 95–<105 лёгкая; во всех 70–ниже
+  лёгкого порога умеренная, <70 тяжёлая.'
+unit_ru: гемоглобин г/л и категория
+missing_data_ru: Hb, триместр и подтверждение высотной коррекции обязательны.
+rules:
+- condition_ru: Коррекция высоты/контекста не подтверждена; приоритет
+  code: adjustment_required
+  conclusion_ru: Сначала требуется корректная интерпретация измерения с учётом высоты.
+  urgent: false
+- condition_ru: Hb ≥105 во II, ≥110 в I/III
+  code: normal_range
+  conclusion_ru: Порог анемии WHO 2024 не достигнут; дефицит железа этим не исключён.
+  urgent: false
+- condition_ru: 95≤Hb<105 во II; 100≤Hb<110 в I/III
+  code: mild
+  conclusion_ru: Лёгкая анемия по триместровым порогам WHO 2024.
+  urgent: false
+- condition_ru: 70≤Hb<95 во II; 70≤Hb<100 в I/III
+  code: moderate
+  conclusion_ru: Умеренная анемия по WHO 2024.
+  urgent: false
+- condition_ru: Hb<70 после подтверждённой коррекции
+  code: severe
+  conclusion_ru: Тяжёлая анемия; требуется срочная врачебная оценка.
+  urgent: true
+notes_ru: Не устанавливает железодефицит и не рассчитывает дозу железа. На уровне моря altitude_adjusted=True означает,
+  что поправка не требуется.
+recall_period_ru: По клиническому протоколу и дате обследования
+source_ids:
+- who_anaemia_2024
+python_return_annotation: Assessment
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru:
+  value: Числовое значение, стадия или null; смысл специфичен для функции.
+  category: Код результата; русская расшифровка в rules.
+  rule_id: Версия реализованного правила.
+  source_ids: Идентификаторы первоисточников.
+  reasons: Известные основания, не обязательно переведённые внутренние коды.
+  missing: Неизвестные/пропущенные компоненты; не равны отрицательным.
+  urgent: Сигнал срочности только внутри области данного алгоритма; False не гарантирует отсутствие срочности.
+codes_match_returned_category: true

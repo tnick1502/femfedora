@@ -1,0 +1,26 @@
+schema_version: '1.0'
+tool_id: calculate_obstetric_shock_index
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: ЧСС, уд/мин / САД, мм рт. ст.
+unit_ru: безразмерное отношение
+missing_data_ru: Оба измерения обязательны.
+rules:
+- condition_ru: Допустимые ЧСС и САД
+  code: numeric_result
+  conclusion_ru: Получен акушерский шоковый индекс; его следует оценивать с кровопотерей, динамикой и состоянием
+    пациентки.
+  urgent: null
+notes_ru: Низкое значение не исключает кровотечение. Порог >1 используется отдельным алгоритмом WHO 2025 для сочетанного
+  критерия, но не является полным самостоятельным правилом.
+recall_period_ru: По клиническому протоколу и дате обследования
+source_ids:
+- who_pph_2025
+python_return_annotation: float
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru: null
+codes_match_returned_category: false

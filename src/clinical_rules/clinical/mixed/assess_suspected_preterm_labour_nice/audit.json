@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_suspected_preterm_labour_nice",
+  "title_ru": "NICE NG25: диагностическая ветвь при симптомах ПР",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "NICE NG25, раздел Diagnosing preterm labour for women with intact membranes.",
+  "verified_ru": "Проверены одноплодие, симптомы, оболочки, границы 30+0/37+0, длина ≤15 мм и fFN>50, причём ровно 50 не положительно. Уточнён горизонт отрицательной ветви — ближайшие 48 часов.",
+  "residual_limits_ru": [
+    "Только один из двух тестов; fFN при недоступности/неприемлемости цервикометрии.",
+    "Отрицательный тест не исключает ПР за весь остаток беременности и не отменяет повторного обращения при симптомах."
+  ],
+  "issue_ids": [
+    "D15"
+  ],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [
+    {
+      "id": "D15",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "Симптоматическая ветвь ПР NICE: в русском выводе явно указан горизонт ближайших 48 часов."
+    }
+  ],
+  "primary_source_ids": [
+    "nice_ng25_pdf"
+  ],
+  "form_fields_reviewed": 7,
+  "signature": "(gestational_age_days: 'int', cervical_length_mm: 'float | None', fetal_fibronectin_ng_ml: 'float | None', *, symptomatic: 'bool', membranes_intact: 'bool', test_quality_valid: 'bool', singleton_pregnancy: 'bool') -> 'Assessment'",
+  "russian_guidelines": {
+    "api": "assess_suspected_preterm_labour_nice",
+    "canonical_api": "src.clinical_rules.clinical.mixed.assess_suspected_preterm_labour_nice.function.assess_suspected_preterm_labour_nice",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "foreign_protocol",
+    "source_ids": [
+      "ru_ptl_2024"
+    ],
+    "pdf_pages": [],
+    "section": null,
+    "role": "guideline_criteria_component",
+    "reason_ru": "Реализована диагностическая ветвь NICE NG25, а не российский протокол.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "9e4936453fb3705b9868cac2e1187aa82ac502ba04b405acb33f864b1e229247",
+    "form.yaml": "66535af68c2de058ef4db6c3d12518ff2c39e36a72602c2bcc585ca480f7901e",
+    "results.yaml": "cb631802bd52e4f36fe080577eb5c3794efa2383bf5d3df3d7d8a51700d23069",
+    "materials.json": "885ed8cbba388892eb61db3500bd1d348c6993517a536ec02717cb3a7dbba932",
+    "test_cases.json": "9b9668e89ed37277df75108877dcafb9fb3a91eeb2f51420b3a8534f862be7ce",
+    "test_function.py": "35239067cf09c688fd3102e649e8316fe5140f77882115f6a547380273372fef",
+    "example_answers.json": "9e47aa470c45be189964c91e56c42f22010deeb9f4b27643e08dec886dc373b6",
+    "example_result.json": "fb56786b87c9972bae93187ce5979c831cadb62ef7beae85a6670da9bd4d38a5",
+    "README.md": "7c41458b20ef59b7e349ca9bf3ffb81b6de2652abe69af631c354a1067b75462",
+    "AUDIT.md": "3a67f434e1e8af44e4083bdfb16a98a046df62bfba7d43514f53bf301513d4fc"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

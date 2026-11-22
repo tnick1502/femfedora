@@ -1,0 +1,1163 @@
+schema_version: '1.0'
+id: calculate_ufs_qol
+title: 'UFS-QOL: симптомы миомы и качество жизни'
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.questionnaires.calculate_ufs_qol.function.calculate_ufs_qol
+  fixed_arguments: {}
+  containers:
+    symptom_scores:
+      type: array
+      length: 8
+    quality_of_life_scores:
+      type: array
+      length: 29
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: calculate_ufs_qol
+  canonical_api: src.clinical_rules.clinical.questionnaires.calculate_ufs_qol.function.calculate_ufs_qol
+  original_disposition: clinical
+  included: false
+  status: named_form_not_confirmed
+  source_ids:
+  - ru_fibroids_2024
+  pdf_pages: []
+  section: null
+  role: validated_questionnaire_scoring
+  reason_ru: В проверенной КР миомы 2024 название UFS-QOL и ключ именно этой формы не подтверждены.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- Полная исходная форма 8+29 вопросов за 3 месяца; направления двух шкал различаются; пропуски отклоняются.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+- Это готовая форма переноса ответов/баллов из указанной оригинальной анкеты. Описательные подписи не являются новым
+  валидированным переводом ее полного текста.
+sources:
+- id: ufs_qol
+  title: 'Jindal et al. 2023, Appendix B: UFS-QOL Scoring Manual, адаптировано из Spies 2002'
+  url: https://iris.uniroma1.it/retrieve/f07ed140-479b-4432-83a2-4be4af5e4aaf/GMIT-12-15.pdf
+- id: ru_fibroids_2024
+  title: 'КР РФ: Миома матки'
+  url: https://drive.google.com/file/d/1W57cS9Yq1DoJB8GNLmPny1hpI-pC5bXV/view
+fields:
+- id: symptom_scores_01
+  question: Какой балл получен в пункте 1 оригинального UFS-QOL «Обильность менструального кровотечения»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - symptom_scores
+  - 0
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: 5
+      label: Очень сильно беспокоит
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 1
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: symptom_scores_02
+  question: Какой балл получен в пункте 2 оригинального UFS-QOL «Сгустки»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - symptom_scores
+  - 1
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: 5
+      label: Очень сильно беспокоит
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 2
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: symptom_scores_03
+  question: Какой балл получен в пункте 3 оригинального UFS-QOL «Длительность менструаций»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - symptom_scores
+  - 2
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: 5
+      label: Очень сильно беспокоит
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 3
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: symptom_scores_04
+  question: Какой балл получен в пункте 4 оригинального UFS-QOL «Интервалы между менструациями»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - symptom_scores
+  - 3
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: 5
+      label: Очень сильно беспокоит
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 4
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: symptom_scores_05
+  question: Какой балл получен в пункте 5 оригинального UFS-QOL «Давление в тазу»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - symptom_scores
+  - 4
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: 5
+      label: Очень сильно беспокоит
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 5
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: symptom_scores_06
+  question: Какой балл получен в пункте 6 оригинального UFS-QOL «Дневное мочеиспускание»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - symptom_scores
+  - 5
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: 5
+      label: Очень сильно беспокоит
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 6
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: symptom_scores_07
+  question: Какой балл получен в пункте 7 оригинального UFS-QOL «Ночное мочеиспускание»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - symptom_scores
+  - 6
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: 5
+      label: Очень сильно беспокоит
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 7
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: symptom_scores_08
+  question: Какой балл получен в пункте 8 оригинального UFS-QOL «Усталость»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - symptom_scores
+  - 7
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Не беспокоит
+    - value: 2
+      label: Немного беспокоит
+    - value: 3
+      label: Умеренно беспокоит
+    - value: 4
+      label: Сильно беспокоит
+    - value: 5
+      label: Очень сильно беспокоит
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 8
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_01
+  question: Какой балл получен в пункте 9 оригинального UFS-QOL «Неопределенность начала и длительности менструации»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 0
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 9
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_02
+  question: Какой балл получен в пункте 10 оригинального UFS-QOL «Беспокойство при поездках»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 1
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 10
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_03
+  question: Какой балл получен в пункте 11 оригинального UFS-QOL «Физическая активность»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 2
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 11
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_04
+  question: Какой балл получен в пункте 12 оригинального UFS-QOL «Утомление»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 3
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 12
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_05
+  question: Какой балл получен в пункте 13 оригинального UFS-QOL «Сокращение занятий физкультурой»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 4
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 13
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_06
+  question: Какой балл получен в пункте 14 оригинального UFS-QOL «Контроль над жизнью»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 5
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 14
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_07
+  question: Какой балл получен в пункте 15 оригинального UFS-QOL «Загрязнение белья»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 6
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 15
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_08
+  question: Какой балл получен в пункте 16 оригинального UFS-QOL «Продуктивность»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 7
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 16
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_09
+  question: Какой балл получен в пункте 17 оригинального UFS-QOL «Дневная сонливость»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 8
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 17
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_10
+  question: Какой балл получен в пункте 18 оригинального UFS-QOL «Изменение массы тела»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 9
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 18
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_11
+  question: Какой балл получен в пункте 19 оригинального UFS-QOL «Повседневные дела»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 10
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 19
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_12
+  question: Какой балл получен в пункте 20 оригинального UFS-QOL «Общение и досуг»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 11
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 20
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_13
+  question: Какой балл получен в пункте 21 оригинального UFS-QOL «Внешний вид живота»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 12
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 21
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_14
+  question: Какой балл получен в пункте 22 оригинального UFS-QOL «Загрязнение постели»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 13
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 22
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_15
+  question: Какой балл получен в пункте 23 оригинального UFS-QOL «Грусть и безнадежность»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 14
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 23
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_16
+  question: Какой балл получен в пункте 24 оригинального UFS-QOL «Подавленность»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 15
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 24
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_17
+  question: Какой балл получен в пункте 25 оригинального UFS-QOL «Истощение»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 16
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 25
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_18
+  question: Какой балл получен в пункте 26 оригинального UFS-QOL «Беспокойство о здоровье»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 17
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 26
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_19
+  question: Какой балл получен в пункте 27 оригинального UFS-QOL «Планирование занятий»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 18
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 27
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_20
+  question: Какой балл получен в пункте 28 оригинального UFS-QOL «Запас средств гигиены и одежды»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 19
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 28
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_21
+  question: Какой балл получен в пункте 29 оригинального UFS-QOL «Смущение»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 20
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 29
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_22
+  question: Какой балл получен в пункте 30 оригинального UFS-QOL «Неопределенность будущего»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 21
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 30
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_23
+  question: Какой балл получен в пункте 31 оригинального UFS-QOL «Раздражительность»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 22
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 31
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_24
+  question: Какой балл получен в пункте 32 оригинального UFS-QOL «Загрязнение верхней одежды»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 23
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 32
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_25
+  question: Какой балл получен в пункте 33 оригинального UFS-QOL «Размер одежды во время менструации»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 24
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 33
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_26
+  question: Какой балл получен в пункте 34 оригинального UFS-QOL «Контроль над здоровьем»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 25
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 34
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_27
+  question: Какой балл получен в пункте 35 оригинального UFS-QOL «Слабость»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 26
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 35
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_28
+  question: Какой балл получен в пункте 36 оригинального UFS-QOL «Половое влечение»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 27
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 36
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: quality_of_life_scores_29
+  question: Какой балл получен в пункте 37 оригинального UFS-QOL «Избегание половых контактов»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - quality_of_life_scores
+  - 28
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: Никогда
+    - value: 2
+      label: Редко
+    - value: 3
+      label: Иногда
+    - value: 4
+      label: Большую часть времени
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 37
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+rules: []
+result:
+  description_ru: "symptom_severity, health_related_quality_of_life и шесть подшкал\n    качества жизни, каждая\
+    \ 0–100"
+  calculation_owner: python_function
+  automatic_treatment: false
+recall_period_ru: Последние 3 месяца
+example_path: clinical/questionnaires/calculate_ufs_qol/example_answers.json

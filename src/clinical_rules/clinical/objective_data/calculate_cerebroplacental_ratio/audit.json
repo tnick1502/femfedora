@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_cerebroplacental_ratio",
+  "title_ru": "Цереброплацентарное отношение",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "КР ЗРП 2025, допплерометрия: MCA PI / UA PI.",
+  "verified_ru": "Проверены положительные PI, направление отношения, отсутствие процентов, нуль знаменателя и переполнение.",
+  "residual_limits_ru": [
+    "Центиль зависит от срока и конкретного стандарта; универсальный порог 1,0 не присваивается.",
+    "Техническое качество допплера подтверждается специалистом."
+  ],
+  "issue_ids": [],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [],
+  "primary_source_ids": [
+    "ru_fgr_2025"
+  ],
+  "form_fields_reviewed": 2,
+  "signature": "(mca_pulsatility_index: 'float', ua_pulsatility_index: 'float') -> 'float'",
+  "russian_guidelines": {
+    "api": "calculate_cerebroplacental_ratio",
+    "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_cerebroplacental_ratio.function.calculate_cerebroplacental_ratio",
+    "original_disposition": "clinical",
+    "included": true,
+    "status": "documented_in_reviewed_russian_guideline",
+    "source_ids": [
+      "ru_fgr_2025"
+    ],
+    "pdf_pages": [
+      16
+    ],
+    "section": "2.4",
+    "role": "recommended_measurement_component",
+    "reason_ru": "В КР используется ЦПО; отношение PI СМА / PI АП не заменяет центиль по сроку.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "6e051b861946d901c11fb870a2825d1e31d4eb2df8a9125409bbfe0ab7fed521",
+    "form.yaml": "c9221be4036e593b62037a06ce01113e3467972e81a5c129e878b08146beb7f5",
+    "results.yaml": "2549948910699ab9ed37c0cb2609ea57f6c49c1adb62250ccb34e7dd42bfeba8",
+    "materials.json": "0fd68354af18f7b9f8c0e14ef3ec608b7dac24908daaf64dfb8a66953e180338",
+    "test_cases.json": "f73b81027a64578c19755421976d1192b263467d0197a2232a8289e15cfc130e",
+    "test_function.py": "fb1ff646f696cfba68ec56e0905a2353da1dc403bd3e51eb35a007c2f5ef9442",
+    "example_answers.json": "6d9bd6b2d5ee8c12429fbc92bb46f8fddaf66bcea02e690ea02bdacd7735daee",
+    "example_result.json": "cbc929f37da93a28c38a8746b50041fa586b718dda4510f6e3735fb9fdabeeee",
+    "README.md": "5dcbf60b847016c56def4dfd0321802e17d2297208b39ef966736e53bfffe6ab",
+    "AUDIT.md": "2bcfe8e93f459d23bc4a7617bca60f011ac4cb9ed224d69a9ea0c9c47c0ce398"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

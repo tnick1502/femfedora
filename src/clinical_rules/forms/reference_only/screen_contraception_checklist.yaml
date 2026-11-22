@@ -1,0 +1,2403 @@
+schema_version: '1.0'
+id: screen_contraception_checklist
+title: Архивные ответы перед контрацепцией
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.reference_only.checklists.screen_contraception_checklist
+  fixed_arguments: {}
+  containers:
+    answers:
+      type: object
+      keys_by_answer:
+        field: method
+        values:
+          copper_iud:
+          - q01
+          - q02
+          - q03
+          - q04
+          - q05
+          - q06
+          - q07
+          - q08
+          - q09
+          - q10
+          - q11
+          lng_ius:
+          - q01
+          - q02
+          - q03
+          - q04
+          - q05
+          - q06
+          - q07
+          - q08
+          - q09
+          - q10
+          - q11
+          - q12
+          - q13
+          - q14
+          progestin_implant:
+          - q01
+          - q02
+          - q03
+          - q04
+          - q05
+          - q06
+          - q07
+          - q08
+          - q09
+          - q10
+          progestin_pill:
+          - q01
+          - q02
+          - q03
+          - q04
+          - q05
+          - q06
+          - q07
+          - q08
+          - q09
+          - q10
+          progestin_injection:
+          - q01
+          - q02
+          - q03
+          - q04
+          - q05
+          - q06
+          - q07
+          - q08
+          - q09
+          - q10
+          - q11
+          combined_hormonal:
+          - q01
+          - q02
+          - q03
+          - q04
+          - q05
+          - q06
+          - q07
+          - q08
+          - q09
+          - q10
+          - q11
+          - q12
+          - q13
+          - q14
+          - q15
+          - q16
+          - q17
+          - q18
+          - q19
+          - q20
+          - q21
+          - q22
+          - q23
+          - q24
+          - q25
+          - q26
+          - q27
+clinical_status: reference_only
+software_clinical_approval: false
+russian_guidelines:
+  api: screen_contraception_checklist
+  canonical_api: src.clinical_rules.reference_only.checklists.screen_contraception_checklist
+  original_disposition: reference_only
+  included: false
+  status: not_confirmed_in_reviewed_sources
+  source_ids: []
+  pdf_pages: []
+  section: null
+  role: reference_checklist
+  reason_ru: Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.
+  fixed_arguments: {}
+  software_clinical_approval: false
+instructions_ru:
+- Все отрицательные ответы не означают медицинскую приемлемость; нужна действующая матрица MEC и контекст.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+sources:
+- id: fomin
+  title: 'Клиника Фомина: снимок всех 34 разделов'
+  url: https://calculator.fomin-clinic.ru/
+- id: who_mec_2025
+  title: 'WHO: Medical eligibility criteria for contraceptive use, sixth edition, 2025'
+  url: https://www.who.int/publications/i/item/9789240115583
+fields:
+- id: method
+  question: Для какого метода контрацепции требуется архивный чек-лист?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - method
+  answer:
+    type: string
+    required: true
+    nullable: false
+    options:
+    - value: copper_iud
+      label: Металлсодержащий внутриматочный контрацептив
+    - value: lng_ius
+      label: Левоноргестрелсодержащая внутриматочная система
+    - value: progestin_implant
+      label: Прогестиновый имплантат
+    - value: progestin_pill
+      label: Прогестиновые таблетки
+    - value: progestin_injection
+      label: Прогестиновые инъекции
+    - value: combined_hormonal
+      label: Комбинированная гормональная контрацепция
+- id: copper_iud_q01
+  question: Как отмечен пункт q01 оригинального чек-листа «Металлсодержащий внутриматочный контрацептив»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q01
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: copper_iud
+  original_question_reference:
+    method: copper_iud
+    question_code: q01
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: copper_iud_q02
+  question: Как отмечен пункт q02 оригинального чек-листа «Металлсодержащий внутриматочный контрацептив»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q02
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: copper_iud
+  original_question_reference:
+    method: copper_iud
+    question_code: q02
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: copper_iud_q03
+  question: Как отмечен пункт q03 оригинального чек-листа «Металлсодержащий внутриматочный контрацептив»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q03
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: copper_iud
+  original_question_reference:
+    method: copper_iud
+    question_code: q03
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: copper_iud_q04
+  question: Как отмечен пункт q04 оригинального чек-листа «Металлсодержащий внутриматочный контрацептив»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q04
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: copper_iud
+  original_question_reference:
+    method: copper_iud
+    question_code: q04
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: copper_iud_q05
+  question: Как отмечен пункт q05 оригинального чек-листа «Металлсодержащий внутриматочный контрацептив»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q05
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: copper_iud
+  original_question_reference:
+    method: copper_iud
+    question_code: q05
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: copper_iud_q06
+  question: Как отмечен пункт q06 оригинального чек-листа «Металлсодержащий внутриматочный контрацептив»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q06
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: copper_iud
+  original_question_reference:
+    method: copper_iud
+    question_code: q06
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: copper_iud_q07
+  question: Как отмечен пункт q07 оригинального чек-листа «Металлсодержащий внутриматочный контрацептив»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q07
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: copper_iud
+  original_question_reference:
+    method: copper_iud
+    question_code: q07
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: copper_iud_q08
+  question: Как отмечен пункт q08 оригинального чек-листа «Металлсодержащий внутриматочный контрацептив»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q08
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: copper_iud
+  original_question_reference:
+    method: copper_iud
+    question_code: q08
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: copper_iud_q09
+  question: Как отмечен пункт q09 оригинального чек-листа «Металлсодержащий внутриматочный контрацептив»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q09
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: copper_iud
+  original_question_reference:
+    method: copper_iud
+    question_code: q09
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: copper_iud_q10
+  question: Как отмечен пункт q10 оригинального чек-листа «Металлсодержащий внутриматочный контрацептив»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q10
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: copper_iud
+  original_question_reference:
+    method: copper_iud
+    question_code: q10
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: copper_iud_q11
+  question: Как отмечен пункт q11 оригинального чек-листа «Металлсодержащий внутриматочный контрацептив»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q11
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: copper_iud
+  original_question_reference:
+    method: copper_iud
+    question_code: q11
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: lng_ius_q01
+  question: Как отмечен пункт q01 оригинального чек-листа «Левоноргестрелсодержащая внутриматочная система»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q01
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: lng_ius
+  original_question_reference:
+    method: lng_ius
+    question_code: q01
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: lng_ius_q02
+  question: Как отмечен пункт q02 оригинального чек-листа «Левоноргестрелсодержащая внутриматочная система»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q02
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: lng_ius
+  original_question_reference:
+    method: lng_ius
+    question_code: q02
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: lng_ius_q03
+  question: Как отмечен пункт q03 оригинального чек-листа «Левоноргестрелсодержащая внутриматочная система»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q03
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: lng_ius
+  original_question_reference:
+    method: lng_ius
+    question_code: q03
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: lng_ius_q04
+  question: Как отмечен пункт q04 оригинального чек-листа «Левоноргестрелсодержащая внутриматочная система»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q04
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: lng_ius
+  original_question_reference:
+    method: lng_ius
+    question_code: q04
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: lng_ius_q05
+  question: Как отмечен пункт q05 оригинального чек-листа «Левоноргестрелсодержащая внутриматочная система»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q05
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: lng_ius
+  original_question_reference:
+    method: lng_ius
+    question_code: q05
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: lng_ius_q06
+  question: Как отмечен пункт q06 оригинального чек-листа «Левоноргестрелсодержащая внутриматочная система»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q06
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: lng_ius
+  original_question_reference:
+    method: lng_ius
+    question_code: q06
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: lng_ius_q07
+  question: Как отмечен пункт q07 оригинального чек-листа «Левоноргестрелсодержащая внутриматочная система»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q07
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: lng_ius
+  original_question_reference:
+    method: lng_ius
+    question_code: q07
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: lng_ius_q08
+  question: Как отмечен пункт q08 оригинального чек-листа «Левоноргестрелсодержащая внутриматочная система»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q08
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: lng_ius
+  original_question_reference:
+    method: lng_ius
+    question_code: q08
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: lng_ius_q09
+  question: Как отмечен пункт q09 оригинального чек-листа «Левоноргестрелсодержащая внутриматочная система»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q09
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: lng_ius
+  original_question_reference:
+    method: lng_ius
+    question_code: q09
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: lng_ius_q10
+  question: Как отмечен пункт q10 оригинального чек-листа «Левоноргестрелсодержащая внутриматочная система»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q10
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: lng_ius
+  original_question_reference:
+    method: lng_ius
+    question_code: q10
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: lng_ius_q11
+  question: Как отмечен пункт q11 оригинального чек-листа «Левоноргестрелсодержащая внутриматочная система»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q11
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: lng_ius
+  original_question_reference:
+    method: lng_ius
+    question_code: q11
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: lng_ius_q12
+  question: Как отмечен пункт q12 оригинального чек-листа «Левоноргестрелсодержащая внутриматочная система»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q12
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: lng_ius
+  original_question_reference:
+    method: lng_ius
+    question_code: q12
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: lng_ius_q13
+  question: Как отмечен пункт q13 оригинального чек-листа «Левоноргестрелсодержащая внутриматочная система»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q13
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: lng_ius
+  original_question_reference:
+    method: lng_ius
+    question_code: q13
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: lng_ius_q14
+  question: Как отмечен пункт q14 оригинального чек-листа «Левоноргестрелсодержащая внутриматочная система»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q14
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: lng_ius
+  original_question_reference:
+    method: lng_ius
+    question_code: q14
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_implant_q01
+  question: Как отмечен пункт q01 оригинального чек-листа «Прогестиновый имплантат»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q01
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_implant
+  original_question_reference:
+    method: progestin_implant
+    question_code: q01
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_implant_q02
+  question: Как отмечен пункт q02 оригинального чек-листа «Прогестиновый имплантат»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q02
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_implant
+  original_question_reference:
+    method: progestin_implant
+    question_code: q02
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_implant_q03
+  question: Как отмечен пункт q03 оригинального чек-листа «Прогестиновый имплантат»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q03
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_implant
+  original_question_reference:
+    method: progestin_implant
+    question_code: q03
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_implant_q04
+  question: Как отмечен пункт q04 оригинального чек-листа «Прогестиновый имплантат»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q04
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_implant
+  original_question_reference:
+    method: progestin_implant
+    question_code: q04
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_implant_q05
+  question: Как отмечен пункт q05 оригинального чек-листа «Прогестиновый имплантат»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q05
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_implant
+  original_question_reference:
+    method: progestin_implant
+    question_code: q05
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_implant_q06
+  question: Как отмечен пункт q06 оригинального чек-листа «Прогестиновый имплантат»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q06
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_implant
+  original_question_reference:
+    method: progestin_implant
+    question_code: q06
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_implant_q07
+  question: Как отмечен пункт q07 оригинального чек-листа «Прогестиновый имплантат»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q07
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_implant
+  original_question_reference:
+    method: progestin_implant
+    question_code: q07
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_implant_q08
+  question: Как отмечен пункт q08 оригинального чек-листа «Прогестиновый имплантат»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q08
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_implant
+  original_question_reference:
+    method: progestin_implant
+    question_code: q08
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_implant_q09
+  question: Как отмечен пункт q09 оригинального чек-листа «Прогестиновый имплантат»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q09
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_implant
+  original_question_reference:
+    method: progestin_implant
+    question_code: q09
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_implant_q10
+  question: Как отмечен пункт q10 оригинального чек-листа «Прогестиновый имплантат»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q10
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_implant
+  original_question_reference:
+    method: progestin_implant
+    question_code: q10
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_pill_q01
+  question: Как отмечен пункт q01 оригинального чек-листа «Прогестиновые таблетки»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q01
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_pill
+  original_question_reference:
+    method: progestin_pill
+    question_code: q01
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_pill_q02
+  question: Как отмечен пункт q02 оригинального чек-листа «Прогестиновые таблетки»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q02
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_pill
+  original_question_reference:
+    method: progestin_pill
+    question_code: q02
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_pill_q03
+  question: Как отмечен пункт q03 оригинального чек-листа «Прогестиновые таблетки»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q03
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_pill
+  original_question_reference:
+    method: progestin_pill
+    question_code: q03
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_pill_q04
+  question: Как отмечен пункт q04 оригинального чек-листа «Прогестиновые таблетки»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q04
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_pill
+  original_question_reference:
+    method: progestin_pill
+    question_code: q04
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_pill_q05
+  question: Как отмечен пункт q05 оригинального чек-листа «Прогестиновые таблетки»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q05
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_pill
+  original_question_reference:
+    method: progestin_pill
+    question_code: q05
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_pill_q06
+  question: Как отмечен пункт q06 оригинального чек-листа «Прогестиновые таблетки»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q06
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_pill
+  original_question_reference:
+    method: progestin_pill
+    question_code: q06
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_pill_q07
+  question: Как отмечен пункт q07 оригинального чек-листа «Прогестиновые таблетки»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q07
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_pill
+  original_question_reference:
+    method: progestin_pill
+    question_code: q07
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_pill_q08
+  question: Как отмечен пункт q08 оригинального чек-листа «Прогестиновые таблетки»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q08
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_pill
+  original_question_reference:
+    method: progestin_pill
+    question_code: q08
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_pill_q09
+  question: Как отмечен пункт q09 оригинального чек-листа «Прогестиновые таблетки»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q09
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_pill
+  original_question_reference:
+    method: progestin_pill
+    question_code: q09
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_pill_q10
+  question: Как отмечен пункт q10 оригинального чек-листа «Прогестиновые таблетки»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q10
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_pill
+  original_question_reference:
+    method: progestin_pill
+    question_code: q10
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_injection_q01
+  question: Как отмечен пункт q01 оригинального чек-листа «Прогестиновые инъекции»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q01
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_injection
+  original_question_reference:
+    method: progestin_injection
+    question_code: q01
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_injection_q02
+  question: Как отмечен пункт q02 оригинального чек-листа «Прогестиновые инъекции»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q02
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_injection
+  original_question_reference:
+    method: progestin_injection
+    question_code: q02
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_injection_q03
+  question: Как отмечен пункт q03 оригинального чек-листа «Прогестиновые инъекции»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q03
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_injection
+  original_question_reference:
+    method: progestin_injection
+    question_code: q03
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_injection_q04
+  question: Как отмечен пункт q04 оригинального чек-листа «Прогестиновые инъекции»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q04
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_injection
+  original_question_reference:
+    method: progestin_injection
+    question_code: q04
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_injection_q05
+  question: Как отмечен пункт q05 оригинального чек-листа «Прогестиновые инъекции»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q05
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_injection
+  original_question_reference:
+    method: progestin_injection
+    question_code: q05
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_injection_q06
+  question: Как отмечен пункт q06 оригинального чек-листа «Прогестиновые инъекции»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q06
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_injection
+  original_question_reference:
+    method: progestin_injection
+    question_code: q06
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_injection_q07
+  question: Как отмечен пункт q07 оригинального чек-листа «Прогестиновые инъекции»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q07
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_injection
+  original_question_reference:
+    method: progestin_injection
+    question_code: q07
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_injection_q08
+  question: Как отмечен пункт q08 оригинального чек-листа «Прогестиновые инъекции»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q08
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_injection
+  original_question_reference:
+    method: progestin_injection
+    question_code: q08
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_injection_q09
+  question: Как отмечен пункт q09 оригинального чек-листа «Прогестиновые инъекции»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q09
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_injection
+  original_question_reference:
+    method: progestin_injection
+    question_code: q09
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_injection_q10
+  question: Как отмечен пункт q10 оригинального чек-листа «Прогестиновые инъекции»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q10
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_injection
+  original_question_reference:
+    method: progestin_injection
+    question_code: q10
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: progestin_injection_q11
+  question: Как отмечен пункт q11 оригинального чек-листа «Прогестиновые инъекции»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q11
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: progestin_injection
+  original_question_reference:
+    method: progestin_injection
+    question_code: q11
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q01
+  question: Как отмечен пункт q01 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q01
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q01
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q02
+  question: Как отмечен пункт q02 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q02
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q02
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q03
+  question: Как отмечен пункт q03 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q03
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q03
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q04
+  question: Когда пациентка прекратила курить, если в настоящее время не курит? При текущем курении выберите «неприменимо».
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q04
+  answer:
+    type: string
+    required: true
+    nullable: true
+    options:
+    - value: less_than_one_year
+      label: Отказ менее года назад
+    - value: one_year_or_more
+      label: Отказ год назад или раньше
+    - value: never_smoked
+      label: Никогда не курила
+    - value: null
+      label: Неизвестно / неприменимо
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q04
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q05
+  question: Как отмечен пункт q05 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q05
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q05
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q06
+  question: Были ли указанные в пункте q06 проблемы при прежнем применении комбинированной гормональной контрацепции?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q06
+  answer:
+    type: string
+    required: true
+    nullable: true
+    options:
+    - value: 'yes'
+      label: Да
+    - value: 'no'
+      label: Нет
+    - value: never_used
+      label: Ранее не применяла
+    - value: null
+      label: Неизвестно / неприменимо
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q06
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q07
+  question: Как отмечен пункт q07 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q07
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q07
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q08
+  question: Как отмечен пункт q08 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q08
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q08
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q09
+  question: Как отмечен пункт q09 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q09
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q09
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q10
+  question: Как отмечен пункт q10 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q10
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q10
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q11
+  question: Как отмечен пункт q11 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q11
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q11
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q12
+  question: Как отмечен пункт q12 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q12
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q12
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q13
+  question: Как отмечен пункт q13 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q13
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q13
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q14
+  question: Как отмечен пункт q14 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q14
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q14
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q15
+  question: Как отмечен пункт q15 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q15
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q15
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q16
+  question: Как отмечен пункт q16 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q16
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q16
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q17
+  question: Как отмечен пункт q17 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q17
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q17
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q18
+  question: Как отмечен пункт q18 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q18
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q18
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q19
+  question: Как отмечен пункт q19 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q19
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q19
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q20
+  question: Как отмечен пункт q20 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q20
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q20
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q21
+  question: Как отмечен пункт q21 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q21
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q21
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q22
+  question: Как отмечен пункт q22 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q22
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q22
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q23
+  question: Как отмечен пункт q23 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q23
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q23
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q24
+  question: Как отмечен пункт q24 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q24
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q24
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q25
+  question: Как отмечен пункт q25 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q25
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q25
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q26
+  question: Как отмечен пункт q26 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q26
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q26
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+- id: combined_hormonal_q27
+  question: Как отмечен пункт q27 оригинального чек-листа «Комбинированная гормональная контрацепция»?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - answers
+  - q27
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+  visible_when:
+    answer: method
+    equals: combined_hormonal
+  original_question_reference:
+    method: combined_hormonal
+    question_code: q27
+    source_file: reference_only/contraception_checklists.json
+  help_ru: Полная формулировка пункта хранится в указанном JSON по method/question_code; ответ переносится из исходного
+    чек-листа. Алгоритм не заменяет проверку MEC.
+rules: []
+result:
+  description_ru: вопросы для разбора и пропуски, без автоматического выбора препарата
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: forms/examples/screen_contraception_checklist.json

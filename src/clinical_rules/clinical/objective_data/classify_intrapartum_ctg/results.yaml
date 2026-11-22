@@ -1,0 +1,42 @@
+schema_version: '1.0'
+tool_id: classify_intrapartum_ctg
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: 'Объединить экспертные цвета четырёх признаков NICE NG229: ≥1 red или ≥2 amber — патологическая; 1 amber
+  — подозрительная; иначе нормальная.'
+unit_ru: категория
+missing_data_ru: Все четыре экспертных цвета обязательны. in_labour=True; схватки только white/amber.
+rules:
+- condition_ru: ≥1 red ИЛИ ≥2 amber
+  code: pathological
+  conclusion_ru: Патологическая категория интранатальной КТГ; требуется срочная клиническая оценка.
+  urgent: true
+- condition_ru: Нет red, ровно 1 amber
+  code: suspicious
+  conclusion_ru: Подозрительная категория; требуется клиническая переоценка с учётом контекста и динамики.
+  urgent: false
+- condition_ru: Все четыре white
+  code: normal
+  conclusion_ru: Нормальная категория по введённым признакам; продолжают оценку в контексте родов.
+  urgent: false
+notes_ru: Не преобразует сырую запись в признаки. Таблицы NICE с частотой, длительностью и формой признаков доступны
+  в первоисточнике; эта форма собирает уже назначенные цвета. Не для антенатальной КТГ. Срочная клиническая ситуация
+  может требовать действий независимо от суммарной категории.
+recall_period_ru: По клиническому протоколу и дате обследования
+source_ids:
+- nice_ng229
+python_return_annotation: Assessment
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru:
+  value: Числовое значение, стадия или null; смысл специфичен для функции.
+  category: Код результата; русская расшифровка в rules.
+  rule_id: Версия реализованного правила.
+  source_ids: Идентификаторы первоисточников.
+  reasons: Известные основания, не обязательно переведённые внутренние коды.
+  missing: Неизвестные/пропущенные компоненты; не равны отрицательным.
+  urgent: Сигнал срочности только внутри области данного алгоритма; False не гарантирует отсутствие срочности.
+codes_match_returned_category: true

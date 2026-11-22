@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_shim",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "total_5",
+      "arguments": {
+        "item_scores": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "sexual_activity_assessable": true
+      },
+      "expected": {
+        "value": 5,
+        "category": "severe"
+      }
+    },
+    {
+      "id": "total_7",
+      "arguments": {
+        "item_scores": [
+          3,
+          1,
+          1,
+          1,
+          1
+        ],
+        "sexual_activity_assessable": true
+      },
+      "expected": {
+        "value": 7,
+        "category": "severe"
+      }
+    },
+    {
+      "id": "total_8",
+      "arguments": {
+        "item_scores": [
+          4,
+          1,
+          1,
+          1,
+          1
+        ],
+        "sexual_activity_assessable": true
+      },
+      "expected": {
+        "value": 8,
+        "category": "moderate"
+      }
+    },
+    {
+      "id": "total_11",
+      "arguments": {
+        "item_scores": [
+          5,
+          3,
+          1,
+          1,
+          1
+        ],
+        "sexual_activity_assessable": true
+      },
+      "expected": {
+        "value": 11,
+        "category": "moderate"
+      }
+    },
+    {
+      "id": "total_12",
+      "arguments": {
+        "item_scores": [
+          5,
+          4,
+          1,
+          1,
+          1
+        ],
+        "sexual_activity_assessable": true
+      },
+      "expected": {
+        "value": 12,
+        "category": "mild_to_moderate"
+      }
+    },
+    {
+      "id": "total_16",
+      "arguments": {
+        "item_scores": [
+          5,
+          5,
+          4,
+          1,
+          1
+        ],
+        "sexual_activity_assessable": true
+      },
+      "expected": {
+        "value": 16,
+        "category": "mild_to_moderate"
+      }
+    },
+    {
+      "id": "total_17",
+      "arguments": {
+        "item_scores": [
+          5,
+          5,
+          5,
+          1,
+          1
+        ],
+        "sexual_activity_assessable": true
+      },
+      "expected": {
+        "value": 17,
+        "category": "mild"
+      }
+    },
+    {
+      "id": "total_21",
+      "arguments": {
+        "item_scores": [
+          5,
+          5,
+          5,
+          5,
+          1
+        ],
+        "sexual_activity_assessable": true
+      },
+      "expected": {
+        "value": 21,
+        "category": "mild"
+      }
+    },
+    {
+      "id": "total_22",
+      "arguments": {
+        "item_scores": [
+          5,
+          5,
+          5,
+          5,
+          2
+        ],
+        "sexual_activity_assessable": true
+      },
+      "expected": {
+        "value": 22,
+        "category": "screen_negative"
+      }
+    },
+    {
+      "id": "total_25",
+      "arguments": {
+        "item_scores": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "sexual_activity_assessable": true
+      },
+      "expected": {
+        "value": 25,
+        "category": "screen_negative"
+      }
+    },
+    {
+      "id": "no_activity",
+      "arguments": {
+        "item_scores": [
+          5,
+          0,
+          5,
+          5,
+          5
+        ],
+        "sexual_activity_assessable": true
+      },
+      "expected": {
+        "value": 20,
+        "category": "insufficient_activity_for_interpretation"
+      }
+    },
+    {
+      "id": "activity_unassessable",
+      "arguments": {
+        "item_scores": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "sexual_activity_assessable": false
+      },
+      "expected": {
+        "category": "insufficient_activity_for_interpretation"
+      }
+    },
+    {
+      "id": "zero_confidence",
+      "arguments": {
+        "item_scores": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "sexual_activity_assessable": true
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

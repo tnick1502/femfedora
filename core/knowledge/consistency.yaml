@@ -1,0 +1,12 @@
+# Правила согласованности данных. Сработавшее правило блокирует компоненты риска,
+# которые читают перечисленные концепты (MANUAL_REVIEW), вместо того чтобы считать по противоречивому входу.
+rules:
+  - id: dq.prev_ptb_without_births
+    version: 1
+    status: draft
+    when:
+      all:
+        - {fact: anamnesis.prev_preterm_birth, eq: true}
+        - {fact: anamnesis.previous_live_births, eq: 0}
+    names: [anamnesis.prev_preterm_birth, anamnesis.previous_live_births]
+    text: "указаны преждевременные роды в анамнезе, но 0 предыдущих живорождений"

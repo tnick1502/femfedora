@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_mean_arterial_pressure",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "manual_arithmetic",
+      "arguments": {
+        "systolic_mmhg": 120,
+        "diastolic_mmhg": 75
+      },
+      "expected": 90
+    },
+    {
+      "id": "invalid_range",
+      "arguments": {
+        "systolic_mmhg": 80,
+        "diastolic_mmhg": 80
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+schema_version: '1.0'
+id: classify_ifcpc_transformation_zone
+title: 'IFCPC: тип зоны трансформации'
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.objective_data.classify_ifcpc_transformation_zone.function.classify_ifcpc_transformation_zone
+  fixed_arguments: {}
+  containers: {}
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: classify_ifcpc_transformation_zone
+  canonical_api: src.clinical_rules.clinical.objective_data.classify_ifcpc_transformation_zone.function.classify_ifcpc_transformation_zone
+  original_disposition: clinical
+  included: false
+  status: full_algorithm_not_confirmed
+  source_ids:
+  - ru_cervix_2024
+  pdf_pages: []
+  section: null
+  role: standardized_examination_classification
+  reason_ru: В КР упомянуты IFCPC и типы ЗТ; полное совпадение всех ветвей данной функции по проверенному тексту
+    не подтверждено.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- Адекватная кольпоскопия, видимость стыка и эндоцервикальный компонент определены врачом; не CIN и не гистология.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+sources:
+- id: iarc_ifcpc
+  title: 'IARC: типы зоны трансформации по видимости стыка'
+  url: https://screening.iarc.fr/atlascolpodetail.php?Index=10
+- id: ru_cervix_2024
+  title: 'КР РФ: Цервикальная интраэпителиальная неоплазия, эрозия и эктропион шейки матки'
+  url: https://drive.google.com/file/d/14IHQPkUfbnUDFvHa5o-gIgr-2qGQZfsY/view
+fields:
+- id: junction_visibility
+  question: Насколько полно визуализируется стык плоского и цилиндрического эпителия?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - junction_visibility
+  answer:
+    type: string
+    required: true
+    nullable: false
+    options:
+    - value: fully_visible
+      label: Стык виден полностью
+    - value: partly_visible
+      label: Стык виден частично
+    - value: not_visible
+      label: Стык не виден
+- id: endocervical_component
+  question: Есть ли эндоцервикальный компонент зоны трансформации?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - endocervical_component
+  answer:
+    type: boolean
+    required: true
+    nullable: false
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+rules: []
+result:
+  description_ru: тип 1, 2 или 3; не диагноз дисплазии и не оценка инвазии
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/objective_data/classify_ifcpc_transformation_zone/example_answers.json

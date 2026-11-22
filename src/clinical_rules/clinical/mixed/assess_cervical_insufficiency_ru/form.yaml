@@ -1,0 +1,136 @@
+schema_version: '1.0'
+id: assess_cervical_insufficiency_ru
+title: Размерные критерии ИЦН РФ 2024
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.mixed.assess_cervical_insufficiency_ru.function.assess_cervical_insufficiency_ru
+  fixed_arguments: {}
+  containers: {}
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: assess_cervical_insufficiency_ru
+  canonical_api: src.clinical_rules.clinical.mixed.assess_cervical_insufficiency_ru.function.assess_cervical_insufficiency_ru
+  original_disposition: clinical
+  included: true
+  status: documented_in_reviewed_russian_guideline
+  source_ids:
+  - ru_icn_2024
+  pdf_pages:
+  - 4
+  - 5
+  - 8
+  section: Определение и диагностика
+  role: guideline_criteria_component
+  reason_ru: Реализованы размерные критерии ИЦН с проверкой метода/срока/симптомов; не выбор лечения.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- Трансвагинальное измерение, срок, симптомы и целостность оболочек. Не прогноз ПР и не решение о серкляже/прогестероне.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+sources:
+- id: ru_icn_2024
+  title: 'РФ/РОАГ: истмико-цервикальная недостаточность, 2024, ID671'
+  url: https://drive.google.com/file/d/1kvUL0_ETu7eXtZJUN22xAUXy2XY9RvEW/view
+fields:
+- id: cervical_length_mm
+  question: Какова длина шейки матки по стандартизированной трансвагинальной цервикометрии?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - cervical_length_mm
+  answer:
+    type: number
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 100
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: mm
+    label: мм
+- id: canal_dilation_mm
+  question: Каково подтвержденное расширение цервикального канала на всем протяжении?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - canal_dilation_mm
+  answer:
+    type: number
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 100
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: mm
+    label: мм
+- id: gestational_age_days
+  question: Каков установленный акушерский срок в целых днях?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - gestational_age_days
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 315
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: d
+    label: день
+- id: transvaginal
+  question: Подтвержден ли трансвагинальный способ цервикометрии?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - transvaginal
+  answer:
+    type: boolean
+    required: true
+    nullable: false
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+- id: symptoms_of_labour
+  question: Есть ли симптомы выкидыша или преждевременных родов?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - symptoms_of_labour
+  answer:
+    type: boolean
+    required: true
+    nullable: false
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+- id: membranes_intact
+  question: Подтверждена ли целостность плодных оболочек?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - membranes_intact
+  answer:
+    type: boolean
+    required: true
+    nullable: false
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+rules: []
+result:
+  description_ru: наличие размерного критерия ≤25 мм и/или ≥10 мм; не выбор вмешательства
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/mixed/assess_cervical_insufficiency_ru/example_answers.json

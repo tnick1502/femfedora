@@ -1,0 +1,67 @@
+schema_version: '1.0'
+id: describe_ludwig_pattern
+title: Изображения паттернов выпадения волос сайта
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.reference_only.classifications.describe_ludwig_pattern
+  fixed_arguments: {}
+  containers: {}
+clinical_status: reference_only
+software_clinical_approval: false
+russian_guidelines:
+  api: describe_ludwig_pattern
+  canonical_api: src.clinical_rules.reference_only.classifications.describe_ludwig_pattern
+  original_disposition: reference_only
+  included: false
+  status: not_confirmed_in_reviewed_sources
+  source_ids: []
+  pdf_pages: []
+  section: null
+  role: reference_description
+  reason_ru: Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.
+  fixed_arguments: {}
+  software_clinical_approval: false
+instructions_ru:
+- Расширенные обозначения сайта не подтверждены как точная каноническая шкала Ludwig; не анализ фотографии.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+sources:
+- id: fomin
+  title: 'Клиника Фомина: снимок всех 34 разделов'
+  url: https://calculator.fomin-clinic.ru/
+fields:
+- id: observed_pattern
+  question: Какой паттерн выпадения волос выбран специалистом в архивном атласе?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - observed_pattern
+  answer:
+    type: string
+    required: true
+    nullable: false
+    options:
+    - value: I-1
+      label: Архивный паттерн I-1
+    - value: I-2
+      label: Архивный паттерн I-2
+    - value: I-3
+      label: Архивный паттерн I-3
+    - value: I-4
+      label: Архивный паттерн I-4
+    - value: II-1
+      label: Архивный паттерн II-1
+    - value: II-2
+      label: Архивный паттерн II-2
+    - value: III
+      label: Архивный паттерн III
+    - value: total
+      label: Тотальный паттерн в архиве
+    - value: frontal
+      label: Фронтальный паттерн в архиве
+rules: []
+result:
+  description_ru: выбранный паттерн; диагноз и причина выпадения волос не определяются
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: forms/examples/describe_ludwig_pattern.json

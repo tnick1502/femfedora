@@ -1,0 +1,17 @@
+# Реестр источников. Элементы базы знаний ссылаются сюда через source_refs: [{source, section}].
+sources:
+  mz_kr_normal_pregnancy:
+    title: "КР «Нормальная беременность» (Минздрав РФ)"
+    version: "TODO: год и ID из рубрикатора cr.minzdrav.gov.ru"
+  uspstf_aspirin_pe_2021:
+    title: "USPSTF 2021, аспирин для профилактики преэклампсии"
+    version: "2021"
+  iom_2009_weight_gain:
+    title: "IOM/NRC 2009, прибавка веса при беременности"
+    version: "2009"
+  iadpsg_gdm:
+    title: "Критерии IADPSG для ГСД (сверить с действующей КР)"
+    version: "TODO"
+  internal_draft:
+    title: "Черновик команды femfedora (требует клинического ревью)"
+    version: "draft"

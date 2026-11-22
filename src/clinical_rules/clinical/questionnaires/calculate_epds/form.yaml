@@ -1,0 +1,380 @@
+schema_version: '1.0'
+id: calculate_epds
+title: 'EPDS: скрининг перинатальной депрессии'
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.questionnaires.calculate_epds.function.calculate_epds
+  fixed_arguments:
+    protocol: ru_postpartum_2024
+  containers:
+    item_scores:
+      type: array
+      length: 10
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: calculate_epds
+  canonical_api: src.clinical_rules.clinical.questionnaires.calculate_epds.function.calculate_epds
+  original_disposition: clinical
+  included: true
+  status: documented_in_reviewed_russian_guideline
+  source_ids:
+  - ru_postpartum_care_2024
+  pdf_pages:
+  - 40
+  - 41
+  - 42
+  section: Приложение Г1
+  role: questionnaire_protocol
+  reason_ru: Российский порог направления ≥10; положительный пункт 10 сохраняет срочность.
+  fixed_arguments:
+    protocol: ru_postpartum_2024
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- Явные версии COPE ≥13 и КР РФ послеродового периода 2024 ≥10. Любой положительный пункт 10 имеет приоритет.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+- Это готовая форма переноса ответов/баллов из указанной оригинальной анкеты. Описательные подписи не являются новым
+  валидированным переводом ее полного текста.
+- Архивный PDF сайта использует иной порог 12 и иной сигнал пункта 10; не используйте его раздел интерпретации для
+  ru_postpartum_2024 или cope_2023.
+- 'Проценты вероятности диагноза из исходных PDF не воспроизводятся: EPDS не является калиброванным индивидуальным
+  процентом риска.'
+sources:
+- id: cope_epds
+  title: 'COPE: EPDS screening, ≥13 and any positive item 10'
+  url: https://www.cope.org.au/health-professionals/screening-and-assessment-tools/using-the-epds-as-a-screening-tool
+- id: ru_postpartum_care_2024
+  title: 'КР РФ: Нормальный послеродовый период (послеродовая помощь и обследование)'
+  url: https://drive.google.com/file/d/1p-cpmWJEEHf9CCUIMF-f2HaaJya-V3oz/view
+fields:
+- id: item_scores_01
+  question: Как за последние семь дней Вы могли смеяться и замечать забавное?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 0
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Так же, как обычно
+    - value: 1
+      label: Немного меньше обычного
+    - value: 2
+      label: Заметно меньше обычного
+    - value: 3
+      label: Совсем не удавалось
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 1
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+  help_ru: Краткая подпись пункта русской формы КР РФ. Для стандартизированного опроса используйте полный исходный
+    текст приложения Г1; значения вариантов уже равны баллам.
+- id: item_scores_02
+  question: Как за последние семь дней Вы ожидали приятных событий?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 1
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Как обычно
+    - value: 1
+      label: Несколько меньше обычного
+    - value: 2
+      label: Значительно меньше обычного
+    - value: 3
+      label: Практически не ожидала приятного
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 2
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+  help_ru: Краткая подпись пункта русской формы КР РФ. Для стандартизированного опроса используйте полный исходный
+    текст приложения Г1; значения вариантов уже равны баллам.
+- id: item_scores_03
+  question: Как часто за последние семь дней Вы без оснований винили себя, когда что-то шло не так?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 2
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Никогда
+    - value: 1
+      label: Редко
+    - value: 2
+      label: Довольно часто
+    - value: 3
+      label: Почти постоянно
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 3
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+  help_ru: Краткая подпись пункта русской формы КР РФ. Для стандартизированного опроса используйте полный исходный
+    текст приложения Г1; значения вариантов уже равны баллам.
+- id: item_scores_04
+  question: Как часто за последние семь дней Вы беспокоились без очевидной причины?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 3
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Нет
+    - value: 1
+      label: Изредка
+    - value: 2
+      label: Иногда
+    - value: 3
+      label: Очень часто
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 4
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+  help_ru: Краткая подпись пункта русской формы КР РФ. Для стандартизированного опроса используйте полный исходный
+    текст приложения Г1; значения вариантов уже равны баллам.
+- id: item_scores_05
+  question: Как часто за последние семь дней Вы испытывали страх или панику без достаточной причины?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 4
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Нет
+    - value: 1
+      label: Не часто
+    - value: 2
+      label: Иногда
+    - value: 3
+      label: Довольно часто
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 5
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+  help_ru: Краткая подпись пункта русской формы КР РФ. Для стандартизированного опроса используйте полный исходный
+    текст приложения Г1; значения вариантов уже равны баллам.
+- id: item_scores_06
+  question: Как за последние семь дней Вам удавалось справляться с происходящим?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 5
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Справлялась как обычно
+    - value: 1
+      label: В основном справлялась
+    - value: 2
+      label: Иногда не справлялась
+    - value: 3
+      label: Большую часть времени не справлялась
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 6
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+  help_ru: Краткая подпись пункта русской формы КР РФ. Для стандартизированного опроса используйте полный исходный
+    текст приложения Г1; значения вариантов уже равны баллам.
+- id: item_scores_07
+  question: Как часто за последние семь дней несчастливое состояние мешало Вам спать?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 6
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Никогда
+    - value: 1
+      label: Редко
+    - value: 2
+      label: Иногда
+    - value: 3
+      label: Большую часть времени
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 7
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+  help_ru: Краткая подпись пункта русской формы КР РФ. Для стандартизированного опроса используйте полный исходный
+    текст приложения Г1; значения вариантов уже равны баллам.
+- id: item_scores_08
+  question: Как часто за последние семь дней Вы чувствовали печаль или несчастье?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 7
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Никогда
+    - value: 1
+      label: Редко
+    - value: 2
+      label: Довольно часто
+    - value: 3
+      label: Большую часть времени
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 8
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+  help_ru: Краткая подпись пункта русской формы КР РФ. Для стандартизированного опроса используйте полный исходный
+    текст приложения Г1; значения вариантов уже равны баллам.
+- id: item_scores_09
+  question: Как часто за последние семь дней Вы плакали из-за несчастливого состояния?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 8
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Никогда
+    - value: 1
+      label: Изредка
+    - value: 2
+      label: Довольно часто
+    - value: 3
+      label: Большую часть времени
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 9
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+  help_ru: Краткая подпись пункта русской формы КР РФ. Для стандартизированного опроса используйте полный исходный
+    текст приложения Г1; значения вариантов уже равны баллам.
+- id: item_scores_10
+  question: Как часто за последние семь дней возникала мысль причинить себе вред?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 9
+  answer:
+    type: integer
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 3
+    options:
+    - value: 0
+      label: Никогда
+    - value: 1
+      label: Изредка
+    - value: 2
+      label: Иногда
+    - value: 3
+      label: Довольно часто
+    - value: null
+      label: Неизвестно / результата нет
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 10
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+  help_ru: Краткая подпись пункта русской формы КР РФ. Для стандартизированного опроса используйте полный исходный
+    текст приложения Г1; значения вариантов уже равны баллам.
+rules: []
+result:
+  description_ru: сумма при полноте, иначе None; категория, пропуски и срочность
+  calculation_owner: python_function
+  automatic_treatment: false
+  safety_rule_ru: 'Дополнительный сигнал безопасности по COPE: пункт 10 >0 требует немедленной оценки независимо
+    от суммы и пропусков. Порог направления по КР РФ при полной сумме — ≥10; низкая сумма не исключает депрессию.'
+recall_period_ru: Последние 7 дней
+example_path: clinical/questionnaires/calculate_epds/example_answers.json

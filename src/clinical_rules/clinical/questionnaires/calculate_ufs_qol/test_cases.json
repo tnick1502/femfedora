@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_ufs_qol",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "all_1",
+      "arguments": {
+        "symptom_scores": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "quality_of_life_scores": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": {
+        "symptom_severity": 0,
+        "health_related_quality_of_life": 100,
+        "concern": 100,
+        "activities": 100,
+        "energy_mood": 100,
+        "control": 100,
+        "self_consciousness": 100,
+        "sexual_function": 100
+      }
+    },
+    {
+      "id": "all_5",
+      "arguments": {
+        "symptom_scores": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "quality_of_life_scores": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      "expected": {
+        "symptom_severity": 100,
+        "health_related_quality_of_life": 0,
+        "concern": 0,
+        "activities": 0,
+        "energy_mood": 0,
+        "control": 0,
+        "self_consciousness": 0,
+        "sexual_function": 0
+      }
+    },
+    {
+      "id": "sexual_subscale_item",
+      "arguments": {
+        "symptom_scores": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "quality_of_life_scores": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          5,
+          1
+        ]
+      },
+      "expected": {
+        "health_related_quality_of_life": 96.55172413793103,
+        "sexual_function": 50,
+        "concern": 100
+      }
+    },
+    {
+      "id": "missing_rejected",
+      "arguments": {
+        "symptom_scores": [
+          null,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "quality_of_life_scores": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "raises": "TypeError"
+    }
+  ]
+}

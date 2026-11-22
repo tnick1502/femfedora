@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_bmi",
+  "title_ru": "ИМТ взрослого человека",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "WHO Obesity and overweight: определение BMI; КР Нормальная беременность, раздел физикального обследования.",
+  "verified_ru": "Проверены кг/см, квадрат роста в метрах, отсутствие округления, обе границы входа и типы. Классы ожирения в результат не добавляются.",
+  "residual_limits_ru": [
+    "Только взрослый ИМТ; не детский BMI-for-age.",
+    "Для акушерских критериев требуется исходный вес по выбранному протоколу."
+  ],
+  "issue_ids": [],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [],
+  "primary_source_ids": [
+    "who_bmi"
+  ],
+  "form_fields_reviewed": 3,
+  "signature": "(weight_kg: 'float', height_cm: 'float') -> 'float'",
+  "russian_guidelines": {
+    "api": "calculate_bmi",
+    "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_bmi.function.calculate_bmi",
+    "original_disposition": "clinical",
+    "included": true,
+    "status": "documented_in_reviewed_russian_guideline",
+    "source_ids": [
+      "ru_normal_pregnancy_2023"
+    ],
+    "pdf_pages": [
+      16
+    ],
+    "section": "2.2",
+    "role": "supporting_calculation",
+    "reason_ru": "ИМТ используется в рекомендациях; программная область этой функции — взрослые. Документ 2023, плановый срок пересмотра 2025 уже прошел.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "9a89c2f0406ba5feb5293778e8f6d0b3b3bf21a615738d3fee4c08cad4bfd6d2",
+    "form.yaml": "ccd11b8b6ef08ef1bf3dfd18d271d794ae667be2c4769c14ae5b716b7bf84399",
+    "results.yaml": "60883759ae59a3aaf474ee7515dfb155a2a457727459763d28474d50285817fe",
+    "materials.json": "08a9bc96a155039142bbe5b9dcfd0b77a26e368e7825986e956110b1dd3562a6",
+    "test_cases.json": "b5ddc3ea831109b9c332648ee13a00a8969ad0ffad74498285b53eac68fe8018",
+    "test_function.py": "0952814bffc0eb054ab99194432f2cd4c79124e17b3df05ad21c92956c8a0e95",
+    "example_answers.json": "5085f6d625ab381cd86ffbf9fda7bfd3cb448ad45b054329bf6af0c8bcc2275f",
+    "example_result.json": "829a5da3ff9503f5e670eab63263d05e2cd7fef4498cc92db94a6ccfd85d6218",
+    "README.md": "b1d329cf67c619179cc2bd1762f760ce39c973bd033df769f75d95394301d03b",
+    "AUDIT.md": "5e07319df6f5e8c6dc2d45b1e0aa60f21596daf4ec0a709cc0456f1625154d5f"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

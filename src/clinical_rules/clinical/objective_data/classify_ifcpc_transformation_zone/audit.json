@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "classify_ifcpc_transformation_zone",
+  "title_ru": "IFCPC: тип зоны трансформации",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "IARC Colposcopy Atlas, IFCPC 2011: transformation zones 1/2/3.",
+  "verified_ru": "Проверены все сочетания видимости и эндоцервикального компонента, включая запрет внутренне несогласованного ввода.",
+  "residual_limits_ru": [
+    "Не классификация CIN и не оценка инвазии.",
+    "Нужны экспертная кольпоскопия и возможность оценить стык."
+  ],
+  "issue_ids": [],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [],
+  "primary_source_ids": [
+    "iarc_ifcpc"
+  ],
+  "form_fields_reviewed": 2,
+  "signature": "(junction_visibility: 'str', *, endocervical_component: 'bool') -> 'int'",
+  "russian_guidelines": {
+    "api": "classify_ifcpc_transformation_zone",
+    "canonical_api": "src.clinical_rules.clinical.objective_data.classify_ifcpc_transformation_zone.function.classify_ifcpc_transformation_zone",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "full_algorithm_not_confirmed",
+    "source_ids": [
+      "ru_cervix_2024"
+    ],
+    "pdf_pages": [],
+    "section": null,
+    "role": "standardized_examination_classification",
+    "reason_ru": "В КР упомянуты IFCPC и типы ЗТ; полное совпадение всех ветвей данной функции по проверенному тексту не подтверждено.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "591bddacbf1017e5bbe81f31d2c2b103938e75c28a218d128b31b3dc2087399d",
+    "form.yaml": "11dd79f08e22433ce64003a88a9f462ef760a7015da1da165f22c503b48ff2d5",
+    "results.yaml": "b7351b3a22731f89d0c8634c1da76f08908cdbe0ffd68670ea174b5ec777b408",
+    "materials.json": "9747cfd94b2213be41251d91f43100ce91ea2051dce44b0066179bc74e944062",
+    "test_cases.json": "cf297140dd420f25ddfb868f4256f162b6366ffb3e82882d8291ea265c5013c8",
+    "test_function.py": "9a84d41a815a81ee265a581c12bfaa7eecf057a09280f9a94eafa9ff273eb3a4",
+    "example_answers.json": "0e80d08e681cd0a3a9ab2cd59bec33ce00920861b75515077551c7672cddf86b",
+    "example_result.json": "c49a0aea521b2da209f28d5577f3f87978234b785469f890eaaec60aae1b1af3",
+    "README.md": "14e6305a574b6adb6a650222ebc10f7f81ad8bfea00df8c330c5e202d6b062f0",
+    "AUDIT.md": "028afffcd5f377c3df0a9aff1dd96ec6e5be1ee75834b3127f7c87318b1e6f88"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

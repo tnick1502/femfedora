@@ -1,0 +1,34 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "calculate_pisq12",
+  "arguments": {
+    "item_scores": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sexually_active": true
+  },
+  "result": {
+    "value": 0.0,
+    "category": "complete",
+    "rule_id": "pisq12_v1",
+    "source_ids": [
+      "pisq12_original",
+      "fomin_pisq12"
+    ],
+    "reasons": [],
+    "missing": [],
+    "urgent": false
+  },
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

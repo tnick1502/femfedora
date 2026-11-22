@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "classify_confirmed_icp_rcog",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "peak_18.9",
+      "arguments": {
+        "peak_bile_acids_umol_l": 18.9,
+        "icp_confirmed": true
+      },
+      "expected": {
+        "value": 18.9,
+        "category": "below_rcog_classification_threshold"
+      }
+    },
+    {
+      "id": "peak_19",
+      "arguments": {
+        "peak_bile_acids_umol_l": 19,
+        "icp_confirmed": true
+      },
+      "expected": {
+        "value": 19,
+        "category": "mild"
+      }
+    },
+    {
+      "id": "peak_39.9",
+      "arguments": {
+        "peak_bile_acids_umol_l": 39.9,
+        "icp_confirmed": true
+      },
+      "expected": {
+        "value": 39.9,
+        "category": "mild"
+      }
+    },
+    {
+      "id": "peak_40",
+      "arguments": {
+        "peak_bile_acids_umol_l": 40,
+        "icp_confirmed": true
+      },
+      "expected": {
+        "value": 40,
+        "category": "moderate"
+      }
+    },
+    {
+      "id": "peak_99.9",
+      "arguments": {
+        "peak_bile_acids_umol_l": 99.9,
+        "icp_confirmed": true
+      },
+      "expected": {
+        "value": 99.9,
+        "category": "moderate"
+      }
+    },
+    {
+      "id": "peak_100",
+      "arguments": {
+        "peak_bile_acids_umol_l": 100,
+        "icp_confirmed": true
+      },
+      "expected": {
+        "value": 100,
+        "category": "severe"
+      }
+    },
+    {
+      "id": "unconfirmed",
+      "arguments": {
+        "peak_bile_acids_umol_l": 100,
+        "icp_confirmed": false
+      },
+      "expected": {
+        "category": "clinical_confirmation_required"
+      }
+    },
+    {
+      "id": "negative",
+      "arguments": {
+        "peak_bile_acids_umol_l": -1,
+        "icp_confirmed": true
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

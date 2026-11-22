@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_epds",
+  "title_ru": "EPDS: скрининг перинатальной депрессии",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "COPE, Using the EPDS as a screening tool; КР Нормальный послеродовый период 2024, приложение Г1, PDF 41–42.",
+  "verified_ru": "Подтверждены десять баллов 0–3, семь дней, COPE≥13 и РФ≥10. Пункт 10>0 сохраняет срочность при любой сумме и пропусках. Перебраны все полные векторы обоих протоколов; пропуски проверены отдельно.",
+  "residual_limits_ru": [
+    "Русские подписи переноса баллов не объявлены новым валидированным переводом.",
+    "PDF сайта имеет иной порог 12 и небезопасную для выбранного профиля трактовку пункта 10; он архивный.",
+    "Проценты диагноза 86/100 из российской таблицы не превращаются в индивидуальный риск."
+  ],
+  "issue_ids": [
+    "D01",
+    "D05"
+  ],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+    },
+    {
+      "id": "D05",
+      "severity": "P1",
+      "status": "mitigated",
+      "description_ru": "EPDS: порог 12 и трактовка пункта 10 в PDF сайта не соответствуют выбранным версиям; бланк не служит эталоном."
+    }
+  ],
+  "primary_source_ids": [
+    "cope_epds",
+    "ru_postpartum_care_2024"
+  ],
+  "form_fields_reviewed": 10,
+  "signature": "(item_scores: 'Sequence[int | None]', *, protocol: 'str' = 'cope_2023') -> 'Assessment'",
+  "russian_guidelines": {
+    "api": "calculate_epds",
+    "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_epds.function.calculate_epds",
+    "original_disposition": "clinical",
+    "included": true,
+    "status": "documented_in_reviewed_russian_guideline",
+    "source_ids": [
+      "ru_postpartum_care_2024"
+    ],
+    "pdf_pages": [
+      40,
+      41,
+      42
+    ],
+    "section": "Приложение Г1",
+    "role": "questionnaire_protocol",
+    "reason_ru": "Российский порог направления ≥10; положительный пункт 10 сохраняет срочность.",
+    "fixed_arguments": {
+      "protocol": "ru_postpartum_2024"
+    },
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "2561c58310497296eef0ecd64e868679367f1be96e54b42a3a965d79a48f9dae",
+    "form.yaml": "89abbcba99c6643baf7abe1a1232a01fac4f45398a6856695c227d79329d044a",
+    "results.yaml": "422fcde841d1eb451a87cf5f01d805cd322f52e273996091559223053b0d9faf",
+    "materials.json": "f3267ef5d147ab95447deb1ca3ae99d26e41f6884384aa5040f761b00433669f",
+    "test_cases.json": "5417d07fbaf3db5c7ba2870925cfe663739249189267d85ac5d18ee48d933765",
+    "test_function.py": "7fe295f2e2122783c74842426f4ff8df734285a08f1efd4bc38c1415c626a202",
+    "example_answers.json": "931c112f4f8fba52b4f73949b924b3ae63194bd67ad17372ce78a5cce5cf3e25",
+    "example_result.json": "72e9cf5dddfe12ec953b4393d5eb26d7d50d554c224a9a4137e0b1757456d360",
+    "README.md": "55a9cc51ab37ca0c2211fc3f9b187d1bf913cc23cce153423541b6ef8682a5fd",
+    "AUDIT.md": "ccd0f750abcbba3e0119e1254d5c90a6f5366a6f418a1f73ddf616b718cc61d3"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

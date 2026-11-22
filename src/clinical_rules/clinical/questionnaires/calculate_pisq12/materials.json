@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_pisq12",
+  "checked_on": "2026-11-03",
+  "assets": [
+    {
+      "path": "assets/guide.svg",
+      "label_ru": "Схема формулы и правил вывода",
+      "role": "explanatory_diagram_not_validated_scale",
+      "sha256": "83f9ba8f2343d836feb190df02f64cdba3e2474467e88a21a910619c4ec04123",
+      "origin": "Собственная текстовая схема алгоритма function.py, по results.yaml; не клинический атлас."
+    },
+    {
+      "path": "assets/archived_site_form.pdf",
+      "label_ru": "Архивный бланк сайта: выявлено расхождение с эталоном. Перед применением прочитайте AUDIT.md.",
+      "role": "archived_site_form_with_known_discrepancy",
+      "sha256": "41eec07eae1a30c082515f99907a1a6a64239e1f78aa2e6538d1dd091866dd3f",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/docs/PISQ12.pdf",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/docs/PISQ12.pdf",
+      "source_id": null,
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение.",
+      "clinical_scoring_reference": false
+    },
+    {
+      "path": "assets/published_erratum_2004.pdf",
+      "label_ru": "Официальное исправление первого вопроса и описания ключа PISQ-12",
+      "role": "published_correction",
+      "sha256": "334eb258f17da9e5b3f5621ae1137c4eb1c4001908ec0a5d8d6c1eb50aa8d761",
+      "source_id": "pisq12_erratum_2004",
+      "pdf_page_1_based": 1,
+      "origin_url": "https://link.springer.com/content/pdf/10.1007/s00192-004-1167-3.pdf",
+      "origin_path": "research/sources/clinical_rules/deep_audit/pisq12_erratum.pdf",
+      "rights": "Права сохраняются за правообладателями исходного документа."
+    }
+  ],
+  "sources": [
+    {
+      "id": "pisq12_original",
+      "title": "Rogers et al. 2003: оригинальная валидация PISQ-12",
+      "url": "https://www.patientreportedoutcomes.ca/files/2014/04/PISQ-12-SF-Rogers-20031.pdf",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/pisq12_original.pdf",
+      "sha256": "9ba80d4d2e680601a031ae43a444f66a5e21f4ad49ebc149491d9e53e3913015",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Локальная копия первоисточника.",
+      "download_url": "https://www.patientreportedoutcomes.ca/files/2014/04/PISQ-12-SF-Rogers-20031.pdf",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/pisq12_original.pdf",
+      "role": "algorithm_primary_source"
+    },
+    {
+      "id": "fomin_pisq12",
+      "title": "PISQ12.pdf — ключ подсчета в исходном PDF",
+      "url": "https://calculator.fomin-clinic.ru/assets/docs/PISQ12.pdf",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/fomin/assets/docs/PISQ12.pdf",
+      "sha256": "41eec07eae1a30c082515f99907a1a6a64239e1f78aa2e6538d1dd091866dd3f",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Локальная копия первичного документа.",
+      "download_url": "https://calculator.fomin-clinic.ru/assets/docs/PISQ12.pdf",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/fomin/assets/docs/PISQ12.pdf",
+      "role": "algorithm_primary_source"
+    },
+    {
+      "id": "ru_prolapse_2024",
+      "title": "КР РФ: Выпадение женских половых органов",
+      "year": 2024,
+      "guideline_id": null,
+      "url": "https://drive.google.com/file/d/1-8Jt5XpGOImtd3M3yShY8EbiAMHz4_Lk/view",
+      "publisher_catalog_url": "https://roag-portal.ru/recommendations_gynecology",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/russian_guidelines/ru_prolapse.pdf",
+      "sha256": "37ba98c3d548b38cba80cc7bed446972cc7f0a00a6772b0c8b5f92ff299b5e20",
+      "download_url": "https://drive.google.com/uc?export=download&id=1-8Jt5XpGOImtd3M3yShY8EbiAMHz4_Lk",
+      "verification": "primary_document_from_professional_society_catalog_reviewed; no software clinical approval",
+      "archive_note": "Копия из текущего каталога РОАГ; номер/версия указаны только при наличии в документе.",
+      "review_overdue": false,
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/russian_guidelines/ru_prolapse.pdf",
+      "role": "russian_guideline_selection_review"
+    },
+    {
+      "id": "pisq12_erratum_2004",
+      "title": "Rogers et al. 2004: исправление ключа и первого вопроса PISQ-12",
+      "url": "https://link.springer.com/content/pdf/10.1007/s00192-004-1167-3.pdf",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/deep_audit/pisq12_erratum.pdf",
+      "sha256": "334eb258f17da9e5b3f5621ae1137c4eb1c4001908ec0a5d8d6c1eb50aa8d761",
+      "verification": "primary_source_reviewed_in_deep_audit; no independent clinical validation",
+      "archive_note": "Полный публичный PDF/HTML; точное место подтверждения указано в индивидуальном аудите.",
+      "download_url": "https://link.springer.com/content/pdf/10.1007/s00192-004-1167-3.pdf",
+      "role": "algorithm_primary_source",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/deep_audit/pisq12_erratum.pdf"
+    }
+  ],
+  "visual_scope_ru": "guide.svg — схема правил, не новый валидированный атлас. Архивные изображения используются только с указанной ролью и источником.",
+  "original_scale_access_url": null
+}

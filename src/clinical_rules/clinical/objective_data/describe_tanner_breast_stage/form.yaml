@@ -1,0 +1,75 @@
+schema_version: '1.0'
+id: describe_tanner_breast_stage
+title: Стадия молочных желез Tanner B1–B5
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.objective_data.describe_tanner_breast_stage.function.describe_tanner_breast_stage
+  fixed_arguments: {}
+  containers: {}
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: describe_tanner_breast_stage
+  canonical_api: src.clinical_rules.clinical.objective_data.describe_tanner_breast_stage.function.describe_tanner_breast_stage
+  original_disposition: clinical
+  included: true
+  status: documented_in_reviewed_russian_guideline
+  source_ids:
+  - ru_pcos_2025
+  pdf_pages:
+  - 10
+  - 64
+  - 65
+  section: 2.2; приложение Г2
+  role: manual_classification_component
+  reason_ru: Рекомендована оценка по Tanner; функция описывает только молочные железы, не полное половое развитие.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  printed_pages:
+  - 11
+  - 65
+  - 66
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- Описание стадии, уже определённой осмотром/пальпацией. Не определяет возраст, половое развитие по фотографии или
+  эндокринный диагноз.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+sources:
+- id: tanner_1969
+  title: 'Marshall, Tanner 1969: оригинальные стадии развития молочных желез'
+  url: https://adc.bmj.com/content/archdischild/44/235/291.full.pdf
+- id: ru_pcos_2025
+  title: 'КР РФ: Синдром поликистозных яичников'
+  url: https://drive.google.com/file/d/13EufwAcG9bPhJq18-LVeyUVVCszUuIdv/view
+fields:
+- id: observed_stage
+  question: Какую стадию установил специалист при осмотре?
+  data_kind: clinical_examination
+  respondent: clinician
+  binding:
+  - observed_stage
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 1
+    maximum: 5
+    options:
+    - value: 1
+      label: 'B1: препубертатная стадия.'
+    - value: 2
+      label: 'B2: формирование железистого бугорка.'
+    - value: 3
+      label: 'B3: дальнейшее увеличение без разделения контуров.'
+    - value: 4
+      label: 'B4: ареола и сосок формируют вторичное возвышение.'
+    - value: 5
+      label: 'B5: зрелый контур молочной железы.'
+  range_kind: software_input_range_not_reference_interval
+rules: []
+result:
+  description_ru: краткое описание стадии, без диагноза эндокринного нарушения
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/objective_data/describe_tanner_breast_stage/example_answers.json

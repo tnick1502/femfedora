@@ -1,0 +1,27 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "calculate_shim",
+  "arguments": {
+    "item_scores": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sexual_activity_assessable": true
+  },
+  "result": {
+    "value": 1,
+    "category": "insufficient_activity_for_interpretation",
+    "rule_id": "shim_1999_v1",
+    "source_ids": [
+      "shim_1999",
+      "shim_form"
+    ],
+    "reasons": [],
+    "missing": [],
+    "urgent": false
+  },
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

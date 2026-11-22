@@ -1,0 +1,25 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "assess_fetal_growth_ru",
+  "arguments": {
+    "efw_centile": 50,
+    "abdominal_circumference_centile": 50,
+    "reference_standard": "Синтетический пример: внешний центиль уже рассчитан",
+    "abnormal_doppler": false,
+    "growth_deceleration": false
+  },
+  "result": {
+    "value": null,
+    "category": "no_listed_growth_trigger",
+    "rule_id": "ru_fgr_2025_v1",
+    "source_ids": [
+      "ru_fgr_2025"
+    ],
+    "reasons": [
+      "reference:Синтетический пример: внешний центиль уже рассчитан"
+    ],
+    "missing": [],
+    "urgent": false
+  },
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

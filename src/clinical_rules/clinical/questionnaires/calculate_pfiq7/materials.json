@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_pfiq7",
+  "checked_on": "2026-11-03",
+  "assets": [
+    {
+      "path": "assets/guide.svg",
+      "label_ru": "Схема формулы и правил вывода",
+      "role": "explanatory_diagram_not_validated_scale",
+      "sha256": "b83f838f45f0597e834ecbfb17310ef5ff1ca149968a5d8dd4a50a472b72ddc9",
+      "origin": "Собственная текстовая схема алгоритма function.py, по results.yaml; не клинический атлас."
+    },
+    {
+      "path": "assets/original_form.pdf",
+      "label_ru": "Архивный полный бланк шкалы; проверяйте версию и ключ",
+      "role": "original_form",
+      "sha256": "06f9e973f9ef76c9814c8580385d2b537e7c2926a4698ea908a3fd2f9162f326",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/docs/PFIQ-7.pdf",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/docs/PFIQ-7.pdf",
+      "source_id": null,
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/original_scoring_page.png",
+      "label_ru": "Оригинальная PFIQ-7 и ключ, физическая страница 10 / печатная 112",
+      "role": "verified_source_page",
+      "sha256": "67c74066b8b04c5350f1d4d94039f215743826d25fb4c3596f80e4e9fb8af514",
+      "source_id": "pelvic_short_forms_scoring",
+      "pdf_page_1_based": 10,
+      "origin_url": "https://www.patientreportedoutcomes.ca/files/2014/04/PFDI-20-PFIQ-7-Barber-20041.pdf",
+      "origin_path": "research/sources/clinical_rules/guidelines/pelvic_short_forms_original.pdf",
+      "rights": "Права сохраняются за правообладателями исходного документа."
+    }
+  ],
+  "sources": [
+    {
+      "id": "pelvic_short_forms_2005",
+      "title": "Barber, Walters, Bump 2005: исходная валидация PFDI-20/PFIQ-7",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16021067/",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/pelvic_short_forms_2005.html",
+      "sha256": "e792cadcd0e354a41e3672eee666705d10f1261e3904e92faa828c783b395c88",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Локальная копия первоисточника.",
+      "download_url": "https://pubmed.ncbi.nlm.nih.gov/16021067/",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/pelvic_short_forms_2005.html",
+      "role": "algorithm_primary_source"
+    },
+    {
+      "id": "pelvic_short_forms_scoring",
+      "title": "Barber et al. 2005: полный текст с ключом PFDI-20/PFIQ-7",
+      "url": "https://www.patientreportedoutcomes.ca/files/2014/04/PFDI-20-PFIQ-7-Barber-20041.pdf",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/pelvic_short_forms_original.pdf",
+      "sha256": "07c6a67bd44c2c8e74eb214a2c535ca96b3db8f5e0eb2f4d42466e426e113353",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Локальная копия первоисточника.",
+      "download_url": "https://www.patientreportedoutcomes.ca/files/2014/04/PFDI-20-PFIQ-7-Barber-20041.pdf",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/pelvic_short_forms_original.pdf",
+      "role": "algorithm_primary_source"
+    },
+    {
+      "id": "fomin_pfiq7",
+      "title": "PFIQ-7.pdf — ключ подсчета в исходном PDF",
+      "url": "https://calculator.fomin-clinic.ru/assets/docs/PFIQ-7.pdf",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/fomin/assets/docs/PFIQ-7.pdf",
+      "sha256": "06f9e973f9ef76c9814c8580385d2b537e7c2926a4698ea908a3fd2f9162f326",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Локальная копия первичного документа.",
+      "download_url": "https://calculator.fomin-clinic.ru/assets/docs/PFIQ-7.pdf",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/fomin/assets/docs/PFIQ-7.pdf",
+      "role": "algorithm_primary_source"
+    },
+    {
+      "id": "ru_prolapse_2024",
+      "title": "КР РФ: Выпадение женских половых органов",
+      "year": 2024,
+      "guideline_id": null,
+      "url": "https://drive.google.com/file/d/1-8Jt5XpGOImtd3M3yShY8EbiAMHz4_Lk/view",
+      "publisher_catalog_url": "https://roag-portal.ru/recommendations_gynecology",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/russian_guidelines/ru_prolapse.pdf",
+      "sha256": "37ba98c3d548b38cba80cc7bed446972cc7f0a00a6772b0c8b5f92ff299b5e20",
+      "download_url": "https://drive.google.com/uc?export=download&id=1-8Jt5XpGOImtd3M3yShY8EbiAMHz4_Lk",
+      "verification": "primary_document_from_professional_society_catalog_reviewed; no software clinical approval",
+      "archive_note": "Копия из текущего каталога РОАГ; номер/версия указаны только при наличии в документе.",
+      "review_overdue": false,
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/russian_guidelines/ru_prolapse.pdf",
+      "role": "russian_guideline_selection_review"
+    }
+  ],
+  "visual_scope_ru": "guide.svg — схема правил, не новый валидированный атлас. Архивные изображения используются только с указанной ролью и источником.",
+  "original_scale_access_url": null
+}

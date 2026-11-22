@@ -1,0 +1,182 @@
+schema_version: '1.0'
+id: assess_ogtt_75g
+title: Пороги 75-г ПГТТ WHO 2013 при беременности
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.objective_data.assess_ogtt_75g.function.assess_ogtt_75g
+  fixed_arguments: {}
+  containers: {}
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: assess_ogtt_75g
+  canonical_api: src.clinical_rules.clinical.objective_data.assess_ogtt_75g.function.assess_ogtt_75g
+  original_disposition: clinical
+  included: false
+  status: source_boundary_discrepancy
+  source_ids:
+  - ru_gdm_pdf
+  pdf_pages: []
+  section: null
+  role: guideline_criteria_component
+  reason_ru: Исполняемая версия WHO 2013; неоднозначные строгие знаки в российском PDF не разрешены. Российский
+    профиль не создан.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- Венозная плазма, подтвержденные подготовка/доза/время. Включающие границы; известный положительный результат сохраняется
+  при пропусках. ru_pdf отключён до устранения неоднозначности источника.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+sources:
+- id: who_gdm_2013
+  title: 'WHO: Diagnostic criteria and classification of hyperglycaemia first detected in pregnancy, 2013'
+  url: https://www.ncbi.nlm.nih.gov/books/NBK169020/
+- id: ru_gdm_pdf
+  title: 'РФ/РОАГ/РАЭ: гестационный сахарный диабет, 2024; с. 15, приложение Г2'
+  url: https://drive.google.com/file/d/1VsGbb6LQ1kfiG4wHYwoAbK56z0L8Ik9s/view
+fields:
+- id: fasting_mmol_l
+  question: Какова глюкоза венозной плазмы натощак при 75-г ПГТТ?
+  data_kind: laboratory_analysis
+  respondent: laboratory_record
+  binding:
+  - fasting_mmol_l
+  answer:
+    type: number
+    required: true
+    nullable: true
+    exclusive_minimum: 0
+    maximum: 60
+  unit:
+    code: mmol/L
+    label: ммоль/л
+  analysis:
+    name_ru: Глюкоза при ПГТТ, натощак
+    specimen_ru: Венозная плазма
+    is_laboratory_test: true
+    reference_interval: null
+    source_required: true
+    unit_submission_required: true
+  help_ru: Перенесите значение из лабораторного результата в указанных единицах. Референсный интервал зависит от
+    метода; границы ввода не являются нормой.
+  submission_format: quantity
+  range_kind: software_input_range_not_reference_interval
+- id: one_hour_mmol_l
+  question: Какова глюкоза венозной плазмы через один час после 75 г глюкозы?
+  data_kind: laboratory_analysis
+  respondent: laboratory_record
+  binding:
+  - one_hour_mmol_l
+  answer:
+    type: number
+    required: true
+    nullable: true
+    exclusive_minimum: 0
+    maximum: 60
+  unit:
+    code: mmol/L
+    label: ммоль/л
+  analysis:
+    name_ru: Глюкоза при ПГТТ, 1 час
+    specimen_ru: Венозная плазма
+    is_laboratory_test: true
+    reference_interval: null
+    source_required: true
+    unit_submission_required: true
+  help_ru: Перенесите значение из лабораторного результата в указанных единицах. Референсный интервал зависит от
+    метода; границы ввода не являются нормой.
+  submission_format: quantity
+  range_kind: software_input_range_not_reference_interval
+- id: two_hour_mmol_l
+  question: Какова глюкоза венозной плазмы через два часа после 75 г глюкозы?
+  data_kind: laboratory_analysis
+  respondent: laboratory_record
+  binding:
+  - two_hour_mmol_l
+  answer:
+    type: number
+    required: true
+    nullable: true
+    exclusive_minimum: 0
+    maximum: 60
+  unit:
+    code: mmol/L
+    label: ммоль/л
+  analysis:
+    name_ru: Глюкоза при ПГТТ, 2 часа
+    specimen_ru: Венозная плазма
+    is_laboratory_test: true
+    reference_interval: null
+    source_required: true
+    unit_submission_required: true
+  help_ru: Перенесите значение из лабораторного результата в указанных единицах. Референсный интервал зависит от
+    метода; границы ввода не являются нормой.
+  submission_format: quantity
+  range_kind: software_input_range_not_reference_interval
+- id: gestational_age_days
+  question: Каков установленный акушерский срок в целых днях?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - gestational_age_days
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 315
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: d
+    label: день
+- id: venous_plasma
+  question: Подтверждено ли, что исследована венозная плазма лабораторным методом?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - venous_plasma
+  answer:
+    type: boolean
+    required: true
+    nullable: false
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+- id: preparation_valid
+  question: Подтверждены ли подготовка, доза 75 г, время проб и переносимость ПГТТ?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - preparation_valid
+  answer:
+    type: boolean
+    required: true
+    nullable: false
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+- id: protocol
+  question: Какая версия клинического протокола выбрана?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - protocol
+  answer:
+    type: string
+    required: true
+    nullable: false
+    options:
+    - value: who_2013
+      label: WHO 2013, ПГТТ при беременности
+rules: []
+result:
+  description_ru: категория критериев, без автоматического диагноза и назначения лечения
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/objective_data/assess_ogtt_75g/example_answers.json

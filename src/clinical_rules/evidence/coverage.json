@@ -1,0 +1,577 @@
+[
+  {
+    "id": "free-androgens",
+    "title": "Калькулятор ИСА",
+    "url": "https://calculator.fomin-clinic.ru/tools/free-androgens",
+    "kind": "calc",
+    "implementation": "formula",
+    "python_api": [
+      "src.clinical_rules.clinical.objective_data.laboratory.calculate_free_androgen_index"
+    ],
+    "limits": "Результат в процентах; без универсального лабораторного порога.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "calculate_free_androgen_index": "clinical"
+    }
+  },
+  {
+    "id": "bmi",
+    "title": "Калькулятор ИМТ",
+    "url": "https://calculator.fomin-clinic.ru/tools/bmi",
+    "kind": "calc",
+    "implementation": "formula",
+    "python_api": [
+      "src.clinical_rules.clinical.objective_data.measurements.calculate_bmi"
+    ],
+    "limits": "Для акушерского риска нужен добеременный/начальный вес согласно протоколу.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "calculate_bmi": "clinical"
+    }
+  },
+  {
+    "id": "roma",
+    "title": "Калькулятор индекса ROMA",
+    "url": "https://calculator.fomin-clinic.ru/tools/roma",
+    "kind": "calc",
+    "implementation": "formula_restricted",
+    "python_api": [
+      "src.clinical_rules.restricted.assay_dependent.calculate_roma_percent"
+    ],
+    "limits": "Нет универсальной категории риска без платформы реагентов и применимого клинического контекста.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "calculate_roma_percent": "restricted"
+    }
+  },
+  {
+    "id": "ferriman-gallwey-scale",
+    "title": "Шкала Ферримана-Галлвея",
+    "url": "https://calculator.fomin-clinic.ru/tools/ferriman-gallwey-scale",
+    "kind": "doctor",
+    "implementation": "score",
+    "python_api": [
+      "src.clinical_rules.clinical.objective_data.examinations.calculate_ferriman_gallwey"
+    ],
+    "limits": "Девять оценок 0–4; порог зависит от популяции.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "calculate_ferriman_gallwey": "clinical"
+    }
+  },
+  {
+    "id": "pain-scale",
+    "title": "Шкала оценки боли",
+    "url": "https://calculator.fomin-clinic.ru/tools/pain-scale",
+    "kind": "doctor",
+    "implementation": "manual_score",
+    "python_api": [
+      "src.clinical_rules.clinical.questionnaires.scales.calculate_pain_nrs",
+      "src.clinical_rules.clinical.questionnaires.scales.calculate_wong_baker"
+    ],
+    "limits": "Оценку выбирает пациент; NRS и FACES не подменяют друг друга.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "calculate_pain_nrs": "clinical",
+      "calculate_wong_baker": "clinical"
+    }
+  },
+  {
+    "id": "ludwig-scale",
+    "title": "Шкала Людвига",
+    "url": "https://calculator.fomin-clinic.ru/tools/ludwig-scale",
+    "kind": "doctor",
+    "implementation": "manual_classification",
+    "python_api": [
+      "src.clinical_rules.reference_only.classifications.describe_ludwig_pattern"
+    ],
+    "limits": "Проверяется выбор иллюстрации; по фото паттерн не определяется.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "describe_ludwig_pattern": "reference_only"
+    }
+  },
+  {
+    "id": "contraceptives",
+    "title": "Таблица контрацептивов",
+    "url": "https://calculator.fomin-clinic.ru/tools/contraceptives",
+    "kind": "table",
+    "implementation": "reference_only",
+    "python_api": [
+      "src.clinical_rules.reference_only.catalog.get_fomin_reference"
+    ],
+    "limits": "Архивная таблица; не автоматический выбор контрацептива.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "get_fomin_reference": "reference_only"
+    }
+  },
+  {
+    "id": "risk-vteo",
+    "title": "Оценка риска ВТЭО во время беременности и после родов",
+    "url": "https://calculator.fomin-clinic.ru/tools/risk-vteo",
+    "kind": "form",
+    "implementation": "rule",
+    "python_api": [
+      "src.clinical_rules.clinical.mixed.obstetric_rules.assess_vte_risk"
+    ],
+    "limits": "Только РФ 2025 и RCOG 2026; версия сайта удалена. Баллы не вероятность ВТЭО.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "assess_vte_risk": "clinical"
+    }
+  },
+  {
+    "id": "test-preeclampsia",
+    "title": "Определение группы риска развития преэклампсии",
+    "url": "https://calculator.fomin-clinic.ru/tools/test-preeclampsia",
+    "kind": "form",
+    "implementation": "rule",
+    "python_api": [
+      "src.clinical_rules.clinical.mixed.obstetric_rules.assess_preeclampsia_history"
+    ],
+    "limits": "Чек-лист факторов, не абсолютный риск возникновения ПЭ.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "assess_preeclampsia_history": "clinical"
+    }
+  },
+  {
+    "id": "postnatal-depression-scale",
+    "title": "Эдинбургская шкала послеродовой депрессии",
+    "url": "https://calculator.fomin-clinic.ru/tools/postnatal-depression-scale",
+    "kind": "form",
+    "implementation": "score_corrected",
+    "python_api": [
+      "src.clinical_rules.clinical.questionnaires.scales.calculate_epds",
+      "src.clinical_rules.clinical.questionnaires.scales.score_epds_response_positions"
+    ],
+    "limits": "Любой балл >0 пункта 10 требует немедленной оценки; порог COPE указан отдельно.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "calculate_epds": "clinical",
+      "score_epds_response_positions": "clinical"
+    }
+  },
+  {
+    "id": "contraceptives-test",
+    "title": "Чек-лист перед назначением комбинированных гормональных контрацептивов",
+    "url": "https://calculator.fomin-clinic.ru/tools/contraceptives-test",
+    "kind": "form",
+    "implementation": "structured_checklist",
+    "python_api": [
+      "src.clinical_rules.reference_only.checklists.get_contraception_questions",
+      "src.clinical_rules.reference_only.checklists.screen_contraception_checklist"
+    ],
+    "limits": "Метод combined_hormonal; q04/q06 имеют особые варианты; необходима отдельная проверка MEC.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "get_contraception_questions": "reference_only",
+      "screen_contraception_checklist": "reference_only"
+    }
+  },
+  {
+    "id": "progestin-oral-contraceptives-questioner",
+    "title": "Чек-лист перед назначением чисто прогестиновых оральных контрацептивов",
+    "url": "https://calculator.fomin-clinic.ru/tools/progestin-oral-contraceptives-questioner",
+    "kind": "form",
+    "implementation": "structured_checklist",
+    "python_api": [
+      "src.clinical_rules.reference_only.checklists.get_contraception_questions",
+      "src.clinical_rules.reference_only.checklists.screen_contraception_checklist"
+    ],
+    "limits": "Метод progestin_pill; отрицательная анкета не является допуском.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "get_contraception_questions": "reference_only",
+      "screen_contraception_checklist": "reference_only"
+    }
+  },
+  {
+    "id": "uterus-contraception-questioner",
+    "title": "Чек-лист перед установкой металлсодержащего ВМК",
+    "url": "https://calculator.fomin-clinic.ru/tools/uterus-contraception-questioner",
+    "kind": "form",
+    "implementation": "structured_checklist",
+    "python_api": [
+      "src.clinical_rules.reference_only.checklists.get_contraception_questions",
+      "src.clinical_rules.reference_only.checklists.screen_contraception_checklist"
+    ],
+    "limits": "Метод copper_iud; 11 вопросов.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "get_contraception_questions": "reference_only",
+      "screen_contraception_checklist": "reference_only"
+    }
+  },
+  {
+    "id": "mirena-usage-questioner",
+    "title": "Чек-лист перед установкой ЛНГ-ВМС",
+    "url": "https://calculator.fomin-clinic.ru/tools/mirena-usage-questioner",
+    "kind": "form",
+    "implementation": "structured_checklist",
+    "python_api": [
+      "src.clinical_rules.reference_only.checklists.get_contraception_questions",
+      "src.clinical_rules.reference_only.checklists.screen_contraception_checklist"
+    ],
+    "limits": "Метод lng_ius; 14 вопросов.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "get_contraception_questions": "reference_only",
+      "screen_contraception_checklist": "reference_only"
+    }
+  },
+  {
+    "id": "contraception-implant-impalion-questioner",
+    "title": "Чек-лист перед установкой чисто прогестинового контрацептивного имплантата",
+    "url": "https://calculator.fomin-clinic.ru/tools/contraception-implant-impalion-questioner",
+    "kind": "form",
+    "implementation": "structured_checklist",
+    "python_api": [
+      "src.clinical_rules.reference_only.checklists.get_contraception_questions",
+      "src.clinical_rules.reference_only.checklists.screen_contraception_checklist"
+    ],
+    "limits": "Метод progestin_implant; 10 вопросов.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "get_contraception_questions": "reference_only",
+      "screen_contraception_checklist": "reference_only"
+    }
+  },
+  {
+    "id": "injection-contraception-usage-questioner",
+    "title": "Чек-лист перед использованием прогестиновых инъекционных контрацептивов",
+    "url": "https://calculator.fomin-clinic.ru/tools/injection-contraception-usage-questioner",
+    "kind": "form",
+    "implementation": "structured_checklist",
+    "python_api": [
+      "src.clinical_rules.reference_only.checklists.get_contraception_questions",
+      "src.clinical_rules.reference_only.checklists.screen_contraception_checklist"
+    ],
+    "limits": "Метод progestin_injection; 11 вопросов.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "get_contraception_questions": "reference_only",
+      "screen_contraception_checklist": "reference_only"
+    }
+  },
+  {
+    "id": "prolaps-test",
+    "title": "Анкета для пациенток с пролапсом",
+    "url": "https://calculator.fomin-clinic.ru/tools/prolaps-test",
+    "kind": "form",
+    "implementation": "scores_from_downloaded_forms",
+    "python_api": [
+      "src.clinical_rules.clinical.questionnaires.scales.calculate_iciq_ui_sf",
+      "src.clinical_rules.clinical.questionnaires.scales.calculate_pfdi20",
+      "src.clinical_rules.clinical.questionnaires.scales.calculate_pfiq7",
+      "src.clinical_rules.clinical.questionnaires.scales.calculate_pisq12"
+    ],
+    "limits": "Сохранены все 4 PDF; отдельно учитываются пропуски и применимость PISQ-12.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "calculate_iciq_ui_sf": "clinical",
+      "calculate_pfdi20": "clinical",
+      "calculate_pfiq7": "clinical",
+      "calculate_pisq12": "clinical"
+    }
+  },
+  {
+    "id": "omk",
+    "title": "Диагностика ОМК",
+    "url": "https://calculator.fomin-clinic.ru/tools/omk",
+    "kind": "form",
+    "implementation": "structured_checklist",
+    "python_api": [
+      "src.clinical_rules.reference_only.checklists.screen_heavy_menstrual_bleeding"
+    ],
+    "limits": "Шесть вопросов, положительный ответ — повод для оценки.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "screen_heavy_menstrual_bleeding": "reference_only"
+    }
+  },
+  {
+    "id": "test-pms",
+    "title": "Определение диагноза \"ПМДР\"",
+    "url": "https://calculator.fomin-clinic.ru/tools/test-pms",
+    "kind": "form",
+    "implementation": "rule_extended",
+    "python_api": [
+      "src.clinical_rules.reference_only.checklists.assess_pmdd_symptoms"
+    ],
+    "limits": "Симптомный порог дополнен временным и функциональным контекстом.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "assess_pmdd_symptoms": "reference_only"
+    }
+  },
+  {
+    "id": "express-diagnostic-migrain",
+    "title": "Экспресс-диагностика мигренозной головной боли",
+    "url": "https://calculator.fomin-clinic.ru/tools/express-diagnostic-migrain",
+    "kind": "form",
+    "implementation": "score",
+    "python_api": [
+      "src.clinical_rules.clinical.questionnaires.scales.calculate_id_migraine"
+    ],
+    "limits": "Скрининг, не дифференциальный диагноз всех причин головной боли.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "calculate_id_migraine": "clinical"
+    }
+  },
+  {
+    "id": "krips",
+    "title": "Критерии преждевременного семяизвержения (КРИПС) ",
+    "url": "https://calculator.fomin-clinic.ru/tools/krips",
+    "kind": "form",
+    "implementation": "archive_only_removed_algorithm",
+    "python_api": [],
+    "limits": "Удалён исполняемый альтернативный алгоритм с правилом ≥1 ответ; независимая валидация такого правила не найдена. PEDT оставлен для той же задачи, ответы не пересчитываются.",
+    "removed_python_api": [
+      "calculate_krips"
+    ],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "calculate_krips": "removed"
+    }
+  },
+  {
+    "id": "pedt",
+    "title": "Опрос для диагностики преждевременной эякуляции (PEDT)",
+    "url": "https://calculator.fomin-clinic.ru/tools/pedt",
+    "kind": "form",
+    "implementation": "score",
+    "python_api": [
+      "src.clinical_rules.clinical.questionnaires.scales.calculate_pedt"
+    ],
+    "limits": "Границы оригинального PEDT: ≤8, 9–10, ≥11.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "calculate_pedt": "clinical"
+    }
+  },
+  {
+    "id": "ams",
+    "title": "Опрос по симптомам старения у мужчин (AMS)",
+    "url": "https://calculator.fomin-clinic.ru/tools/ams",
+    "kind": "form",
+    "implementation": "score_corrected",
+    "python_api": [
+      "src.clinical_rules.clinical.questionnaires.scales.calculate_ams"
+    ],
+    "limits": "Исправлен пропуск 50 баллов; не диагноз дефицита тестостерона.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "calculate_ams": "clinical"
+    }
+  },
+  {
+    "id": "mief",
+    "title": "Опрос по диагностике эректильной дисфункции (МИЭФ-5)",
+    "url": "https://calculator.fomin-clinic.ru/tools/mief",
+    "kind": "form",
+    "implementation": "archive_only_removed_algorithm",
+    "python_api": [
+      "src.clinical_rules.clinical.questionnaires.scales.calculate_shim"
+    ],
+    "limits": "Удалён как неканонический вариант рядом с SHIM. Вопросы/границы не взаимозаменяемы; старые ответы нельзя автоматически мигрировать в SHIM.",
+    "removed_python_api": [
+      "calculate_fomin_mief"
+    ],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "calculate_fomin_mief": "removed",
+      "calculate_shim": "clinical"
+    }
+  },
+  {
+    "id": "pto",
+    "title": "POP-Q и Baden-Walker",
+    "url": "https://calculator.fomin-clinic.ru/tools/pto",
+    "kind": "doctor",
+    "implementation": "measurement_and_manual_classification",
+    "python_api": [
+      "src.clinical_rules.clinical.objective_data.examinations.classify_pop_q",
+      "src.clinical_rules.reference_only.classifications.describe_baden_walker_stage"
+    ],
+    "limits": "POP-Q требует измерений; Baden–Walker — отдельная ручная классификация.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "classify_pop_q": "clinical",
+      "describe_baden_walker_stage": "reference_only"
+    }
+  },
+  {
+    "id": "rmi",
+    "title": "Калькулятор индекса RMI I",
+    "url": "https://calculator.fomin-clinic.ru/tools/rmi",
+    "kind": "calc",
+    "implementation": "formula",
+    "python_api": [
+      "src.clinical_rules.clinical.mixed.adnexal_mass.calculate_rmi_i"
+    ],
+    "limits": "U×M×CA-125; не популяционный скрининг рака.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "calculate_rmi_i": "clinical"
+    }
+  },
+  {
+    "id": "breast-development-scale",
+    "title": "Оценка развития молочных желез, шкала Таннера",
+    "url": "https://calculator.fomin-clinic.ru/tools/breast-development-scale",
+    "kind": "doctor",
+    "implementation": "manual_classification",
+    "python_api": [
+      "src.clinical_rules.clinical.objective_data.examinations.describe_tanner_breast_stage"
+    ],
+    "limits": "Стадия устанавливается при осмотре; возраст ее не определяет.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "describe_tanner_breast_stage": "clinical"
+    }
+  },
+  {
+    "id": "adenomioz",
+    "title": "Ультразвуковые признаки аденомиоза, MUSA 2022",
+    "url": "https://calculator.fomin-clinic.ru/tools/adenomioz",
+    "kind": "doctor",
+    "implementation": "structured_features",
+    "python_api": [
+      "src.clinical_rules.clinical.objective_data.examinations.assess_musa_features"
+    ],
+    "limits": "Прямые/косвенные MUSA; без самодельного диагностического балла.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "assess_musa_features": "clinical"
+    }
+  },
+  {
+    "id": "figo",
+    "title": "Миома матки: классификация FIGO",
+    "url": "https://calculator.fomin-clinic.ru/tools/figo",
+    "kind": "doctor",
+    "implementation": "manual_classification",
+    "python_api": [
+      "src.clinical_rules.clinical.objective_data.examinations.describe_figo_fibroid_type"
+    ],
+    "limits": "Экспертный тип узла 0–8 или показанный в источнике 2-5.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "describe_figo_fibroid_type": "clinical"
+    }
+  },
+  {
+    "id": "uterus-bleeding",
+    "title": "Оценка интенсивности маточных кровотечений",
+    "url": "https://calculator.fomin-clinic.ru/tools/uterus-bleeding",
+    "kind": "calc",
+    "implementation": "archive_only_removed_algorithm",
+    "python_api": [],
+    "limits": "Удалён: соответствие конкретной валидированной версии PBAC и переводу в мл не подтверждено; подстановка произвольных весов недопустима.",
+    "removed_python_api": [
+      "calculate_fomin_bleeding_index"
+    ],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "calculate_fomin_bleeding_index": "removed"
+    }
+  },
+  {
+    "id": "differential-diagnostics-holestaz",
+    "title": "Дифференциальная диагностика внутрипеченочного холестаза беременных",
+    "url": "https://calculator.fomin-clinic.ru/tools/differential-diagnostics-holestaz",
+    "kind": "table",
+    "implementation": "reference_only",
+    "python_api": [
+      "src.clinical_rules.reference_only.catalog.get_fomin_reference",
+      "src.clinical_rules.clinical.objective_data.laboratory.classify_confirmed_icp_rcog"
+    ],
+    "limits": "Полный дифференциальный диагноз остается справочником; классификация подтвержденного ICP — отдельная функция.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "get_fomin_reference": "reference_only",
+      "classify_confirmed_icp_rcog": "clinical"
+    }
+  },
+  {
+    "id": "nmg-for-vteo",
+    "title": "Дозы НМГ для профилактики ВТЭО во время беременности и после родов",
+    "url": "https://calculator.fomin-clinic.ru/tools/nmg-for-vteo",
+    "kind": "table",
+    "implementation": "reference_only",
+    "python_api": [
+      "src.clinical_rules.reference_only.catalog.get_fomin_reference"
+    ],
+    "limits": "Таблица доз сохранена; не исполняемое назначение, есть новые отличающиеся версии.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "get_fomin_reference": "reference_only"
+    }
+  },
+  {
+    "id": "profilactic-vteo",
+    "title": "Профилактика ВТЭО при наличии тромбофилии и/или ВТЭО во время беременности и после родов",
+    "url": "https://calculator.fomin-clinic.ru/tools/profilactic-vteo",
+    "kind": "table",
+    "implementation": "reference_only",
+    "python_api": [
+      "src.clinical_rules.reference_only.catalog.get_fomin_reference"
+    ],
+    "limits": "Тактика и безопасность требуют полного протокола; автоматического назначения нет.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "get_fomin_reference": "reference_only"
+    }
+  },
+  {
+    "id": "int-colposcopy-classification",
+    "title": "Международная классификация кольпоскопических терминов",
+    "url": "https://calculator.fomin-clinic.ru/tools/int-colposcopy-classification",
+    "kind": "table",
+    "implementation": "manual_classification_and_reference",
+    "python_api": [
+      "src.clinical_rules.clinical.objective_data.examinations.classify_ifcpc_transformation_zone",
+      "src.clinical_rules.reference_only.catalog.get_fomin_reference"
+    ],
+    "limits": "Классифицируется зона трансформации; прочие термины сохранены, инвазия не диагностируется.",
+    "removed_python_api": [],
+    "clinical_approval": false,
+    "api_dispositions": {
+      "classify_ifcpc_transformation_zone": "clinical",
+      "get_fomin_reference": "reference_only"
+    }
+  }
+]

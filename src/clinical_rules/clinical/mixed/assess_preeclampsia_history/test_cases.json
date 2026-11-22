@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_preeclampsia_history",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "none",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "factors": {
+          "previous_preeclampsia": false,
+          "chronic_hypertension": false,
+          "pregestational_diabetes": false,
+          "chronic_kidney_disease": false,
+          "autoimmune_disease": false,
+          "multiple_pregnancy": false,
+          "previous_other_hypertensive_pregnancy": false,
+          "nulliparity": false,
+          "family_history_preeclampsia": false,
+          "pregnancy_interval_over_10_years": false
+        },
+        "protocol": "nice_ng133"
+      },
+      "expected": {
+        "category": "criteria_not_met"
+      }
+    },
+    {
+      "id": "age_equal",
+      "arguments": {
+        "age_years": 40,
+        "bmi_at_booking": 24,
+        "factors": {
+          "previous_preeclampsia": false,
+          "chronic_hypertension": false,
+          "pregestational_diabetes": false,
+          "chronic_kidney_disease": false,
+          "autoimmune_disease": false,
+          "multiple_pregnancy": false,
+          "previous_other_hypertensive_pregnancy": false,
+          "nulliparity": false,
+          "family_history_preeclampsia": false,
+          "pregnancy_interval_over_10_years": false
+        },
+        "protocol": "nice_ng133"
+      },
+      "expected": {
+        "category": "one_moderate_factor"
+      }
+    },
+    {
+      "id": "two_moderate",
+      "arguments": {
+        "age_years": 40,
+        "bmi_at_booking": 35,
+        "factors": {
+          "previous_preeclampsia": false,
+          "chronic_hypertension": false,
+          "pregestational_diabetes": false,
+          "chronic_kidney_disease": false,
+          "autoimmune_disease": false,
+          "multiple_pregnancy": false,
+          "previous_other_hypertensive_pregnancy": false,
+          "nulliparity": false,
+          "family_history_preeclampsia": false,
+          "pregnancy_interval_over_10_years": false
+        },
+        "protocol": "nice_ng133"
+      },
+      "expected": {
+        "category": "screening_criteria_met"
+      }
+    },
+    {
+      "id": "one_high",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "factors": {
+          "previous_preeclampsia": false,
+          "chronic_hypertension": true,
+          "pregestational_diabetes": false,
+          "chronic_kidney_disease": false,
+          "autoimmune_disease": false,
+          "multiple_pregnancy": false,
+          "previous_other_hypertensive_pregnancy": false,
+          "nulliparity": false,
+          "family_history_preeclampsia": false,
+          "pregnancy_interval_over_10_years": false
+        },
+        "protocol": "nice_ng133"
+      },
+      "expected": {
+        "category": "screening_criteria_met"
+      }
+    },
+    {
+      "id": "multifetal_is_moderate",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "factors": {
+          "previous_preeclampsia": false,
+          "chronic_hypertension": false,
+          "pregestational_diabetes": false,
+          "chronic_kidney_disease": false,
+          "autoimmune_disease": false,
+          "multiple_pregnancy": true,
+          "previous_other_hypertensive_pregnancy": false,
+          "nulliparity": false,
+          "family_history_preeclampsia": false,
+          "pregnancy_interval_over_10_years": false
+        },
+        "protocol": "nice_ng133"
+      },
+      "expected": {
+        "category": "one_moderate_factor"
+      }
+    },
+    {
+      "id": "missing",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "factors": {
+          "previous_preeclampsia": false,
+          "chronic_hypertension": null,
+          "pregestational_diabetes": false,
+          "chronic_kidney_disease": false,
+          "autoimmune_disease": false,
+          "multiple_pregnancy": false,
+          "previous_other_hypertensive_pregnancy": false,
+          "nulliparity": false,
+          "family_history_preeclampsia": false,
+          "pregnancy_interval_over_10_years": false
+        },
+        "protocol": "nice_ng133"
+      },
+      "expected": {
+        "category": "insufficient_data"
+      }
+    },
+    {
+      "id": "positive_missing",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "factors": {
+          "previous_preeclampsia": false,
+          "chronic_hypertension": true,
+          "pregestational_diabetes": false,
+          "chronic_kidney_disease": false,
+          "autoimmune_disease": false,
+          "multiple_pregnancy": false,
+          "previous_other_hypertensive_pregnancy": false,
+          "nulliparity": null,
+          "family_history_preeclampsia": false,
+          "pregnancy_interval_over_10_years": false
+        },
+        "protocol": "nice_ng133"
+      },
+      "expected": {
+        "category": "screening_criteria_met"
+      }
+    },
+    {
+      "id": "invalid_protocol",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "factors": {
+          "previous_preeclampsia": false,
+          "chronic_hypertension": false,
+          "pregestational_diabetes": false,
+          "chronic_kidney_disease": false,
+          "autoimmune_disease": false,
+          "multiple_pregnancy": false,
+          "previous_other_hypertensive_pregnancy": false,
+          "nulliparity": false,
+          "family_history_preeclampsia": false,
+          "pregnancy_interval_over_10_years": false
+        },
+        "protocol": "ru"
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

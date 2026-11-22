@@ -1,0 +1,45 @@
+schema_version: '1.0'
+tool_id: assess_musa_features
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: Разделить 9 экспертных признаков MUSA 2022 на 3 прямых и 6 косвенных.
+unit_ru: категория и перечень находок
+missing_data_ru: Полный словарь ключей; неизвестное явно None. Известные находки сохраняются.
+rules:
+- condition_ru: Есть хотя бы один прямой признак; приоритет
+  code: direct_features_present
+  conclusion_ru: Выявлены прямые признаки MUSA; заключение требует экспертной оценки всей картины.
+  urgent: false
+- condition_ru: Все три прямых признака оценены как False; известен хотя бы один косвенный
+  code: indirect_features_only
+  conclusion_ru: Выявлены только косвенные признаки; они сами по себе не подтверждают аденомиоз.
+  urgent: false
+- condition_ru: Прямых положительных нет, но прямой признак неизвестен; либо положительных нет при других пропусках
+  code: insufficient_data
+  conclusion_ru: Описание неполное; отсутствие признаков не устанавливается.
+  urgent: false
+- condition_ru: Все признаки оценены и отрицательны
+  code: no_features_endorsed
+  conclusion_ru: В представленных данных признаки MUSA не отмечены; заболевание не исключено.
+  urgent: false
+notes_ru: 'Прямые: myometrial_cysts, hyperechogenic_islands, subendometrial_lines_or_buds. Косвенные: globular_uterus,
+  asymmetrical_thickening, fan_shaped_shadowing, translesional_vascularity, irregular_junctional_zone, interrupted_junctional_zone.
+  Это экспертный ввод, не анализ УЗ-снимка.'
+recall_period_ru: По клиническому протоколу и дате обследования
+source_ids:
+- musa_2022
+python_return_annotation: Assessment
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru:
+  value: Числовое значение, стадия или null; смысл специфичен для функции.
+  category: Код результата; русская расшифровка в rules.
+  rule_id: Версия реализованного правила.
+  source_ids: Идентификаторы первоисточников.
+  reasons: Известные основания, не обязательно переведённые внутренние коды.
+  missing: Неизвестные/пропущенные компоненты; не равны отрицательным.
+  urgent: Сигнал срочности только внутри области данного алгоритма; False не гарантирует отсутствие срочности.
+codes_match_returned_category: true

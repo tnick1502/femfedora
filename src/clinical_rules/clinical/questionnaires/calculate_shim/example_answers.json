@@ -1,0 +1,12 @@
+{
+  "form_id": "calculate_shim",
+  "synthetic_example_only": true,
+  "answers": {
+    "item_scores_01": 1,
+    "item_scores_02": 0,
+    "item_scores_03": 0,
+    "item_scores_04": 0,
+    "item_scores_05": 0,
+    "sexual_activity_assessable": true
+  }
+}

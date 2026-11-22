@@ -1,0 +1,428 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_ferriman_gallwey",
+  "checked_on": "2026-11-03",
+  "assets": [
+    {
+      "path": "assets/guide.svg",
+      "label_ru": "Схема формулы и правил вывода",
+      "role": "explanatory_diagram_not_validated_scale",
+      "sha256": "90c03db5040874ce3b72cb733c7c3ab566bbba013c33892ae2f2e6fe7cd777ea",
+      "origin": "Собственная текстовая схема алгоритма function.py, по results.yaml; не клинический атлас."
+    },
+    {
+      "path": "assets/ru_pcos_atlas.png",
+      "label_ru": "Полный атлас девяти областей из приложения Г1 КР СПЯ 2025",
+      "role": "guideline_atlas",
+      "sha256": "4a0dcbeb897b58ff3045121443420c730989cfe09c7c0b56df2ea1b6b1da2d47",
+      "origin_path": null,
+      "origin_url": "https://drive.google.com/file/d/13EufwAcG9bPhJq18-LVeyUVVCszUuIdv/view",
+      "source_id": "ru_pcos_2025",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение.",
+      "pdf_page_1_based": 63,
+      "printed_page": "64",
+      "origin_document": "research/sources/clinical_rules/russian_guidelines/ru_pcos.pdf"
+    },
+    {
+      "path": "assets/atlas/lips/01.svg",
+      "label_ru": "Верхняя губа: 1 балл(а)",
+      "role": "site_atlas",
+      "sha256": "28a6004bf56e93a77eee3569515d353443153fa555307002679ddf564a7a69e8",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/lips/01.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/lips/01.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/lips/02.svg",
+      "label_ru": "Верхняя губа: 2 балл(а)",
+      "role": "site_atlas",
+      "sha256": "a63dfd9a38bd0c177b02bd79cdb68f998d58863d308a466e300ef1bd3e6812db",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/lips/02.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/lips/02.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/lips/03.svg",
+      "label_ru": "Верхняя губа: 3 балл(а)",
+      "role": "site_atlas",
+      "sha256": "013e356590203bdaeb396de69d8fdd3bb5f8ee54cbaa459d0604e872fba14c00",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/lips/03.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/lips/03.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/lips/04.svg",
+      "label_ru": "Верхняя губа: 4 балл(а)",
+      "role": "site_atlas",
+      "sha256": "cbf4258203fe98f891dbec57e0e07df35ebcc8881c5d07bcea7bf438c14dfb63",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/lips/04.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/lips/04.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/chin/01.svg",
+      "label_ru": "Подбородок: 1 балл(а)",
+      "role": "site_atlas",
+      "sha256": "b72c6a33300e9188b81dd446b3dec7f024a1fe849d71b8e1ae094ed7118e85aa",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/chin/01.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/chin/01.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/chin/02.svg",
+      "label_ru": "Подбородок: 2 балл(а)",
+      "role": "site_atlas",
+      "sha256": "6ef9853731354dbea92ad37424923c7e5e9bd9c134e2aad6b91d4d33ac8c4f18",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/chin/02.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/chin/02.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/chin/03.svg",
+      "label_ru": "Подбородок: 3 балл(а)",
+      "role": "site_atlas",
+      "sha256": "58255128f3c8477324fa98918f41eaabb510edec643a7c855ea7569399facae6",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/chin/03.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/chin/03.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/chin/04.svg",
+      "label_ru": "Подбородок: 4 балл(а)",
+      "role": "site_atlas",
+      "sha256": "07057052a4e8a7e557d97a9c31f7721b3f73c449992e8a43f84a837ccb637707",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/chin/04.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/chin/04.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/breast/01.png",
+      "label_ru": "Грудь: 1 балл(а)",
+      "role": "site_atlas",
+      "sha256": "b67fb0f07cca2cc17fba0c48fbed3ad82c9751612133ab04fc6db6b0543c46d4",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/breast/01.png",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/breast/01.png",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/breast/02.png",
+      "label_ru": "Грудь: 2 балл(а)",
+      "role": "site_atlas",
+      "sha256": "ce862913315659c11962aeff73eb3ddca8b5594848c7fed197dd01b0dec6b780",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/breast/02.png",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/breast/02.png",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/breast/03.png",
+      "label_ru": "Грудь: 3 балл(а)",
+      "role": "site_atlas",
+      "sha256": "2c38ffca5e81e9f63dfabd990a556fe4745415f4a73c81c0535c5b880e559e4f",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/breast/03.png",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/breast/03.png",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/breast/04.png",
+      "label_ru": "Грудь: 4 балл(а)",
+      "role": "site_atlas",
+      "sha256": "d928431b7403a24bf63e7271f17b0121bcbbed67b20d99fb492f2b22009c0337",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/breast/04.png",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/breast/04.png",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/belly/01.png",
+      "label_ru": "Верх живота: 1 балл(а)",
+      "role": "site_atlas",
+      "sha256": "d4285adb30f8aa19b01636bfea32d82963bfef9640f422c59ef9970b90117852",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/belly/01.png",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/belly/01.png",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/belly/02.png",
+      "label_ru": "Верх живота: 2 балл(а)",
+      "role": "site_atlas",
+      "sha256": "433afb98b638f9e0de9d78c824098d64fd0c9a21604b70a2d4626485190c859f",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/belly/02.png",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/belly/02.png",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/belly/03.png",
+      "label_ru": "Верх живота: 3 балл(а)",
+      "role": "site_atlas",
+      "sha256": "8e71d675eb64e42153f4b9511105de82cf3ef34088274bc0929ad80dd6e42678",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/belly/03.png",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/belly/03.png",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/belly/04.png",
+      "label_ru": "Верх живота: 4 балл(а)",
+      "role": "site_atlas",
+      "sha256": "d4a854c36300d01f0027f68e63843e4f62a4b96055c6059b20630a2f1b45e35e",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/belly/04.png",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/belly/04.png",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/pubic/01.svg",
+      "label_ru": "Низ живота: 1 балл(а)",
+      "role": "site_atlas",
+      "sha256": "5e177df5c6a6f2682554845f82ad79411a93e40aa73a837ec8e8fab7ab5b6024",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/pubic/01.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/pubic/01.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/pubic/02.svg",
+      "label_ru": "Низ живота: 2 балл(а)",
+      "role": "site_atlas",
+      "sha256": "0ee1d7666596cfcb69c69d474129514080c16f0df7ef01da7909153a320d4239",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/pubic/02.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/pubic/02.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/pubic/03.svg",
+      "label_ru": "Низ живота: 3 балл(а)",
+      "role": "site_atlas",
+      "sha256": "1dcce4e739f4075e579d624caadd44a7a20abf3031dca4f9dee209c28d4a0d1d",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/pubic/03.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/pubic/03.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/pubic/04.svg",
+      "label_ru": "Низ живота: 4 балл(а)",
+      "role": "site_atlas",
+      "sha256": "10cd2366ea1088396b4e0bb3f1d76523af7ae098817dccd0cac5d4d33760e773",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/pubic/04.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/pubic/04.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/hands/01.svg",
+      "label_ru": "Плечи: 1 балл(а)",
+      "role": "site_atlas",
+      "sha256": "89c62e1fb9898cbb342ce8438a5ea7f066640a06ec16e089abd8c7f5a7c942ec",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/hands/01.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/hands/01.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/hands/02.svg",
+      "label_ru": "Плечи: 2 балл(а)",
+      "role": "site_atlas",
+      "sha256": "535c8b328cb9d365e8be497fdac703cc48a23feb09b2552d267f5ee743ac55a6",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/hands/02.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/hands/02.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/hands/03.svg",
+      "label_ru": "Плечи: 3 балл(а)",
+      "role": "site_atlas",
+      "sha256": "ac8600a1c31bc26b114db050172ba5a21fe79e423cae9693efcad0b9cb742308",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/hands/03.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/hands/03.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/hands/04.svg",
+      "label_ru": "Плечи: 4 балл(а)",
+      "role": "site_atlas",
+      "sha256": "9bd73f85f13bd1e2f087610e205a674eff4b331e6caf1c55168db7fed384bea9",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/hands/04.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/hands/04.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/legs/01.png",
+      "label_ru": "Бёдра: 1 балл(а)",
+      "role": "site_atlas",
+      "sha256": "64df2723cf78aff6cb11d4466f0cc8c7789c8f252535c751c0f061945af6794f",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/legs/01.png",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/legs/01.png",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/legs/02.png",
+      "label_ru": "Бёдра: 2 балл(а)",
+      "role": "site_atlas",
+      "sha256": "3db5855ce73575f0d1913e164696595e076fbe8a8e047723d73f58f26f5ff1f5",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/legs/02.png",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/legs/02.png",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/legs/03.png",
+      "label_ru": "Бёдра: 3 балл(а)",
+      "role": "site_atlas",
+      "sha256": "60ca70dd29804595247374ae5bbcf30b4b2469dc64e32165d3721f910f37e6c3",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/legs/03.png",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/legs/03.png",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/legs/04.png",
+      "label_ru": "Бёдра: 4 балл(а)",
+      "role": "site_atlas",
+      "sha256": "6237d4bc81dc6aa39992aeeda6e86dc666725a17373de0ee90ea94c3eff2bb6a",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/legs/04.png",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/legs/04.png",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/high_back/01.png",
+      "label_ru": "Верх спины: 1 балл(а)",
+      "role": "site_atlas",
+      "sha256": "204dadc45da25127c2a0b44791ca55e561303de5d7cd67c2e410ccef2438204d",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/high_back/01.png",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/high_back/01.png",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/high_back/02.png",
+      "label_ru": "Верх спины: 2 балл(а)",
+      "role": "site_atlas",
+      "sha256": "00c120f793cb595ef66419424b19eedbc88d9d275394a788b0e627d797bb2ee1",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/high_back/02.png",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/high_back/02.png",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/high_back/03.png",
+      "label_ru": "Верх спины: 3 балл(а)",
+      "role": "site_atlas",
+      "sha256": "a3799760a239f9628170b64d66ec60660cb5259cbdc3fe70c2c33b864e26ca50",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/high_back/03.png",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/high_back/03.png",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/high_back/04.png",
+      "label_ru": "Верх спины: 4 балл(а)",
+      "role": "site_atlas",
+      "sha256": "4e7c7e25ed830d01184f5e1711f853f5edfdcacb1ca6e4ca2cae30f158c23ea1",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/high_back/04.png",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/high_back/04.png",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/back/01.svg",
+      "label_ru": "Низ спины: 1 балл(а)",
+      "role": "site_atlas",
+      "sha256": "3f42d7cf466278ee80cf3b3f140bb2c32725e9dd0d1b9b46842596f4743fe85c",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/back/01.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/back/01.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/back/02.svg",
+      "label_ru": "Низ спины: 2 балл(а)",
+      "role": "site_atlas",
+      "sha256": "871ba388de1e6ca43b0dbdd45503f73ecbe81c321b99ba203d6e3eb5028e5043",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/back/02.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/back/02.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/back/03.svg",
+      "label_ru": "Низ спины: 3 балл(а)",
+      "role": "site_atlas",
+      "sha256": "fd65c4f059a15363fd94aac16b732199af7910ed74e2c94276cd985e74b0bf71",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/back/03.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/back/03.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas/back/04.svg",
+      "label_ru": "Низ спины: 4 балл(а)",
+      "role": "site_atlas",
+      "sha256": "953cbd462302c4382f3fbe481145f0e1ed10339dca995e77b18ab4a300d65bad",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/img/back/04.svg",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/img/back/04.svg",
+      "source_id": "fomin",
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    },
+    {
+      "path": "assets/atlas.html",
+      "label_ru": "Галерея с русскими подписями",
+      "role": "local_gallery",
+      "sha256": "f09b80dbe102456ce1e88ea491a29deaaaa5783eae24c6852e65e316113c6e76",
+      "origin": "Локальная компоновка перечисленных исходных рисунков; сами рисунки не изменены."
+    }
+  ],
+  "sources": [
+    {
+      "id": "asrm_pcos_2023",
+      "title": "Международные рекомендации СПКЯ 2023: 1.2.1, 1.3.5, 1.9.12, 3.1.10",
+      "url": "https://integration.asrm.org/globalassets/_asrm/practice-guidance/practice-guidelines/pdf/recommendations_from_the_2023_int_evidence-based_guideline_on_pcos.pdf",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/asrm_pcos_2023.pdf",
+      "sha256": "5948a98d7e8ddc7b2c0be35ebbc429426e2f039e18c95abd8dee2d9570706e39",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Локальная копия первоисточника.",
+      "download_url": "https://integration.asrm.org/globalassets/_asrm/practice-guidance/practice-guidelines/pdf/recommendations_from_the_2023_int_evidence-based_guideline_on_pcos.pdf",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/asrm_pcos_2023.pdf",
+      "role": "algorithm_primary_source"
+    },
+    {
+      "id": "ru_pcos_2025",
+      "title": "КР РФ: Синдром поликистозных яичников",
+      "year": 2025,
+      "guideline_id": null,
+      "url": "https://drive.google.com/file/d/13EufwAcG9bPhJq18-LVeyUVVCszUuIdv/view",
+      "publisher_catalog_url": "https://roag-portal.ru/recommendations_gynecology",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/russian_guidelines/ru_pcos.pdf",
+      "sha256": "0b3e8db5f2a82a73ee56ab177de6daf0003cdf7e66683f94f4b468351682e2d5",
+      "download_url": "https://drive.google.com/uc?export=download&id=13EufwAcG9bPhJq18-LVeyUVVCszUuIdv",
+      "verification": "primary_document_from_professional_society_catalog_reviewed; no software clinical approval",
+      "archive_note": "Копия из текущего каталога РОАГ; номер/версия указаны только при наличии в документе.",
+      "review_overdue": false,
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/russian_guidelines/ru_pcos.pdf",
+      "role": "russian_guideline_selection_review"
+    }
+  ],
+  "visual_scope_ru": "guide.svg — схема правил, не новый валидированный атлас. Архивные изображения используются только с указанной ролью и источником.",
+  "original_scale_access_url": null
+}

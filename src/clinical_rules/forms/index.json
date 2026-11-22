@@ -1,0 +1,426 @@
+[
+  {
+    "id": "calculate_bmi",
+    "path": "clinical/objective_data/calculate_bmi/form.yaml",
+    "function": "src.clinical_rules.clinical.objective_data.calculate_bmi.function.calculate_bmi",
+    "russian_guidelines": true,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_free_androgen_index",
+    "path": "clinical/objective_data/calculate_free_androgen_index/form.yaml",
+    "function": "src.clinical_rules.clinical.objective_data.calculate_free_androgen_index.function.calculate_free_androgen_index",
+    "russian_guidelines": true,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_roma_percent",
+    "path": "forms/restricted/calculate_roma_percent.yaml",
+    "function": "src.clinical_rules.restricted.assay_dependent.calculate_roma_percent",
+    "russian_guidelines": false,
+    "clinical_status": "restricted",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_rmi_i",
+    "path": "clinical/mixed/calculate_rmi_i/form.yaml",
+    "function": "src.clinical_rules.clinical.mixed.calculate_rmi_i.function.calculate_rmi_i",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_homa_ir",
+    "path": "forms/restricted/calculate_homa_ir.yaml",
+    "function": "src.clinical_rules.restricted.research_indices.calculate_homa_ir",
+    "russian_guidelines": false,
+    "clinical_status": "restricted",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_caro_index",
+    "path": "forms/restricted/calculate_caro_index.yaml",
+    "function": "src.clinical_rules.restricted.research_indices.calculate_caro_index",
+    "russian_guidelines": false,
+    "clinical_status": "restricted",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_quicki",
+    "path": "forms/restricted/calculate_quicki.yaml",
+    "function": "src.clinical_rules.restricted.research_indices.calculate_quicki",
+    "russian_guidelines": false,
+    "clinical_status": "restricted",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_ferriman_gallwey",
+    "path": "clinical/objective_data/calculate_ferriman_gallwey/form.yaml",
+    "function": "src.clinical_rules.clinical.objective_data.calculate_ferriman_gallwey.function.calculate_ferriman_gallwey",
+    "russian_guidelines": true,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_pedt",
+    "path": "clinical/questionnaires/calculate_pedt/form.yaml",
+    "function": "src.clinical_rules.clinical.questionnaires.calculate_pedt.function.calculate_pedt",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_ams",
+    "path": "clinical/questionnaires/calculate_ams/form.yaml",
+    "function": "src.clinical_rules.clinical.questionnaires.calculate_ams.function.calculate_ams",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_shim",
+    "path": "clinical/questionnaires/calculate_shim/form.yaml",
+    "function": "src.clinical_rules.clinical.questionnaires.calculate_shim.function.calculate_shim",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_id_migraine",
+    "path": "clinical/questionnaires/calculate_id_migraine/form.yaml",
+    "function": "src.clinical_rules.clinical.questionnaires.calculate_id_migraine.function.calculate_id_migraine",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_epds",
+    "path": "clinical/questionnaires/calculate_epds/form.yaml",
+    "function": "src.clinical_rules.clinical.questionnaires.calculate_epds.function.calculate_epds",
+    "russian_guidelines": true,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "score_epds_response_positions",
+    "path": "clinical/questionnaires/score_epds_response_positions/form.yaml",
+    "function": "src.clinical_rules.clinical.questionnaires.score_epds_response_positions.function.score_epds_response_positions",
+    "russian_guidelines": true,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_iciq_ui_sf",
+    "path": "clinical/questionnaires/calculate_iciq_ui_sf/form.yaml",
+    "function": "src.clinical_rules.clinical.questionnaires.calculate_iciq_ui_sf.function.calculate_iciq_ui_sf",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_pfdi20",
+    "path": "clinical/questionnaires/calculate_pfdi20/form.yaml",
+    "function": "src.clinical_rules.clinical.questionnaires.calculate_pfdi20.function.calculate_pfdi20",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_pfiq7",
+    "path": "clinical/questionnaires/calculate_pfiq7/form.yaml",
+    "function": "src.clinical_rules.clinical.questionnaires.calculate_pfiq7.function.calculate_pfiq7",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_pisq12",
+    "path": "clinical/questionnaires/calculate_pisq12/form.yaml",
+    "function": "src.clinical_rules.clinical.questionnaires.calculate_pisq12.function.calculate_pisq12",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_pain_nrs",
+    "path": "clinical/questionnaires/calculate_pain_nrs/form.yaml",
+    "function": "src.clinical_rules.clinical.questionnaires.calculate_pain_nrs.function.calculate_pain_nrs",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_wong_baker",
+    "path": "clinical/questionnaires/calculate_wong_baker/form.yaml",
+    "function": "src.clinical_rules.clinical.questionnaires.calculate_wong_baker.function.calculate_wong_baker",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_ufs_qol",
+    "path": "clinical/questionnaires/calculate_ufs_qol/form.yaml",
+    "function": "src.clinical_rules.clinical.questionnaires.calculate_ufs_qol.function.calculate_ufs_qol",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_sf_mpq2",
+    "path": "clinical/questionnaires/calculate_sf_mpq2/form.yaml",
+    "function": "src.clinical_rules.clinical.questionnaires.calculate_sf_mpq2.function.calculate_sf_mpq2",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_gestational_days",
+    "path": "clinical/objective_data/calculate_gestational_days/form.yaml",
+    "function": "src.clinical_rules.clinical.objective_data.calculate_gestational_days.function.calculate_gestational_days",
+    "russian_guidelines": true,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_due_date",
+    "path": "clinical/objective_data/calculate_due_date/form.yaml",
+    "function": "src.clinical_rules.clinical.objective_data.calculate_due_date.function.calculate_due_date",
+    "russian_guidelines": true,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_mean_arterial_pressure",
+    "path": "clinical/objective_data/calculate_mean_arterial_pressure/form.yaml",
+    "function": "src.clinical_rules.clinical.objective_data.calculate_mean_arterial_pressure.function.calculate_mean_arterial_pressure",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_urine_protein_creatinine_ratio",
+    "path": "clinical/objective_data/calculate_urine_protein_creatinine_ratio/form.yaml",
+    "function": "src.clinical_rules.clinical.objective_data.calculate_urine_protein_creatinine_ratio.function.calculate_urine_protein_creatinine_ratio",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "assess_hypertensive_warning",
+    "path": "clinical/mixed/assess_hypertensive_warning/form.yaml",
+    "function": "src.clinical_rules.clinical.mixed.assess_hypertensive_warning.function.assess_hypertensive_warning",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "assess_ogtt_75g",
+    "path": "clinical/objective_data/assess_ogtt_75g/form.yaml",
+    "function": "src.clinical_rules.clinical.objective_data.assess_ogtt_75g.function.assess_ogtt_75g",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "assess_cervical_insufficiency_ru",
+    "path": "clinical/mixed/assess_cervical_insufficiency_ru/form.yaml",
+    "function": "src.clinical_rules.clinical.mixed.assess_cervical_insufficiency_ru.function.assess_cervical_insufficiency_ru",
+    "russian_guidelines": true,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "assess_suspected_preterm_labour_nice",
+    "path": "clinical/mixed/assess_suspected_preterm_labour_nice/form.yaml",
+    "function": "src.clinical_rules.clinical.mixed.assess_suspected_preterm_labour_nice.function.assess_suspected_preterm_labour_nice",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "assess_fetal_growth_ru",
+    "path": "clinical/mixed/assess_fetal_growth_ru/form.yaml",
+    "function": "src.clinical_rules.clinical.mixed.assess_fetal_growth_ru.function.assess_fetal_growth_ru",
+    "russian_guidelines": true,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_cerebroplacental_ratio",
+    "path": "clinical/objective_data/calculate_cerebroplacental_ratio/form.yaml",
+    "function": "src.clinical_rules.clinical.objective_data.calculate_cerebroplacental_ratio.function.calculate_cerebroplacental_ratio",
+    "russian_guidelines": true,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "classify_intrapartum_ctg",
+    "path": "clinical/objective_data/classify_intrapartum_ctg/form.yaml",
+    "function": "src.clinical_rules.clinical.objective_data.classify_intrapartum_ctg.function.classify_intrapartum_ctg",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "calculate_obstetric_shock_index",
+    "path": "clinical/objective_data/calculate_obstetric_shock_index/form.yaml",
+    "function": "src.clinical_rules.clinical.objective_data.calculate_obstetric_shock_index.function.calculate_obstetric_shock_index",
+    "russian_guidelines": true,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "assess_postpartum_haemorrhage",
+    "path": "clinical/mixed/assess_postpartum_haemorrhage/form.yaml",
+    "function": "src.clinical_rules.clinical.mixed.assess_postpartum_haemorrhage.function.assess_postpartum_haemorrhage",
+    "russian_guidelines": true,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "assess_pregnancy_anaemia_who",
+    "path": "clinical/objective_data/assess_pregnancy_anaemia_who/form.yaml",
+    "function": "src.clinical_rules.clinical.objective_data.assess_pregnancy_anaemia_who.function.assess_pregnancy_anaemia_who",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "classify_confirmed_icp_rcog",
+    "path": "clinical/objective_data/classify_confirmed_icp_rcog/form.yaml",
+    "function": "src.clinical_rules.clinical.objective_data.classify_confirmed_icp_rcog.function.classify_confirmed_icp_rcog",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "classify_pop_q",
+    "path": "clinical/objective_data/classify_pop_q/form.yaml",
+    "function": "src.clinical_rules.clinical.objective_data.classify_pop_q.function.classify_pop_q",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "describe_baden_walker_stage",
+    "path": "russian_guidelines/reference_only/describe_baden_walker_stage.yaml",
+    "function": "src.clinical_rules.reference_only.classifications.describe_baden_walker_stage",
+    "russian_guidelines": true,
+    "clinical_status": "reference_only",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "describe_ludwig_pattern",
+    "path": "forms/reference_only/describe_ludwig_pattern.yaml",
+    "function": "src.clinical_rules.reference_only.classifications.describe_ludwig_pattern",
+    "russian_guidelines": false,
+    "clinical_status": "reference_only",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "describe_tanner_breast_stage",
+    "path": "clinical/objective_data/describe_tanner_breast_stage/form.yaml",
+    "function": "src.clinical_rules.clinical.objective_data.describe_tanner_breast_stage.function.describe_tanner_breast_stage",
+    "russian_guidelines": true,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "describe_figo_fibroid_type",
+    "path": "clinical/objective_data/describe_figo_fibroid_type/form.yaml",
+    "function": "src.clinical_rules.clinical.objective_data.describe_figo_fibroid_type.function.describe_figo_fibroid_type",
+    "russian_guidelines": true,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "assess_musa_features",
+    "path": "clinical/objective_data/assess_musa_features/form.yaml",
+    "function": "src.clinical_rules.clinical.objective_data.assess_musa_features.function.assess_musa_features",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "classify_ifcpc_transformation_zone",
+    "path": "clinical/objective_data/classify_ifcpc_transformation_zone/form.yaml",
+    "function": "src.clinical_rules.clinical.objective_data.classify_ifcpc_transformation_zone.function.classify_ifcpc_transformation_zone",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "screen_heavy_menstrual_bleeding",
+    "path": "forms/reference_only/screen_heavy_menstrual_bleeding.yaml",
+    "function": "src.clinical_rules.reference_only.checklists.screen_heavy_menstrual_bleeding",
+    "russian_guidelines": false,
+    "clinical_status": "reference_only",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "get_contraception_questions",
+    "path": "forms/reference_only/get_contraception_questions.yaml",
+    "function": "src.clinical_rules.reference_only.checklists.get_contraception_questions",
+    "russian_guidelines": false,
+    "clinical_status": "reference_only",
+    "form_kind": "service_query"
+  },
+  {
+    "id": "screen_contraception_checklist",
+    "path": "forms/reference_only/screen_contraception_checklist.yaml",
+    "function": "src.clinical_rules.reference_only.checklists.screen_contraception_checklist",
+    "russian_guidelines": false,
+    "clinical_status": "reference_only",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "assess_preeclampsia_history",
+    "path": "clinical/mixed/assess_preeclampsia_history/form.yaml",
+    "function": "src.clinical_rules.clinical.mixed.assess_preeclampsia_history.function.assess_preeclampsia_history",
+    "russian_guidelines": false,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "assess_vte_risk",
+    "path": "clinical/mixed/assess_vte_risk/form.yaml",
+    "function": "src.clinical_rules.clinical.mixed.assess_vte_risk.function.assess_vte_risk",
+    "russian_guidelines": true,
+    "clinical_status": "clinical",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "assess_pmdd_symptoms",
+    "path": "forms/reference_only/assess_pmdd_symptoms.yaml",
+    "function": "src.clinical_rules.reference_only.checklists.assess_pmdd_symptoms",
+    "russian_guidelines": false,
+    "clinical_status": "reference_only",
+    "form_kind": "clinical_data_entry"
+  },
+  {
+    "id": "list_fomin_tools",
+    "path": "forms/reference_only/list_fomin_tools.yaml",
+    "function": "src.clinical_rules.reference_only.catalog.list_fomin_tools",
+    "russian_guidelines": false,
+    "clinical_status": "reference_only",
+    "form_kind": "service_query"
+  },
+  {
+    "id": "get_fomin_reference",
+    "path": "forms/reference_only/get_fomin_reference.yaml",
+    "function": "src.clinical_rules.reference_only.catalog.get_fomin_reference",
+    "russian_guidelines": false,
+    "clinical_status": "reference_only",
+    "form_kind": "service_query"
+  },
+  {
+    "id": "get_clinical_source",
+    "path": "forms/common/get_clinical_source.yaml",
+    "function": "src.clinical_rules.common.sources.get_clinical_source",
+    "russian_guidelines": false,
+    "clinical_status": "common",
+    "form_kind": "service_query"
+  }
+]

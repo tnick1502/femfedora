@@ -1,0 +1,90 @@
+schema_version: '1.0'
+id: calculate_gestational_days
+title: Срок недели+дни → дни
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.objective_data.calculate_gestational_days.function.calculate_gestational_days
+  fixed_arguments: {}
+  containers: {}
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: calculate_gestational_days
+  canonical_api: src.clinical_rules.clinical.objective_data.calculate_gestational_days.function.calculate_gestational_days
+  original_disposition: clinical
+  included: true
+  status: documented_in_reviewed_russian_guideline
+  source_ids:
+  - ru_normal_pregnancy_2023
+  pdf_pages:
+  - 17
+  section: '2.2'
+  role: supporting_unit_conversion
+  reason_ru: Служебный перевод срока недели+дни в дни для расчетов; не отдельная рекомендованная шкала.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- Преобразование единиц, а не самостоятельный метод датировки.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+sources:
+- id: acog_due_date
+  title: 'ACOG Committee Opinion 700: Methods for Estimating the Due Date; reaffirmed 2025'
+  url: https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date
+- id: ru_normal_pregnancy_2023
+  title: 'КР РФ: Нормальная беременность'
+  url: https://drive.google.com/file/d/1phzHAPdlAJszo0kyR-nkzCLM4bCXRoa-/view
+fields:
+- id: weeks
+  question: Сколько полных акушерских недель составляет установленный срок?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - weeks
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 45
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: wk
+    label: полная неделя
+- id: days
+  question: Сколько дополнительных дней после полных недель составляет срок?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - days
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 6
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: d
+    label: день
+rules:
+- id: ga_max
+  description_ru: Общий срок не должен превышать 315 дней.
+  severity: error
+  assertion:
+    op: lte
+    args:
+    - op: add
+      args:
+      - op: mul
+        args:
+        - answer: weeks
+        - value: 7
+      - answer: days
+    - value: 315
+result:
+  description_ru: срок в днях, не более 315
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/objective_data/calculate_gestational_days/example_answers.json

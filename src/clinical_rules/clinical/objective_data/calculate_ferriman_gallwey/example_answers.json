@@ -1,0 +1,16 @@
+{
+  "form_id": "calculate_ferriman_gallwey",
+  "synthetic_example_only": true,
+  "answers": {
+    "adult_patient_confirmed": true,
+    "site_scores_01": 0,
+    "site_scores_02": 0,
+    "site_scores_03": 0,
+    "site_scores_04": 0,
+    "site_scores_05": 0,
+    "site_scores_06": 0,
+    "site_scores_07": 0,
+    "site_scores_08": 0,
+    "site_scores_09": 0
+  }
+}

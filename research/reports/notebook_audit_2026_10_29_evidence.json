@@ -1,0 +1,1202 @@
+{
+  "audit_date": "2026-10-29",
+  "method": "saved-prediction recomputation; no retraining",
+  "notebooks": [
+    {
+      "path": "research/notebooks/01_open_data_intake.ipynb",
+      "sha256": "295621192875a9e47e06720ec1750999e5c75d224092c575ef7cec57d6bbee08",
+      "title": "Open-data intake: pregnancy ML baselines",
+      "current": true,
+      "code_cells": 7,
+      "executed_code_cells": 7,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/ctg_uci/01_prepare_data.ipynb",
+      "sha256": "a66d885de454d8468c2bebf38d5fd2a62eef33c58e4edca702c58f1db5004be4",
+      "title": "01 · Подготовка UCI и более строгие группы",
+      "current": true,
+      "code_cells": 4,
+      "executed_code_cells": 4,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/ctg_uci/02_nested_grid_search.ipynb",
+      "sha256": "6b4a9a936086f0b2cd4fb20ee95ceb26aea33b037c40c409fca9a6cff199b33e",
+      "title": "02 · Повторная вложенная CV и Grid Search",
+      "current": true,
+      "code_cells": 4,
+      "executed_code_cells": 4,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/ctg_uci/03_calibration_ensemble_and_test.ipynb",
+      "sha256": "d98473cc56ee721d80f744309e48cb8185afe50c88347b095d8342bcd658d6ec",
+      "title": "03 · Калибровка внутри CV и экспорт benchmark-моделей",
+      "current": true,
+      "code_cells": 3,
+      "executed_code_cells": 3,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/ctg_uci/04_clustering_without_outcomes.ipynb",
+      "sha256": "ed80e6cb979d2b88c46485c56201d58963c8e2d9fe8ff77d292653d390ecd288",
+      "title": "04 · Кластеризация: сохранённый отрицательный результат",
+      "current": true,
+      "code_cells": 3,
+      "executed_code_cells": 3,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/ctg_uci/05_results_and_error_analysis.ipynb",
+      "sha256": "b66b4a6fe39b188d8a59b4a84e46bf6dd2c5b730b8c8664c33f459cbbf44acc2",
+      "title": "05 · Неопределённость и ошибки всех трёх классов",
+      "current": true,
+      "code_cells": 4,
+      "executed_code_cells": 4,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/ctg_uci/06_clustering_embeddings_grid_search.ipynb",
+      "sha256": "4e49dfb4ac08cc0193646c4e3db5fe5e3fe85902631141446fc1a5552ecb4da2",
+      "title": "06 · UMAP и автоэнкодер: проверка прежней кластерной ветки",
+      "current": true,
+      "code_cells": 3,
+      "executed_code_cells": 3,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/ctg_uci/07_deep_audit_and_recommendations.ipynb",
+      "sha256": "3b2bab65eb16e3163313611f9bf6265def5de9e067c23e904a82ce4958e59725",
+      "title": "07 · Критический ответ на 23 замечания эксперта",
+      "current": true,
+      "code_cells": 5,
+      "executed_code_cells": 5,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/ctg_uci/08_hospital_reports_feature_engineering.ipynb",
+      "sha256": "edde093276934105573a50749782b96cbb1d8c49cb601c221ceb096fd63a9f5e",
+      "title": "08 · Единый вход больничного бланка и границы UCI",
+      "current": true,
+      "code_cells": 3,
+      "executed_code_cells": 3,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/ctg_uci/history/v1/02_nested_grid_search.ipynb",
+      "sha256": "2d26a37328607b4d94e4204cc0b3dfc1f2c39878a511339d829994e054d52d95",
+      "title": "02 · Обучение: общий nested CV и Grid Search",
+      "current": false,
+      "code_cells": 7,
+      "executed_code_cells": 7,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/ctg_uci/history/v1/03_calibration_ensemble_and_test.ipynb",
+      "sha256": "a89da0c7e2cf8d40a5eac9821c09db33a8c820b45e946875cf45246beac821de",
+      "title": "03 · Калибровка, усреднение фолдов и независимый test",
+      "current": false,
+      "code_cells": 6,
+      "executed_code_cells": 6,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/ctg_uci/history/v1/05_results_and_error_analysis.ipynb",
+      "sha256": "2a0119fce6e2b7b7c99b07db99c5506d5f76b3fd1f77b4409d10f44103239322",
+      "title": "05 · Итоги, ошибки и неопределённость",
+      "current": false,
+      "code_cells": 10,
+      "executed_code_cells": 10,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/jnu_ctg/01_prepare_data.ipynb",
+      "sha256": "29766180c173a93e6aa0894c6680c6924c138c3848e65269dd4858e0225a84ba",
+      "title": "01 · JNU: подготовка и повторная проверка источника",
+      "current": true,
+      "code_cells": 14,
+      "executed_code_cells": 14,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/jnu_ctg/02_report_features.ipynb",
+      "sha256": "2af72d311019e878e6707fb88d26dc52d5e0ff3677a61c42c453572df865cb0b",
+      "title": "02 · Поля бланка: определения, единицы и отказ до модели",
+      "current": true,
+      "code_cells": 13,
+      "executed_code_cells": 13,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/jnu_ctg/03_report_classifiers.ipynb",
+      "sha256": "16409e7460c253dda6d7d409580b23f019ccb65724fbaed69f9ca15fe2503380",
+      "title": "03 · Исправленные классификаторы и сигнальные ориентиры",
+      "current": true,
+      "code_cells": 5,
+      "executed_code_cells": 5,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/jnu_ctg/04_classifier_assessment.ipynb",
+      "sha256": "79201bdefb3e651af6781dd7068d96b44a18b5a45b1a7d9a65e6f480e306fa12",
+      "title": "04 · Проверка цели, ошибок, охвата и переносимости",
+      "current": true,
+      "code_cells": 7,
+      "executed_code_cells": 7,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/preeclampsia_cdc/01_prepare_data.ipynb",
+      "sha256": "80b2416a387e67627f3cf7c4a0debcf5f60166fc7bd881fe7547effe5197e362",
+      "title": "CDC 2023+2024 · подготовка когорты HDP-proxy",
+      "current": true,
+      "code_cells": 7,
+      "executed_code_cells": 7,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/preeclampsia_cdc/02_train_baselines.ipynb",
+      "sha256": "21ced9e074393c3111440803fe05eeccd3f1b2edab66154025ecc0882460d93b",
+      "title": "CDC HDP-proxy · фиксированные baseline, вложенный подбор и итоговое обучение",
+      "current": true,
+      "code_cells": 9,
+      "executed_code_cells": 9,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/preeclampsia_cdc/03_evaluate_folds.ipynb",
+      "sha256": "a67c1d9c238b37b67799a420ad3cf10d8913a12d419b3baf954d2ccbdc7ebf43",
+      "title": "CDC HDP-proxy · оценка фиксированных и настроенных моделей на пяти общих фолдах",
+      "current": true,
+      "code_cells": 16,
+      "executed_code_cells": 16,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/preeclampsia_cdc/04_feature_correlations.ipynb",
+      "sha256": "9c59da9f7cd56a1aefb734617dd3722c5845efc11c6bb3f39246ed64a6374435",
+      "title": "CDC HDP-proxy · признаки и одномерные связи",
+      "current": true,
+      "code_cells": 5,
+      "executed_code_cells": 4,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/preeclampsia_cdc/05_feature_importance.ipynb",
+      "sha256": "2dce9c4b8a3d9ced6acfa46a093a8f46f41cb16bb3e69cc9093d497ec47a2ee6",
+      "title": "CDC HDP-proxy · отложенная важность признаков",
+      "current": true,
+      "code_cells": 6,
+      "executed_code_cells": 6,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/preeclampsia_cdc/06_temporal_validation.ipynb",
+      "sha256": "369fac7b1b88466c3d0806e6c910a1b19b34b311b8625f0b95aa63e5c5ea3ae9",
+      "title": "CDC HDP-proxy · перенос 2023 → 2024",
+      "current": true,
+      "code_cells": 26,
+      "executed_code_cells": 26,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/preterm_cdc/01_prepare_data.ipynb",
+      "sha256": "5e46d1f97ea3645480a9088068d1b354d014c616832008a044933cae0c484e3d",
+      "title": "CDC PTB · подготовка когорты",
+      "current": true,
+      "code_cells": 4,
+      "executed_code_cells": 4,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/preterm_cdc/02_train_baselines.ipynb",
+      "sha256": "af75a9a06fcf4b9e301692143056974d7b14f8a2882fe4d30d87b98428803e0a",
+      "title": "CDC PTB · три baseline и подбор параметров",
+      "current": true,
+      "code_cells": 3,
+      "executed_code_cells": 3,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/preterm_cdc/03_ablations.ipynb",
+      "sha256": "9c074a8fc2a3e30b5991516e0dbf7361edcd0cc0bea62794d80087bcc5529d4c",
+      "title": "CDC PTB · абляции групп признаков",
+      "current": true,
+      "code_cells": 3,
+      "executed_code_cells": 3,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/preterm_cdc/04_feature_importance.ipynb",
+      "sha256": "51c6c8fdf9e541f798a51501673630ff1e6560b933f32004f059c87e222a413c",
+      "title": "CDC PTB · перестановочная важность",
+      "current": true,
+      "code_cells": 3,
+      "executed_code_cells": 3,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/preterm_cdc/05_temporal_validation.ipynb",
+      "sha256": "02463e9dd6e668c3baf023a6bdad36881c53cd685e96dcdfed42959f343b1788",
+      "title": "CDC PTB · итоговая проверка 2023 → 2024",
+      "current": true,
+      "code_cells": 5,
+      "executed_code_cells": 5,
+      "saved_errors": []
+    },
+    {
+      "path": "research/notebooks/preterm_cdc/06_woman_week_forecast.ipynb",
+      "sha256": "bead682745cb1acc0e3ab2a6d13cde3d0a500927e9e2f2d207c7441b3ccc5d19",
+      "title": "CDC PTB · прогноз для женщины на текущем сроке",
+      "current": true,
+      "code_cells": 10,
+      "executed_code_cells": 10,
+      "saved_errors": []
+    },
+    {
+      "path": "research/reviews/ctg_20261017/before_revision/ctg_uci/01_prepare_data.ipynb",
+      "sha256": "602ca5ba375fc07ffd6bf86bf252408700bf255fc0184e7c1432602b605e751d",
+      "title": "01 · UCI Cardiotocography: аудит и подготовка признаков",
+      "current": false,
+      "code_cells": 12,
+      "executed_code_cells": 12,
+      "saved_errors": []
+    },
+    {
+      "path": "research/reviews/ctg_20261017/before_revision/ctg_uci/02_nested_grid_search.ipynb",
+      "sha256": "fd048b228488ac8131af2327918b70a6baf11866f573570dc9238b5ddf396586",
+      "title": "02 · Исправленная вложенная проверка и Grid Search · v2",
+      "current": false,
+      "code_cells": 5,
+      "executed_code_cells": 5,
+      "saved_errors": []
+    },
+    {
+      "path": "research/reviews/ctg_20261017/before_revision/ctg_uci/03_calibration_ensemble_and_test.ipynb",
+      "sha256": "8ea19e8d4add3e41a2fa9fbb2994a2c833374ff4d696b4a31fdd5146b9e627e1",
+      "title": "03 · Исправленная калибровка, soft voting и test · v2",
+      "current": false,
+      "code_cells": 6,
+      "executed_code_cells": 6,
+      "saved_errors": []
+    },
+    {
+      "path": "research/reviews/ctg_20261017/before_revision/ctg_uci/04_clustering_without_outcomes.ipynb",
+      "sha256": "9916f353726b9d1c7b8dfafdd75b5997e90815c5edab583da41cbe751b9c0d01",
+      "title": "04 · Fuzzy C-Means, KMeans и GMM без меток исхода",
+      "current": false,
+      "code_cells": 5,
+      "executed_code_cells": 5,
+      "saved_errors": []
+    },
+    {
+      "path": "research/reviews/ctg_20261017/before_revision/ctg_uci/05_results_and_error_analysis.ipynb",
+      "sha256": "68917837a171f963831761f2daf35f972bca94583ea7bc8102abbff2cbe531d3",
+      "title": "05 · Лучшие модели, ошибки и неопределённость · v2",
+      "current": false,
+      "code_cells": 7,
+      "executed_code_cells": 7,
+      "saved_errors": []
+    },
+    {
+      "path": "research/reviews/ctg_20261017/before_revision/ctg_uci/06_clustering_embeddings_grid_search.ipynb",
+      "sha256": "d5c0a5807a82e0011f9132fc2c2354545006c6223989827bc8fabb15a72dfdc2",
+      "title": "06 · Сжатие признаков и кластеризация КТГ",
+      "current": false,
+      "code_cells": 10,
+      "executed_code_cells": 10,
+      "saved_errors": []
+    },
+    {
+      "path": "research/reviews/ctg_20261017/before_revision/ctg_uci/07_deep_audit_and_recommendations.ipynb",
+      "sha256": "d6700d206186ad1ad92d0336493dae152c53f6b7226c79b2e11ead0bd454fbe3",
+      "title": "07 · Глубокий аудит данных, методов, кода и выводов",
+      "current": false,
+      "code_cells": 4,
+      "executed_code_cells": 4,
+      "saved_errors": []
+    },
+    {
+      "path": "research/reviews/ctg_20261017/before_revision/ctg_uci/08_hospital_reports_feature_engineering.ipynb",
+      "sha256": "017e656c28a9090cefacca51bb240866ce48897f3bdf612c7746835a2a0e7649",
+      "title": "08 · Реальные бланки КТГ: семантика, feature engineering и ограниченные модели",
+      "current": false,
+      "code_cells": 16,
+      "executed_code_cells": 16,
+      "saved_errors": []
+    },
+    {
+      "path": "research/reviews/ctg_20261017/before_revision/jnu_ctg/01_prepare_data.ipynb",
+      "sha256": "bef55e649cdaa0fa1000a89b70755a93068ce95acca495ec32adbfff759e3c56",
+      "title": "01 · JNU-CTG · глубокая подготовка данных",
+      "current": false,
+      "code_cells": 12,
+      "executed_code_cells": 12,
+      "saved_errors": []
+    },
+    {
+      "path": "research/reviews/ctg_20261017/before_revision/jnu_ctg/02_report_features.ipynb",
+      "sha256": "7bd995e2c4b715dddb4fb66514db374bc8cd41c65e0165ae5d229f869d2e091e",
+      "title": "02 · JNU-CTG · признаки для обычных бланков КТГ",
+      "current": false,
+      "code_cells": 10,
+      "executed_code_cells": 10,
+      "saved_errors": []
+    },
+    {
+      "path": "research/reviews/ctg_20261017/before_revision/jnu_ctg/03_report_classifiers.ipynb",
+      "sha256": "3b833ab8911639c5c7673aab98b1f570077385065cccf50db8e18aee88a8187d",
+      "title": "03 · Классификаторы JNU по числам бланка",
+      "current": false,
+      "code_cells": 8,
+      "executed_code_cells": 8,
+      "saved_errors": []
+    },
+    {
+      "path": "research/reviews/ctg_20261017/before_revision/jnu_ctg/04_classifier_assessment.ipynb",
+      "sha256": "1e0b9d3b7cac4f63b06e22551995e58ce9900e7f4c081b68104c15e0e5c3dacb",
+      "title": "04 · Проверка классификаторов JNU: неопределённость, ошибки и устойчивость",
+      "current": false,
+      "code_cells": 8,
+      "executed_code_cells": 8,
+      "saved_errors": []
+    }
+  ],
+  "uci": {
+    "recomputed": [
+      {
+        "repetition": 0,
+        "family": "A_multiclass",
+        "group_macro_f1": 0.8599505197790216,
+        "group_log_loss": 0.1780617966771696,
+        "group_recall_suspect": 0.712495340835468,
+        "group_recall_path": 0.837094513884855
+      },
+      {
+        "repetition": 0,
+        "family": "B_balanced",
+        "group_macro_f1": 0.8609082814524823,
+        "group_log_loss": 0.22832499405917128,
+        "group_recall_suspect": 0.8748127177880068,
+        "group_recall_path": 0.9411400911526586
+      },
+      {
+        "repetition": 0,
+        "family": "B_sqrt",
+        "group_macro_f1": 0.8659577044176275,
+        "group_log_loss": 0.18602208308694587,
+        "group_recall_suspect": 0.7997602053765669,
+        "group_recall_path": 0.8765547497213961
+      },
+      {
+        "repetition": 0,
+        "family": "C_ovr",
+        "group_macro_f1": 0.8732906354586897,
+        "group_log_loss": 0.17599934139081766,
+        "group_recall_suspect": 0.7034517821694979,
+        "group_recall_path": 0.897145045366467
+      },
+      {
+        "repetition": 0,
+        "family": "D_hierarchy",
+        "group_macro_f1": 0.8613578695864156,
+        "group_log_loss": 0.17582191950079107,
+        "group_recall_suspect": 0.7091815351352728,
+        "group_recall_path": 0.8484823992626266
+      },
+      {
+        "repetition": 0,
+        "family": "logistic",
+        "group_macro_f1": 0.7047346470072439,
+        "group_log_loss": 0.3989319744870098,
+        "group_recall_suspect": 0.47368068477676084,
+        "group_recall_path": 0.5837787284264724
+      },
+      {
+        "repetition": 0,
+        "family": "selected_procedure",
+        "group_macro_f1": 0.859200001485877,
+        "group_log_loss": 0.1804717809074959,
+        "group_recall_suspect": 0.712495340835468,
+        "group_recall_path": 0.847136947606069
+      },
+      {
+        "repetition": 1,
+        "family": "A_multiclass",
+        "group_macro_f1": 0.8535482156202808,
+        "group_log_loss": 0.17943470873023198,
+        "group_recall_suspect": 0.6764316015173949,
+        "group_recall_path": 0.8612331786599811
+      },
+      {
+        "repetition": 1,
+        "family": "B_balanced",
+        "group_macro_f1": 0.8423783542292208,
+        "group_log_loss": 0.23464144277554597,
+        "group_recall_suspect": 0.8751180960149012,
+        "group_recall_path": 0.8829916325165093
+      },
+      {
+        "repetition": 1,
+        "family": "B_sqrt",
+        "group_macro_f1": 0.8589123455267069,
+        "group_log_loss": 0.1937194924085008,
+        "group_recall_suspect": 0.8162161196795125,
+        "group_recall_path": 0.8661783164772454
+      },
+      {
+        "repetition": 1,
+        "family": "C_ovr",
+        "group_macro_f1": 0.8770025645074053,
+        "group_log_loss": 0.16928646147912357,
+        "group_recall_suspect": 0.7411054401676052,
+        "group_recall_path": 0.8740047223363925
+      },
+      {
+        "repetition": 1,
+        "family": "D_hierarchy",
+        "group_macro_f1": 0.8473453078085944,
+        "group_log_loss": 0.18670481674204856,
+        "group_recall_suspect": 0.6792786195588106,
+        "group_recall_path": 0.8350019410501007
+      },
+      {
+        "repetition": 1,
+        "family": "logistic",
+        "group_macro_f1": 0.7233596356665689,
+        "group_log_loss": 0.2768327153555512,
+        "group_recall_suspect": 0.5103020165794738,
+        "group_recall_path": 0.6461216144312423
+      },
+      {
+        "repetition": 1,
+        "family": "selected_procedure",
+        "group_macro_f1": 0.8706383903036577,
+        "group_log_loss": 0.17683816021480453,
+        "group_recall_suspect": 0.7481185709651749,
+        "group_recall_path": 0.8671732325115452
+      },
+      {
+        "repetition": 2,
+        "family": "A_multiclass",
+        "group_macro_f1": 0.8363035071195158,
+        "group_log_loss": 0.18747867940199284,
+        "group_recall_suspect": 0.6707906812280152,
+        "group_recall_path": 0.7567858839997925
+      },
+      {
+        "repetition": 2,
+        "family": "B_balanced",
+        "group_macro_f1": 0.8235166067887216,
+        "group_log_loss": 0.2308433365089854,
+        "group_recall_suspect": 0.7970634494185687,
+        "group_recall_path": 0.887581320023484
+      },
+      {
+        "repetition": 2,
+        "family": "B_sqrt",
+        "group_macro_f1": 0.8472591661086551,
+        "group_log_loss": 0.1895316258938432,
+        "group_recall_suspect": 0.7618423003952921,
+        "group_recall_path": 0.8639764398610711
+      },
+      {
+        "repetition": 2,
+        "family": "C_ovr",
+        "group_macro_f1": 0.8451515025629238,
+        "group_log_loss": 0.1852945476806761,
+        "group_recall_suspect": 0.6594099577795696,
+        "group_recall_path": 0.8163466113547421
+      },
+      {
+        "repetition": 2,
+        "family": "D_hierarchy",
+        "group_macro_f1": 0.8163491948387466,
+        "group_log_loss": 0.18369110111343034,
+        "group_recall_suspect": 0.6181261993343948,
+        "group_recall_path": 0.7857612342669748
+      },
+      {
+        "repetition": 2,
+        "family": "logistic",
+        "group_macro_f1": 0.7227483137866133,
+        "group_log_loss": 0.280735917216068,
+        "group_recall_suspect": 0.4855395400055632,
+        "group_recall_path": 0.6718631039951348
+      },
+      {
+        "repetition": 2,
+        "family": "selected_procedure",
+        "group_macro_f1": 0.8344287743432064,
+        "group_log_loss": 0.1841347541439261,
+        "group_recall_suspect": 0.6542786316953807,
+        "group_recall_path": 0.7637433871007642
+      }
+    ],
+    "max_csv_difference": 2.220446049250313e-15
+  },
+  "jnu": {
+    "recomputed": [
+      {
+        "profile": "core3",
+        "family": "catboost",
+        "coverage": 0.9987481342385286,
+        "abstentions": 26,
+        "n": 20743,
+        "events": 11150,
+        "prevalence": 0.5433111123718748,
+        "mean_prediction": 0.5396537985799029,
+        "auroc": 0.7365872718134555,
+        "auprc": 0.7872403088721754,
+        "brier": 0.2042685967370319,
+        "log_loss": 0.5907702133303568,
+        "macro_f1": 0.6763198807509527,
+        "positive_f1": 0.6754427752473326,
+        "recall": 0.6199141257128428,
+        "specificity": 0.7434295720897616,
+        "ppv": 0.7418981089338963,
+        "flagged_fraction": 0.4539790965366819,
+        "weighted_confusion": [
+          4274.506746031778,
+          1475.206349206347,
+          2599.896428571437,
+          4240.390476190508
+        ]
+      },
+      {
+        "profile": "core3",
+        "family": "linear",
+        "coverage": 0.9987481342385286,
+        "abstentions": 26,
+        "n": 20743,
+        "events": 11150,
+        "prevalence": 0.5433111123718748,
+        "mean_prediction": 0.5392901421466743,
+        "auroc": 0.7304454609120168,
+        "auprc": 0.7824335687982509,
+        "brier": 0.20686981584007186,
+        "log_loss": 0.5975100977830691,
+        "macro_f1": 0.670025330617797,
+        "positive_f1": 0.6747807732729305,
+        "recall": 0.629938709871483,
+        "specificity": 0.7178654255833498,
+        "ppv": 0.7264962674561682,
+        "flagged_fraction": 0.47110042613815445,
+        "weighted_confusion": [
+          4127.520238095287,
+          1622.1928571428532,
+          2531.3253968254016,
+          4308.961507936535
+        ]
+      },
+      {
+        "profile": "core3",
+        "family": "selected_procedure",
+        "coverage": 0.9987481342385286,
+        "abstentions": 26,
+        "n": 20743,
+        "events": 11150,
+        "prevalence": 0.5433111123718748,
+        "mean_prediction": 0.5397587393856724,
+        "auroc": 0.7347181080287438,
+        "auprc": 0.7860818365095523,
+        "brier": 0.20484063076153347,
+        "log_loss": 0.5921503406292334,
+        "macro_f1": 0.6730694585612567,
+        "positive_f1": 0.679673863970859,
+        "recall": 0.638128053549226,
+        "specificity": 0.7149304965320247,
+        "ppv": 0.7270061502169385,
+        "flagged_fraction": 0.47689013704502187,
+        "weighted_confusion": [
+          4110.6452380952915,
+          1639.067857142853,
+          2475.307936507939,
+          4364.978968253989
+        ]
+      },
+      {
+        "profile": "core3",
+        "family": "spline",
+        "coverage": 0.9987481342385286,
+        "abstentions": 26,
+        "n": 20743,
+        "events": 11150,
+        "prevalence": 0.5433111123718748,
+        "mean_prediction": 0.5397086384378773,
+        "auroc": 0.7354506836242406,
+        "auprc": 0.7862372334179586,
+        "brier": 0.2046423611211914,
+        "log_loss": 0.5917573567591955,
+        "macro_f1": 0.6727731905077503,
+        "positive_f1": 0.6821871444592972,
+        "recall": 0.6458665203811484,
+        "specificity": 0.7053763966276612,
+        "ppv": 0.7228361964422608,
+        "flagged_fraction": 0.4854577833251384,
+        "weighted_confusion": [
+          4055.7119047619567,
+          1694.001190476185,
+          2422.374603174604,
+          4417.912301587321
+        ]
+      },
+      {
+        "profile": "report4s5",
+        "family": "catboost",
+        "coverage": 0.9979296066252588,
+        "abstentions": 43,
+        "n": 20726,
+        "events": 11135,
+        "prevalence": 0.5429545041669505,
+        "mean_prediction": 0.5430479500789981,
+        "auroc": 0.799337613448301,
+        "auprc": 0.8372344361211213,
+        "brier": 0.18163382039301643,
+        "log_loss": 0.5370125293054577,
+        "macro_f1": 0.7207859600650124,
+        "positive_f1": 0.7341276059719516,
+        "recall": 0.708352466064562,
+        "specificity": 0.7369513607989103,
+        "ppv": 0.76184936148397,
+        "flagged_fraction": 0.5048283577193925,
+        "weighted_confusion": [
+          4237.873015873052,
+          1512.6734126984095,
+          1992.3765873015725,
+          4839.076984126962
+        ]
+      },
+      {
+        "profile": "report4s5",
+        "family": "linear",
+        "coverage": 0.9979296066252588,
+        "abstentions": 43,
+        "n": 20726,
+        "events": 11135,
+        "prevalence": 0.5429545041669505,
+        "mean_prediction": 0.5425552594751465,
+        "auroc": 0.7850912971589172,
+        "auprc": 0.8261806854822131,
+        "brier": 0.18747616703384842,
+        "log_loss": 0.5515940034413973,
+        "macro_f1": 0.7118666839398515,
+        "positive_f1": 0.7242873092218484,
+        "recall": 0.6957390659672181,
+        "specificity": 0.732197223217644,
+        "ppv": 0.7552786382179721,
+        "flagged_fraction": 0.5001527124917683,
+        "weighted_confusion": [
+          4210.534126984168,
+          1540.012301587299,
+          2078.544444444431,
+          4752.909126984108
+        ]
+      },
+      {
+        "profile": "report4s5",
+        "family": "selected_procedure",
+        "coverage": 0.9979296066252588,
+        "abstentions": 43,
+        "n": 20726,
+        "events": 11135,
+        "prevalence": 0.5429545041669505,
+        "mean_prediction": 0.5426822607857069,
+        "auroc": 0.7981775977612444,
+        "auprc": 0.8353873819674452,
+        "brier": 0.18213735158460326,
+        "log_loss": 0.53858146000316,
+        "macro_f1": 0.7203585552461311,
+        "positive_f1": 0.7337656392684426,
+        "recall": 0.708111981791972,
+        "specificity": 0.7363134642070267,
+        "ppv": 0.7613479424027015,
+        "flagged_fraction": 0.5049893334645361,
+        "weighted_confusion": [
+          4234.204761904799,
+          1516.3416666666637,
+          1994.01944444443,
+          4837.434126984104
+        ]
+      },
+      {
+        "profile": "report4s5",
+        "family": "spline",
+        "coverage": 0.9979296066252588,
+        "abstentions": 43,
+        "n": 20726,
+        "events": 11135,
+        "prevalence": 0.5429545041669505,
+        "mean_prediction": 0.5430530382328482,
+        "auroc": 0.797049256337809,
+        "auprc": 0.8347202932484203,
+        "brier": 0.18263347228095003,
+        "log_loss": 0.5396182826825997,
+        "macro_f1": 0.7198058906987583,
+        "positive_f1": 0.7327003655244406,
+        "recall": 0.7057857321145782,
+        "specificity": 0.7377597035809662,
+        "ppv": 0.7617491227553221,
+        "flagged_fraction": 0.5030652885326228,
+        "weighted_confusion": [
+          4242.5214285714665,
+          1508.024999999997,
+          2009.911111111097,
+          4821.54246031744
+        ]
+      },
+      {
+        "profile": "report5",
+        "family": "catboost",
+        "coverage": 0.9979296066252588,
+        "abstentions": 43,
+        "n": 20726,
+        "events": 11135,
+        "prevalence": 0.5429545041669505,
+        "mean_prediction": 0.543110479754116,
+        "auroc": 0.798741696549732,
+        "auprc": 0.8365547686505224,
+        "brier": 0.18187349357691152,
+        "log_loss": 0.537732237943369,
+        "macro_f1": 0.7223506024606557,
+        "positive_f1": 0.7349275177698981,
+        "recall": 0.7074424596359644,
+        "specificity": 0.7413074685725192,
+        "ppv": 0.7646345633958217,
+        "flagged_fraction": 0.5023433261928731,
+        "weighted_confusion": [
+          4262.923015873051,
+          1487.6234126984102,
+          1998.5932539682394,
+          4832.8603174602995
+        ]
+      },
+      {
+        "profile": "report5",
+        "family": "linear",
+        "coverage": 0.9979296066252588,
+        "abstentions": 43,
+        "n": 20726,
+        "events": 11135,
+        "prevalence": 0.5429545041669505,
+        "mean_prediction": 0.5425731409252469,
+        "auroc": 0.7848771870963444,
+        "auprc": 0.8261851277888284,
+        "brier": 0.18753366445852507,
+        "log_loss": 0.5516883855420273,
+        "macro_f1": 0.7117637179196199,
+        "positive_f1": 0.7238763336300212,
+        "recall": 0.6946216854195031,
+        "specificity": 0.7332415684168614,
+        "ppv": 0.75570350014712,
+        "flagged_fraction": 0.4990687124211206,
+        "weighted_confusion": [
+          4216.539682539723,
+          1534.006746031743,
+          2086.1777777777647,
+          4745.275793650777
+        ]
+      },
+      {
+        "profile": "report5",
+        "family": "selected_procedure",
+        "coverage": 0.9979296066252588,
+        "abstentions": 43,
+        "n": 20726,
+        "events": 11135,
+        "prevalence": 0.5429545041669505,
+        "mean_prediction": 0.5426325244341057,
+        "auroc": 0.7976769458436601,
+        "auprc": 0.8352363913219186,
+        "brier": 0.18232091545750193,
+        "log_loss": 0.5390191566221877,
+        "macro_f1": 0.7222922456915264,
+        "positive_f1": 0.7348175532811433,
+        "recall": 0.7072044150588934,
+        "specificity": 0.741452106311224,
+        "ppv": 0.764674644386416,
+        "flagged_fraction": 0.5021479727905575,
+        "weighted_confusion": [
+          4263.754761904796,
+          1486.791666666664,
+          2000.2194444444306,
+          4831.234126984106
+        ]
+      },
+      {
+        "profile": "report5",
+        "family": "spline",
+        "coverage": 0.9979296066252588,
+        "abstentions": 43,
+        "n": 20726,
+        "events": 11135,
+        "prevalence": 0.5429545041669505,
+        "mean_prediction": 0.5430168143964443,
+        "auroc": 0.7964851630855272,
+        "auprc": 0.8345500944773833,
+        "brier": 0.18284026457568395,
+        "log_loss": 0.5400780165723543,
+        "macro_f1": 0.7200778770966203,
+        "positive_f1": 0.7325667902721142,
+        "recall": 0.7047098263906867,
+        "specificity": 0.7395537359907226,
+        "ppv": 0.7627167501048344,
+        "flagged_fraction": 0.5016611662415191,
+        "weighted_confusion": [
+          4252.838095238132,
+          1497.7083333333305,
+          2017.2611111110973,
+          4814.192460317444
+        ]
+      },
+      {
+        "profile": "report7",
+        "family": "catboost",
+        "coverage": 0.9979296066252588,
+        "abstentions": 43,
+        "n": 20726,
+        "events": 11135,
+        "prevalence": 0.5429545041669505,
+        "mean_prediction": 0.5420599847428411,
+        "auroc": 0.8153853995413416,
+        "auprc": 0.851311775432116,
+        "brier": 0.17464749213982558,
+        "log_loss": 0.5187422581766526,
+        "macro_f1": 0.7330251202696708,
+        "positive_f1": 0.7459541699617009,
+        "recall": 0.7202069465915221,
+        "specificity": 0.7496226204038456,
+        "ppv": 0.7736105595199054,
+        "flagged_fraction": 0.5054734591870977,
+        "weighted_confusion": [
+          4310.739682539706,
+          1439.8067460317438,
+          1911.393253968242,
+          4920.060317460294
+        ]
+      },
+      {
+        "profile": "report7",
+        "family": "linear",
+        "coverage": 0.9979296066252588,
+        "abstentions": 43,
+        "n": 20726,
+        "events": 11135,
+        "prevalence": 0.5429545041669505,
+        "mean_prediction": 0.5415072976646191,
+        "auroc": 0.8089990757623177,
+        "auprc": 0.845873832617554,
+        "brier": 0.1774834533997481,
+        "log_loss": 0.5261396476047835,
+        "macro_f1": 0.7256347101956488,
+        "positive_f1": 0.7387632820724459,
+        "recall": 0.7128715373096539,
+        "specificity": 0.7421714306376836,
+        "ppv": 0.76660670708587,
+        "flagged_fraction": 0.5048961983988213,
+        "weighted_confusion": [
+          4267.891269841298,
+          1482.6551587301556,
+          1961.504761904748,
+          4869.948809523781
+        ]
+      },
+      {
+        "profile": "report7",
+        "family": "selected_procedure",
+        "coverage": 0.9979296066252588,
+        "abstentions": 43,
+        "n": 20726,
+        "events": 11135,
+        "prevalence": 0.5429545041669505,
+        "mean_prediction": 0.5416518144785362,
+        "auroc": 0.8138662139636976,
+        "auprc": 0.8500658323192163,
+        "brier": 0.1753033481986802,
+        "log_loss": 0.5202805521595627,
+        "macro_f1": 0.7319742621377479,
+        "positive_f1": 0.7453626408418567,
+        "recall": 0.7206818158979043,
+        "specificity": 0.7468525592840503,
+        "ppv": 0.771793874557687,
+        "flagged_fraction": 0.5069973355738734,
+        "weighted_confusion": [
+          4294.810317460345,
+          1455.7361111111088,
+          1908.1492063491933,
+          4923.304365079335
+        ]
+      },
+      {
+        "profile": "report7",
+        "family": "spline",
+        "coverage": 0.9979296066252588,
+        "abstentions": 43,
+        "n": 20726,
+        "events": 11135,
+        "prevalence": 0.5429545041669505,
+        "mean_prediction": 0.541531009769726,
+        "auroc": 0.8155200563824202,
+        "auprc": 0.8514907661582083,
+        "brier": 0.1745035586374092,
+        "log_loss": 0.518147055003174,
+        "macro_f1": 0.7341410404174016,
+        "positive_f1": 0.747356360421827,
+        "recall": 0.7224417076869522,
+        "specificity": 0.7494767405471556,
+        "ppv": 0.7740508435345461,
+        "flagged_fraction": 0.5067535065210316,
+        "weighted_confusion": [
+          4309.900793650817,
+          1440.6456349206326,
+          1896.1265873015743,
+          4935.326984126955
+        ]
+      }
+    ],
+    "max_csv_difference": 8.326672684688674e-17
+  },
+  "hdp": {
+    "catboost_at_0_5": {
+      "n": 3394136,
+      "events": 363962,
+      "prevalence": 0.10723259174057846,
+      "mean_prediction": 0.10414187375456993,
+      "auroc": 0.6638893998677216,
+      "auprc": 0.19558880995638644,
+      "brier": 0.09221136247722665,
+      "log_loss": 0.32392039669525374,
+      "macro_f1": 0.47171181769185505,
+      "positive_f1": 7.69262469607264e-05,
+      "recall": 3.846555409630676e-05,
+      "specificity": 0.999997029873532,
+      "ppv": 0.6086956521739131,
+      "flagged_fraction": 6.776393167510082e-06,
+      "weighted_confusion": [
+        3030165.0,
+        9.0,
+        363948.0,
+        14.0
+      ]
+    },
+    "catboost_at_2023_frozen_threshold": {
+      "n": 3394136,
+      "events": 363962,
+      "prevalence": 0.10723259174057846,
+      "mean_prediction": 0.10414187375456993,
+      "auroc": 0.6638893998677216,
+      "auprc": 0.19558880995638644,
+      "brier": 0.09221136247722665,
+      "log_loss": 0.32392039669525374,
+      "macro_f1": 0.5715272100590915,
+      "positive_f1": 0.23228743578970004,
+      "recall": 0.22556475676032114,
+      "specificity": 0.9139329952669385,
+      "ppv": 0.23942314702751571,
+      "flagged_fraction": 0.10102571022492911,
+      "weighted_confusion": [
+        2769376.0,
+        260798.0,
+        281865.0,
+        82097.0
+      ]
+    },
+    "max_csv_difference": 5.551115123125783e-17,
+    "hgb_no_mask_max_probability_difference": 0.0
+  },
+  "ptb": {
+    "n": 3512780,
+    "multiclass_log_loss": 0.34672755018139134,
+    "csv_log_loss_difference": 2.3847590568948362e-12,
+    "lt37": {
+      "n": 3512780,
+      "events": 307612,
+      "prevalence": 0.0875693894863897,
+      "mean_prediction": 0.08710658299958275,
+      "auroc": 0.6404642919000889,
+      "auprc": 0.17550089946070385,
+      "brier": 0.07712544470914985,
+      "log_loss": 0.2837947812495642,
+      "macro_f1": 0.4820064142642601,
+      "positive_f1": 0.009786835128230734,
+      "recall": 0.004938038828134143,
+      "specificity": 0.9995987729816347,
+      "ppv": 0.5415329768270944,
+      "flagged_fraction": 0.0007985128587614368,
+      "weighted_confusion": [
+        3203882.0,
+        1286.0,
+        306093.0,
+        1519.0
+      ]
+    },
+    "lt32": {
+      "n": 3512780,
+      "events": 43577,
+      "prevalence": 0.012405274454990066,
+      "mean_prediction": 0.012589145779662171,
+      "auroc": 0.6729898376803537,
+      "auprc": 0.03158810970498263,
+      "brier": 0.012154694711171213,
+      "log_loss": 0.0640577940342891,
+      "macro_f1": 0.49687932497114357,
+      "positive_f1": 0.0,
+      "recall": 0.0,
+      "specificity": 1.0,
+      "ppv": 0.0,
+      "flagged_fraction": 0.0,
+      "weighted_confusion": [
+        3469203.0,
+        0.0,
+        43577.0,
+        0.0
+      ]
+    }
+  },
+  "ptb_serving_saved_evaluation": {
+    "evaluation_version": "serving-v2",
+    "model_sha256": "a9de1e15430866d9863e6c2d48541cf97319f9b2fa9a89584460e8f130b8f2da",
+    "input_contract_version": "preterm-woman-input-v2",
+    "landmark_week": 28,
+    "eligible_2024_rows": 3398514,
+    "total_2024_rows": 3512780,
+    "eligible_2024_landmark_rows": 3381603,
+    "checklist_fields": [
+      "previous_preterm_birth",
+      "chronic_hypertension",
+      "preexisting_diabetes"
+    ],
+    "checklist_selected_fraction": 0.07785006105092762,
+    "age_proxy_caveat": "Evaluation has age at actual birth; serving receives integer age at expected delivery",
+    "weekly_metrics": {
+      "weekly_log_loss": 0.4017880173510087,
+      "weekly_brier": 0.15180722111587275,
+      "frequency_weekly_log_loss": 0.4139888427701427,
+      "frequency_weekly_brier": 0.15475777807982655
+    },
+    "weekly_calibration": [
+      {
+        "landmark_week": 28,
+        "birth_week": 28,
+        "n_ongoing_live_births": 3381603,
+        "observed_rate": 0.0012068241008776016,
+        "mean_predicted": 0.0012559203508398554
+      },
+      {
+        "landmark_week": 28,
+        "birth_week": 29,
+        "n_ongoing_live_births": 3381603,
+        "observed_rate": 0.001389873382534851,
+        "mean_predicted": 0.0013582637821654621
+      },
+      {
+        "landmark_week": 28,
+        "birth_week": 30,
+        "n_ongoing_live_births": 3381603,
+        "observed_rate": 0.002049619662627458,
+        "mean_predicted": 0.0020817645982977692
+      },
+      {
+        "landmark_week": 28,
+        "birth_week": 31,
+        "n_ongoing_live_births": 3381603,
+        "observed_rate": 0.0023311429520260067,
+        "mean_predicted": 0.0023443923956438916
+      },
+      {
+        "landmark_week": 28,
+        "birth_week": 32,
+        "n_ongoing_live_births": 3381603,
+        "observed_rate": 0.003643242568687099,
+        "mean_predicted": 0.003810491808390977
+      },
+      {
+        "landmark_week": 28,
+        "birth_week": 33,
+        "n_ongoing_live_births": 3381603,
+        "observed_rate": 0.00529955763583129,
+        "mean_predicted": 0.005146685425515302
+      },
+      {
+        "landmark_week": 28,
+        "birth_week": 34,
+        "n_ongoing_live_births": 3381603,
+        "observed_rate": 0.012060552347510928,
+        "mean_predicted": 0.011874142246198467
+      },
+      {
+        "landmark_week": 28,
+        "birth_week": 35,
+        "n_ongoing_live_births": 3381603,
+        "observed_rate": 0.01666901762270734,
+        "mean_predicted": 0.016524376912775307
+      },
+      {
+        "landmark_week": 28,
+        "birth_week": 36,
+        "n_ongoing_live_births": 3381603,
+        "observed_rate": 0.03698334783828853,
+        "mean_predicted": 0.036644860082407686
+      },
+      {
+        "landmark_week": 28,
+        "birth_week": "37+",
+        "n_ongoing_live_births": 3381603,
+        "observed_rate": 0.918366821888909,
+        "mean_predicted": 0.9189591023977652
+      }
+    ],
+    "horizons": {
+      "before_32": {
+        "events": 23595,
+        "observed_rate": 0.006977460098065917,
+        "mean_predicted": 0.0070403411269469775,
+        "auroc": 0.6614629812148861,
+        "auprc": 0.017346360091184895,
+        "brier": 0.006899926661957134,
+        "frequency_brier": 0.006928775165306928,
+        "relative_brier_improvement": 0.00416357908310272,
+        "nulliparous_rows": 1373760,
+        "nulliparous_auroc": 0.6112293432398942,
+        "checklist": {
+          "selected": 263258,
+          "ppv": 0.020892052663166932,
+          "sensitivity": 0.2331002331002331
+        },
+        "model_at_same_selection": {
+          "selected": 263258,
+          "ppv": 0.021868281305791278,
+          "sensitivity": 0.24399237126509854
+        }
+      },
+      "before_37": {
+        "events": 276051,
+        "observed_rate": 0.0816331781110911,
+        "mean_predicted": 0.08104089760223472,
+        "auroc": 0.6361251360972763,
+        "auprc": 0.16355307828521998,
+        "brier": 0.07256535507085934,
+        "frequency_brier": 0.07496977248814507,
+        "relative_brier_improvement": 0.032071824916714786,
+        "nulliparous_rows": 1373760,
+        "nulliparous_auroc": 0.588651527429055,
+        "checklist": {
+          "selected": 263258,
+          "ppv": 0.21824218067447143,
+          "sensitivity": 0.20812820819341354
+        },
+        "model_at_same_selection": {
+          "selected": 263258,
+          "ppv": 0.22271687849941882,
+          "sensitivity": 0.21239553560755078
+        }
+      }
+    }
+  },
+  "checks": {
+    "current_notebooks": 25,
+    "historical_notebooks": 15,
+    "notebooks_with_saved_errors": 0
+  }
+}

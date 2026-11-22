@@ -1,0 +1,58 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "calculate_ufs_qol",
+  "arguments": {
+    "symptom_scores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "quality_of_life_scores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "result": {
+    "symptom_severity": 0.0,
+    "health_related_quality_of_life": 100.0,
+    "concern": 100.0,
+    "activities": 100.0,
+    "energy_mood": 100.0,
+    "control": 100.0,
+    "self_consciousness": 100.0,
+    "sexual_function": 100.0
+  },
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

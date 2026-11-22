@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_cervical_insufficiency_ru",
+  "title_ru": "Размерные критерии ИЦН РФ 2024",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "КР ИЦН 2024, определения и диагностика, PDF 4–5,8.",
+  "verified_ru": "Проверены ≤25 мм и полное расширение ≥10 мм, трансвагинальный метод и граница 37+0. Симптомы/разрыв оболочек имеют приоритет срочной акушерской оценки.",
+  "residual_limits_ru": [
+    "Не прогноз всего риска ПР и не выбор прогестерона/серкляжа/пессария.",
+    "Воронкообразование не тождественно расширению канала на всём протяжении."
+  ],
+  "issue_ids": [],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [],
+  "primary_source_ids": [
+    "ru_icn_2024"
+  ],
+  "form_fields_reviewed": 6,
+  "signature": "(cervical_length_mm: 'float', canal_dilation_mm: 'float | None', gestational_age_days: 'int', *, transvaginal: 'bool', symptoms_of_labour: 'bool', membranes_intact: 'bool') -> 'Assessment'",
+  "russian_guidelines": {
+    "api": "assess_cervical_insufficiency_ru",
+    "canonical_api": "src.clinical_rules.clinical.mixed.assess_cervical_insufficiency_ru.function.assess_cervical_insufficiency_ru",
+    "original_disposition": "clinical",
+    "included": true,
+    "status": "documented_in_reviewed_russian_guideline",
+    "source_ids": [
+      "ru_icn_2024"
+    ],
+    "pdf_pages": [
+      4,
+      5,
+      8
+    ],
+    "section": "Определение и диагностика",
+    "role": "guideline_criteria_component",
+    "reason_ru": "Реализованы размерные критерии ИЦН с проверкой метода/срока/симптомов; не выбор лечения.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "b67fd9ceeaf6e8f7a8752b629f5308634c2baecde43a71fa3d15c9d7637e6883",
+    "form.yaml": "3e2bb1041eb9960396bbe5ca2d427bfc30c2cbf96ea5e16f552aeb22ea8a3254",
+    "results.yaml": "6693dabfe5131beb85752eeeddddaf9a24fe74406ac2e1d27e744d8f627c7945",
+    "materials.json": "146f4c0d762e2e9583a02dcf029c682080747cff817ed3ed8f1f962b6d2c3c33",
+    "test_cases.json": "cb16b6ffb6f6e1fa1ecec04fb22c31c7b875daa044faeacfc9e75b5b90d6a754",
+    "test_function.py": "598128887cecd57c4c0ba95fce9dd039462b1865a890c24d1c1f4db278127e28",
+    "example_answers.json": "649f1a1264adcc50aa5eb89d4728794b5b4689589c41f06f16eb9a9033e74502",
+    "example_result.json": "4422ecfe6fc9fb5ca9cdddee6cf3dc2aeab12abedb550725555f40262eb9edb0",
+    "README.md": "f15ccae12add9e20d6bf7ad21fd8ef7169c500b4722761887c6f2c5f7178fffd",
+    "AUDIT.md": "88c814c99692965a919a098bfba6f8208baa40daeabd9f0af9a767194a6d69e3"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

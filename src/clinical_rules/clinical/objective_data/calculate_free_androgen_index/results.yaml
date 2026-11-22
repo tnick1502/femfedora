@@ -1,0 +1,26 @@
+schema_version: '1.0'
+tool_id: calculate_free_androgen_index
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: 100 × общий тестостерон / ГСПГ; обе концентрации в нмоль/л.
+unit_ru: '% (индекс, не концентрация свободного тестостерона)'
+missing_data_ru: Оба анализа обязательны; ГСПГ строго >0.
+rules:
+- condition_ru: Любое конечное значение в допустимой области входа
+  code: numeric_result
+  conclusion_ru: Индекс рассчитан. Сопоставьте с методом, референсом лаборатории и клиническим контекстом; единый
+    порог не установлен в коде.
+  urgent: null
+notes_ru: Низкий ГСПГ способен ограничивать интерпретацию индекса; сам индекс не устанавливает СПЯ. Лабораторные
+  значения нельзя заменять мг/л или нг/мл без проверенного преобразования.
+recall_period_ru: По клиническому протоколу и дате обследования
+source_ids:
+- asrm_pcos_2023
+python_return_annotation: float
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru: null
+codes_match_returned_category: false

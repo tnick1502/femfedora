@@ -1,0 +1,12 @@
+{
+  "form_id": "screen_heavy_menstrual_bleeding",
+  "synthetic_example_only": true,
+  "answers": {
+    "answers_01": false,
+    "answers_02": false,
+    "answers_03": false,
+    "answers_04": false,
+    "answers_05": false,
+    "answers_06": false
+  }
+}

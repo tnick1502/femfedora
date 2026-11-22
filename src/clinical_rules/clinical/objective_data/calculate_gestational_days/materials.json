@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_gestational_days",
+  "checked_on": "2026-11-03",
+  "assets": [
+    {
+      "path": "assets/guide.svg",
+      "label_ru": "Схема формулы и правил вывода",
+      "role": "explanatory_diagram_not_validated_scale",
+      "sha256": "e527af452bc06332d84934f3e9d57a69f7d1d4dddf841d71766f491c67ea578d",
+      "origin": "Собственная текстовая схема алгоритма function.py, по results.yaml; не клинический атлас."
+    }
+  ],
+  "sources": [
+    {
+      "id": "acog_due_date",
+      "title": "ACOG Committee Opinion 700: Methods for Estimating the Due Date; reaffirmed 2025",
+      "url": "https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date",
+      "checked_on": "2026-11-03",
+      "local_path": null,
+      "sha256": null,
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Первичный источник проверен через веб-поиск; локальная копия не скачивалась.",
+      "download_url": null,
+      "relative_archive_path": null,
+      "role": "algorithm_primary_source"
+    },
+    {
+      "id": "ru_normal_pregnancy_2023",
+      "title": "КР РФ: Нормальная беременность",
+      "year": 2023,
+      "guideline_id": "288_2",
+      "url": "https://drive.google.com/file/d/1phzHAPdlAJszo0kyR-nkzCLM4bCXRoa-/view",
+      "publisher_catalog_url": "https://roag-portal.ru/recommendations_obstetrics",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/russian_guidelines/ru_normal_pregnancy.pdf",
+      "sha256": "8bfacd2d4e582081e9073e3c5876a739c44590d41d0428e1dd53b1f08384cfef",
+      "download_url": "https://drive.google.com/uc?export=download&id=1phzHAPdlAJszo0kyR-nkzCLM4bCXRoa-",
+      "verification": "primary_document_from_professional_society_catalog_reviewed; no software clinical approval",
+      "archive_note": "Копия из текущего каталога РОАГ; номер/версия указаны только при наличии в документе.",
+      "review_overdue": true,
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/russian_guidelines/ru_normal_pregnancy.pdf",
+      "role": "russian_guideline_selection_review"
+    }
+  ],
+  "visual_scope_ru": "guide.svg — схема правил, не новый валидированный атлас. Архивные изображения используются только с указанной ролью и источником.",
+  "original_scale_access_url": null
+}

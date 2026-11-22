@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_musa_features",
+  "title_ru": "MUSA 2022: признаки аденомиоза",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "Revised MUSA definitions 2022, PMC9328356: 3 direct and 6 indirect features.",
+  "verified_ru": "Проверены все 3^9 сочетаний True/False/None. Исправлена категория «только косвенные» при неизвестных прямых: теперь insufficient_data с сохранением известных косвенных находок.",
+  "residual_limits_ru": [
+    "Прямой положительный признак сохраняется при других неизвестных.",
+    "Нет вероятностной модели диагноза и автоматического распознавания УЗИ."
+  ],
+  "issue_ids": [
+    "D02"
+  ],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [
+    {
+      "id": "D02",
+      "severity": "P1",
+      "status": "fixed",
+      "description_ru": "MUSA: косвенная находка при неизвестном прямом признаке ошибочно называлась «только косвенные»; теперь сохраняется insufficient_data."
+    }
+  ],
+  "primary_source_ids": [
+    "musa_2022"
+  ],
+  "form_fields_reviewed": 9,
+  "signature": "(signs: 'Mapping[str, bool | None]') -> 'Assessment'",
+  "russian_guidelines": {
+    "api": "assess_musa_features",
+    "canonical_api": "src.clinical_rules.clinical.objective_data.assess_musa_features.function.assess_musa_features",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "named_algorithm_not_confirmed",
+    "source_ids": [],
+    "pdf_pages": [],
+    "section": null,
+    "role": "standardized_feature_summary",
+    "reason_ru": "Сводка MUSA 2022 не является автоматически российской диагностической шкалой.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "bc5378b99883b6309a5fcb007597a77f7dba88cf459728cedd828da62a803e39",
+    "form.yaml": "94a27fdddd3953246420cdeedc49a818bc51a098e622e0ec8d6a42f4f45890ab",
+    "results.yaml": "c0ab8aa7c612d87ed5c3f38737c9783cd9088979306425aa36335e99b910fc6b",
+    "materials.json": "0bd74495b22e9f1e28bad12c788d0418dd52e52df9b16124d5d5c0c1c4be5836",
+    "test_cases.json": "e96e44d34046e5605364eaca4643f615ced8ba621984ec96eb1afa45c9a32cdc",
+    "test_function.py": "799837ff2ac9e79cdf301c03d641d75b0f7b94b2b00109a996fe08c0666b9314",
+    "example_answers.json": "68e9ffc5b01a456069837393ba9773d4f94e0950fcf342633cfeecff8fb78f54",
+    "example_result.json": "46f425aec6f6d66e5f0042e4a11a92180459ec66a23fd5e04ae149270cd7b66f",
+    "README.md": "7828873fa85f02e0f4e98363c63ae08ab34c840b51c894e86ccde5854d450a37",
+    "AUDIT.md": "24f567941959418057e3f96788b145ae1ee6c18aa61a197594f13fabb826f279"
+  },
+  "shared_dependency_sha256": {
+    "clinical/objective_data/_constants.py": "e54aba0dcb7b980cb83df57da96d87593c92e832877412448c24658b4cd143db",
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

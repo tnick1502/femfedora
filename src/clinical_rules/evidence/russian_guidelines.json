@@ -1,0 +1,957 @@
+{
+  "checked_on": "2026-11-03",
+  "selection_basis": "Конкретная версия документа и конкретный метод/формула; упоминание в библиографии, проект КР и общая клиническая применимость не приравниваются к включению алгоритма.",
+  "review_is_legal_or_clinical_approval": false,
+  "counts": {
+    "reviewed_active_functions": 53,
+    "included": 16,
+    "not_included": 37
+  },
+  "records": [
+    {
+      "api": "calculate_bmi",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_bmi.function.calculate_bmi",
+      "original_disposition": "clinical",
+      "included": true,
+      "status": "documented_in_reviewed_russian_guideline",
+      "source_ids": [
+        "ru_normal_pregnancy_2023"
+      ],
+      "pdf_pages": [
+        16
+      ],
+      "section": "2.2",
+      "role": "supporting_calculation",
+      "reason_ru": "ИМТ используется в рекомендациях; программная область этой функции — взрослые. Документ 2023, плановый срок пересмотра 2025 уже прошел.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_free_androgen_index",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_free_androgen_index.function.calculate_free_androgen_index",
+      "original_disposition": "clinical",
+      "included": true,
+      "status": "documented_in_reviewed_russian_guideline",
+      "source_ids": [
+        "ru_pcos_2025"
+      ],
+      "pdf_pages": [
+        11,
+        12
+      ],
+      "section": "2.3",
+      "role": "formula",
+      "reason_ru": "Формула 100 × общий тестостерон / ГСПГ в одинаковых единицах.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "printed_pages": [
+        12,
+        13
+      ],
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_roma_percent",
+      "canonical_api": "src.clinical_rules.restricted.assay_dependent.calculate_roma_percent",
+      "original_disposition": "restricted",
+      "included": false,
+      "status": "assay_restriction_and_mention_only",
+      "source_ids": [
+        "ru_adnexal_mass_2025"
+      ],
+      "pdf_pages": [],
+      "section": null,
+      "role": "restricted_assay_formula",
+      "reason_ru": "Упоминание ROMA в источниках не разрешает использовать формулу без аналитической платформы; ограниченный статус сохранен.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_rmi_i",
+      "canonical_api": "src.clinical_rules.clinical.mixed.calculate_rmi_i.function.calculate_rmi_i",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "version_not_confirmed",
+      "source_ids": [
+        "ru_adnexal_mass_2025"
+      ],
+      "pdf_pages": [],
+      "section": null,
+      "role": "clinical_formula",
+      "reason_ru": "В КР названа модель RMI, но версия RMI I и ее формула/множители не приведены достаточно явно для отождествления этой реализации с КР.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_homa_ir",
+      "canonical_api": "src.clinical_rules.restricted.research_indices.calculate_homa_ir",
+      "original_disposition": "restricted",
+      "included": false,
+      "status": "not_confirmed_in_reviewed_sources",
+      "source_ids": [],
+      "pdf_pages": [],
+      "section": null,
+      "role": "restricted_research_formula",
+      "reason_ru": "Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_caro_index",
+      "canonical_api": "src.clinical_rules.restricted.research_indices.calculate_caro_index",
+      "original_disposition": "restricted",
+      "included": false,
+      "status": "not_confirmed_in_reviewed_sources",
+      "source_ids": [],
+      "pdf_pages": [],
+      "section": null,
+      "role": "restricted_research_formula",
+      "reason_ru": "Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_quicki",
+      "canonical_api": "src.clinical_rules.restricted.research_indices.calculate_quicki",
+      "original_disposition": "restricted",
+      "included": false,
+      "status": "not_confirmed_in_reviewed_sources",
+      "source_ids": [],
+      "pdf_pages": [],
+      "section": null,
+      "role": "restricted_research_formula",
+      "reason_ru": "Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_ferriman_gallwey",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_ferriman_gallwey.function.calculate_ferriman_gallwey",
+      "original_disposition": "clinical",
+      "included": true,
+      "status": "documented_in_reviewed_russian_guideline",
+      "source_ids": [
+        "ru_pcos_2025"
+      ],
+      "pdf_pages": [
+        9,
+        10,
+        63
+      ],
+      "section": "2.2 и приложение Г1",
+      "role": "clinician_scored_measure",
+      "reason_ru": "Сумма девяти областей; в КР не адаптирована для детей. Программный профиль требует взрослую пациентку.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "printed_pages": [
+        10,
+        11,
+        64
+      ],
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_pedt",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_pedt.function.calculate_pedt",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "approved_version_not_confirmed",
+      "source_ids": [],
+      "pdf_pages": [],
+      "section": null,
+      "role": "validated_questionnaire_scoring",
+      "reason_ru": "Найден документ РОУ 2025 со статусом обсуждения; проект не считается утвержденной КР.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_ams",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_ams.function.calculate_ams",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "not_confirmed_in_reviewed_sources",
+      "source_ids": [],
+      "pdf_pages": [],
+      "section": null,
+      "role": "validated_questionnaire_scoring",
+      "reason_ru": "Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_shim",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_shim.function.calculate_shim",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "form_version_not_confirmed",
+      "source_ids": [],
+      "pdf_pages": [],
+      "section": null,
+      "role": "validated_questionnaire_scoring",
+      "reason_ru": "МИЭФ-5/IIEF-5 встречается в российских материалах, но точное совпадение используемой здесь формы SHIM и границ с выбранной действующей КР не подтверждено.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_id_migraine",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_id_migraine.function.calculate_id_migraine",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "not_confirmed_in_reviewed_sources",
+      "source_ids": [],
+      "pdf_pages": [],
+      "section": null,
+      "role": "validated_questionnaire_scoring",
+      "reason_ru": "Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_epds",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_epds.function.calculate_epds",
+      "original_disposition": "clinical",
+      "included": true,
+      "status": "documented_in_reviewed_russian_guideline",
+      "source_ids": [
+        "ru_postpartum_care_2024"
+      ],
+      "pdf_pages": [
+        40,
+        41,
+        42
+      ],
+      "section": "Приложение Г1",
+      "role": "questionnaire_protocol",
+      "reason_ru": "Российский порог направления ≥10; положительный пункт 10 сохраняет срочность.",
+      "fixed_arguments": {
+        "protocol": "ru_postpartum_2024"
+      },
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "score_epds_response_positions",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.score_epds_response_positions.function.score_epds_response_positions",
+      "original_disposition": "clinical",
+      "included": true,
+      "status": "documented_in_reviewed_russian_guideline",
+      "source_ids": [
+        "ru_postpartum_care_2024"
+      ],
+      "pdf_pages": [
+        40,
+        41,
+        42
+      ],
+      "section": "Приложение Г1",
+      "role": "response_coding_adapter",
+      "reason_ru": "Кодирование вариантов той же EPDS; не самостоятельная шкала.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_iciq_ui_sf",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_iciq_ui_sf.function.calculate_iciq_ui_sf",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "named_form_not_confirmed",
+      "source_ids": [
+        "ru_urinary_incontinence_2024"
+      ],
+      "pdf_pages": [],
+      "section": null,
+      "role": "validated_questionnaire_scoring",
+      "reason_ru": "В проверенной КР недержания мочи 2024 представлены OAB-q/SF и другой опросник; общая рекомендация использовать анкеты не доказывает включение именно ICIQ-UI SF.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_pfdi20",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_pfdi20.function.calculate_pfdi20",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "named_form_not_confirmed",
+      "source_ids": [
+        "ru_prolapse_2024"
+      ],
+      "pdf_pages": [],
+      "section": null,
+      "role": "validated_questionnaire_scoring",
+      "reason_ru": "В проверенной КР пролапса 2024 конкретный PFDI-20 не найден. Это не утверждение, что метод запрещен или нигде в РФ не используется.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_pfiq7",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_pfiq7.function.calculate_pfiq7",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "named_form_not_confirmed",
+      "source_ids": [
+        "ru_prolapse_2024"
+      ],
+      "pdf_pages": [],
+      "section": null,
+      "role": "validated_questionnaire_scoring",
+      "reason_ru": "В проверенной КР пролапса 2024 конкретный PFIQ-7 не найден.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_pisq12",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_pisq12.function.calculate_pisq12",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "named_form_not_confirmed",
+      "source_ids": [
+        "ru_prolapse_2024"
+      ],
+      "pdf_pages": [],
+      "section": null,
+      "role": "validated_questionnaire_scoring",
+      "reason_ru": "В проверенной КР пролапса 2024 конкретный PISQ-12 не найден.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_pain_nrs",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_pain_nrs.function.calculate_pain_nrs",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "not_confirmed_in_reviewed_sources",
+      "source_ids": [],
+      "pdf_pages": [],
+      "section": null,
+      "role": "patient_reported_measure",
+      "reason_ru": "Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_wong_baker",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_wong_baker.function.calculate_wong_baker",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "not_confirmed_in_reviewed_sources",
+      "source_ids": [],
+      "pdf_pages": [],
+      "section": null,
+      "role": "patient_reported_measure",
+      "reason_ru": "Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_ufs_qol",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_ufs_qol.function.calculate_ufs_qol",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "named_form_not_confirmed",
+      "source_ids": [
+        "ru_fibroids_2024"
+      ],
+      "pdf_pages": [],
+      "section": null,
+      "role": "validated_questionnaire_scoring",
+      "reason_ru": "В проверенной КР миомы 2024 название UFS-QOL и ключ именно этой формы не подтверждены.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_sf_mpq2",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_sf_mpq2.function.calculate_sf_mpq2",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "not_confirmed_in_reviewed_sources",
+      "source_ids": [],
+      "pdf_pages": [],
+      "section": null,
+      "role": "validated_questionnaire_scoring",
+      "reason_ru": "Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_gestational_days",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_gestational_days.function.calculate_gestational_days",
+      "original_disposition": "clinical",
+      "included": true,
+      "status": "documented_in_reviewed_russian_guideline",
+      "source_ids": [
+        "ru_normal_pregnancy_2023"
+      ],
+      "pdf_pages": [
+        17
+      ],
+      "section": "2.2",
+      "role": "supporting_unit_conversion",
+      "reason_ru": "Служебный перевод срока недели+дни в дни для расчетов; не отдельная рекомендованная шкала.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_due_date",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_due_date.function.calculate_due_date",
+      "original_disposition": "clinical",
+      "included": true,
+      "status": "documented_in_reviewed_russian_guideline",
+      "source_ids": [
+        "ru_normal_pregnancy_2023"
+      ],
+      "pdf_pages": [
+        17
+      ],
+      "section": "2.2",
+      "role": "supporting_calendar_calculation",
+      "reason_ru": "ПДР по уже установленному сроку до 40+0; выбор способа датировки находится вне функции.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_mean_arterial_pressure",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_mean_arterial_pressure.function.calculate_mean_arterial_pressure",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "formula_not_confirmed",
+      "source_ids": [
+        "ru_pe_2024"
+      ],
+      "pdf_pages": [],
+      "section": null,
+      "role": "clinical_formula",
+      "reason_ru": "Наличие измерений АД не подтверждает включение именно формулы (САД+2ДАД)/3 в проверенную КР.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_urine_protein_creatinine_ratio",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_urine_protein_creatinine_ratio.function.calculate_urine_protein_creatinine_ratio",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "different_analyte_and_units",
+      "source_ids": [
+        "ru_pe_2024"
+      ],
+      "pdf_pages": [],
+      "section": null,
+      "role": "clinical_formula",
+      "reason_ru": "В проверенном российском документе указано альбумин/креатинин в мг/г; эта функция считает общий белок/креатинин в мг/ммоль. Их нельзя считать одним тестом.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "assess_hypertensive_warning",
+      "canonical_api": "src.clinical_rules.clinical.mixed.assess_hypertensive_warning.function.assess_hypertensive_warning",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "author_combination_not_official_score",
+      "source_ids": [
+        "ru_pe_2024"
+      ],
+      "pdf_pages": [],
+      "section": null,
+      "role": "guideline_warning_component",
+      "reason_ru": "Авторский компонент предупреждений по NICE/ISSHP; не самостоятельная российская утвержденная шкала.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "assess_ogtt_75g",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.assess_ogtt_75g.function.assess_ogtt_75g",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "source_boundary_discrepancy",
+      "source_ids": [
+        "ru_gdm_pdf"
+      ],
+      "pdf_pages": [],
+      "section": null,
+      "role": "guideline_criteria_component",
+      "reason_ru": "Исполняемая версия WHO 2013; неоднозначные строгие знаки в российском PDF не разрешены. Российский профиль не создан.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "assess_cervical_insufficiency_ru",
+      "canonical_api": "src.clinical_rules.clinical.mixed.assess_cervical_insufficiency_ru.function.assess_cervical_insufficiency_ru",
+      "original_disposition": "clinical",
+      "included": true,
+      "status": "documented_in_reviewed_russian_guideline",
+      "source_ids": [
+        "ru_icn_2024"
+      ],
+      "pdf_pages": [
+        4,
+        5,
+        8
+      ],
+      "section": "Определение и диагностика",
+      "role": "guideline_criteria_component",
+      "reason_ru": "Реализованы размерные критерии ИЦН с проверкой метода/срока/симптомов; не выбор лечения.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "assess_suspected_preterm_labour_nice",
+      "canonical_api": "src.clinical_rules.clinical.mixed.assess_suspected_preterm_labour_nice.function.assess_suspected_preterm_labour_nice",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "foreign_protocol",
+      "source_ids": [
+        "ru_ptl_2024"
+      ],
+      "pdf_pages": [],
+      "section": null,
+      "role": "guideline_criteria_component",
+      "reason_ru": "Реализована диагностическая ветвь NICE NG25, а не российский протокол.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "assess_fetal_growth_ru",
+      "canonical_api": "src.clinical_rules.clinical.mixed.assess_fetal_growth_ru.function.assess_fetal_growth_ru",
+      "original_disposition": "clinical",
+      "included": true,
+      "status": "documented_in_reviewed_russian_guideline",
+      "source_ids": [
+        "ru_fgr_2025"
+      ],
+      "pdf_pages": [
+        10,
+        11
+      ],
+      "section": "Таблица 2",
+      "role": "guideline_criteria_component",
+      "reason_ru": "Проверяется часть признаков из таблицы; центильные стандарты и изменения роста подтверждает врач.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_cerebroplacental_ratio",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_cerebroplacental_ratio.function.calculate_cerebroplacental_ratio",
+      "original_disposition": "clinical",
+      "included": true,
+      "status": "documented_in_reviewed_russian_guideline",
+      "source_ids": [
+        "ru_fgr_2025"
+      ],
+      "pdf_pages": [
+        16
+      ],
+      "section": "2.4",
+      "role": "recommended_measurement_component",
+      "reason_ru": "В КР используется ЦПО; отношение PI СМА / PI АП не заменяет центиль по сроку.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "classify_intrapartum_ctg",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.classify_intrapartum_ctg.function.classify_intrapartum_ctg",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "foreign_protocol",
+      "source_ids": [],
+      "pdf_pages": [],
+      "section": null,
+      "role": "guideline_criteria_component",
+      "reason_ru": "Используются экспертные категории и правило NICE NG229; российское применение КТГ не подтверждает именно этот алгоритм.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "calculate_obstetric_shock_index",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_obstetric_shock_index.function.calculate_obstetric_shock_index",
+      "original_disposition": "clinical",
+      "included": true,
+      "status": "documented_in_reviewed_russian_guideline",
+      "source_ids": [
+        "ru_pph_2025"
+      ],
+      "pdf_pages": [
+        18
+      ],
+      "section": "2.2",
+      "role": "formula",
+      "reason_ru": "В КР непосредственно определено отношение ЧСС / САД.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "assess_postpartum_haemorrhage",
+      "canonical_api": "src.clinical_rules.clinical.mixed.assess_postpartum_haemorrhage.function.assess_postpartum_haemorrhage",
+      "original_disposition": "clinical",
+      "included": true,
+      "status": "documented_in_reviewed_russian_guideline",
+      "source_ids": [
+        "ru_pph_2025"
+      ],
+      "pdf_pages": [
+        5
+      ],
+      "section": "Термины и определения",
+      "role": "guideline_warning_component",
+      "reason_ru": "Российские пороги 500/1000 мл, нестабильность и окно 42 дней; не полный протокол помощи.",
+      "fixed_arguments": {
+        "protocol": "ru_2025"
+      },
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "assess_pregnancy_anaemia_who",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.assess_pregnancy_anaemia_who.function.assess_pregnancy_anaemia_who",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "foreign_protocol",
+      "source_ids": [],
+      "pdf_pages": [],
+      "section": null,
+      "role": "guideline_classification",
+      "reason_ru": "WHO 2024 нельзя объявить российской классификацией без подтверждения всех триместровых порогов и степеней в КР РФ.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "classify_confirmed_icp_rcog",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.classify_confirmed_icp_rcog.function.classify_confirmed_icp_rcog",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "source_boundary_discrepancy",
+      "source_ids": [
+        "ru_icp_2024"
+      ],
+      "pdf_pages": [],
+      "section": null,
+      "role": "guideline_classification",
+      "reason_ru": "КР содержит те же диапазоны желчных кислот, но печатает >100 для тяжелой степени; код RCOG использует ≥100. Равенство не подменяется.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "classify_pop_q",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.classify_pop_q.function.classify_pop_q",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "source_boundary_discrepancy",
+      "source_ids": [
+        "ru_prolapse_2024"
+      ],
+      "pdf_pages": [],
+      "section": null,
+      "role": "standardized_examination_classification",
+      "reason_ru": "POP-Q прямо описан в КР, но в тексте IV стадия указана >TVL−2, в реализации ICS ≥TVL−2. На спорной границе соответствие не объявляется.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "describe_baden_walker_stage",
+      "canonical_api": "src.clinical_rules.reference_only.classifications.describe_baden_walker_stage",
+      "original_disposition": "reference_only",
+      "included": true,
+      "status": "documented_in_reviewed_russian_guideline",
+      "source_ids": [
+        "ru_prolapse_2024"
+      ],
+      "pdf_pages": [
+        7,
+        8
+      ],
+      "section": "1.5",
+      "role": "manual_reference_description",
+      "reason_ru": "Система упомянута в КР; функция лишь описывает вручную установленную степень. Справочный статус сохранен.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "describe_ludwig_pattern",
+      "canonical_api": "src.clinical_rules.reference_only.classifications.describe_ludwig_pattern",
+      "original_disposition": "reference_only",
+      "included": false,
+      "status": "not_confirmed_in_reviewed_sources",
+      "source_ids": [],
+      "pdf_pages": [],
+      "section": null,
+      "role": "reference_description",
+      "reason_ru": "Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "describe_tanner_breast_stage",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.describe_tanner_breast_stage.function.describe_tanner_breast_stage",
+      "original_disposition": "clinical",
+      "included": true,
+      "status": "documented_in_reviewed_russian_guideline",
+      "source_ids": [
+        "ru_pcos_2025"
+      ],
+      "pdf_pages": [
+        10,
+        64,
+        65
+      ],
+      "section": "2.2; приложение Г2",
+      "role": "manual_classification_component",
+      "reason_ru": "Рекомендована оценка по Tanner; функция описывает только молочные железы, не полное половое развитие.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "printed_pages": [
+        11,
+        65,
+        66
+      ],
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "describe_figo_fibroid_type",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.describe_figo_fibroid_type.function.describe_figo_fibroid_type",
+      "original_disposition": "clinical",
+      "included": true,
+      "status": "documented_in_reviewed_russian_guideline",
+      "source_ids": [
+        "ru_fibroids_2024"
+      ],
+      "pdf_pages": [
+        10,
+        11
+      ],
+      "section": "1.5",
+      "role": "manual_classification",
+      "reason_ru": "Тип FIGO устанавливает специалист по данным визуализации; поддерживаются 0–8 и 2-5.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "assess_musa_features",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.assess_musa_features.function.assess_musa_features",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "named_algorithm_not_confirmed",
+      "source_ids": [],
+      "pdf_pages": [],
+      "section": null,
+      "role": "standardized_feature_summary",
+      "reason_ru": "Сводка MUSA 2022 не является автоматически российской диагностической шкалой.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "classify_ifcpc_transformation_zone",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.classify_ifcpc_transformation_zone.function.classify_ifcpc_transformation_zone",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "full_algorithm_not_confirmed",
+      "source_ids": [
+        "ru_cervix_2024"
+      ],
+      "pdf_pages": [],
+      "section": null,
+      "role": "standardized_examination_classification",
+      "reason_ru": "В КР упомянуты IFCPC и типы ЗТ; полное совпадение всех ветвей данной функции по проверенному тексту не подтверждено.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "screen_heavy_menstrual_bleeding",
+      "canonical_api": "src.clinical_rules.reference_only.checklists.screen_heavy_menstrual_bleeding",
+      "original_disposition": "reference_only",
+      "included": false,
+      "status": "not_confirmed_in_reviewed_sources",
+      "source_ids": [],
+      "pdf_pages": [],
+      "section": null,
+      "role": "reference_checklist",
+      "reason_ru": "Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "get_contraception_questions",
+      "canonical_api": "src.clinical_rules.reference_only.checklists.get_contraception_questions",
+      "original_disposition": "reference_only",
+      "included": false,
+      "status": "service_function_not_a_clinical_recommendation",
+      "source_ids": [],
+      "pdf_pages": [],
+      "section": null,
+      "role": "reference_access",
+      "reason_ru": "Служебная функция доступа к данным; не пациентский медицинский тест.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "screen_contraception_checklist",
+      "canonical_api": "src.clinical_rules.reference_only.checklists.screen_contraception_checklist",
+      "original_disposition": "reference_only",
+      "included": false,
+      "status": "not_confirmed_in_reviewed_sources",
+      "source_ids": [],
+      "pdf_pages": [],
+      "section": null,
+      "role": "reference_checklist",
+      "reason_ru": "Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "assess_preeclampsia_history",
+      "canonical_api": "src.clinical_rules.clinical.mixed.assess_preeclampsia_history.function.assess_preeclampsia_history",
+      "original_disposition": "clinical",
+      "included": false,
+      "status": "foreign_protocol",
+      "source_ids": [
+        "ru_pe_2024"
+      ],
+      "pdf_pages": [],
+      "section": null,
+      "role": "guideline_criteria_component",
+      "reason_ru": "Реализован NICE NG133; совпадение темы не означает совпадения возраста, ИМТ и состава факторов с КР РФ.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "assess_vte_risk",
+      "canonical_api": "src.clinical_rules.clinical.mixed.assess_vte_risk.function.assess_vte_risk",
+      "original_disposition": "clinical",
+      "included": true,
+      "status": "documented_in_reviewed_russian_guideline",
+      "source_ids": [
+        "ru_vte_2025"
+      ],
+      "pdf_pages": [
+        84,
+        85,
+        86
+      ],
+      "section": "Приложение Г3",
+      "role": "guideline_score_component",
+      "reason_ru": "Только российская версия; не диагностика острого тромбоза, не выбор дозы НМГ.",
+      "fixed_arguments": {
+        "protocol": "ru_vte_2025"
+      },
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "assess_pmdd_symptoms",
+      "canonical_api": "src.clinical_rules.reference_only.checklists.assess_pmdd_symptoms",
+      "original_disposition": "reference_only",
+      "included": false,
+      "status": "not_confirmed_in_reviewed_sources",
+      "source_ids": [],
+      "pdf_pages": [],
+      "section": null,
+      "role": "reference_checklist",
+      "reason_ru": "Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "list_fomin_tools",
+      "canonical_api": "src.clinical_rules.reference_only.catalog.list_fomin_tools",
+      "original_disposition": "reference_only",
+      "included": false,
+      "status": "service_function_not_a_clinical_recommendation",
+      "source_ids": [],
+      "pdf_pages": [],
+      "section": null,
+      "role": "reference_access",
+      "reason_ru": "Служебная функция доступа к данным; не пациентский медицинский тест.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "get_fomin_reference",
+      "canonical_api": "src.clinical_rules.reference_only.catalog.get_fomin_reference",
+      "original_disposition": "reference_only",
+      "included": false,
+      "status": "service_function_not_a_clinical_recommendation",
+      "source_ids": [],
+      "pdf_pages": [],
+      "section": null,
+      "role": "reference_access",
+      "reason_ru": "Служебная функция доступа к данным; не пациентский медицинский тест.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    },
+    {
+      "api": "get_clinical_source",
+      "canonical_api": "src.clinical_rules.common.sources.get_clinical_source",
+      "original_disposition": "common",
+      "included": false,
+      "status": "service_function_not_a_clinical_recommendation",
+      "source_ids": [],
+      "pdf_pages": [],
+      "section": null,
+      "role": "source_access",
+      "reason_ru": "Служебная функция доступа к данным; не пациентский медицинский тест.",
+      "fixed_arguments": {},
+      "software_clinical_approval": false,
+      "pdf_page_numbering": "physical_1_based"
+    }
+  ],
+  "reviewed_source_ids": [
+    "ru_normal_pregnancy_2023",
+    "ru_pcos_2025",
+    "ru_postpartum_care_2024",
+    "ru_icn_2024",
+    "ru_fgr_2025",
+    "ru_pph_2025",
+    "ru_prolapse_2024",
+    "ru_fibroids_2024",
+    "ru_vte_2025",
+    "ru_urinary_incontinence_2024",
+    "ru_adnexal_mass_2025",
+    "ru_cervix_2024",
+    "ru_icp_2024",
+    "ru_pe_2024",
+    "ru_gdm_pdf",
+    "ru_ptl_2024"
+  ]
+}

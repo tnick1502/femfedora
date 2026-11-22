@@ -1,0 +1,12 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "calculate_due_date",
+  "arguments": {
+    "reference_date": {
+      "__date__": "2026-11-03"
+    },
+    "gestational_age_days": 140
+  },
+  "result": "2027-03-23",
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

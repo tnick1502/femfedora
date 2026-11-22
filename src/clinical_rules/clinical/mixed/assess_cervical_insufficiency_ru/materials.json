@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_cervical_insufficiency_ru",
+  "checked_on": "2026-11-03",
+  "assets": [
+    {
+      "path": "assets/guide.svg",
+      "label_ru": "Схема формулы и правил вывода",
+      "role": "explanatory_diagram_not_validated_scale",
+      "sha256": "6740d2e767bd22fd10b8acffdcecc825a70f2745547dee287253d77d4101f37c",
+      "origin": "Собственная текстовая схема алгоритма function.py, по results.yaml; не клинический атлас."
+    }
+  ],
+  "sources": [
+    {
+      "id": "ru_icn_2024",
+      "title": "РФ/РОАГ: истмико-цервикальная недостаточность, 2024, ID671",
+      "url": "https://drive.google.com/file/d/1kvUL0_ETu7eXtZJUN22xAUXy2XY9RvEW/view",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/ru_cervical_insufficiency.pdf",
+      "sha256": "f7b1fcbd87f4205bc04dae378ebb340143696bf83ac18fbdd702679d96f62a7c",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Локальная копия первичного документа.",
+      "download_url": "https://drive.google.com/uc?export=download&id=1kvUL0_ETu7eXtZJUN22xAUXy2XY9RvEW",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/ru_cervical_insufficiency.pdf",
+      "role": "algorithm_primary_source"
+    }
+  ],
+  "visual_scope_ru": "guide.svg — схема правил, не новый валидированный атлас. Архивные изображения используются только с указанной ролью и источником.",
+  "original_scale_access_url": null
+}

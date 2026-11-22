@@ -1,0 +1,83 @@
+schema_version: '1.0'
+id: calculate_mean_arterial_pressure
+title: Приближенное среднее артериальное давление
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.objective_data.calculate_mean_arterial_pressure.function.calculate_mean_arterial_pressure
+  fixed_arguments: {}
+  containers: {}
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: calculate_mean_arterial_pressure
+  canonical_api: src.clinical_rules.clinical.objective_data.calculate_mean_arterial_pressure.function.calculate_mean_arterial_pressure
+  original_disposition: clinical
+  included: false
+  status: formula_not_confirmed
+  source_ids:
+  - ru_pe_2024
+  pdf_pages: []
+  section: null
+  role: clinical_formula
+  reason_ru: Наличие измерений АД не подтверждает включение именно формулы (САД+2ДАД)/3 в проверенную КР.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- (САД+2ДАД)/3, не прямое интегральное АД; для FMF необходим отдельный стандартизированный протокол.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+sources:
+- id: isshp_2021
+  title: ISSHP 2021 recommendations
+  url: https://isshp.org/wp-content/uploads/2023/09/ISSHP-2021-guidelines.pdf
+- id: ru_pe_2024
+  title: 'РФ/РОАГ: преэклампсия и эклампсия, 2024, ID637'
+  url: https://drive.google.com/file/d/1_XxcivLg5KpPTrNNBtExJYa83Yg29suj/view
+fields:
+- id: systolic_mmhg
+  question: Каково измеренное систолическое артериальное давление?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - systolic_mmhg
+  answer:
+    type: number
+    required: true
+    nullable: false
+    minimum: 40
+    maximum: 300
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: mm[Hg]
+    label: мм рт. ст.
+- id: diastolic_mmhg
+  question: Каково измеренное диастолическое артериальное давление?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - diastolic_mmhg
+  answer:
+    type: number
+    required: true
+    nullable: false
+    minimum: 10
+    maximum: 200
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: mm[Hg]
+    label: мм рт. ст.
+rules:
+- id: bp_order
+  description_ru: Систолическое давление должно быть выше диастолического.
+  severity: error
+  assertion:
+    op: gt
+    args:
+    - answer: systolic_mmhg
+    - answer: diastolic_mmhg
+result:
+  description_ru: среднее АД, мм рт. ст.; не риск преэклампсии
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/objective_data/calculate_mean_arterial_pressure/example_answers.json

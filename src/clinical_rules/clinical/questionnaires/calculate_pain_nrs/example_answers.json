@@ -1,0 +1,7 @@
+{
+  "form_id": "calculate_pain_nrs",
+  "synthetic_example_only": true,
+  "answers": {
+    "pain_score": 1
+  }
+}

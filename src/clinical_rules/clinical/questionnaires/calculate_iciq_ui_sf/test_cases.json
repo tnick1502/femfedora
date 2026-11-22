@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_iciq_ui_sf",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "minimum",
+      "arguments": {
+        "frequency_score": 0,
+        "amount_score": 0,
+        "impact_score": 0
+      },
+      "expected": 0
+    },
+    {
+      "id": "maximum",
+      "arguments": {
+        "frequency_score": 5,
+        "amount_score": 6,
+        "impact_score": 10
+      },
+      "expected": 21
+    },
+    {
+      "id": "invalid_amount",
+      "arguments": {
+        "frequency_score": 1,
+        "amount_score": 3,
+        "impact_score": 2
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

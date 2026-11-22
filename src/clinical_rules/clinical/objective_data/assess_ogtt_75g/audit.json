@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_ogtt_75g",
+  "title_ru": "Пороги 75-г ПГТТ WHO 2013 при беременности",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "WHO 2013, Diagnostic Criteria and Classification of Hyperglycaemia First Detected in Pregnancy.",
+  "verified_ru": "Проверены включающие границы 5,1/10/8,5 и приоритет 7/11,1, венозная плазма, подготовка, известный положительный критерий при пропусках. Российская неоднозначная ветвь не включена.",
+  "residual_limits_ru": [
+    "Отрицательный результат требует всех трёх измерений.",
+    "Не глюкометр; один час сам по себе не классифицирует манифестный диабет.",
+    "Вне 24+0–28+6 добавляется контекст, а не гарантия отсутствия последующего ГСД."
+  ],
+  "issue_ids": [],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [],
+  "primary_source_ids": [
+    "who_gdm_2013"
+  ],
+  "form_fields_reviewed": 7,
+  "signature": "(fasting_mmol_l: 'float | None', one_hour_mmol_l: 'float | None', two_hour_mmol_l: 'float | None', gestational_age_days: 'int', *, venous_plasma: 'bool', preparation_valid: 'bool', protocol: 'str') -> 'Assessment'",
+  "russian_guidelines": {
+    "api": "assess_ogtt_75g",
+    "canonical_api": "src.clinical_rules.clinical.objective_data.assess_ogtt_75g.function.assess_ogtt_75g",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "source_boundary_discrepancy",
+    "source_ids": [
+      "ru_gdm_pdf"
+    ],
+    "pdf_pages": [],
+    "section": null,
+    "role": "guideline_criteria_component",
+    "reason_ru": "Исполняемая версия WHO 2013; неоднозначные строгие знаки в российском PDF не разрешены. Российский профиль не создан.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "c294a6e2322b531fd97c84a2e6c6b1bbe8ce8bbee04620144da3d3061f34086d",
+    "form.yaml": "d8ef9b7b2ce8d50221f44353ef0d372cdf9b6b5e29ec93caebf995c6c4433d44",
+    "results.yaml": "6bf8d6eb5c8586c6ecb92eb22fe9a3bf87f80c0e38dface140a35a6b37149133",
+    "materials.json": "bb1e9a55ef3092a07d8275bd5e14335c633039e80b7dde12d4851a8de73f38f6",
+    "test_cases.json": "fcf4fedf79d17a8219c6ad6cd7409cac39f2ffb2f8ef64d8175fd59b13d983a6",
+    "test_function.py": "cbe2eaab58db682ea9651077a1c0a9fe7c86a50c0f78fd502d7f8bd68c3d2ca9",
+    "example_answers.json": "4a70c7dd91fb6f154135c78d757b19709f030d8bd774789af0d43cb61f9bb2dd",
+    "example_result.json": "421982cf97a0afd187713556a9796bfe4a02d19c7a64b6634f552ec19b78662d",
+    "README.md": "f9a01d45ccc6bd0209a4b335a66bf968ce42ed6b2e91ae89847ddbbdbc65a0aa",
+    "AUDIT.md": "2318a28ba6ca7087c7decb4ce7d9c0a4b80542f745a1eabb3a11d553118b8761"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

@@ -1,0 +1,25 @@
+schema_version: '1.0'
+tool_id: calculate_bmi
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: Масса, кг / (рост, см /100)².
+unit_ru: кг/м² без округления
+missing_data_ru: Оба измерения обязательны.
+rules:
+- condition_ru: Допустимые измерения взрослого
+  code: numeric_result
+  conclusion_ru: ИМТ рассчитан; функция возвращает число без самостоятельного диагноза и плана лечения.
+  urgent: null
+notes_ru: Для акушерских факторов нужен исходный ИМТ по протоколу, не текущий вес при беременности. Не BMI-for-age
+  для детей; программные пределы не являются медицинскими нормами.
+recall_period_ru: По клиническому протоколу и дате обследования
+source_ids:
+- who_bmi
+python_return_annotation: float
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru: null
+codes_match_returned_category: false

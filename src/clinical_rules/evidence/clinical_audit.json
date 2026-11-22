@@ -1,0 +1,1330 @@
+{
+  "review_date": "2026-11-03",
+  "scope": "Все 56 исходных публичных функций модуля; 34 карточки сайта и 5 скрытых компонентов учтены в coverage.",
+  "method": "Сверка назначения, входов, ключей, порогов и популяций с первоисточниками. Проверка кода отдельно от клинической валидации.",
+  "review_type": "source_and_implementation_audit",
+  "reviewed_by_licensed_clinician": false,
+  "clinical_deployment_approved": false,
+  "counts": {
+    "clinical": 40,
+    "restricted": 4,
+    "removed": 3,
+    "reference_only": 8,
+    "common": 1
+  },
+  "clinical_input_groups": {
+    "objective_data": 18,
+    "mixed": 8,
+    "questionnaires": 14
+  },
+  "removed_protocols": [
+    {
+      "api": "assess_preeclampsia_history",
+      "protocol": "fomin_snapshot_2026",
+      "reason": "Убрана неканоническая копия сайта; оставлен протокол NICE с его факторами и границами."
+    },
+    {
+      "api": "assess_vte_risk",
+      "protocol": "fomin_snapshot_2026",
+      "reason": "Убрана архивная копия; сохранены самостоятельные протоколы РФ 2025 и RCOG 2026."
+    },
+    {
+      "api": "assess_ogtt_75g",
+      "protocol": "ru_pdf",
+      "reason": "Неоднозначность знаков порогов в архивном PDF; до независимого разрешения выполняется только явная WHO 2013."
+    }
+  ],
+  "deduplication": {
+    "exact_duplicate_implementation_files": 0,
+    "removed_implementations": [
+      "calculate_fomin_mief",
+      "calculate_krips",
+      "calculate_fomin_bleeding_index"
+    ],
+    "retained_distinct_tools": [
+      "PFDI-20 и PFIQ-7 измеряют разные конструкты",
+      "NRS и Wong-Baker FACES имеют разные формы ответа",
+      "РФ и RCOG — разные версии рекомендаций"
+    ],
+    "raw_source_archive_retained": true,
+    "old_module_wrappers_retained": false
+  },
+  "records": [
+    {
+      "api": "calculate_bmi",
+      "original_module": "calculators",
+      "disposition": "clinical",
+      "input_group": "objective_data",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_bmi.function.calculate_bmi",
+      "path": "src/clinical_rules/clinical/objective_data/calculate_bmi/function.py",
+      "signature": "(weight_kg: 'float', height_cm: 'float') -> 'float'",
+      "role": "clinical_formula",
+      "purpose": "ИМТ взрослого человека",
+      "limits": "Масса кг, рост см; в акушерских правилах нужен исходный вес, а не текущая прибавка; не детский BMI-for-age.",
+      "source_ids": [
+        "who_bmi"
+      ],
+      "source_urls": [
+        "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Рассчитать индекс массы тела взрослого человека.\n\nДля акушерских факторов риска нужен добеременный вес или вес при постановке\nна учет согласно выбранному протоколу, а не произвольный текущий вес.\n\n:param weight_kg: масса тела, кг, программный диапазон 20–500\n:param height_cm: рост, см, программный диапазон 100–250\n:return: ИМТ, кг/м², без округления"
+    },
+    {
+      "api": "calculate_free_androgen_index",
+      "original_module": "calculators",
+      "disposition": "clinical",
+      "input_group": "objective_data",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_free_androgen_index.function.calculate_free_androgen_index",
+      "path": "src/clinical_rules/clinical/objective_data/calculate_free_androgen_index/function.py",
+      "signature": "(testosterone_nmol_l: 'float', shbg_nmol_l: 'float') -> 'float'",
+      "role": "clinical_formula",
+      "purpose": "Индекс свободных андрогенов",
+      "limits": "Общий тестостерон и ГСПГ в нмоль/л; расчётный индекс, не прямое измерение. Метод анализов и лабораторные интервалы обязательны; универсального порога нет.",
+      "source_ids": [
+        "asrm_pcos_2023"
+      ],
+      "source_urls": [
+        "https://integration.asrm.org/globalassets/_asrm/practice-guidance/practice-guidelines/pdf/recommendations_from_the_2023_int_evidence-based_guideline_on_pcos.pdf"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Рассчитать индекс свободных андрогенов: 100 × тестостерон / ГСПГ.\n\nИндекс не является измеренной концентрацией свободного тестостерона.\nПорог зависит от лаборатории, популяции и клинического контекста.\n\n:param testosterone_nmol_l: общий тестостерон, нмоль/л, 0–200\n:param shbg_nmol_l: ГСПГ, нмоль/л, (0, 1000]\n:return: индекс свободных андрогенов, %"
+    },
+    {
+      "api": "calculate_roma_percent",
+      "original_module": "calculators",
+      "disposition": "restricted",
+      "input_group": null,
+      "canonical_api": "src.clinical_rules.restricted.assay_dependent.calculate_roma_percent",
+      "path": "src/clinical_rules/restricted/assay_dependent.py",
+      "signature": "(he4_pmol_l: 'float', ca125_u_ml: 'float', menopausal_status: 'str') -> 'float'",
+      "role": "restricted_assay_formula",
+      "purpose": "ROMA: опубликованная формула",
+      "limits": "Без привязки к реагентам/платформе не допускается в основной набор. Процентное представление нельзя подменять шкалой Elecsys 0–10; не популяционный скрининг.",
+      "source_ids": [
+        "fda_roma_elecsys"
+      ],
+      "source_urls": [
+        "https://www.accessdata.fda.gov/cdrh_docs/pdf15/K153607.pdf"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Рассчитать опубликованный индекс ROMA в процентном представлении.\n\nПрименены коэффициенты Moore, воспроизводимые в Fomin и FDA K153607.\nЭто опубликованная регрессионная формула, новое обучение не производится.\nЧисло не является универсальной вероятностью рака. Порог должен соответствовать\nреагентам лаборатории; результат Elecsys RCTUEA в FDA выражен по шкале 0–10.\n\n:param he4_pmol_l: HE4, пмоль/л, (0, 100000]\n:param ca125_u_ml: CA-125, Ед/мл, (0, 1000000]\n:param menopausal_status: premenopausal или postmenopausal\n:return: численный индекс, шкала 0–100, без универсальной категории риска"
+    },
+    {
+      "api": "calculate_rmi_i",
+      "original_module": "calculators",
+      "disposition": "clinical",
+      "input_group": "mixed",
+      "canonical_api": "src.clinical_rules.clinical.mixed.calculate_rmi_i.function.calculate_rmi_i",
+      "path": "src/clinical_rules/clinical/mixed/calculate_rmi_i/function.py",
+      "signature": "(ca125_u_ml: 'float', menopausal_status: 'str', *, multilocular: 'bool', solid_areas: 'bool', bilateral: 'bool', ascites: 'bool', metastases: 'bool') -> 'float'",
+      "role": "clinical_formula",
+      "purpose": "RMI I: стратификация придаткового образования",
+      "limits": "CA-125+УЗ-признаки+менопаузальный статус. Для клинически выявленного образования, не скрининг населения и не окончательный диагноз.",
+      "source_ids": [
+        "nice_cg122",
+        "nice_cg122_full_2026"
+      ],
+      "source_urls": [
+        "https://www.nice.org.uk/guidance/cg122/chapter/recommendations",
+        "https://www.nice.org.uk/guidance/cg122/resources/ovarian-cancer-recognition-and-initial-management-pdf-35109446543557"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Рассчитать RMI I: ультразвуковой множитель × менопауза × CA-125.\n\nУЗ-множитель равен 0 при отсутствии признаков, 1 при одном, 3 при ≥2.\nМенопаузальный множитель: 1 до менопаузы, 3 после. NICE CG122 использует\nпорог направления ≥250. Индекс не предназначен для популяционного скрининга.\n\n:param ca125_u_ml: CA-125, Ед/мл, 0–1000000\n:param menopausal_status: premenopausal или postmenopausal\n:param multilocular: многокамерность по УЗИ\n:param solid_areas: солидные участки\n:param bilateral: двустороннее поражение\n:param ascites: асцит\n:param metastases: признаки метастазов\n:return: безразмерный индекс RMI I"
+    },
+    {
+      "api": "calculate_fomin_bleeding_index",
+      "original_module": "calculators",
+      "disposition": "removed",
+      "input_group": null,
+      "canonical_api": null,
+      "path": null,
+      "signature": null,
+      "role": "removed_unvalidated_algorithm",
+      "purpose": "Индекс кровотечения сайта",
+      "limits": "Удалён: соответствие конкретной валидированной версии PBAC и переводу в мл не подтверждено; подстановка произвольных весов недопустима.",
+      "source_ids": [
+        "fomin"
+      ],
+      "source_urls": [
+        "https://calculator.fomin-clinic.ru/"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": null
+    },
+    {
+      "api": "calculate_homa_ir",
+      "original_module": "calculators",
+      "disposition": "restricted",
+      "input_group": null,
+      "canonical_api": "src.clinical_rules.restricted.research_indices.calculate_homa_ir",
+      "path": "src/clinical_rules/restricted/research_indices.py",
+      "signature": "(glucose_mmol_l: 'float', insulin_miu_l: 'float', *, fasting: 'bool') -> 'float'",
+      "role": "restricted_research_formula",
+      "purpose": "HOMA1-IR",
+      "limits": "Не HOMA2. Без универсального порога и показаний к рутинному скринингу; в рекомендациях СПКЯ рутинные инсулиновые анализы не рекомендуются.",
+      "source_ids": [
+        "asrm_pcos_2023",
+        "fomin"
+      ],
+      "source_urls": [
+        "https://integration.asrm.org/globalassets/_asrm/practice-guidance/practice-guidelines/pdf/recommendations_from_the_2023_int_evidence-based_guideline_on_pcos.pdf",
+        "https://calculator.fomin-clinic.ru/"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Рассчитать HOMA1-IR по глюкозе и инсулину натощак, не HOMA2.\n\n:param glucose_mmol_l: венозная глюкоза натощак, ммоль/л, (0, 60]\n:param insulin_miu_l: инсулин натощак, мМЕ/л = мкМЕ/мл, (0, 10000]\n:param fasting: подтверждение сдачи натощак; требуется True\n:return: безразмерный HOMA1-IR, без универсального диагностического порога"
+    },
+    {
+      "api": "calculate_caro_index",
+      "original_module": "calculators",
+      "disposition": "restricted",
+      "input_group": null,
+      "canonical_api": "src.clinical_rules.restricted.research_indices.calculate_caro_index",
+      "path": "src/clinical_rules/restricted/research_indices.py",
+      "signature": "(glucose_mmol_l: 'float', insulin_miu_l: 'float', *, fasting: 'bool') -> 'float'",
+      "role": "restricted_research_formula",
+      "purpose": "Caro: отношение глюкоза/инсулин",
+      "limits": "Зависит от единиц; не взаимозаменяем с HOMA/QUICKI и не универсальный клинический риск.",
+      "source_ids": [
+        "asrm_pcos_2023",
+        "fomin"
+      ],
+      "source_urls": [
+        "https://integration.asrm.org/globalassets/_asrm/practice-guidance/practice-guidelines/pdf/recommendations_from_the_2023_int_evidence-based_guideline_on_pcos.pdf",
+        "https://calculator.fomin-clinic.ru/"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Рассчитать отношение глюкозы натощак к инсулину в единицах сайта Fomin.\n\n:param glucose_mmol_l: глюкоза, ммоль/л, (0, 60]\n:param insulin_miu_l: инсулин, мМЕ/л, (0, 10000]\n:param fasting: подтверждение сдачи натощак, требуется True\n:return: отношение; пороги нельзя переносить между единицами и популяциями"
+    },
+    {
+      "api": "calculate_quicki",
+      "original_module": "calculators",
+      "disposition": "restricted",
+      "input_group": null,
+      "canonical_api": "src.clinical_rules.restricted.research_indices.calculate_quicki",
+      "path": "src/clinical_rules/restricted/research_indices.py",
+      "signature": "(glucose_mmol_l: 'float', insulin_miu_l: 'float', *, fasting: 'bool') -> 'float'",
+      "role": "restricted_research_formula",
+      "purpose": "QUICKI",
+      "limits": "Десятичные логарифмы, глюкоза мг/дл после конверсии; универсальный порог не применяется. Реализация исправляет ошибку сайта.",
+      "source_ids": [
+        "quicki_2000",
+        "asrm_pcos_2023"
+      ],
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/10902785/",
+        "https://integration.asrm.org/globalassets/_asrm/practice-guidance/practice-guidelines/pdf/recommendations_from_the_2023_int_evidence-based_guideline_on_pcos.pdf"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Рассчитать QUICKI по Katz 2000 с десятичными логарифмами.\n\nГлюкоза переводится в мг/дл. В скрытом компоненте Fomin ошибочно использованы\nнатуральный логарифм и глюкоза в ммоль/л; этот дефект не воспроизводится.\n\n:param glucose_mmol_l: глюкоза натощак, ммоль/л, (0, 60]\n:param insulin_miu_l: инсулин натощак, мМЕ/л, (0, 10000]\n:param fasting: подтверждение сдачи натощак, требуется True\n:return: безразмерный QUICKI; неположительный знаменатель отклоняется"
+    },
+    {
+      "api": "calculate_ferriman_gallwey",
+      "original_module": "scales",
+      "disposition": "clinical",
+      "input_group": "objective_data",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_ferriman_gallwey.function.calculate_ferriman_gallwey",
+      "path": "src/clinical_rules/clinical/objective_data/calculate_ferriman_gallwey/function.py",
+      "signature": "(site_scores: 'Sequence[int]') -> 'int'",
+      "role": "clinician_scored_measure",
+      "purpose": "Модифицированная шкала Ферримана–Галлвея",
+      "limits": "Девять областей при осмотре, 0–4; учитываются этническая группа и удаление волос. Не пациентская анкета.",
+      "source_ids": [
+        "asrm_pcos_2023"
+      ],
+      "source_urls": [
+        "https://integration.asrm.org/globalassets/_asrm/practice-guidance/practice-guidelines/pdf/recommendations_from_the_2023_int_evidence-based_guideline_on_pcos.pdf"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Сложить девять оценок модифицированной шкалы Ферримана–Галлвея.\n\n:param site_scores: верхняя губа, подбородок, грудь, верх/низ живота,\n    плечи, бедра, верх/низ спины; девять целых баллов 0–4\n:return: сумма 0–36; этнически универсальный порог не применяется"
+    },
+    {
+      "api": "calculate_pedt",
+      "original_module": "scales",
+      "disposition": "clinical",
+      "input_group": "questionnaires",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_pedt.function.calculate_pedt",
+      "path": "src/clinical_rules/clinical/questionnaires/calculate_pedt/function.py",
+      "signature": "(item_scores: 'Sequence[int]') -> 'Assessment'",
+      "role": "validated_questionnaire_scoring",
+      "purpose": "PEDT: выраженность признаков преждевременной эякуляции",
+      "limits": "Пять баллов оригинальной анкеты; скрининг, клиническое подтверждение обязательно.",
+      "source_ids": [
+        "pedt_2007"
+      ],
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/17275165/"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": false,
+      "input_contract": "Рассчитать PEDT по пяти уже закодированным ответам, Symonds 2007.\n\n:param item_scores: пять целых баллов 0–4, пропуски не разрешены\n:return: сумма 0–20 и скрининговая категория: ≤8, 9–10, ≥11"
+    },
+    {
+      "api": "calculate_ams",
+      "original_module": "scales",
+      "disposition": "clinical",
+      "input_group": "questionnaires",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_ams.function.calculate_ams",
+      "path": "src/clinical_rules/clinical/questionnaires/calculate_ams/function.py",
+      "signature": "(item_scores: 'Sequence[int]') -> 'Assessment'",
+      "role": "validated_questionnaire_scoring",
+      "purpose": "AMS: симптомы стареющего мужчины",
+      "limits": "17 вопросов; не диагностирует гипогонадизм и не заменяет гормональное обследование.",
+      "source_ids": [
+        "ams_original"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC155679/"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": false,
+      "input_contract": "Рассчитать выраженность симптомов по AMS; не диагностировать гипогонадизм.\n\n:param item_scores: 17 целых оценок 1–5 в порядке оригинальной анкеты\n:return: сумма 17–85 и выраженность: minimal, mild, moderate или severe"
+    },
+    {
+      "api": "calculate_fomin_mief",
+      "original_module": "scales",
+      "disposition": "removed",
+      "input_group": null,
+      "canonical_api": null,
+      "path": null,
+      "signature": null,
+      "role": "removed_noncanonical_variant",
+      "purpose": "Измененный МИЭФ сайта",
+      "limits": "Удалён как неканонический вариант рядом с SHIM. Вопросы/границы не взаимозаменяемы; старые ответы нельзя автоматически мигрировать в SHIM.",
+      "source_ids": [
+        "fomin",
+        "shim_1999"
+      ],
+      "source_urls": [
+        "https://calculator.fomin-clinic.ru/",
+        "https://pubmed.ncbi.nlm.nih.gov/10637462/"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": null
+    },
+    {
+      "api": "calculate_shim",
+      "original_module": "scales",
+      "disposition": "clinical",
+      "input_group": "questionnaires",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_shim.function.calculate_shim",
+      "path": "src/clinical_rules/clinical/questionnaires/calculate_shim/function.py",
+      "signature": "(item_scores: 'Sequence[int]', *, sexual_activity_assessable: 'bool') -> 'Assessment'",
+      "role": "validated_questionnaire_scoring",
+      "purpose": "Оригинальный SHIM/IIEF-5",
+      "limits": "Последние 6 месяцев; вопрос 1: 1–5, вопросы 2–5: 0–5. При нуле или недостаточной активности категория не интерпретируется.",
+      "source_ids": [
+        "shim_1999",
+        "shim_form"
+      ],
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/10637462/",
+        "https://aua.com.au/wp-content/uploads/2016/03/AUA-SHIM-Quiz-A5.pdf"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": false,
+      "input_contract": "Рассчитать оригинальный SHIM/IIEF-5 с границами Rosen 1999.\n\n:param item_scores: ответы за последние шесть месяцев; пункт 1 — целое 1–5,\n    пункты 2–5 — целые 0–5; 0 означает отсутствие активности/попытки\n:param sexual_activity_assessable: достаточно ли активности для интерпретации\n:return: сумма 1–25; при интерпретируемой активности границы 8, 12, 17, 22"
+    },
+    {
+      "api": "calculate_krips",
+      "original_module": "scales",
+      "disposition": "removed",
+      "input_group": null,
+      "canonical_api": null,
+      "path": null,
+      "signature": null,
+      "role": "removed_unvalidated_algorithm",
+      "purpose": "КРИПС сайта",
+      "limits": "Удалён исполняемый альтернативный алгоритм с правилом ≥1 ответ; независимая валидация такого правила не найдена. PEDT оставлен для той же задачи, ответы не пересчитываются.",
+      "source_ids": [
+        "fomin",
+        "pedt_2007"
+      ],
+      "source_urls": [
+        "https://calculator.fomin-clinic.ru/",
+        "https://pubmed.ncbi.nlm.nih.gov/17275165/"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": null
+    },
+    {
+      "api": "calculate_id_migraine",
+      "original_module": "scales",
+      "disposition": "clinical",
+      "input_group": "questionnaires",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_id_migraine.function.calculate_id_migraine",
+      "path": "src/clinical_rules/clinical/questionnaires/calculate_id_migraine/function.py",
+      "signature": "(answers: 'Sequence[bool]') -> 'Assessment'",
+      "role": "validated_questionnaire_scoring",
+      "purpose": "ID Migraine: скрининг мигрени",
+      "limits": "Три исходных вопроса, популяция с головной болью; не диагноз и не оценка опасных причин головной боли.",
+      "source_ids": [
+        "id_migraine_2003",
+        "id_migraine_form"
+      ],
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/12913201/",
+        "https://headaches.org/resources/headache-tests"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": false,
+      "input_contract": "Рассчитать ID Migraine по тошноте, светобоязни и ограничению активности.\n\n:param answers: три bool: тошнота, светобоязнь, ограничение обычных дел\n    на один день или более; период — последние три месяца\n:return: количество положительных пунктов; скрининг положителен при ≥2"
+    },
+    {
+      "api": "calculate_epds",
+      "original_module": "scales",
+      "disposition": "clinical",
+      "input_group": "questionnaires",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_epds.function.calculate_epds",
+      "path": "src/clinical_rules/clinical/questionnaires/calculate_epds/function.py",
+      "signature": "(item_scores: 'Sequence[int | None]', *, protocol: 'str' = 'cope_2023') -> 'Assessment'",
+      "role": "validated_questionnaire_scoring",
+      "purpose": "EPDS: скрининг перинатальной депрессии",
+      "limits": "Явные версии COPE ≥13 и КР РФ послеродового периода 2024 ≥10. Любой положительный пункт 10 имеет приоритет.",
+      "source_ids": [
+        "cope_epds",
+        "ru_postpartum_care_2024"
+      ],
+      "source_urls": [
+        "https://www.cope.org.au/health-professionals/screening-and-assessment-tools/using-the-epds-as-a-screening-tool",
+        "https://drive.google.com/file/d/1p-cpmWJEEHf9CCUIMF-f2HaaJya-V3oz/view"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": false,
+      "input_contract": "Рассчитать EPDS по готовым баллам, сохранив сигнал пункта 10 при пропусках.\n\nПоложительный пункт 10 требует немедленной оценки по COPE независимо от суммы.\nЭтот дополнительный сигнал безопасности сохранен и в российском профиле.\nCOPE использует порог ≥13, российские КР послеродового периода 2024 — ≥10.\nВерсии выбираются явно и не подменяют друг друга.\nОпрос относится к последним семи дням; низкая сумма не исключает депрессию.\n\n:param item_scores: десять оценок 0–3; None — отсутствующий ответ\n:param protocol: cope_2023 (по умолчанию) или ru_postpartum_2024\n:return: сумма при полноте, иначе None; категория, пропуски и срочность"
+    },
+    {
+      "api": "score_epds_response_positions",
+      "original_module": "scales",
+      "disposition": "clinical",
+      "input_group": "questionnaires",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.score_epds_response_positions.function.score_epds_response_positions",
+      "path": "src/clinical_rules/clinical/questionnaires/score_epds_response_positions/function.py",
+      "signature": "(response_positions: 'Sequence[int]') -> 'tuple[int, ...]'",
+      "role": "response_coding_adapter",
+      "purpose": "Кодирование стандартной формы EPDS",
+      "limits": "Только исходный порядок вариантов; это служебное преобразование, а не отдельная шкала.",
+      "source_ids": [
+        "cope_epds"
+      ],
+      "source_urls": [
+        "https://www.cope.org.au/health-professionals/screening-and-assessment-tools/using-the-epds-as-a-screening-tool"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": false,
+      "input_contract": "Преобразовать позиции вариантов стандартной формы EPDS в баллы.\n\n:param response_positions: десять позиций 0–3 сверху вниз; форма с четырьмя\n    вариантами каждого ответа в исходном порядке, без перестановок\n:return: баллы 0–3; пункты 3, 5–10 кодируются в обратном порядке"
+    },
+    {
+      "api": "calculate_iciq_ui_sf",
+      "original_module": "scales",
+      "disposition": "clinical",
+      "input_group": "questionnaires",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_iciq_ui_sf.function.calculate_iciq_ui_sf",
+      "path": "src/clinical_rules/clinical/questionnaires/calculate_iciq_ui_sf/function.py",
+      "signature": "(frequency_score: 'int', amount_score: 'int', impact_score: 'int') -> 'int'",
+      "role": "validated_questionnaire_scoring",
+      "purpose": "ICIQ-UI SF: выраженность недержания мочи",
+      "limits": "Три оцениваемых вопроса, сумма 0–21; отдельный вопрос о ситуациях утечки не суммируется.",
+      "source_ids": [
+        "iciq_ui_sf"
+      ],
+      "source_urls": [
+        "https://iciq.net/iciq-ui-sf"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": false,
+      "input_contract": "Рассчитать ICIQ-UI SF по трем оцениваемым вопросам.\n\nВ архивном PDF Fomin у вопроса о влиянии пропущен вариант 0.\nИспользуется стандартный диапазон 0–10, позволяющий получить общую сумму 0.\n\n:param frequency_score: частота утечки, целое 0–5\n:param amount_score: объем утечки, только 0, 2, 4 или 6\n:param impact_score: влияние на жизнь, целое 0–10\n:return: сумма 0–21; описательный вопрос о ситуациях не суммируется"
+    },
+    {
+      "api": "calculate_pfdi20",
+      "original_module": "scales",
+      "disposition": "clinical",
+      "input_group": "questionnaires",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_pfdi20.function.calculate_pfdi20",
+      "path": "src/clinical_rules/clinical/questionnaires/calculate_pfdi20/function.py",
+      "signature": "(popdi6: 'Sequence[int | None]', cradi8: 'Sequence[int | None]', udi6: 'Sequence[int | None]') -> 'Assessment'",
+      "role": "validated_questionnaire_scoring",
+      "purpose": "PFDI-20: симптомы тазового дна",
+      "limits": "Женщины с соответствующими симптомами; три подшкалы. Пропуски усредняются внутри подшкалы; полностью пустая подшкала отклоняется.",
+      "source_ids": [
+        "pelvic_short_forms_2005",
+        "pelvic_short_forms_scoring",
+        "fomin_pfdi20"
+      ],
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/16021067/",
+        "https://www.patientreportedoutcomes.ca/files/2014/04/PFDI-20-PFIQ-7-Barber-20041.pdf",
+        "https://calculator.fomin-clinic.ru/assets/docs/PFDI-20.pdf"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": false,
+      "input_contract": "Рассчитать PFDI-20: сумма трех средних, каждое умножено на 25.\n\n:param popdi6: шесть баллов 0–4 по симптомам пролапса, None допустим\n:param cradi8: восемь баллов 0–4 по кишечным симптомам, None допустим\n:param udi6: шесть баллов 0–4 по мочевым симптомам, None допустим\n:return: сумма 0–300; пропуски отмечены, полностью пустая подшкала отклоняется"
+    },
+    {
+      "api": "calculate_pfiq7",
+      "original_module": "scales",
+      "disposition": "clinical",
+      "input_group": "questionnaires",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_pfiq7.function.calculate_pfiq7",
+      "path": "src/clinical_rules/clinical/questionnaires/calculate_pfiq7/function.py",
+      "signature": "(urinary: 'Sequence[int | None]', colorectal: 'Sequence[int | None]', prolapse: 'Sequence[int | None]') -> 'Assessment'",
+      "role": "validated_questionnaire_scoring",
+      "purpose": "PFIQ-7: влияние симптомов тазового дна на жизнь",
+      "limits": "21 ответ (7 строк × 3 области); это иной конструкт, чем PFDI-20, поэтому не дубль.",
+      "source_ids": [
+        "pelvic_short_forms_2005",
+        "pelvic_short_forms_scoring",
+        "fomin_pfiq7"
+      ],
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/16021067/",
+        "https://www.patientreportedoutcomes.ca/files/2014/04/PFDI-20-PFIQ-7-Barber-20041.pdf",
+        "https://calculator.fomin-clinic.ru/assets/docs/PFIQ-7.pdf"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": false,
+      "input_contract": "Рассчитать PFIQ-7: три подшкалы, каждая средняя ×100/3.\n\n:param urinary: семь баллов 0–3 по мочевым симптомам\n:param colorectal: семь баллов 0–3 по кишечным симптомам\n:param prolapse: семь баллов 0–3 по пролапсу; None допустим во всех подшкалах\n:return: сумма 0–300; полностью пустая подшкала отклоняется"
+    },
+    {
+      "api": "calculate_pisq12",
+      "original_module": "scales",
+      "disposition": "clinical",
+      "input_group": "questionnaires",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_pisq12.function.calculate_pisq12",
+      "path": "src/clinical_rules/clinical/questionnaires/calculate_pisq12/function.py",
+      "signature": "(item_scores: 'Sequence[int | None]', *, sexually_active: 'bool') -> 'Assessment'",
+      "role": "validated_questionnaire_scoring",
+      "purpose": "PISQ-12: сексуальная функция при пролапсе/недержании",
+      "limits": "Исходная валидация: сексуально активные гетеросексуальные женщины с недержанием/пролапсом. Уже направленные баллы; максимум два пропуска; не PISQ-IR.",
+      "source_ids": [
+        "pisq12_original",
+        "fomin_pisq12",
+        "pisq12_erratum_2004"
+      ],
+      "source_urls": [
+        "https://www.patientreportedoutcomes.ca/files/2014/04/PISQ-12-SF-Rogers-20031.pdf",
+        "https://calculator.fomin-clinic.ru/assets/docs/PISQ12.pdf",
+        "https://link.springer.com/content/pdf/10.1007/s00192-004-1167-3.pdf"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": false,
+      "input_contract": "Рассчитать PISQ-12 по баллам, уже направленным согласно ключу PDF.\n\n:param item_scores: 12 оценок 0–4; более высокий балл соответствует лучшей\n    функции; при ≤2 пропусках используется средняя ×12\n:param sexually_active: применима ли форма к сексуально активной пациентке\n:return: сумма/пропорциональная оценка 0–48 либо insufficient_data"
+    },
+    {
+      "api": "calculate_pain_nrs",
+      "original_module": "scales",
+      "disposition": "clinical",
+      "input_group": "questionnaires",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_pain_nrs.function.calculate_pain_nrs",
+      "path": "src/clinical_rules/clinical/questionnaires/calculate_pain_nrs/function.py",
+      "signature": "(pain_score: 'int') -> 'int'",
+      "role": "patient_reported_measure",
+      "purpose": "NRS-11: интенсивность боли",
+      "limits": "Пациент выбирает целое 0–10; не определяет этиологию боли и не назначает обезболивание.",
+      "source_ids": [
+        "pain_nrs_2001"
+      ],
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/11690728/"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": false,
+      "input_contract": "Проверить числовую шкалу боли NRS; не подменять ею шкалу лиц.\n\n:param pain_score: субъективная оценка пациента, целое 0–10\n:return: оценка 0–10 без автоматически назначаемого обезболивания"
+    },
+    {
+      "api": "calculate_wong_baker",
+      "original_module": "scales",
+      "disposition": "clinical",
+      "input_group": "questionnaires",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_wong_baker.function.calculate_wong_baker",
+      "path": "src/clinical_rules/clinical/questionnaires/calculate_wong_baker/function.py",
+      "signature": "(face_score: 'int') -> 'int'",
+      "role": "patient_reported_measure",
+      "purpose": "Wong-Baker FACES: самооценка боли",
+      "limits": "Лицо выбирает сам пациент по инструкции; не наблюдательная оценка выражения лица. Права на изображения отдельно не проверены.",
+      "source_ids": [
+        "wong_baker"
+      ],
+      "source_urls": [
+        "https://wongbakerfaces.org/instructions-use/"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": false,
+      "input_contract": "Проверить оценку выбранного пациентом лица Wong–Baker FACES.\n\n:param face_score: одно из значений 0, 2, 4, 6, 8, 10\n:return: соответствующая оценка; выбор лица выполняет пациент"
+    },
+    {
+      "api": "calculate_ufs_qol",
+      "original_module": "scales",
+      "disposition": "clinical",
+      "input_group": "questionnaires",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_ufs_qol.function.calculate_ufs_qol",
+      "path": "src/clinical_rules/clinical/questionnaires/calculate_ufs_qol/function.py",
+      "signature": "(symptom_scores: 'Sequence[int]', quality_of_life_scores: 'Sequence[int]') -> 'dict[str, float]'",
+      "role": "validated_questionnaire_scoring",
+      "purpose": "UFS-QOL: симптомы миомы и качество жизни",
+      "limits": "Полная исходная форма 8+29 вопросов за 3 месяца; направления двух шкал различаются; пропуски отклоняются.",
+      "source_ids": [
+        "ufs_qol"
+      ],
+      "source_urls": [
+        "https://iris.uniroma1.it/retrieve/f07ed140-479b-4432-83a2-4be4af5e4aaf/GMIT-12-15.pdf"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": false,
+      "input_contract": "Рассчитать две общие шкалы оригинального UFS-QOL с периодом три месяца.\n\nСимптомы: (сумма−8)/32×100, больше означает более выраженные симптомы.\nКачество жизни: (145−сумма)/116×100, больше означает лучшее качество жизни.\nИспользуется полный опросник; обработка пропусков здесь не применяется.\n\n:param symptom_scores: восемь целых оценок 1–5, вопросы 1–8\n:param quality_of_life_scores: 29 целых оценок 1–5, вопросы 9–37\n:return: symptom_severity, health_related_quality_of_life и шесть подшкал\n    качества жизни, каждая 0–100"
+    },
+    {
+      "api": "calculate_sf_mpq2",
+      "original_module": "scales",
+      "disposition": "clinical",
+      "input_group": "questionnaires",
+      "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_sf_mpq2.function.calculate_sf_mpq2",
+      "path": "src/clinical_rules/clinical/questionnaires/calculate_sf_mpq2/function.py",
+      "signature": "(item_scores: 'Sequence[float]') -> 'dict[str, float]'",
+      "role": "validated_questionnaire_scoring",
+      "purpose": "SF-MPQ-2: характеристики боли",
+      "limits": "22 ответа за последнюю неделю, четыре подшкалы; не устанавливает источник боли.",
+      "source_ids": [
+        "sf_mpq2"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3513374/"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": false,
+      "input_contract": "Рассчитать средние оценки SF-MPQ-2 по полной анкете из 22 пунктов.\n\n:param item_scores: 22 конечных числа 0–10 в порядке исходного PDF;\n    пропуски не допускаются, период оценки — последняя неделя\n:return: total и четыре средние подшкалы continuous, intermittent, neuropathic,\n    affective, каждая 0–10; они не устанавливают причину боли"
+    },
+    {
+      "api": "calculate_gestational_days",
+      "original_module": "pregnancy",
+      "disposition": "clinical",
+      "input_group": "objective_data",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_gestational_days.function.calculate_gestational_days",
+      "path": "src/clinical_rules/clinical/objective_data/calculate_gestational_days/function.py",
+      "signature": "(weeks: 'int', days: 'int') -> 'int'",
+      "role": "unit_conversion",
+      "purpose": "Срок недели+дни → дни",
+      "limits": "Преобразование единиц, а не самостоятельный метод датировки.",
+      "source_ids": [
+        "acog_due_date"
+      ],
+      "source_urls": [
+        "https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Преобразовать акушерский срок «недели + дни» в целые дни.\n\n:param weeks: полные недели, целое 0–45\n:param days: дополнительные дни, целое 0–6; 12+6 не равно 12,6 недели\n:return: срок в днях, не более 315"
+    },
+    {
+      "api": "calculate_due_date",
+      "original_module": "pregnancy",
+      "disposition": "clinical",
+      "input_group": "objective_data",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_due_date.function.calculate_due_date",
+      "path": "src/clinical_rules/clinical/objective_data/calculate_due_date/function.py",
+      "signature": "(reference_date: 'date', gestational_age_days: 'int') -> 'date'",
+      "role": "calendar_arithmetic",
+      "purpose": "ПДР по уже установленной датировке",
+      "limits": "Только календарная арифметика до 40+0; не выбирает между УЗИ, менструацией и переносом эмбриона.",
+      "source_ids": [
+        "acog_due_date"
+      ],
+      "source_urls": [
+        "https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Рассчитать ПДР как дату достижения 40+0 по уже установленной датировке.\n\nФункция не выбирает между последней менструацией, УЗИ и датой переноса эмбриона.\n\n:param reference_date: календарная дата установленного срока, datetime не принимается\n:param gestational_age_days: акушерский срок в эту дату, целое 0–315 дней\n:return: предполагаемая дата родов, reference_date + 280 − срок"
+    },
+    {
+      "api": "calculate_mean_arterial_pressure",
+      "original_module": "pregnancy",
+      "disposition": "clinical",
+      "input_group": "objective_data",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_mean_arterial_pressure.function.calculate_mean_arterial_pressure",
+      "path": "src/clinical_rules/clinical/objective_data/calculate_mean_arterial_pressure/function.py",
+      "signature": "(systolic_mmhg: 'float', diastolic_mmhg: 'float') -> 'float'",
+      "role": "clinical_formula",
+      "purpose": "Приближенное среднее артериальное давление",
+      "limits": "(САД+2ДАД)/3, не прямое интегральное АД; для FMF необходим отдельный стандартизированный протокол.",
+      "source_ids": [
+        "isshp_2021"
+      ],
+      "source_urls": [
+        "https://isshp.org/wp-content/uploads/2023/09/ISSHP-2021-guidelines.pdf"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Рассчитать приближенное среднее АД: (САД + 2 × ДАД) / 3.\n\nДля скрининга FMF дополнительно нужен стандартизированный протокол измерения.\n\n:param systolic_mmhg: систолическое АД, мм рт. ст., 40–300\n:param diastolic_mmhg: диастолическое АД, мм рт. ст., 10–200 и строго меньше САД\n:return: среднее АД, мм рт. ст.; не риск преэклампсии"
+    },
+    {
+      "api": "calculate_urine_protein_creatinine_ratio",
+      "original_module": "pregnancy",
+      "disposition": "clinical",
+      "input_group": "objective_data",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_urine_protein_creatinine_ratio.function.calculate_urine_protein_creatinine_ratio",
+      "path": "src/clinical_rules/clinical/objective_data/calculate_urine_protein_creatinine_ratio/function.py",
+      "signature": "(protein_mg_l: 'float', creatinine_mmol_l: 'float') -> 'float'",
+      "role": "clinical_formula",
+      "purpose": "Белок/креатинин мочи",
+      "limits": "Белок мг/л, креатинин ммоль/л; результат мг/ммоль. Не суточная протеинурия и не диагноз ПЭ.",
+      "source_ids": [
+        "nice_ng133"
+      ],
+      "source_urls": [
+        "https://www.nice.org.uk/guidance/ng133/chapter/recommendations"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Рассчитать отношение белок/креатинин мочи в мг/ммоль.\n\n:param protein_mg_l: белок мочи, мг/л, 0–100000\n:param creatinine_mmol_l: креатинин мочи, ммоль/л, (0, 1000]\n:return: мг/ммоль; не мг/г и не г/сутки"
+    },
+    {
+      "api": "assess_hypertensive_warning",
+      "original_module": "pregnancy",
+      "disposition": "clinical",
+      "input_group": "mixed",
+      "canonical_api": "src.clinical_rules.clinical.mixed.assess_hypertensive_warning.function.assess_hypertensive_warning",
+      "path": "src/clinical_rules/clinical/mixed/assess_hypertensive_warning/function.py",
+      "signature": "(systolic_mmhg: 'float', diastolic_mmhg: 'float', gestational_age_days: 'int', urine_pcr_mg_mmol: 'float | None', factors: 'Mapping[str, bool | None]') -> 'Assessment'",
+      "role": "guideline_warning_component",
+      "purpose": "Предупреждающие признаки гипертензивного осложнения",
+      "limits": "Одно измерение АД+симптомы/лаборатория; это составленный компонент предупреждения, отдельно клинически не валидирован. Не диагноз и не полный триаж.",
+      "source_ids": [
+        "nice_ng133",
+        "isshp_2021"
+      ],
+      "source_urls": [
+        "https://www.nice.org.uk/guidance/ng133/chapter/recommendations",
+        "https://isshp.org/wp-content/uploads/2023/09/ISSHP-2021-guidelines.pdf"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Выделить признаки, требующие оценки гипертензивного осложнения.\n\nЭто предупреждение по одному измерению, а не диагноз ПЭ. Тяжелое АД ≥160\nили ≥110 и опасные симптомы не требуют ожидания белка мочи для эскалации.\nДля диагноза нужны повторные измерения и полный клинический контекст.\n\n:param systolic_mmhg: САД, мм рт. ст., 40–300\n:param diastolic_mmhg: ДАД, мм рт. ст., 10–200, меньше САД\n:param gestational_age_days: срок 0–315 дней; после родов используется отдельный осмотр\n:param urine_pcr_mg_mmol: белок/креатинин мочи, 0–100000 мг/ммоль или None\n:param factors: полный словарь HYPERTENSIVE_WARNING_FACTORS, bool/None\n:return: срочность и основания; отсутствие протеинурии не исключает ПЭ"
+    },
+    {
+      "api": "assess_ogtt_75g",
+      "original_module": "pregnancy",
+      "disposition": "clinical",
+      "input_group": "objective_data",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.assess_ogtt_75g.function.assess_ogtt_75g",
+      "path": "src/clinical_rules/clinical/objective_data/assess_ogtt_75g/function.py",
+      "signature": "(fasting_mmol_l: 'float | None', one_hour_mmol_l: 'float | None', two_hour_mmol_l: 'float | None', gestational_age_days: 'int', *, venous_plasma: 'bool', preparation_valid: 'bool', protocol: 'str') -> 'Assessment'",
+      "role": "guideline_criteria_component",
+      "purpose": "Пороги 75-г ПГТТ WHO 2013 при беременности",
+      "limits": "Венозная плазма, подтвержденные подготовка/доза/время. Включающие границы; известный положительный результат сохраняется при пропусках. ru_pdf отключён до устранения неоднозначности источника.",
+      "source_ids": [
+        "who_gdm_2013"
+      ],
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK169020/"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Проверить диагностические пороги 75-г ПГТТ по WHO 2013.\n\nWHO: натощак ≥5,1, через час ≥10,0, через два часа ≥8,5. Натощак ≥7,0\nили через два часа ≥11,1 имеют приоритет как критерии диабета при беременности.\nРасхождение знаков в архивном PDF РФ отражено в аудите; ветвь ru_pdf отключена.\n\n:param fasting_mmol_l: венозная плазма натощак, ммоль/л, (0, 60] или None\n:param one_hour_mmol_l: результат через час после 75 г глюкозы, (0, 60] или None\n:param two_hour_mmol_l: результат через два часа, (0, 60] или None\n:param gestational_age_days: акушерский срок, целое 0–315 дней\n:param venous_plasma: подтверждение лабораторной венозной плазмы, не глюкометр\n:param preparation_valid: подтверждение подготовки, дозы, времени и переносимости теста\n:param protocol: только who_2013; версия указывается явно\n:return: категория критериев, без автоматического диагноза и назначения лечения"
+    },
+    {
+      "api": "assess_cervical_insufficiency_ru",
+      "original_module": "pregnancy",
+      "disposition": "clinical",
+      "input_group": "mixed",
+      "canonical_api": "src.clinical_rules.clinical.mixed.assess_cervical_insufficiency_ru.function.assess_cervical_insufficiency_ru",
+      "path": "src/clinical_rules/clinical/mixed/assess_cervical_insufficiency_ru/function.py",
+      "signature": "(cervical_length_mm: 'float', canal_dilation_mm: 'float | None', gestational_age_days: 'int', *, transvaginal: 'bool', symptoms_of_labour: 'bool', membranes_intact: 'bool') -> 'Assessment'",
+      "role": "guideline_criteria_component",
+      "purpose": "Размерные критерии ИЦН РФ 2024",
+      "limits": "Трансвагинальное измерение, срок, симптомы и целостность оболочек. Не прогноз ПР и не решение о серкляже/прогестероне.",
+      "source_ids": [
+        "ru_icn_2024"
+      ],
+      "source_urls": [
+        "https://drive.google.com/file/d/1kvUL0_ETu7eXtZJUN22xAUXy2XY9RvEW/view"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Проверить размерные критерии ИЦН по российским КР 2024.\n\n:param cervical_length_mm: длина шейки по стандартизированной цервикометрии, 0–100 мм\n:param canal_dilation_mm: расширение канала на всем протяжении, 0–100 мм или None\n:param gestational_age_days: срок, целое 0–315 дней, критерии до 37+0\n:param transvaginal: выполнено трансвагинальное измерение\n:param symptoms_of_labour: имеются симптомы выкидыша/преждевременных родов\n:param membranes_intact: целы ли оболочки\n:return: наличие размерного критерия ≤25 мм и/или ≥10 мм; не выбор вмешательства"
+    },
+    {
+      "api": "assess_suspected_preterm_labour_nice",
+      "original_module": "pregnancy",
+      "disposition": "clinical",
+      "input_group": "mixed",
+      "canonical_api": "src.clinical_rules.clinical.mixed.assess_suspected_preterm_labour_nice.function.assess_suspected_preterm_labour_nice",
+      "path": "src/clinical_rules/clinical/mixed/assess_suspected_preterm_labour_nice/function.py",
+      "signature": "(gestational_age_days: 'int', cervical_length_mm: 'float | None', fetal_fibronectin_ng_ml: 'float | None', *, symptomatic: 'bool', membranes_intact: 'bool', test_quality_valid: 'bool', singleton_pregnancy: 'bool') -> 'Assessment'",
+      "role": "guideline_criteria_component",
+      "purpose": "NICE NG25: диагностическая ветвь при симптомах ПР",
+      "limits": "Одноплодная беременность, целые оболочки. С 30+0 используется один из двух тестов. Отрицательная ветвь относится к ближайшим 48 ч; не исключает ПР за весь остаток беременности.",
+      "source_ids": [
+        "nice_ng25_pdf"
+      ],
+      "source_urls": [
+        "https://www.nice.org.uk/guidance/ng25/resources/preterm-labour-and-birth-pdf-1837333576645"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Применить ветвь исключающего теста NICE NG25 при подозрении на ПР.\n\nВетвь NG25 относится к одноплодной беременности с целыми оболочками.\nДо 30+0 NICE не допускает успокоительного исключения ПР этими порогами.\nДлина шейки ≤15 мм или фибронектин >50 нг/мл — положительный критерий.\nДва теста одновременно не комбинируются в самодельную вероятность.\n\n:param gestational_age_days: срок, целое 0–315 дней\n:param cervical_length_mm: трансвагинальная длина, 0–100 мм или None\n:param fetal_fibronectin_ng_ml: фибронектин, 0–100000 нг/мл или None;\n    применяется, когда цервикометрия недоступна или неприемлема\n:param singleton_pregnancy: подтверждена одноплодная беременность\n:param symptomatic: клиническое подозрение на преждевременные роды\n:param membranes_intact: целые оболочки; ПРПО требует другого протокола\n:param test_quality_valid: подтверждены метод измерения/отбор и ограничения теста\n:return: критерии по тесту, недостаточность данных или неприменимость"
+    },
+    {
+      "api": "assess_fetal_growth_ru",
+      "original_module": "pregnancy",
+      "disposition": "clinical",
+      "input_group": "mixed",
+      "canonical_api": "src.clinical_rules.clinical.mixed.assess_fetal_growth_ru.function.assess_fetal_growth_ru",
+      "path": "src/clinical_rules/clinical/mixed/assess_fetal_growth_ru/function.py",
+      "signature": "(efw_centile: 'float | None', abdominal_circumference_centile: 'float | None', *, reference_standard: 'str', abnormal_doppler: 'bool | None', growth_deceleration: 'bool | None') -> 'Assessment'",
+      "role": "guideline_criteria_component",
+      "purpose": "Отдельные критерии ЗРП РФ 2025",
+      "limits": "Внешние центильные стандарты и данные серии УЗИ/допплера; не вычисляет центиль, степень ЗРП, срок родов или полный диагноз.",
+      "source_ids": [
+        "ru_fgr_2025"
+      ],
+      "source_urls": [
+        "https://drive.google.com/file/d/1wY4larPpgCJINGcC3iT81Ovkj9VtnuV4/view"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Проверить признаки ЗРП по таблице 2 российских КР 2025.\n\nЦентиль предоставляется из проверенного стандарта с учетом срока и популяции.\nМасса <2500 г не подменяет центиль или диагноз ЗРП. Замедление роста может\nбыть значимым и выше 10-го центиля; одиночное измерение его не устанавливает.\n\n:param efw_centile: центиль предполагаемой массы плода, 0–100 или None\n:param abdominal_circumference_centile: центиль окружности живота, 0–100 или None\n:param reference_standard: непустое название и версия стандарта расчета центилей\n:param abnormal_doppler: подтвержденные патологические показатели допплерометрии\n:param growth_deceleration: подтвержденное замедление по серии УЗИ; None — неизвестно\n:return: совпадение с критериями/неполнота; самостоятельный диагноз не ставится"
+    },
+    {
+      "api": "calculate_cerebroplacental_ratio",
+      "original_module": "pregnancy",
+      "disposition": "clinical",
+      "input_group": "objective_data",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_cerebroplacental_ratio.function.calculate_cerebroplacental_ratio",
+      "path": "src/clinical_rules/clinical/objective_data/calculate_cerebroplacental_ratio/function.py",
+      "signature": "(mca_pulsatility_index: 'float', ua_pulsatility_index: 'float') -> 'float'",
+      "role": "clinical_formula",
+      "purpose": "Цереброплацентарное отношение",
+      "limits": "MCA PI / UA PI; патологический центиль требует внешнего стандарта с учетом срока, универсальный порог не назначен.",
+      "source_ids": [
+        "ru_fgr_2025"
+      ],
+      "source_urls": [
+        "https://drive.google.com/file/d/1wY4larPpgCJINGcC3iT81Ovkj9VtnuV4/view"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Рассчитать цереброплацентарное отношение MCA PI / UA PI.\n\n:param mca_pulsatility_index: PI средней мозговой артерии, (0, 10]\n:param ua_pulsatility_index: PI артерии пуповины, (0, 10]\n:return: безразмерное отношение; центиль требует отдельного стандарта по сроку"
+    },
+    {
+      "api": "classify_intrapartum_ctg",
+      "original_module": "pregnancy",
+      "disposition": "clinical",
+      "input_group": "objective_data",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.classify_intrapartum_ctg.function.classify_intrapartum_ctg",
+      "path": "src/clinical_rules/clinical/objective_data/classify_intrapartum_ctg/function.py",
+      "signature": "(contractions: 'str', baseline: 'str', variability: 'str', decelerations: 'str', *, in_labour: 'bool') -> 'Assessment'",
+      "role": "guideline_criteria_component",
+      "purpose": "NICE NG229: объединение экспертных категорий КТГ",
+      "limits": "Только в родах. Четыре признака уже оценены специалистом; не анализ сырого сигнала, не антенатальная КТГ и не вся тактика NG229.",
+      "source_ids": [
+        "nice_ng229"
+      ],
+      "source_urls": [
+        "https://www.nice.org.uk/guidance/ng229/chapter/recommendations"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Объединить четыре экспертные категории КТГ по NICE NG229.\n\nФункция не выделяет признаки из сигнала и не заменяет просмотр всей записи.\nНужны актуальные длительности, форма децелераций и различение пульса матери/плода.\n\n:param contractions: экспертная категория схваток: только white или amber\n:param baseline: экспертная категория базального ритма: white, amber или red\n:param variability: экспертная категория вариабельности: white, amber или red\n:param decelerations: экспертная категория децелераций: white, amber или red\n:param in_labour: подтверждение интранатального применения, требуется True\n:return: normal, suspicious (1 amber), pathological (≥2 amber или ≥1 red)"
+    },
+    {
+      "api": "calculate_obstetric_shock_index",
+      "original_module": "pregnancy",
+      "disposition": "clinical",
+      "input_group": "objective_data",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_obstetric_shock_index.function.calculate_obstetric_shock_index",
+      "path": "src/clinical_rules/clinical/objective_data/calculate_obstetric_shock_index/function.py",
+      "signature": "(heart_rate_bpm: 'float', systolic_mmhg: 'float') -> 'float'",
+      "role": "clinical_formula",
+      "purpose": "Акушерский шоковый индекс",
+      "limits": "ЧСС / САД; нормальное число не исключает кровотечение.",
+      "source_ids": [
+        "who_pph_2025"
+      ],
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK619233/table/ch3.tab26/"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Рассчитать акушерский шоковый индекс ЧСС/САД.\n\n:param heart_rate_bpm: пульс, уд/мин, 20–300\n:param systolic_mmhg: САД, мм рт. ст., 40–300\n:return: безразмерное отношение; нормальный индекс не исключает кровотечение"
+    },
+    {
+      "api": "assess_postpartum_haemorrhage",
+      "original_module": "pregnancy",
+      "disposition": "clinical",
+      "input_group": "mixed",
+      "canonical_api": "src.clinical_rules.clinical.mixed.assess_postpartum_haemorrhage.function.assess_postpartum_haemorrhage",
+      "path": "src/clinical_rules/clinical/mixed/assess_postpartum_haemorrhage/function.py",
+      "signature": "(measured_blood_loss_ml: 'float', heart_rate_bpm: 'float', systolic_mmhg: 'float', diastolic_mmhg: 'float', hours_after_birth: 'float', delivery_mode: 'str', *, haemodynamic_instability: 'bool', protocol: 'str') -> 'Assessment'",
+      "role": "guideline_warning_component",
+      "purpose": "Пороговые признаки послеродового кровотечения WHO / РФ 2025",
+      "limits": "Объективная кровопотеря+гемодинамика+время/способ родов; WHO первые 24 ч, РФ 42 дня; не полный протокол экстренной помощи.",
+      "source_ids": [
+        "who_pph_2025",
+        "ru_pph_2025"
+      ],
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK619233/table/ch3.tab26/",
+        "https://drive.google.com/file/d/1IpVtg0n5Ym_HL3dYjGeyDn-t3u0zR6kw/view"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Проверить критерии послеродового кровотечения WHO 2025 или РФ 2025.\n\nWHO: ≥500 мл либо ≥300 мл с ЧСС >100, ШИ >1, САД <100 или ДАД <60\nв первые 24 ч. РФ: ≥500 мл после вагинальных родов, ≥1000 мл после КС\nили клинически значимая кровопотеря с нестабильностью на протяжении 42 дней.\n\n:param measured_blood_loss_ml: объективно измеренная кровопотеря, 0–20000 мл\n:param heart_rate_bpm: пульс, 20–300 уд/мин\n:param systolic_mmhg: САД, 40–300 мм рт. ст.\n:param diastolic_mmhg: ДАД, 10–200 мм рт. ст., меньше САД\n:param hours_after_birth: время после родов, 0–1008 ч\n:param delivery_mode: vaginal или caesarean\n:param haemodynamic_instability: установленная гемодинамическая нестабильность\n:param protocol: who_2025 или ru_2025; версии не объединяются\n:return: критерии и срочность; при нестабильности сигнал сохраняется вне окна WHO"
+    },
+    {
+      "api": "assess_pregnancy_anaemia_who",
+      "original_module": "pregnancy",
+      "disposition": "clinical",
+      "input_group": "objective_data",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.assess_pregnancy_anaemia_who.function.assess_pregnancy_anaemia_who",
+      "path": "src/clinical_rules/clinical/objective_data/assess_pregnancy_anaemia_who/function.py",
+      "signature": "(haemoglobin_g_l: 'float', trimester: 'int', *, altitude_adjusted: 'bool') -> 'Assessment'",
+      "role": "guideline_classification",
+      "purpose": "Анемия при беременности: WHO 2024",
+      "limits": "Триместр и поправка на высоту известны; Hb в г/л. Классифицирует концентрацию, причину анемии не определяет.",
+      "source_ids": [
+        "who_anaemia_2024"
+      ],
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK602183/table/fm-ch1.tab2/"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Классифицировать гемоглобин по триместровым порогам WHO 2024.\n\n:param haemoglobin_g_l: гемоглобин, г/л, 20–250; не г/дл\n:param trimester: установленный триместр, целое 1–3\n:param altitude_adjusted: выполнена требуемая коррекция на высоту/контекст измерения;\n    на уровне моря True означает, что поправка не требуется\n:return: normal_range, mild, moderate или severe; причину анемии не определяет"
+    },
+    {
+      "api": "classify_confirmed_icp_rcog",
+      "original_module": "pregnancy",
+      "disposition": "clinical",
+      "input_group": "objective_data",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.classify_confirmed_icp_rcog.function.classify_confirmed_icp_rcog",
+      "path": "src/clinical_rules/clinical/objective_data/classify_confirmed_icp_rcog/function.py",
+      "signature": "(peak_bile_acids_umol_l: 'float', *, icp_confirmed: 'bool') -> 'Assessment'",
+      "role": "guideline_classification",
+      "purpose": "Тяжесть подтвержденного холестаза беременности",
+      "limits": "Пиковые общие желчные кислоты; клиническое подтверждение и исключение других причин обязательны; не выбирает срок родов.",
+      "source_ids": [
+        "rcog_icp_2022"
+      ],
+      "source_urls": [
+        "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/intrahepatic-cholestasis-of-pregnancy-green-top-guideline-no-43/"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Классифицировать подтвержденный внутрипеченочный холестаз по RCOG 43.\n\nКлассификация относится к максимальной, а не только последней концентрации.\nЗуд при нормальном первом анализе может требовать повторного обследования.\n\n:param peak_bile_acids_umol_l: пиковые общие желчные кислоты, мкмоль/л, 0–1000\n:param icp_confirmed: специалист подтвердил клинический контекст и исключил другие причины\n:return: mild при 19–<40, moderate при 40–<100, severe при ≥100; без срока родоразрешения"
+    },
+    {
+      "api": "classify_pop_q",
+      "original_module": "gynaecology",
+      "disposition": "clinical",
+      "input_group": "objective_data",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.classify_pop_q.function.classify_pop_q",
+      "path": "src/clinical_rules/clinical/objective_data/classify_pop_q/function.py",
+      "signature": "(aa_cm: 'float', ba_cm: 'float', c_cm: 'float', ap_cm: 'float', bp_cm: 'float', total_vaginal_length_cm: 'float', d_cm: 'float | None') -> 'Assessment'",
+      "role": "standardized_examination_classification",
+      "purpose": "Стадия POP-Q",
+      "limits": "Измерения врачом относительно гимена; проверяется согласованность точек. Внутри API TVL 4–20 см; не выбор лечения.",
+      "source_ids": [
+        "ics_popq"
+      ],
+      "source_urls": [
+        "https://www.ics.org/Wasabi/Documents/DocumentsDownload.aspx?DocumentID=5120"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Определить стадию POP-Q по измеренным точкам относительно гимена.\n\nОтрицательные значения находятся выше гимена. Стадия 0 требует проверки\nвсех точек, а не только наиболее низкой. Равенство TVL−2 относится к IV.\nРасхождение апикальных критериев C и D для стадии 0 требует ручной проверки:\nпротиворечивое стадирование не превращается в автоматическую стадию I.\nПрограммная область: взрослые пациентки с TVL 4–20 см.\n\n:param aa_cm: точка Aa, см, −3…+3\n:param ba_cm: точка Ba, см, −3…TVL; не выше Aa\n:param c_cm: шейка/купол, см, −TVL…+TVL\n:param ap_cm: точка Ap, см, −3…+3\n:param bp_cm: точка Bp, см, −3…TVL; не выше Ap\n:param total_vaginal_length_cm: TVL при вправленном пролапсе, см, 4–20\n:param d_cm: задний свод, см, −TVL…C; None при отсутствии шейки матки\n:return: стадия 0–4; функция не выбирает лечение"
+    },
+    {
+      "api": "describe_baden_walker_stage",
+      "original_module": "gynaecology",
+      "disposition": "reference_only",
+      "input_group": null,
+      "canonical_api": "src.clinical_rules.reference_only.classifications.describe_baden_walker_stage",
+      "path": "src/clinical_rules/reference_only/classifications.py",
+      "signature": "(observed_stage: 'int') -> 'str'",
+      "role": "reference_description",
+      "purpose": "Baden–Walker: описание выбранной степени",
+      "limits": "Это отдельная ручная система, не алгоритм пересчета POP-Q. Оставлена только в справочном разделе.",
+      "source_ids": [
+        "fomin"
+      ],
+      "source_urls": [
+        "https://calculator.fomin-clinic.ru/"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Вернуть описание визуально установленной стадии Baden–Walker.\n\n:param observed_stage: вручную установленная стадия, целое 0–4\n:return: описание; не пересчет из POP-Q и не автоматическое распознавание"
+    },
+    {
+      "api": "describe_ludwig_pattern",
+      "original_module": "gynaecology",
+      "disposition": "reference_only",
+      "input_group": null,
+      "canonical_api": "src.clinical_rules.reference_only.classifications.describe_ludwig_pattern",
+      "path": "src/clinical_rules/reference_only/classifications.py",
+      "signature": "(observed_pattern: 'str') -> 'str'",
+      "role": "reference_description",
+      "purpose": "Изображения паттернов выпадения волос сайта",
+      "limits": "Расширенные обозначения сайта не подтверждены как точная каноническая шкала Ludwig; не анализ фотографии.",
+      "source_ids": [
+        "fomin"
+      ],
+      "source_urls": [
+        "https://calculator.fomin-clinic.ru/"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Проверить ручной выбор иллюстрации алопеции из архива Fomin.\n\nНа сайте под заголовком Ludwig размещены также расширенные паттерны.\n\n:param observed_pattern: I-1, I-2, I-3, I-4, II-1, II-2, III, total или frontal\n:return: выбранный паттерн; диагноз и причина выпадения волос не определяются"
+    },
+    {
+      "api": "describe_tanner_breast_stage",
+      "original_module": "gynaecology",
+      "disposition": "clinical",
+      "input_group": "objective_data",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.describe_tanner_breast_stage.function.describe_tanner_breast_stage",
+      "path": "src/clinical_rules/clinical/objective_data/describe_tanner_breast_stage/function.py",
+      "signature": "(observed_stage: 'int') -> 'str'",
+      "role": "manual_classification_description",
+      "purpose": "Стадия молочных желез Tanner B1–B5",
+      "limits": "Описание стадии, уже определённой осмотром/пальпацией. Не определяет возраст, половое развитие по фотографии или эндокринный диагноз.",
+      "source_ids": [
+        "tanner_1969"
+      ],
+      "source_urls": [
+        "https://adc.bmj.com/content/archdischild/44/235/291.full.pdf"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Описать установленную при осмотре стадию развития молочных желез.\n\n:param observed_stage: целое 1–5; возраст не используется как замена осмотру\n:return: краткое описание стадии, без диагноза эндокринного нарушения"
+    },
+    {
+      "api": "describe_figo_fibroid_type",
+      "original_module": "gynaecology",
+      "disposition": "clinical",
+      "input_group": "objective_data",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.describe_figo_fibroid_type.function.describe_figo_fibroid_type",
+      "path": "src/clinical_rules/clinical/objective_data/describe_figo_fibroid_type/function.py",
+      "signature": "(observed_type: 'str') -> 'str'",
+      "role": "manual_classification_description",
+      "purpose": "FIGO: локализация миоматозного узла",
+      "limits": "Экспертная визуализация; поддержаны типы 0–8 и гибрид 2-5, остальные гибриды не реализованы. Риск малигнизации не оценивается.",
+      "source_ids": [
+        "figo_fibroids"
+      ],
+      "source_urls": [
+        "https://www.figofibroids.org/leiomyoma-classification-systems"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Описать тип миоматозного узла по FIGO после экспертной визуализации.\n\n:param observed_type: строка 0–8 либо показанный в исходном источнике гибрид 2-5\n:return: описание локализации; риск кровотечения/малигнизации не рассчитывается"
+    },
+    {
+      "api": "assess_musa_features",
+      "original_module": "gynaecology",
+      "disposition": "clinical",
+      "input_group": "objective_data",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.assess_musa_features.function.assess_musa_features",
+      "path": "src/clinical_rules/clinical/objective_data/assess_musa_features/function.py",
+      "signature": "(signs: 'Mapping[str, bool | None]') -> 'Assessment'",
+      "role": "standardized_feature_summary",
+      "purpose": "MUSA 2022: признаки аденомиоза",
+      "limits": "Прямые и косвенные УЗ-признаки вводит специалист; их объединение не является валидированной вероятностной моделью диагноза.",
+      "source_ids": [
+        "musa_2022"
+      ],
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9328356/"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Отделить прямые и косвенные признаки MUSA 2022.\n\n:param signs: все ключи MUSA_DIRECT_SIGNS + MUSA_INDIRECT_SIGNS, bool/None\n:return: список находок; «только косвенные» допустимо лишь при оценке всех прямых;\n    косвенные признаки сами по себе не подтверждают аденомиоз"
+    },
+    {
+      "api": "classify_ifcpc_transformation_zone",
+      "original_module": "gynaecology",
+      "disposition": "clinical",
+      "input_group": "objective_data",
+      "canonical_api": "src.clinical_rules.clinical.objective_data.classify_ifcpc_transformation_zone.function.classify_ifcpc_transformation_zone",
+      "path": "src/clinical_rules/clinical/objective_data/classify_ifcpc_transformation_zone/function.py",
+      "signature": "(junction_visibility: 'str', *, endocervical_component: 'bool') -> 'int'",
+      "role": "standardized_examination_classification",
+      "purpose": "IFCPC: тип зоны трансформации",
+      "limits": "Адекватная кольпоскопия, видимость стыка и эндоцервикальный компонент определены врачом; не CIN и не гистология.",
+      "source_ids": [
+        "iarc_ifcpc"
+      ],
+      "source_urls": [
+        "https://screening.iarc.fr/atlascolpodetail.php?Index=10"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Классифицировать зону трансформации по IFCPC 2011.\n\n:param junction_visibility: fully_visible, partly_visible или not_visible\n:param endocervical_component: наличие эндоцервикального компонента\n:return: тип 1, 2 или 3; не диагноз дисплазии и не оценка инвазии"
+    },
+    {
+      "api": "screen_heavy_menstrual_bleeding",
+      "original_module": "gynaecology",
+      "disposition": "reference_only",
+      "input_group": null,
+      "canonical_api": "src.clinical_rules.reference_only.checklists.screen_heavy_menstrual_bleeding",
+      "path": "src/clinical_rules/reference_only/checklists.py",
+      "signature": "(answers: 'Sequence[bool | None]') -> 'Assessment'",
+      "role": "reference_checklist",
+      "purpose": "Шесть вопросов сайта об обильных менструациях",
+      "limits": "Независимая валидация данного алгоритма не подтверждена; не PBAC и не измеренный объем крови.",
+      "source_ids": [
+        "fomin"
+      ],
+      "source_urls": [
+        "https://calculator.fomin-clinic.ru/"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Применить шестикомпонентную анкету обильных менструаций с сайта Fomin.\n\n:param answers: шесть bool/None: ночная смена средств, промокание за 2 ч,\n    сгустки, анемия/дефицит железа, влияние на планы, беспокойство из-за кровотечения\n:return: повод для оценки при любом положительном ответе; объем не оценивается"
+    },
+    {
+      "api": "get_contraception_questions",
+      "original_module": "gynaecology",
+      "disposition": "reference_only",
+      "input_group": null,
+      "canonical_api": "src.clinical_rules.reference_only.checklists.get_contraception_questions",
+      "path": "src/clinical_rules/reference_only/checklists.py",
+      "signature": "(method: 'str') -> 'dict[str, str]'",
+      "role": "reference_access",
+      "purpose": "Архивные вопросы по контрацепции",
+      "limits": "Только сохранение исходной формы; не полная матрица WHO MEC и не подтверждение допуска к методу.",
+      "source_ids": [
+        "fomin",
+        "who_mec_2025"
+      ],
+      "source_urls": [
+        "https://calculator.fomin-clinic.ru/",
+        "https://www.who.int/publications/i/item/9789240115583"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Вернуть исходные вопросы выбранного чек-листа с устойчивыми кодами.\n\n:param method: combined_hormonal, copper_iud, lng_ius, progestin_implant,\n    progestin_pill или progestin_injection\n:return: новый словарь код вопроса → текст; редактирование не меняет реестр"
+    },
+    {
+      "api": "screen_contraception_checklist",
+      "original_module": "gynaecology",
+      "disposition": "reference_only",
+      "input_group": null,
+      "canonical_api": "src.clinical_rules.reference_only.checklists.screen_contraception_checklist",
+      "path": "src/clinical_rules/reference_only/checklists.py",
+      "signature": "(method: 'str', answers: 'Mapping[str, bool | str | None]') -> 'Assessment'",
+      "role": "reference_checklist",
+      "purpose": "Архивные ответы перед контрацепцией",
+      "limits": "Все отрицательные ответы не означают медицинскую приемлемость; нужна действующая матрица MEC и контекст.",
+      "source_ids": [
+        "fomin",
+        "who_mec_2025"
+      ],
+      "source_urls": [
+        "https://calculator.fomin-clinic.ru/",
+        "https://www.who.int/publications/i/item/9789240115583"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Проверить полноту анкеты перед выбором контрацепции.\n\nПоложительный пункт требует уточнения, но не является универсальным абсолютным\nпротивопоказанием. Отсутствие пунктов не означает допуск: нужны применимые WHO MEC,\nбеременность, лекарственные взаимодействия, осмотр и индивидуальные обстоятельства.\n\n:param method: идентификатор из get_contraception_questions\n:param answers: все коды вопросов. Обычно bool/None; combined_hormonal q04:\n    less_than_one_year, one_year_or_more, never_smoked, либо None при текущем\n    курении; q06: yes, no, never_used либо None\n:return: вопросы для разбора и пропуски, без автоматического выбора препарата"
+    },
+    {
+      "api": "assess_preeclampsia_history",
+      "original_module": "risk_rules",
+      "disposition": "clinical",
+      "input_group": "mixed",
+      "canonical_api": "src.clinical_rules.clinical.mixed.assess_preeclampsia_history.function.assess_preeclampsia_history",
+      "path": "src/clinical_rules/clinical/mixed/assess_preeclampsia_history/function.py",
+      "signature": "(age_years: 'float', bmi_at_booking: 'float', factors: 'Mapping[str, bool | None]', *, protocol: 'str') -> 'Assessment'",
+      "role": "guideline_criteria_component",
+      "purpose": "Анамнестический порог NICE для обсуждения профилактики ПЭ",
+      "limits": "Анамнез+возраст+ИМТ; не абсолютный риск и не FMF. Версия Fomin удалена; автоматического назначения аспирина нет.",
+      "source_ids": [
+        "nice_ng133"
+      ],
+      "source_urls": [
+        "https://www.nice.org.uk/guidance/ng133/chapter/recommendations"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Проверить анамнестические критерии NICE NG133.\n\nВозраст ≥40 и ИМТ ≥35 — умеренные факторы; многоплодие — умеренный.\nЛюбое предыдущее гипертензивное заболевание беременности — высокий фактор.\nРезультат определяет порог обсуждения профилактики, а не абсолютный риск ПЭ.\n\n:param age_years: возраст при оценке, лет, 10–65\n:param bmi_at_booking: ИМТ при постановке на учет, кг/м², 10–100\n:param factors: все ключи PREECLAMPSIA_HISTORY_FACTORS; None — неизвестно\n:param protocol: только nice_ng133; версия указывается явно\n:return: критерии и пропуски, без диагноза и назначения аспирина"
+    },
+    {
+      "api": "assess_vte_risk",
+      "original_module": "risk_rules",
+      "disposition": "clinical",
+      "input_group": "mixed",
+      "canonical_api": "src.clinical_rules.clinical.mixed.assess_vte_risk.function.assess_vte_risk",
+      "path": "src/clinical_rules/clinical/mixed/assess_vte_risk/function.py",
+      "signature": "(age_years: 'float', bmi_at_booking: 'float', parity: 'int', previous_vte: 'str', thrombophilia: 'str', delivery_mode: 'str', gestational_age_days: 'int', phase: 'str', postpartum_days: 'int | None', factors: 'Mapping[str, bool | None]', *, protocol: 'str') -> 'Assessment'",
+      "role": "guideline_criteria_component",
+      "purpose": "Акушерская оценка ВТЭО РФ 2025 / RCOG 2026",
+      "limits": "Две версии сохранены раздельно, включая срок и фазу. Не диагностика острого ВТЭО; не подбор препарата/дозы/длительности; особые состояния требуют врача.",
+      "source_ids": [
+        "ru_vte_2025",
+        "rcog_37a_2023",
+        "rcog_position_2026"
+      ],
+      "source_urls": [
+        "https://drive.google.com/file/d/1dQOuOlhcx90O5Z7Y2sVPMlrT9EEkz7TK/view",
+        "https://www.rcog.org.uk/media/m4mbpjwi/gtg-no37a-2015_amended-2023.pdf",
+        "https://www.rcog.org.uk/media/bzkdicre/position-statement-gtg37a-final-version.pdf"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Оценить ВТЭО по российским КР 2025 или обновлению RCOG 2026.\n\nИМТ учитывается одним взаимоисключающим диапазоном. Предшествующий ВТЭО\nи вид родоразрешения задаются одним вариантом. Сумма не оценивает вероятность\nТГВ/ТЭЛА и не исключает уже возникший тромбоз. Дозы НМГ не рассчитываются.\nПоложительный госпитальный/анамнестический фактор сохраняет отдельное основание\nдля осмотра, даже при небольшой сумме. `active_bleeding` не вычитается из риска.\n\n:param age_years: возраст, лет, 10–65; порог обеих версий >35\n:param bmi_at_booking: начальный ИМТ, кг/м², 10–100\n:param parity: число родов на момент оценки, целое 0–30;\n    после родов включает текущие роды и должно быть ≥1\n:param previous_vte: none, single_major_surgery или other\n:param thrombophilia: none, low или high; low учитывается только без ВТЭО\n:param delivery_mode: undelivered, vaginal, operative_midcavity_or_rotational,\n    operative_vaginal_other, caesarean_in_labour или caesarean_before_labour\n:param gestational_age_days: акушерский срок сейчас/при родах, целое 0–315 дней\n:param phase: antenatal или postpartum\n:param postpartum_days: None до родов; после родов целое 0–42\n:param factors: полный словарь VTE_FACTORS, bool/None. other_surgery исключает\n    кесарево сечение и ушивание промежности. systemic_infection для RCOG 2026\n    означает инфекцию, требующую в/в антибиотиков или госпитализации\n:param protocol: ru_vte_2025 или rcog_2026\n:return: сумма при полных данных, основания, категория пересмотра и пропуски"
+    },
+    {
+      "api": "assess_pmdd_symptoms",
+      "original_module": "risk_rules",
+      "disposition": "reference_only",
+      "input_group": null,
+      "canonical_api": "src.clinical_rules.reference_only.checklists.assess_pmdd_symptoms",
+      "path": "src/clinical_rules/reference_only/checklists.py",
+      "signature": "(symptoms: 'Mapping[str, bool | None]', *, cyclical_pattern_confirmed: 'bool | None', functional_impairment: 'bool | None', prospective_two_cycles: 'bool | None', other_causes_excluded: 'bool | None') -> 'Assessment'",
+      "role": "reference_checklist",
+      "purpose": "Структурированные симптомы ПМДР",
+      "limits": "Это не валидированный DRSP/PSST; дневник ≥2 циклов и клиническое исключение других причин не делает самодельный чек-лист валидированной анкетой.",
+      "source_ids": [
+        "rcog_pms",
+        "fomin"
+      ],
+      "source_urls": [
+        "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/managing-premenstrual-syndrome-pms/",
+        "https://calculator.fomin-clinic.ru/"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Проверить симптомный порог ПМДР с обязательным клиническим контекстом.\n\n:param symptoms: все PMDD_SYMPTOMS; ≥5, включая ≥1 из первых четырех\n:param cyclical_pattern_confirmed: подтвержден предменструальный характер с ремиссией\n:param functional_impairment: клинически значимое нарушение функционирования\n:param prospective_two_cycles: проспективный дневник минимум двух циклов\n:param other_causes_excluded: исключены другие причины и простое обострение болезни\n:return: критерии для клинического подтверждения, без автоматического диагноза"
+    },
+    {
+      "api": "list_fomin_tools",
+      "original_module": "references",
+      "disposition": "reference_only",
+      "input_group": null,
+      "canonical_api": "src.clinical_rules.reference_only.catalog.list_fomin_tools",
+      "path": "src/clinical_rules/reference_only/catalog.py",
+      "signature": "() -> 'tuple[dict, ...]'",
+      "role": "reference_access",
+      "purpose": "Каталог исходных 34 разделов",
+      "limits": "Возвращает архивный каталог, а не список клинически допущенных инструментов.",
+      "source_ids": [
+        "fomin"
+      ],
+      "source_urls": [
+        "https://calculator.fomin-clinic.ru/"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Вернуть все 34 раздела исходного сайта, включая таблицы и визуальные шкалы.\n\n:return: новые словари с идентификаторами, названиями и исходными URL"
+    },
+    {
+      "api": "get_fomin_reference",
+      "original_module": "references",
+      "disposition": "reference_only",
+      "input_group": null,
+      "canonical_api": "src.clinical_rules.reference_only.catalog.get_fomin_reference",
+      "path": "src/clinical_rules/reference_only/catalog.py",
+      "signature": "(tool_id: 'str') -> 'dict'",
+      "role": "reference_access",
+      "purpose": "Материалы 34 разделов и 5 скрытых компонентов",
+      "limits": "Архивные документы сохранены для трассировки; clinical_use_approved=False.",
+      "source_ids": [
+        "fomin"
+      ],
+      "source_urls": [
+        "https://calculator.fomin-clinic.ru/"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Вернуть текст, первичные ссылки и локальные материалы выбранного раздела.\n\nТаблицы контрацептивов, дифференциального диагноза холестаза и доз НМГ остаются\nсправочниками, а не универсальными автоматическими назначениями.\n\n:param tool_id: идентификатор из list_fomin_tools, без /tools/;\n    также доступны скрытые компоненты caro, homa, quicki, qol, pelvis-pain\n:return: отдельный словарь; local_assets — пути относительно корня проекта"
+    },
+    {
+      "api": "get_clinical_source",
+      "original_module": "references",
+      "disposition": "common",
+      "input_group": null,
+      "canonical_api": "src.clinical_rules.common.sources.get_clinical_source",
+      "path": "src/clinical_rules/common/sources.py",
+      "signature": "(source_id: 'str') -> 'dict'",
+      "role": "source_access",
+      "purpose": "Доступ к реестру первоисточников",
+      "limits": "Служебная функция; возвращает документ и статус его сохранения, а не клиническую оценку.",
+      "source_ids": [
+        "fomin"
+      ],
+      "source_urls": [
+        "https://calculator.fomin-clinic.ru/"
+      ],
+      "clinical_approval": false,
+      "independent_implementation_clinical_validation": false,
+      "translation_validation_confirmed": null,
+      "input_contract": "Получить первоисточник по идентификатору из Assessment.source_ids.\n\n:param source_id: точный идентификатор из evidence/sources.json\n:return: название, URL, дата проверки и контрольная сумма локальной копии"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "calculate_urine_protein_creatinine_ratio",
+  "arguments": {
+    "protein_mg_l": 30,
+    "creatinine_mmol_l": 10
+  },
+  "result": 3.0,
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

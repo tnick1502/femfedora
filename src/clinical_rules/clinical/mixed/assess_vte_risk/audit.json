@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_vte_risk",
+  "title_ru": "Акушерская оценка ВТЭО РФ 2025 / RCOG 2026",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "КР ВТЭО 2025 приложение Г3, PDF 84–85; RCOG 37a amended 2023 и position statement 2026, таблица Appendix I.",
+  "verified_ru": "Каждый фактор сопоставлен в обеих версиях; проверены BMI/возраст/паритет/фаза/срок, способы родоразрешения, тромбофилия и госпитализация. Дополнены случаи всех ранее не покрытых строк реализации.",
+  "residual_limits_ru": [
+    "Низкая тромбофилия вместе с ВТЭО требует индивидуальной оценки и отклоняется; нельзя подменять реальный анамнез вариантом «нет».",
+    "Баллы ЭКО/СГЯ не применяются после родов; флаги не являются безвременным анамнезом.",
+    "Активное кровотечение не вычитается из риска; дозы и длительности профилактики не рассчитываются."
+  ],
+  "issue_ids": [],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [],
+  "primary_source_ids": [
+    "ru_vte_2025",
+    "rcog_37a_2023",
+    "rcog_position_2026"
+  ],
+  "form_fields_reviewed": 27,
+  "signature": "(age_years: 'float', bmi_at_booking: 'float', parity: 'int', previous_vte: 'str', thrombophilia: 'str', delivery_mode: 'str', gestational_age_days: 'int', phase: 'str', postpartum_days: 'int | None', factors: 'Mapping[str, bool | None]', *, protocol: 'str') -> 'Assessment'",
+  "russian_guidelines": {
+    "api": "assess_vte_risk",
+    "canonical_api": "src.clinical_rules.clinical.mixed.assess_vte_risk.function.assess_vte_risk",
+    "original_disposition": "clinical",
+    "included": true,
+    "status": "documented_in_reviewed_russian_guideline",
+    "source_ids": [
+      "ru_vte_2025"
+    ],
+    "pdf_pages": [
+      84,
+      85,
+      86
+    ],
+    "section": "Приложение Г3",
+    "role": "guideline_score_component",
+    "reason_ru": "Только российская версия; не диагностика острого тромбоза, не выбор дозы НМГ.",
+    "fixed_arguments": {
+      "protocol": "ru_vte_2025"
+    },
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "e9b5fd4e6a0603df2951b2e6489704de128ab5776113c3971871eb43c4e408f1",
+    "form.yaml": "2e29be0c6d2f814f76c2202982e5d526f5c8f3a5815ea287b8996b988c234e29",
+    "results.yaml": "3c3c19f97722b44b3367b2f9e3cd36bc9adb3ffcfe5db50f3b18e2c166bcd739",
+    "materials.json": "7ef81834785936a7e2fab0fd339c086a7d0b589eddbd1cf6db016499ea90d002",
+    "test_cases.json": "709592cb71fb2cd47d17f7a9b27e989633c08133371e572963bf7e45ff491de6",
+    "test_function.py": "4efd0b1f23e75de65931d07f0a51f9d216c914cdf16fcab2f02010a46a714eb0",
+    "example_answers.json": "563f1f6bdd74d97660eab72c5d61b80e7a6e04ccceba79475119edaa41ba119d",
+    "example_result.json": "c70824c423489ccb5fc2c7867477cb07f577810957de0377100860346ecd6174",
+    "README.md": "6d2f7f56796b42f8b8f6bb1d5391b4184d64f940b2fad4f44f2e4c1f99ae0dba",
+    "AUDIT.md": "b0471e56665a53c3cefe5ba82346bed91bfab1a6e8ec9d4f2c0333710ab1d36c"
+  },
+  "shared_dependency_sha256": {
+    "clinical/mixed/_constants.py": "13957e3e3e38ad1d29e2cd51c7a7eaabab50509be41f0e2af2dc44349a542801",
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

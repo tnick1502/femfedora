@@ -1,0 +1,24 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "assess_cervical_insufficiency_ru",
+  "arguments": {
+    "cervical_length_mm": 30,
+    "canal_dilation_mm": 0,
+    "gestational_age_days": 140,
+    "transvaginal": true,
+    "symptoms_of_labour": false,
+    "membranes_intact": true
+  },
+  "result": {
+    "value": null,
+    "category": "size_criteria_not_met",
+    "rule_id": "ru_icn_2024_v1",
+    "source_ids": [
+      "ru_icn_2024"
+    ],
+    "reasons": [],
+    "missing": [],
+    "urgent": false
+  },
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

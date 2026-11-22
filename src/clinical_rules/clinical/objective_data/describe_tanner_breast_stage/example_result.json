@@ -1,0 +1,9 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "describe_tanner_breast_stage",
+  "arguments": {
+    "observed_stage": 1
+  },
+  "result": "B1: препубертатная стадия.",
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

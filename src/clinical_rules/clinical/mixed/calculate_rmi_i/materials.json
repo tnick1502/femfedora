@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_rmi_i",
+  "checked_on": "2026-11-03",
+  "assets": [
+    {
+      "path": "assets/guide.svg",
+      "label_ru": "Схема формулы и правил вывода",
+      "role": "explanatory_diagram_not_validated_scale",
+      "sha256": "0634c8dac663bd2ceb139156b8266ebd77cc6db801ddb2fdb749f67040988505",
+      "origin": "Собственная текстовая схема алгоритма function.py, по results.yaml; не клинический атлас."
+    }
+  ],
+  "sources": [
+    {
+      "id": "nice_cg122",
+      "title": "NICE CG122: RMI I",
+      "url": "https://www.nice.org.uk/guidance/cg122/chapter/recommendations",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/nice_cg122.html",
+      "sha256": "e3a3993dad75727c78202e8b98008e20ea1665148ff465da65f58328856e77ca",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Сохранена веб-страница/страница публикации; не обязательно полный документ.",
+      "download_url": "https://www.nice.org.uk/guidance/cg122/chapter/recommendations",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/nice_cg122.html",
+      "role": "algorithm_primary_source"
+    },
+    {
+      "id": "ru_adnexal_mass_2025",
+      "title": "КР РФ: Доброкачественные новообразования яичников",
+      "year": 2025,
+      "guideline_id": "984_1",
+      "url": "https://drive.google.com/file/d/1gPndCAAaF38_Ok3TgdKu7LdCPbBoPyL7/view",
+      "publisher_catalog_url": "https://roag-portal.ru/recommendations_gynecology",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/russian_guidelines/ru_adnexal_mass.pdf",
+      "sha256": "d19c6610a1867db9b7033ef86d188e2b53c2a0df8c31f87f2978545c9db5c075",
+      "download_url": "https://drive.google.com/uc?export=download&id=1gPndCAAaF38_Ok3TgdKu7LdCPbBoPyL7",
+      "verification": "primary_document_from_professional_society_catalog_reviewed; no software clinical approval",
+      "archive_note": "Копия из текущего каталога РОАГ; номер/версия указаны только при наличии в документе.",
+      "review_overdue": false,
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/russian_guidelines/ru_adnexal_mass.pdf",
+      "role": "russian_guideline_selection_review"
+    },
+    {
+      "id": "nice_cg122_full_2026",
+      "title": "NICE CG122: полный документ, приложение RMI I, редакция 2026",
+      "url": "https://www.nice.org.uk/guidance/cg122/resources/ovarian-cancer-recognition-and-initial-management-pdf-35109446543557",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/deep_audit/nice_cg122_full.pdf",
+      "sha256": "cd5ee931c2dda4ad2510023ccb7788d89f523e4f0aaaa5e93ef8c5924a1efa25",
+      "verification": "primary_source_reviewed_in_deep_audit; no independent clinical validation",
+      "archive_note": "Полный публичный PDF/HTML; точное место подтверждения указано в индивидуальном аудите.",
+      "download_url": "https://www.nice.org.uk/guidance/cg122/resources/ovarian-cancer-recognition-and-initial-management-pdf-35109446543557",
+      "role": "algorithm_primary_source",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/deep_audit/nice_cg122_full.pdf"
+    }
+  ],
+  "visual_scope_ru": "guide.svg — схема правил, не новый валидированный атлас. Архивные изображения используются только с указанной ролью и источником.",
+  "original_scale_access_url": null
+}

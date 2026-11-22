@@ -1,0 +1,38 @@
+schema_version: '1.0'
+tool_id: calculate_pfiq7
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: UIQ-7 + CRAIQ-7 + POPIQ-7; каждая = среднее семи отвеченных оценок 0–3 ×100/3.
+unit_ru: общая сумма 0–300
+missing_data_ru: Разрешено None; каждая из трёх подшкал должна иметь хотя бы один ответ.
+rules:
+- condition_ru: Нет пропусков
+  code: complete
+  conclusion_ru: Полная оценка влияния симптомов на повседневную жизнь; выше означает большее влияние.
+  urgent: false
+- condition_ru: Есть допустимые пропуски
+  code: prorated
+  conclusion_ru: Оценка с усреднением внутри каждой подшкалы; пропуски сохранены в результате.
+  urgent: false
+notes_ru: 'Семь ситуаций оцениваются для трёх разных групп симптомов: это 21 ответ. Нет универсального диагностического
+  порога.'
+recall_period_ru: Последние три месяца по исходной форме.
+source_ids:
+- pelvic_short_forms_2005
+- pelvic_short_forms_scoring
+- fomin_pfiq7
+python_return_annotation: Assessment
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru:
+  value: Числовое значение, стадия или null; смысл специфичен для функции.
+  category: Код результата; русская расшифровка в rules.
+  rule_id: Версия реализованного правила.
+  source_ids: Идентификаторы первоисточников.
+  reasons: Известные основания, не обязательно переведённые внутренние коды.
+  missing: Неизвестные/пропущенные компоненты; не равны отрицательным.
+  urgent: Сигнал срочности только внутри области данного алгоритма; False не гарантирует отсутствие срочности.
+codes_match_returned_category: true

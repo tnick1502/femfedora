@@ -1,0 +1,91 @@
+schema_version: '1.0'
+tool_id: assess_vte_risk
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: Сумма взаимоисключающих вкладов по ru_vte_2025 или rcog_2026; отдельный приоритет анамнеза ВТЭО, высокой
+  тромбофилии и госпитализации.
+unit_ru: баллы либо null; категория пересмотра
+missing_data_ru: Неизвестный балльный фактор даёт сумму null; известный достигнутый порог сохраняет категорию. Неизвестное
+  кровотечение/госпитализация сохраняет известную сумму.
+rules:
+- condition_ru: Предыдущий ВТЭО любого учитываемого типа, высокая тромбофилия или госпитализация; первый приоритет
+  code: specialist_review
+  conclusion_ru: Требуется отдельная оценка специалистом независимо от суммы.
+  urgent: false
+- condition_ru: Известная сумма ≥4 до 28+0, ≥3 с 28+0 или ≥2 после родов
+  code: risk_threshold_met
+  conclusion_ru: Достигнут порог пересмотра профилактики ВТЭО выбранного протокола.
+  urgent: false
+- condition_ru: Порог не достигнут, есть неизвестные факторы
+  code: insufficient_data
+  conclusion_ru: Недостаточно данных для завершённой оценки.
+  urgent: false
+- condition_ru: Полные данные, до 28+0 ровно 3 балла, без отдельного основания
+  code: review_from_28_weeks
+  conclusion_ru: Запланировать пересмотр профилактики с 28 недель по данному алгоритму.
+  urgent: false
+- condition_ru: Полные данные, остальные значения ниже порога
+  code: below_score_threshold
+  conclusion_ru: Балльный порог не достигнут; повторная оценка нужна при изменении факторов.
+  urgent: false
+notes_ru: Возраст >35:1; ИМТ 30–<40:1, ≥40:2, дополнительно RCOG2026 ≥50:4; ≥3 родов:1; прошлый ВТЭО после большой
+  операции:3, иной:4; тромбофилия низкая без ВТЭО:1, высокая:3; инструментальные среднеполостные/ротационные или
+  КС до родов:1; КС в родах:2; прочие инструментальные:1 в РФ,0 RCOG2026. До родов postpartum_days=None, способ
+  undelivered; после — 0–42 дня, parity включает текущие роды. ЭКО/СГЯ после родов запрещены, СГЯ только <14 недель.
+  Active_bleeding не вычитает баллы и требует отдельной оценки безопасности. Не диагностирует ТГВ/ТЭЛА и не назначает
+  дозы НМГ.
+recall_period_ru: По клиническому протоколу и дате обследования
+source_ids:
+- ru_vte_2025
+- rcog_37a_2023
+- rcog_position_2026
+python_return_annotation: Assessment
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru:
+  value: Числовое значение, стадия или null; смысл специфичен для функции.
+  category: Код результата; русская расшифровка в rules.
+  rule_id: Версия реализованного правила.
+  source_ids: Идентификаторы первоисточников.
+  reasons: Известные основания, не обязательно переведённые внутренние коды.
+  missing: Неизвестные/пропущенные компоненты; не равны отрицательным.
+  urgent: Сигнал срочности только внутри области данного алгоритма; False не гарантирует отсутствие срочности.
+factor_weights:
+  ru_vte_2025:
+    medical_comorbidity: 3
+    family_history: 1
+    smoking: 1
+    gross_varicose_veins: 1
+    preeclampsia: 1
+    art_ivf: 1
+    multiple_pregnancy: 1
+    prolonged_labour: 1
+    postpartum_haemorrhage: 1
+    preterm_birth: 1
+    stillbirth: 1
+    other_surgery: 3
+    hyperemesis: 3
+    ohss: 4
+    systemic_infection: 1
+    immobility_dehydration: 1
+  rcog_2026:
+    medical_comorbidity: 3
+    family_history: 1
+    smoking: 1
+    gross_varicose_veins: 1
+    preeclampsia: 1
+    art_ivf: 1
+    multiple_pregnancy: 1
+    prolonged_labour: 1
+    postpartum_haemorrhage: 1
+    preterm_birth: 1
+    stillbirth: 1
+    other_surgery: 4
+    hyperemesis: 3
+    ohss: 4
+    systemic_infection: 4
+    immobility_dehydration: 4
+codes_match_returned_category: true

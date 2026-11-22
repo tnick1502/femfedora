@@ -1,0 +1,14 @@
+{
+  "form_id": "calculate_urine_protein_creatinine_ratio",
+  "synthetic_example_only": true,
+  "answers": {
+    "protein_mg_l": {
+      "value": 30,
+      "unit": "mg/L"
+    },
+    "creatinine_mmol_l": {
+      "value": 10,
+      "unit": "mmol/L"
+    }
+  }
+}

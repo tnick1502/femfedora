@@ -1,0 +1,240 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_ogtt_75g",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "normal",
+      "arguments": {
+        "fasting_mmol_l": 5,
+        "one_hour_mmol_l": 9.9,
+        "two_hour_mmol_l": 8.4,
+        "gestational_age_days": 180,
+        "venous_plasma": true,
+        "preparation_valid": true,
+        "protocol": "who_2013"
+      },
+      "expected": {
+        "category": "thresholds_not_met"
+      }
+    },
+    {
+      "id": "fasting_equal",
+      "arguments": {
+        "fasting_mmol_l": 5.1,
+        "one_hour_mmol_l": 9.9,
+        "two_hour_mmol_l": 8.4,
+        "gestational_age_days": 180,
+        "venous_plasma": true,
+        "preparation_valid": true,
+        "protocol": "who_2013"
+      },
+      "expected": {
+        "category": "gdm_criteria"
+      }
+    },
+    {
+      "id": "one_hour_equal",
+      "arguments": {
+        "fasting_mmol_l": 5,
+        "one_hour_mmol_l": 10,
+        "two_hour_mmol_l": 8.4,
+        "gestational_age_days": 180,
+        "venous_plasma": true,
+        "preparation_valid": true,
+        "protocol": "who_2013"
+      },
+      "expected": {
+        "category": "gdm_criteria"
+      }
+    },
+    {
+      "id": "two_hour_equal",
+      "arguments": {
+        "fasting_mmol_l": 5,
+        "one_hour_mmol_l": 9.9,
+        "two_hour_mmol_l": 8.5,
+        "gestational_age_days": 180,
+        "venous_plasma": true,
+        "preparation_valid": true,
+        "protocol": "who_2013"
+      },
+      "expected": {
+        "category": "gdm_criteria"
+      }
+    },
+    {
+      "id": "diabetes_fasting",
+      "arguments": {
+        "fasting_mmol_l": 7,
+        "one_hour_mmol_l": 9.9,
+        "two_hour_mmol_l": 8.4,
+        "gestational_age_days": 180,
+        "venous_plasma": true,
+        "preparation_valid": true,
+        "protocol": "who_2013"
+      },
+      "expected": {
+        "category": "diabetes_in_pregnancy_criteria"
+      }
+    },
+    {
+      "id": "diabetes_two_hour",
+      "arguments": {
+        "fasting_mmol_l": 5,
+        "one_hour_mmol_l": 9.9,
+        "two_hour_mmol_l": 11.1,
+        "gestational_age_days": 180,
+        "venous_plasma": true,
+        "preparation_valid": true,
+        "protocol": "who_2013"
+      },
+      "expected": {
+        "category": "diabetes_in_pregnancy_criteria"
+      }
+    },
+    {
+      "id": "missing_negative",
+      "arguments": {
+        "fasting_mmol_l": 5,
+        "one_hour_mmol_l": 9.9,
+        "two_hour_mmol_l": null,
+        "gestational_age_days": 180,
+        "venous_plasma": true,
+        "preparation_valid": true,
+        "protocol": "who_2013"
+      },
+      "expected": {
+        "category": "insufficient_data"
+      }
+    },
+    {
+      "id": "missing_positive",
+      "arguments": {
+        "fasting_mmol_l": 5.1,
+        "one_hour_mmol_l": 9.9,
+        "two_hour_mmol_l": null,
+        "gestational_age_days": 180,
+        "venous_plasma": true,
+        "preparation_valid": true,
+        "protocol": "who_2013"
+      },
+      "expected": {
+        "category": "gdm_criteria"
+      }
+    },
+    {
+      "id": "capillary",
+      "arguments": {
+        "fasting_mmol_l": 5,
+        "one_hour_mmol_l": 9.9,
+        "two_hour_mmol_l": 8.4,
+        "gestational_age_days": 180,
+        "venous_plasma": false,
+        "preparation_valid": true,
+        "protocol": "who_2013"
+      },
+      "expected": {
+        "category": "not_applicable"
+      }
+    },
+    {
+      "id": "invalid_preparation",
+      "arguments": {
+        "fasting_mmol_l": 5,
+        "one_hour_mmol_l": 9.9,
+        "two_hour_mmol_l": 8.4,
+        "gestational_age_days": 180,
+        "venous_plasma": true,
+        "preparation_valid": false,
+        "protocol": "who_2013"
+      },
+      "expected": {
+        "category": "not_applicable"
+      }
+    },
+    {
+      "id": "disabled_ru_protocol",
+      "arguments": {
+        "fasting_mmol_l": 5,
+        "one_hour_mmol_l": 9.9,
+        "two_hour_mmol_l": 8.4,
+        "gestational_age_days": 180,
+        "venous_plasma": true,
+        "preparation_valid": true,
+        "protocol": "ru_pdf"
+      },
+      "raises": "ClinicalInputError"
+    },
+    {
+      "id": "window_day_167",
+      "arguments": {
+        "fasting_mmol_l": 5,
+        "one_hour_mmol_l": 9,
+        "two_hour_mmol_l": 8,
+        "gestational_age_days": 167,
+        "venous_plasma": true,
+        "preparation_valid": true,
+        "protocol": "who_2013"
+      },
+      "expected": {
+        "category": "thresholds_not_met",
+        "reasons": [
+          "Вне обычного скринингового окна 24+0–28+6; отрицательный тест не исключает последующий ГСД."
+        ]
+      }
+    },
+    {
+      "id": "window_day_168",
+      "arguments": {
+        "fasting_mmol_l": 5,
+        "one_hour_mmol_l": 9,
+        "two_hour_mmol_l": 8,
+        "gestational_age_days": 168,
+        "venous_plasma": true,
+        "preparation_valid": true,
+        "protocol": "who_2013"
+      },
+      "expected": {
+        "category": "thresholds_not_met",
+        "reasons": []
+      }
+    },
+    {
+      "id": "window_day_202",
+      "arguments": {
+        "fasting_mmol_l": 5,
+        "one_hour_mmol_l": 9,
+        "two_hour_mmol_l": 8,
+        "gestational_age_days": 202,
+        "venous_plasma": true,
+        "preparation_valid": true,
+        "protocol": "who_2013"
+      },
+      "expected": {
+        "category": "thresholds_not_met",
+        "reasons": []
+      }
+    },
+    {
+      "id": "window_day_203",
+      "arguments": {
+        "fasting_mmol_l": 5,
+        "one_hour_mmol_l": 9,
+        "two_hour_mmol_l": 8,
+        "gestational_age_days": 203,
+        "venous_plasma": true,
+        "preparation_valid": true,
+        "protocol": "who_2013"
+      },
+      "expected": {
+        "category": "thresholds_not_met",
+        "reasons": [
+          "Вне обычного скринингового окна 24+0–28+6; отрицательный тест не исключает последующий ГСД."
+        ]
+      }
+    }
+  ]
+}

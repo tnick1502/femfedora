@@ -1,0 +1,349 @@
+schema_version: '1.0'
+id: calculate_ferriman_gallwey
+title: Модифицированная шкала Ферримана–Галлвея
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.objective_data.calculate_ferriman_gallwey.function.calculate_ferriman_gallwey
+  fixed_arguments: {}
+  containers:
+    site_scores:
+      type: array
+      length: 9
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: calculate_ferriman_gallwey
+  canonical_api: src.clinical_rules.clinical.objective_data.calculate_ferriman_gallwey.function.calculate_ferriman_gallwey
+  original_disposition: clinical
+  included: true
+  status: documented_in_reviewed_russian_guideline
+  source_ids:
+  - ru_pcos_2025
+  pdf_pages:
+  - 9
+  - 10
+  - 63
+  section: 2.2 и приложение Г1
+  role: clinician_scored_measure
+  reason_ru: Сумма девяти областей; в КР не адаптирована для детей. Программный профиль требует взрослую пациентку.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  printed_pages:
+  - 10
+  - 11
+  - 64
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- Девять областей при осмотре, 0–4; учитываются этническая группа и удаление волос. Не пациентская анкета.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+- Это готовая форма переноса ответов/баллов из указанной оригинальной анкеты. Описательные подписи не являются новым
+  валидированным переводом ее полного текста.
+- Взрослый возраст подтверждается до применения профиля; численные границы сами по себе не определяют применимость
+  к детям.
+sources:
+- id: asrm_pcos_2023
+  title: 'Международные рекомендации СПКЯ 2023: 1.2.1, 1.3.5, 1.9.12, 3.1.10'
+  url: https://integration.asrm.org/globalassets/_asrm/practice-guidance/practice-guidelines/pdf/recommendations_from_the_2023_int_evidence-based_guideline_on_pcos.pdf
+- id: ru_pcos_2025
+  title: 'КР РФ: Синдром поликистозных яичников'
+  url: https://drive.google.com/file/d/13EufwAcG9bPhJq18-LVeyUVVCszUuIdv/view
+fields:
+- id: adult_patient_confirmed
+  question: Подтверждено ли, что пациентка взрослая и к ней применима эта версия инструмента?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding: null
+  answer:
+    type: boolean
+    required: true
+    nullable: false
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+- id: site_scores_01
+  question: Какую оценку по визуальному атласу модифицированной шкалы врач присвоил области «Верхняя губа»?
+  data_kind: clinical_examination
+  respondent: clinician
+  binding:
+  - site_scores
+  - 0
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Терминальное оволосение отсутствует
+    - value: 1
+      label: Первая степень по атласу этой области
+    - value: 2
+      label: Вторая степень по атласу этой области
+    - value: 3
+      label: Третья степень по атласу этой области
+    - value: 4
+      label: Четвертая степень по атласу этой области
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 1
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: site_scores_02
+  question: Какую оценку по визуальному атласу модифицированной шкалы врач присвоил области «Подбородок»?
+  data_kind: clinical_examination
+  respondent: clinician
+  binding:
+  - site_scores
+  - 1
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Терминальное оволосение отсутствует
+    - value: 1
+      label: Первая степень по атласу этой области
+    - value: 2
+      label: Вторая степень по атласу этой области
+    - value: 3
+      label: Третья степень по атласу этой области
+    - value: 4
+      label: Четвертая степень по атласу этой области
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 2
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: site_scores_03
+  question: Какую оценку по визуальному атласу модифицированной шкалы врач присвоил области «Грудь»?
+  data_kind: clinical_examination
+  respondent: clinician
+  binding:
+  - site_scores
+  - 2
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Терминальное оволосение отсутствует
+    - value: 1
+      label: Первая степень по атласу этой области
+    - value: 2
+      label: Вторая степень по атласу этой области
+    - value: 3
+      label: Третья степень по атласу этой области
+    - value: 4
+      label: Четвертая степень по атласу этой области
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 3
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: site_scores_04
+  question: Какую оценку по визуальному атласу модифицированной шкалы врач присвоил области «Верх живота»?
+  data_kind: clinical_examination
+  respondent: clinician
+  binding:
+  - site_scores
+  - 3
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Терминальное оволосение отсутствует
+    - value: 1
+      label: Первая степень по атласу этой области
+    - value: 2
+      label: Вторая степень по атласу этой области
+    - value: 3
+      label: Третья степень по атласу этой области
+    - value: 4
+      label: Четвертая степень по атласу этой области
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 4
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: site_scores_05
+  question: Какую оценку по визуальному атласу модифицированной шкалы врач присвоил области «Низ живота»?
+  data_kind: clinical_examination
+  respondent: clinician
+  binding:
+  - site_scores
+  - 4
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Терминальное оволосение отсутствует
+    - value: 1
+      label: Первая степень по атласу этой области
+    - value: 2
+      label: Вторая степень по атласу этой области
+    - value: 3
+      label: Третья степень по атласу этой области
+    - value: 4
+      label: Четвертая степень по атласу этой области
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 5
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: site_scores_06
+  question: Какую оценку по визуальному атласу модифицированной шкалы врач присвоил области «Плечи»?
+  data_kind: clinical_examination
+  respondent: clinician
+  binding:
+  - site_scores
+  - 5
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Терминальное оволосение отсутствует
+    - value: 1
+      label: Первая степень по атласу этой области
+    - value: 2
+      label: Вторая степень по атласу этой области
+    - value: 3
+      label: Третья степень по атласу этой области
+    - value: 4
+      label: Четвертая степень по атласу этой области
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 6
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: site_scores_07
+  question: Какую оценку по визуальному атласу модифицированной шкалы врач присвоил области «Бедра»?
+  data_kind: clinical_examination
+  respondent: clinician
+  binding:
+  - site_scores
+  - 6
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Терминальное оволосение отсутствует
+    - value: 1
+      label: Первая степень по атласу этой области
+    - value: 2
+      label: Вторая степень по атласу этой области
+    - value: 3
+      label: Третья степень по атласу этой области
+    - value: 4
+      label: Четвертая степень по атласу этой области
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 7
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: site_scores_08
+  question: Какую оценку по визуальному атласу модифицированной шкалы врач присвоил области «Верх спины»?
+  data_kind: clinical_examination
+  respondent: clinician
+  binding:
+  - site_scores
+  - 7
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Терминальное оволосение отсутствует
+    - value: 1
+      label: Первая степень по атласу этой области
+    - value: 2
+      label: Вторая степень по атласу этой области
+    - value: 3
+      label: Третья степень по атласу этой области
+    - value: 4
+      label: Четвертая степень по атласу этой области
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 8
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: site_scores_09
+  question: Какую оценку по визуальному атласу модифицированной шкалы врач присвоил области «Низ спины»?
+  data_kind: clinical_examination
+  respondent: clinician
+  binding:
+  - site_scores
+  - 8
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Терминальное оволосение отсутствует
+    - value: 1
+      label: Первая степень по атласу этой области
+    - value: 2
+      label: Вторая степень по атласу этой области
+    - value: 3
+      label: Третья степень по атласу этой области
+    - value: 4
+      label: Четвертая степень по атласу этой области
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 9
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+rules:
+- id: adult_scope
+  description_ru: Российский профиль этой функции предназначен для взрослых.
+  severity: error
+  assertion:
+    op: eq
+    args:
+    - answer: adult_patient_confirmed
+    - value: true
+result:
+  description_ru: сумма 0–36; этнически универсальный порог не применяется
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/objective_data/calculate_ferriman_gallwey/example_answers.json

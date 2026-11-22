@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_ferriman_gallwey",
+  "title_ru": "Модифицированная шкала Ферримана–Галлвея",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "ASRM PCOS 2023, clinical hyperandrogenism; КР СПЯ 2025 приложение Г1, PDF 63 / печатная 64.",
+  "verified_ru": "Девять названных областей, 0–4, сумма 0–36 и порядок привязки YAML сверены. Полный атлас проверен визуально, 36 рисунков сайта имеют отдельные подписи.",
+  "residual_limits_ru": [
+    "Терминальные волосы оценивает специалист; удаление волос влияет на результат.",
+    "Порог этнически зависим; универсальная степень гирсутизма и диагноз СПЯ не выводятся."
+  ],
+  "issue_ids": [
+    "D01"
+  ],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+    }
+  ],
+  "primary_source_ids": [
+    "asrm_pcos_2023"
+  ],
+  "form_fields_reviewed": 10,
+  "signature": "(site_scores: 'Sequence[int]') -> 'int'",
+  "russian_guidelines": {
+    "api": "calculate_ferriman_gallwey",
+    "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_ferriman_gallwey.function.calculate_ferriman_gallwey",
+    "original_disposition": "clinical",
+    "included": true,
+    "status": "documented_in_reviewed_russian_guideline",
+    "source_ids": [
+      "ru_pcos_2025"
+    ],
+    "pdf_pages": [
+      9,
+      10,
+      63
+    ],
+    "section": "2.2 и приложение Г1",
+    "role": "clinician_scored_measure",
+    "reason_ru": "Сумма девяти областей; в КР не адаптирована для детей. Программный профиль требует взрослую пациентку.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "printed_pages": [
+      10,
+      11,
+      64
+    ],
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "042e59ea470bb6164dc0687baab672ddbdcd175d023940ae5c1c93a3285a8d4c",
+    "form.yaml": "04ddf2502342762305731336a71b9fd5a507c3ee563d1a4b733a1ac3a08c40ca",
+    "results.yaml": "877efdd32898a79cf52267599598a2e9e89bf26bed56282fe124e5c37d9f6b21",
+    "materials.json": "7afd0fcd072d33310dfed5a5477b5be2412d4930fe84edc5804541af7435c6c3",
+    "test_cases.json": "317089a498256b2c286d48857e633cf19b79957849a35cfec132a4e5fe88e32a",
+    "test_function.py": "e154d448a8381cc3d35e75199c6090f7d815cbdfd5dbe38bb9b5b3389469fe56",
+    "example_answers.json": "659e75675f5f6f12bb871b97e8384e5573892b272b9c6c9cff4550819623eac1",
+    "example_result.json": "b8bac70f49cfe2b5030adc74782ddf19f718be5a8205738d3ad40df3e9fd77c7",
+    "README.md": "564b5a77ad3eea1915e13c28b34a9941e68f520cd529ca180593471274e7025d",
+    "AUDIT.md": "da1379ba5b0411ca52d7eb7c383bd3833f30c03f41ff3bcf18a99c6074b662ae"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

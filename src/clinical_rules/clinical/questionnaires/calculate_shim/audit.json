@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_shim",
+  "title_ru": "Оригинальный SHIM/IIEF-5",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "Rosen 1999, PMID 10637462; оригинальный AUA-SHIM-Quiz-A5.pdf.",
+  "verified_ru": "Проверены пункт 1:1–5, пункты 2–5:0–5, шесть месяцев и границы 8/12/17/22. Перебраны все 6480 допустимых векторов. Любой ноль не превращается в тяжёлую дисфункцию.",
+  "residual_limits_ru": [
+    "Нужна достаточная сексуальная активность для интерпретации.",
+    "Изменённая МИЭФ сайта несовместима с этим ключом; ответы автоматически не мигрируют."
+  ],
+  "issue_ids": [
+    "D01"
+  ],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+    }
+  ],
+  "primary_source_ids": [
+    "shim_1999",
+    "shim_form"
+  ],
+  "form_fields_reviewed": 6,
+  "signature": "(item_scores: 'Sequence[int]', *, sexual_activity_assessable: 'bool') -> 'Assessment'",
+  "russian_guidelines": {
+    "api": "calculate_shim",
+    "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_shim.function.calculate_shim",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "form_version_not_confirmed",
+    "source_ids": [],
+    "pdf_pages": [],
+    "section": null,
+    "role": "validated_questionnaire_scoring",
+    "reason_ru": "МИЭФ-5/IIEF-5 встречается в российских материалах, но точное совпадение используемой здесь формы SHIM и границ с выбранной действующей КР не подтверждено.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "99133b68c6d4af39228c0f9e21bd1a89800173a36fbd081c71c9850dce9f4842",
+    "form.yaml": "dcb91fdd44c80533d9dfc1ca812863101fc6e68fd135203379463752b1cd5b78",
+    "results.yaml": "de7b4b3a09febe43b0f5ada2ae25f4476025983da2eaebb8f3bb1d4c14c70aae",
+    "materials.json": "df9dd16ccc6e4c1b8ca661a226cb05f5e1ed4a42d87a715181b7f915903f11af",
+    "test_cases.json": "11a632f5b9f8a9db71d3ad4706d093aea610cb86a27bf11be391c692000b8c3c",
+    "test_function.py": "771e2b3ea8aae1e731de77b82bc935015ad3d3a0e8480942d52f1d9203f215a1",
+    "example_answers.json": "59fe72ed492e54757de87dee07dbfcdda8d1dcff192b9123d49d73c99783c8d1",
+    "example_result.json": "4e9a76944145c4c4af0ef87525343ac64292b80978e3f569582587f8e9cf702f",
+    "README.md": "07152d4c3350528a7e01ccc9730be5926ea2c35986e74c92e81cb716225f1892",
+    "AUDIT.md": "59d8e10ec32597ac0457728ec8c442b4c3b0b566125a5919bfe75cacd1d2aa0d"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

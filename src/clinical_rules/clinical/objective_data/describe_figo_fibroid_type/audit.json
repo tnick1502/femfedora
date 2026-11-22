@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "describe_figo_fibroid_type",
+  "title_ru": "FIGO: локализация миоматозного узла",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "FIGO Leiomyoma Classification Systems, revisions 2011/2018; КР Миома матки 2024, раздел 1.5.",
+  "verified_ru": "Все типы 0–8 и 2-5 сопоставлены с отношением к эндометрию и серозе, включая обе границы 50%. Проверена строковая типизация.",
+  "residual_limits_ru": [
+    "Другие гибриды, включая 3-5, сейчас не поддержаны и отклоняются, а не преобразуются автоматически.",
+    "Тип задаёт специалист по визуализации; он не является риском рака."
+  ],
+  "issue_ids": [],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [],
+  "primary_source_ids": [
+    "figo_fibroids"
+  ],
+  "form_fields_reviewed": 1,
+  "signature": "(observed_type: 'str') -> 'str'",
+  "russian_guidelines": {
+    "api": "describe_figo_fibroid_type",
+    "canonical_api": "src.clinical_rules.clinical.objective_data.describe_figo_fibroid_type.function.describe_figo_fibroid_type",
+    "original_disposition": "clinical",
+    "included": true,
+    "status": "documented_in_reviewed_russian_guideline",
+    "source_ids": [
+      "ru_fibroids_2024"
+    ],
+    "pdf_pages": [
+      10,
+      11
+    ],
+    "section": "1.5",
+    "role": "manual_classification",
+    "reason_ru": "Тип FIGO устанавливает специалист по данным визуализации; поддерживаются 0–8 и 2-5.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "7e8b341ea4d235807f6bd15557dce8a6393542c64bc08154ab32c246dc22677c",
+    "form.yaml": "d982426d278e8730e744648b95c030e2ed8d88b06dc47ab865cbd768bf9f47a5",
+    "results.yaml": "20a370128f7abe6703a3e816db90a7d5216f7824a9ca7cfbf3b8a8fb53726375",
+    "materials.json": "a8e1b373388bfb5133f81d96e3b0ed4ffb011b8c97a4cefa17fe5d1b569ef722",
+    "test_cases.json": "e1eb6d69142ee897254dbd94005f523ae441dd7af92159f8cc22679ba4c8f8d5",
+    "test_function.py": "5cd1ddb4a124177f21867b9fbc34ef583cd373497641c405233aeb94a630d0b3",
+    "example_answers.json": "06607e6f617df6bf63dcdb665b2f4e90ccd66146fb0967526b9a0c4f2a06d270",
+    "example_result.json": "615a59e26959a89093f2054579ed9ab5f838449a4cc7eba5abbc122faebf49f6",
+    "README.md": "0c85061cbcb11cc82c14128f89f58b8aa143db9263807f3cda82e52660e7e677",
+    "AUDIT.md": "414fd492ec0d0b94d36ea962124d604a25cc13bd14c94daaa575e7dcc829680d"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

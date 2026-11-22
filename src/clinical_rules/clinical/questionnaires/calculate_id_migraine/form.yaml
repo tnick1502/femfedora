@@ -1,0 +1,97 @@
+schema_version: '1.0'
+id: calculate_id_migraine
+title: 'ID Migraine: скрининг мигрени'
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.questionnaires.calculate_id_migraine.function.calculate_id_migraine
+  fixed_arguments: {}
+  containers:
+    answers:
+      type: array
+      length: 3
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: calculate_id_migraine
+  canonical_api: src.clinical_rules.clinical.questionnaires.calculate_id_migraine.function.calculate_id_migraine
+  original_disposition: clinical
+  included: false
+  status: not_confirmed_in_reviewed_sources
+  source_ids: []
+  pdf_pages: []
+  section: null
+  role: validated_questionnaire_scoring
+  reason_ru: Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- Три исходных вопроса, популяция с головной болью; не диагноз и не оценка опасных причин головной боли.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+- Это готовая форма переноса ответов/баллов из указанной оригинальной анкеты. Описательные подписи не являются новым
+  валидированным переводом ее полного текста.
+- 'Ответы вводятся в порядке: тошнота, светобоязнь, ограничение деятельности не менее одного дня.'
+sources:
+- id: id_migraine_2003
+  title: 'Lipton et al.: ID Migraine validation study, 2003'
+  url: https://pubmed.ncbi.nlm.nih.gov/12913201/
+- id: id_migraine_form
+  title: 'National Headache Foundation: исходные вопросы ID Migraine'
+  url: https://headaches.org/resources/headache-tests
+fields:
+- id: answers_01
+  question: 'За последние три месяца был ли этот признак при головной боли: тошнота при головной боли?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - answers
+  - 0
+  answer:
+    type: boolean
+    required: true
+    nullable: false
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+- id: answers_02
+  question: 'За последние три месяца был ли этот признак при головной боли: светобоязнь при головной боли?'
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - answers
+  - 1
+  answer:
+    type: boolean
+    required: true
+    nullable: false
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+- id: answers_03
+  question: За последние три месяца ограничивала ли головная боль Вашу обычную деятельность на один день или более?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - answers
+  - 2
+  answer:
+    type: boolean
+    required: true
+    nullable: false
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+  help_ru: Порог относится к длительности ограничения деятельности, а не к любому кратковременному неудобству.
+rules: []
+result:
+  description_ru: количество положительных пунктов; скрининг положителен при ≥2
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/questionnaires/calculate_id_migraine/example_answers.json

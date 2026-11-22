@@ -1,0 +1,9 @@
+{
+  "form_id": "calculate_iciq_ui_sf",
+  "synthetic_example_only": true,
+  "answers": {
+    "frequency_score": 1,
+    "amount_score": 0,
+    "impact_score": 1
+  }
+}

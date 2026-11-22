@@ -1,0 +1,27 @@
+{
+  "form_id": "calculate_pfiq7",
+  "synthetic_example_only": true,
+  "answers": {
+    "urinary_01": 0,
+    "urinary_02": 0,
+    "urinary_03": 0,
+    "urinary_04": 0,
+    "urinary_05": 0,
+    "urinary_06": 0,
+    "urinary_07": 0,
+    "colorectal_01": 0,
+    "colorectal_02": 0,
+    "colorectal_03": 0,
+    "colorectal_04": 0,
+    "colorectal_05": 0,
+    "colorectal_06": 0,
+    "colorectal_07": 0,
+    "prolapse_01": 0,
+    "prolapse_02": 0,
+    "prolapse_03": 0,
+    "prolapse_04": 0,
+    "prolapse_05": 0,
+    "prolapse_06": 0,
+    "prolapse_07": 0
+  }
+}

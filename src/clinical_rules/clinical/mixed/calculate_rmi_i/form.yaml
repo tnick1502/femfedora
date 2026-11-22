@@ -1,0 +1,166 @@
+schema_version: '1.0'
+id: calculate_rmi_i
+title: 'RMI I: стратификация придаткового образования'
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.mixed.calculate_rmi_i.function.calculate_rmi_i
+  fixed_arguments: {}
+  containers: {}
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: calculate_rmi_i
+  canonical_api: src.clinical_rules.clinical.mixed.calculate_rmi_i.function.calculate_rmi_i
+  original_disposition: clinical
+  included: false
+  status: version_not_confirmed
+  source_ids:
+  - ru_adnexal_mass_2025
+  pdf_pages: []
+  section: null
+  role: clinical_formula
+  reason_ru: В КР названа модель RMI, но версия RMI I и ее формула/множители не приведены достаточно явно для отождествления
+    этой реализации с КР.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- CA-125+УЗ-признаки+менопаузальный статус. Для клинически выявленного образования, не скрининг населения и не окончательный
+  диагноз.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+sources:
+- id: nice_cg122
+  title: 'NICE CG122: RMI I'
+  url: https://www.nice.org.uk/guidance/cg122/chapter/recommendations
+- id: ru_adnexal_mass_2025
+  title: 'КР РФ: Доброкачественные новообразования яичников'
+  url: https://drive.google.com/file/d/1gPndCAAaF38_Ok3TgdKu7LdCPbBoPyL7/view
+- id: nice_cg122_full_2026
+  title: 'NICE CG122: полный документ, приложение RMI I, редакция 2026'
+  url: https://www.nice.org.uk/guidance/cg122/resources/ovarian-cancer-recognition-and-initial-management-pdf-35109446543557
+fields:
+- id: ca125_u_ml
+  question: Какова концентрация CA-125 в результате анализа крови?
+  data_kind: laboratory_analysis
+  respondent: laboratory_record
+  binding:
+  - ca125_u_ml
+  answer:
+    type: number
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 1000000
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: U/mL
+    label: Ед/мл
+  analysis:
+    name_ru: CA-125
+    specimen_ru: Кровь; материал и реагенты по инструкции аналитической платформы
+    is_laboratory_test: true
+    reference_interval: null
+    source_required: true
+    unit_submission_required: true
+  help_ru: Перенесите значение из лабораторного результата в указанных единицах. Референсный интервал зависит от
+    метода; границы ввода не являются нормой.
+  submission_format: quantity
+- id: menopausal_status
+  question: Какой менопаузальный статус установлен врачом?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - menopausal_status
+  answer:
+    type: string
+    required: true
+    nullable: false
+    options:
+    - value: premenopausal
+      label: До менопаузы
+    - value: postmenopausal
+      label: После менопаузы
+  help_ru: 'Для RMI I определение NICE: более года без менструаций либо возраст старше 50 лет после гистерэктомии;
+    статус устанавливает врач. Не выводите его только из произвольного возрастного порога.'
+- id: multilocular
+  question: Выявлена ли многокамерность придаткового образования по УЗИ?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - multilocular
+  answer:
+    type: boolean
+    required: true
+    nullable: false
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+- id: solid_areas
+  question: Выявлены ли солидные участки придаткового образования по УЗИ?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - solid_areas
+  answer:
+    type: boolean
+    required: true
+    nullable: false
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+- id: bilateral
+  question: Подтверждено ли двустороннее поражение по данным визуализации?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - bilateral
+  answer:
+    type: boolean
+    required: true
+    nullable: false
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+- id: ascites
+  question: Выявлен ли асцит?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - ascites
+  answer:
+    type: boolean
+    required: true
+    nullable: false
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+- id: metastases
+  question: Выявлены ли признаки метастазов при обследовании?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - metastases
+  answer:
+    type: boolean
+    required: true
+    nullable: false
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+rules: []
+result:
+  description_ru: безразмерный индекс RMI I
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/mixed/calculate_rmi_i/example_answers.json

@@ -1,0 +1,14 @@
+{
+  "form_id": "calculate_free_androgen_index",
+  "synthetic_example_only": true,
+  "answers": {
+    "testosterone_nmol_l": {
+      "value": 2,
+      "unit": "nmol/L"
+    },
+    "shbg_nmol_l": {
+      "value": 40,
+      "unit": "nmol/L"
+    }
+  }
+}

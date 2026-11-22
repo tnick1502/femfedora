@@ -1,0 +1,55 @@
+schema_version: '1.0'
+tool_id: assess_hypertensive_warning
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: Тяжёлое АД ≥160 систолическое или ≥110 диастолическое либо опасный симптом имеет приоритет; остальная
+  ветвь при ≥140 или ≥90.
+unit_ru: категория и основания
+missing_data_ru: Неизвестные факторы/PCR отмечаются; опасный известный признак не отменяется пропусками.
+rules:
+- condition_ru: САД≥160 ИЛИ ДАД≥110 ИЛИ опасный симптом
+  code: urgent_assessment
+  conclusion_ru: Требуется срочная оценка; не ждать анализа мочи для эскалации.
+  urgent: true
+- condition_ru: АД≥140/90, срок≥20+0 и PCR≥30 либо подтверждённая органная/плацентарная дисфункция
+  code: preeclampsia_assessment
+  conclusion_ru: Требуется оценка на преэклампсию с повторным АД и полным контекстом.
+  urgent: false
+- condition_ru: Повышенное АД без перечисленного сочетания
+  code: hypertension_assessment
+  conclusion_ru: Требуется оценка гипертензии.
+  urgent: false
+- condition_ru: АД не повышено, но есть положительный фактор или PCR≥30
+  code: clinical_assessment
+  conclusion_ru: Есть основания для клинической оценки независимо от данного АД.
+  urgent: false
+- condition_ru: Известных оснований нет, есть пропуски
+  code: insufficient_data
+  conclusion_ru: Не все компоненты предупреждения оценены.
+  urgent: false
+- condition_ru: Все компоненты оценены, триггеров нет
+  code: no_listed_warning_trigger
+  conclusion_ru: Перечисленные триггеры не выявлены; осложнения не исключены.
+  urgent: false
+notes_ru: 'Опасные симптомы: сильная головная боль, нарушения зрения, выраженная боль в эпигастрии/правом подреберье,
+  одышка, судороги. Одна пара АД не устанавливает диагноз; это неполный компонент предупреждения NICE/ISSHP. PCR
+  — общий белок мг/ммоль, не ACR.'
+recall_period_ru: По клиническому протоколу и дате обследования
+source_ids:
+- nice_ng133
+- isshp_2021
+python_return_annotation: Assessment
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru:
+  value: Числовое значение, стадия или null; смысл специфичен для функции.
+  category: Код результата; русская расшифровка в rules.
+  rule_id: Версия реализованного правила.
+  source_ids: Идентификаторы первоисточников.
+  reasons: Известные основания, не обязательно переведённые внутренние коды.
+  missing: Неизвестные/пропущенные компоненты; не равны отрицательным.
+  urgent: Сигнал срочности только внутри области данного алгоритма; False не гарантирует отсутствие срочности.
+codes_match_returned_category: true

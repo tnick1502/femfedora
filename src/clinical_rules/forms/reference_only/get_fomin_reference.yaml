@@ -1,0 +1,128 @@
+schema_version: '1.0'
+id: get_fomin_reference
+title: Материалы 34 разделов и 5 скрытых компонентов
+language: ru
+form_kind: service_query
+function:
+  import_path: src.clinical_rules.reference_only.catalog.get_fomin_reference
+  fixed_arguments: {}
+  containers: {}
+clinical_status: reference_only
+software_clinical_approval: false
+russian_guidelines:
+  api: get_fomin_reference
+  canonical_api: src.clinical_rules.reference_only.catalog.get_fomin_reference
+  original_disposition: reference_only
+  included: false
+  status: service_function_not_a_clinical_recommendation
+  source_ids: []
+  pdf_pages: []
+  section: null
+  role: reference_access
+  reason_ru: Служебная функция доступа к данным; не пациентский медицинский тест.
+  fixed_arguments: {}
+  software_clinical_approval: false
+instructions_ru:
+- Архивные документы сохранены для трассировки; clinical_use_approved=False.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+- Это служебная форма запроса, а не медицинская анкета пациента.
+sources:
+- id: fomin
+  title: 'Клиника Фомина: снимок всех 34 разделов'
+  url: https://calculator.fomin-clinic.ru/
+fields:
+- id: tool_id
+  question: Какой раздел исходного каталога требуется открыть?
+  data_kind: service
+  respondent: clinician
+  binding:
+  - tool_id
+  answer:
+    type: string
+    required: true
+    nullable: false
+    options:
+    - value: free-androgens
+      label: Калькулятор ИСА
+    - value: bmi
+      label: Калькулятор ИМТ
+    - value: roma
+      label: Калькулятор индекса ROMA
+    - value: ferriman-gallwey-scale
+      label: Шкала Ферримана-Галлвея
+    - value: pain-scale
+      label: Шкала оценки боли
+    - value: ludwig-scale
+      label: Шкала Людвига
+    - value: contraceptives
+      label: Таблица контрацептивов
+    - value: risk-vteo
+      label: Оценка риска ВТЭО во время беременности и после родов
+    - value: test-preeclampsia
+      label: Определение группы риска развития преэклампсии
+    - value: postnatal-depression-scale
+      label: Эдинбургская шкала послеродовой депрессии
+    - value: contraceptives-test
+      label: Чек-лист перед назначением комбинированных гормональных контрацептивов
+    - value: progestin-oral-contraceptives-questioner
+      label: Чек-лист перед назначением чисто прогестиновых оральных контрацептивов
+    - value: uterus-contraception-questioner
+      label: Чек-лист перед установкой металлсодержащего ВМК
+    - value: mirena-usage-questioner
+      label: Чек-лист перед установкой ЛНГ-ВМС
+    - value: contraception-implant-impalion-questioner
+      label: Чек-лист перед установкой чисто прогестинового контрацептивного имплантата
+    - value: injection-contraception-usage-questioner
+      label: Чек-лист перед использованием прогестиновых инъекционных контрацептивов
+    - value: prolaps-test
+      label: Анкета для пациенток с пролапсом
+    - value: omk
+      label: Диагностика ОМК
+    - value: test-pms
+      label: Определение диагноза "ПМДР"
+    - value: express-diagnostic-migrain
+      label: Экспресс-диагностика мигренозной головной боли
+    - value: krips
+      label: 'Критерии преждевременного семяизвержения (КРИПС) '
+    - value: pedt
+      label: Опрос для диагностики преждевременной эякуляции (PEDT)
+    - value: ams
+      label: Опрос по симптомам старения у мужчин (AMS)
+    - value: mief
+      label: Опрос по диагностике эректильной дисфункции (МИЭФ-5)
+    - value: pto
+      label: POP-Q и Baden-Walker
+    - value: rmi
+      label: Калькулятор индекса RMI I
+    - value: breast-development-scale
+      label: Оценка развития молочных желез, шкала Таннера
+    - value: adenomioz
+      label: Ультразвуковые признаки аденомиоза, MUSA 2022
+    - value: figo
+      label: 'Миома матки: классификация FIGO'
+    - value: uterus-bleeding
+      label: Оценка интенсивности маточных кровотечений
+    - value: differential-diagnostics-holestaz
+      label: Дифференциальная диагностика внутрипеченочного холестаза беременных
+    - value: nmg-for-vteo
+      label: Дозы НМГ для профилактики ВТЭО во время беременности и после родов
+    - value: profilactic-vteo
+      label: Профилактика ВТЭО при наличии тромбофилии и/или ВТЭО во время беременности и после родов
+    - value: int-colposcopy-classification
+      label: Международная классификация кольпоскопических терминов
+    - value: caro
+      label: Индекс Caro
+    - value: homa
+      label: HOMA1-IR
+    - value: quicki
+      label: QUICKI
+    - value: qol
+      label: 'UFS-QOL: исходная PDF-анкета'
+    - value: pelvis-pain
+      label: 'Анкета тазовой боли: исходный PDF'
+rules: []
+result:
+  description_ru: отдельный словарь; local_assets — пути относительно корня проекта
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: forms/examples/get_fomin_reference.json

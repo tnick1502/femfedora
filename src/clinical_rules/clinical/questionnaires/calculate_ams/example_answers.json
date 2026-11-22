@@ -1,0 +1,23 @@
+{
+  "form_id": "calculate_ams",
+  "synthetic_example_only": true,
+  "answers": {
+    "item_scores_01": 1,
+    "item_scores_02": 1,
+    "item_scores_03": 1,
+    "item_scores_04": 1,
+    "item_scores_05": 1,
+    "item_scores_06": 1,
+    "item_scores_07": 1,
+    "item_scores_08": 1,
+    "item_scores_09": 1,
+    "item_scores_10": 1,
+    "item_scores_11": 1,
+    "item_scores_12": 1,
+    "item_scores_13": 1,
+    "item_scores_14": 1,
+    "item_scores_15": 1,
+    "item_scores_16": 1,
+    "item_scores_17": 1
+  }
+}

@@ -1,0 +1,43 @@
+schema_version: '1.0'
+tool_id: calculate_ams
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: Сумма 17 пунктов, каждый 1–5.
+unit_ru: баллы 17–85
+missing_data_ru: Пропуски не допускаются.
+rules:
+- condition_ru: 17–26
+  code: minimal
+  conclusion_ru: Минимальная выраженность симптомов по AMS.
+  urgent: false
+- condition_ru: 27–36
+  code: mild
+  conclusion_ru: Лёгкая выраженность симптомов по AMS.
+  urgent: false
+- condition_ru: 37–49
+  code: moderate
+  conclusion_ru: Умеренная выраженность симптомов по AMS.
+  urgent: false
+- condition_ru: 50–85
+  code: severe
+  conclusion_ru: Выраженные симптомы по AMS.
+  urgent: false
+notes_ru: AMS не подтверждает и не исключает гипогонадизм и не определяет показания к тестостерону.
+recall_period_ru: Текущее состояние по оригинальной анкете AMS.
+source_ids:
+- ams_original
+python_return_annotation: Assessment
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru:
+  value: Числовое значение, стадия или null; смысл специфичен для функции.
+  category: Код результата; русская расшифровка в rules.
+  rule_id: Версия реализованного правила.
+  source_ids: Идентификаторы первоисточников.
+  reasons: Известные основания, не обязательно переведённые внутренние коды.
+  missing: Неизвестные/пропущенные компоненты; не равны отрицательным.
+  urgent: Сигнал срочности только внутри области данного алгоритма; False не гарантирует отсутствие срочности.
+codes_match_returned_category: true

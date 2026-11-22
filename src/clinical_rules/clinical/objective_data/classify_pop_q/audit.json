@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "classify_pop_q",
+  "title_ru": "Стадия POP-Q",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "restricted_pending_expert_protocol_resolution",
+  "source_anchor_ru": "ICS POP-Q teaching document, stage 0 and I–IV; сопоставление с ICS Standards и КР пролапса.",
+  "verified_ru": "Проверены −1/+1/TVL−2, согласованность точек и D≤C. Выявлена неоднозначность стадии 0 при сохранённой D и более низкой C. Такой вход теперь отклоняется для ручного стадирования.",
+  "residual_limits_ru": [
+    "Реализация намеренно не разрешает спорный критерий C/D самостоятельно; требуется экспертное закрепление выбранного протокола.",
+    "TVL 4–20 — программная область, не универсальная анатомическая норма.",
+    "В российской подборке функция отсутствует из-за несовпадения точной версии критерия."
+  ],
+  "issue_ids": [
+    "D10"
+  ],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [
+    {
+      "id": "D10",
+      "severity": "P1",
+      "status": "mitigated_requires_expert_resolution",
+      "description_ru": "POP-Q: спорный апикальный критерий C/D не разрешён догадкой; такой ввод блокируется для ручного стадирования."
+    }
+  ],
+  "primary_source_ids": [
+    "ics_popq"
+  ],
+  "form_fields_reviewed": 7,
+  "signature": "(aa_cm: 'float', ba_cm: 'float', c_cm: 'float', ap_cm: 'float', bp_cm: 'float', total_vaginal_length_cm: 'float', d_cm: 'float | None') -> 'Assessment'",
+  "russian_guidelines": {
+    "api": "classify_pop_q",
+    "canonical_api": "src.clinical_rules.clinical.objective_data.classify_pop_q.function.classify_pop_q",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "source_boundary_discrepancy",
+    "source_ids": [
+      "ru_prolapse_2024"
+    ],
+    "pdf_pages": [],
+    "section": null,
+    "role": "standardized_examination_classification",
+    "reason_ru": "POP-Q прямо описан в КР, но в тексте IV стадия указана >TVL−2, в реализации ICS ≥TVL−2. На спорной границе соответствие не объявляется.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "ca2d1d3e4a6d0b3b897286bdcd72f028595b7e2763fe645e0727ed6b826ef857",
+    "form.yaml": "e7c6e85644d4129f1e34c1458d1725464eb7126c6312b53ee9a71f8891d0a7c8",
+    "results.yaml": "9bd30390ef42df51d72d9ddcc84d070796f548dd3744f91298e7c7486e57b328",
+    "materials.json": "b7946b2d4adcd2e741f3b3d9c8c6a15e262d2e91ea9f44b85fbc32af21e8d25a",
+    "test_cases.json": "30245f1f8bfeeb2b49033c9d0e1b050c21f17c960b3e6c51d4b85ecff656ed88",
+    "test_function.py": "63c116cd7d10cb3866e2cdbfc3043ed0c329ce364b6764c3a5c4dda4db7d5a2c",
+    "example_answers.json": "28f192d24c09054db2ab87637ccf3b177621110643c08e6aee3d4161da07e4d2",
+    "example_result.json": "cb6621fc8b9005f1d460d84c113be15b41dedac49be52537555a31d0b3615059",
+    "README.md": "f8ebbb19a779c56286cbda64bb6a4624f5203f5fd1ad858647fdc0c14228d951",
+    "AUDIT.md": "bececa8293fed0be4bcbd8c7271774aa3dcdfbc17b3a17d58e3d9f4f82d8421f"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

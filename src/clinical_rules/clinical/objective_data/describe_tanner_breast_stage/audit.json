@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "describe_tanner_breast_stage",
+  "title_ru": "Стадия молочных желез Tanner B1–B5",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "Tanner/Marshall 1969; КР СПЯ 2025, раздел 2.2 и приложение Г2, PDF 64–65 / печатные 65–66.",
+  "verified_ru": "Все пять описаний сопоставлены с таблицей: бугорок, увеличение, вторичное возвышение, зрелый контур. Проверены B1–B5 и запрет иных значений.",
+  "residual_limits_ru": [
+    "Функция описывает установленную стадию молочных желез; возраст и лобковое оволосение не выводятся.",
+    "Рисунки не заменяют осмотр/пальпацию и не являются автоматическим распознаванием."
+  ],
+  "issue_ids": [],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [],
+  "primary_source_ids": [
+    "tanner_1969"
+  ],
+  "form_fields_reviewed": 1,
+  "signature": "(observed_stage: 'int') -> 'str'",
+  "russian_guidelines": {
+    "api": "describe_tanner_breast_stage",
+    "canonical_api": "src.clinical_rules.clinical.objective_data.describe_tanner_breast_stage.function.describe_tanner_breast_stage",
+    "original_disposition": "clinical",
+    "included": true,
+    "status": "documented_in_reviewed_russian_guideline",
+    "source_ids": [
+      "ru_pcos_2025"
+    ],
+    "pdf_pages": [
+      10,
+      64,
+      65
+    ],
+    "section": "2.2; приложение Г2",
+    "role": "manual_classification_component",
+    "reason_ru": "Рекомендована оценка по Tanner; функция описывает только молочные железы, не полное половое развитие.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "printed_pages": [
+      11,
+      65,
+      66
+    ],
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "77af7c068d25a8a648a7925d477faa947ff5a2820adb19930370cae031b01b55",
+    "form.yaml": "5004e4c75a297f8f80be2f3accba25e70c263babce69039036c1c08ae3f09281",
+    "results.yaml": "1420fb023981593d117ed8fc986a3565027c6c69ab950e006501281f1c84b922",
+    "materials.json": "b17aabc04684e11225d11645cb09f120852272e1016d8003a17e2b3814fee51c",
+    "test_cases.json": "d2e58f5c6f578a5a07d16ff956827ea7459b7f78fcf8b0842934160c9aaab0ae",
+    "test_function.py": "13c9f32169edf937cc39765e1c12710414245671c4475e6bfda6ebfe509080c3",
+    "example_answers.json": "03d634b548feee2000a9ef0cd0f9f6f76c0421429c0ee35ee625243c5344b07c",
+    "example_result.json": "a8f89f0f9b7115940722ca1f7b9d31863c9b881da39a815ebb59b932347d8544",
+    "README.md": "e7934fb8126756caf5aa90447d5ec75c797f8ce8bf56d5767d599977142b937b",
+    "AUDIT.md": "5b3c5e5e4567ae5f341021a9ba4779f9fbfacfd863b073c7bfd27927081d4918"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

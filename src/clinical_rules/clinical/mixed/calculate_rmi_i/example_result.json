@@ -1,0 +1,15 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "calculate_rmi_i",
+  "arguments": {
+    "ca125_u_ml": 35,
+    "menopausal_status": "premenopausal",
+    "multilocular": false,
+    "solid_areas": false,
+    "bilateral": false,
+    "ascites": false,
+    "metastases": false
+  },
+  "result": 0.0,
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

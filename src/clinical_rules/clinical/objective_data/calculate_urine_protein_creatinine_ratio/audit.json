@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_urine_protein_creatinine_ratio",
+  "title_ru": "Белок/креатинин мочи",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "NICE NG133, Assessment of proteinuria; общий белок/креатинин в разовой моче.",
+  "verified_ru": "Подтверждены мг/л и ммоль/л одной порции, результат мг/ммоль. Ноль/подмена единиц/переполнение отклоняются.",
+  "residual_limits_ru": [
+    "Не ACR альбумина, не мг/г и не г/сутки.",
+    "Само отношение не устанавливает преэклампсию; порог задаёт отдельная клиническая ветвь."
+  ],
+  "issue_ids": [],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [],
+  "primary_source_ids": [
+    "nice_ng133"
+  ],
+  "form_fields_reviewed": 2,
+  "signature": "(protein_mg_l: 'float', creatinine_mmol_l: 'float') -> 'float'",
+  "russian_guidelines": {
+    "api": "calculate_urine_protein_creatinine_ratio",
+    "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_urine_protein_creatinine_ratio.function.calculate_urine_protein_creatinine_ratio",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "different_analyte_and_units",
+    "source_ids": [
+      "ru_pe_2024"
+    ],
+    "pdf_pages": [],
+    "section": null,
+    "role": "clinical_formula",
+    "reason_ru": "В проверенном российском документе указано альбумин/креатинин в мг/г; эта функция считает общий белок/креатинин в мг/ммоль. Их нельзя считать одним тестом.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "e9ffcd5c963e8bf86be6ff3f42e6ca45b07a82f7ade9b6bff6413b1c1bce804e",
+    "form.yaml": "dcafaabc0dcbf2ea7388d6409451f8f67b5e2df7a9aec80841c0bb264c9ede02",
+    "results.yaml": "3351092d9f64e89193f6996ff44b3b1c88cf454c14b120d4279323fe50f1199b",
+    "materials.json": "4cec9a067e39d1b1295b0c80beed3eb146e102f020b43c06acf29ca5c6f1efde",
+    "test_cases.json": "79809340a0b866b528abff791c295821d4d3b83ad31e1f6278bf04fdcaccdc66",
+    "test_function.py": "8510c19d8683a302a1d1ea6a9b74d1dd11a5003753fe01262bb30a3f54bfd7c1",
+    "example_answers.json": "8a3f5946b096507a49ba1f373bba47f0c97b98b208709b1af94c9dd989ac8f29",
+    "example_result.json": "9615c8bcbd6dfb472fad66809cccf518874018c4467b335ceed2bc19407ff23c",
+    "README.md": "c04400530c6cecada0c4d84da24cb45da519f64674cbbb52f34687f1ae7d3f56",
+    "AUDIT.md": "7f9b2016ff32031edac293f7a0f50fcc100a82ce45e696a0010ae60d6a694da8"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

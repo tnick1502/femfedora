@@ -1,0 +1,8 @@
+{
+  "form_id": "calculate_due_date",
+  "synthetic_example_only": true,
+  "answers": {
+    "reference_date": "2026-11-03",
+    "gestational_age_days": 140
+  }
+}

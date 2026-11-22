@@ -1,0 +1,7 @@
+{
+  "form_id": "describe_tanner_breast_stage",
+  "synthetic_example_only": true,
+  "answers": {
+    "observed_stage": 1
+  }
+}

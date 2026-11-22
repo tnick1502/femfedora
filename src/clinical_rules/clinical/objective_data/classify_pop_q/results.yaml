@@ -1,0 +1,50 @@
+schema_version: '1.0'
+tool_id: classify_pop_q
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: Ведущая точка = max(Aa,Ba,C,Ap,Bp). Измерения в см относительно гимена, TVL при вправленном пролапсе.
+unit_ru: стадия 0–IV
+missing_data_ru: Все точки, кроме D при отсутствии шейки, обязательны; согласованность Ba≥Aa, Bp≥Ap, D≤C.
+rules:
+- condition_ru: Все стеночные точки −3 и C≤−(TVL−2); проверяется первым
+  code: stage_0
+  conclusion_ru: Стадия 0 по реализованным критериям ICS POP-Q.
+  urgent: false
+- condition_ru: Не стадия 0, ведущая точка <−1
+  code: stage_1
+  conclusion_ru: Стадия I POP-Q.
+  urgent: false
+- condition_ru: −1≤ведущая точка≤1
+  code: stage_2
+  conclusion_ru: Стадия II POP-Q.
+  urgent: false
+- condition_ru: 1<ведущая точка<TVL−2
+  code: stage_3
+  conclusion_ru: Стадия III POP-Q.
+  urgent: false
+- condition_ru: ведущая точка≥TVL−2
+  code: stage_4
+  conclusion_ru: Стадия IV POP-Q.
+  urgent: false
+notes_ru: В точном равенстве TVL−2 используется IV по принятой ICS-реализации. В архивных КР РФ знак отличается;
+  российский профиль не заявлен. Взрослые, TVL 4–20 см. Стадия не выбирает лечение. При C>−(TVL−2) и D≤−(TVL−2),
+  когда все стеночные точки −3, требуется ручная оценка; функция отклоняет такой ввод вместо выбора между противоречащими
+  трактовками стадии 0.
+recall_period_ru: По клиническому протоколу и дате обследования
+source_ids:
+- ics_popq
+python_return_annotation: Assessment
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru:
+  value: Числовое значение, стадия или null; смысл специфичен для функции.
+  category: Код результата; русская расшифровка в rules.
+  rule_id: Версия реализованного правила.
+  source_ids: Идентификаторы первоисточников.
+  reasons: Известные основания, не обязательно переведённые внутренние коды.
+  missing: Неизвестные/пропущенные компоненты; не равны отрицательным.
+  urgent: Сигнал срочности только внутри области данного алгоритма; False не гарантирует отсутствие срочности.
+codes_match_returned_category: true

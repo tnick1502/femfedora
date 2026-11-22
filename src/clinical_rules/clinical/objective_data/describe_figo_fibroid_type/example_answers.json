@@ -1,0 +1,7 @@
+{
+  "form_id": "describe_figo_fibroid_type",
+  "synthetic_example_only": true,
+  "answers": {
+    "observed_type": "4"
+  }
+}

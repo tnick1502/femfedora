@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_hypertensive_warning",
+  "title_ru": "Предупреждающие признаки гипертензивного осложнения",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "NICE NG133; ISSHP 2021: ≥140/90, тяжёлое ≥160/110, PCR≥30 мг/ммоль, контекст после 20 недель.",
+  "verified_ru": "Проверены сочетания АД, опасных симптомов, срока, PCR и пропусков. Срочное известное основание не зависит от получения мочи.",
+  "residual_limits_ru": [
+    "Составленный компонент предупреждения не является отдельно валидированным триажем.",
+    "Одна пара АД не ставит диагноз; послеродовые состояния требуют другого контекста."
+  ],
+  "issue_ids": [],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [],
+  "primary_source_ids": [
+    "nice_ng133",
+    "isshp_2021"
+  ],
+  "form_fields_reviewed": 11,
+  "signature": "(systolic_mmhg: 'float', diastolic_mmhg: 'float', gestational_age_days: 'int', urine_pcr_mg_mmol: 'float | None', factors: 'Mapping[str, bool | None]') -> 'Assessment'",
+  "russian_guidelines": {
+    "api": "assess_hypertensive_warning",
+    "canonical_api": "src.clinical_rules.clinical.mixed.assess_hypertensive_warning.function.assess_hypertensive_warning",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "author_combination_not_official_score",
+    "source_ids": [
+      "ru_pe_2024"
+    ],
+    "pdf_pages": [],
+    "section": null,
+    "role": "guideline_warning_component",
+    "reason_ru": "Авторский компонент предупреждений по NICE/ISSHP; не самостоятельная российская утвержденная шкала.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "806566fd18aa7df5d2e9f40037eb8e496191f4a5b73705c18d5a98c374167750",
+    "form.yaml": "d780c5d31ae2a0ed4d4a0e85b0a60ed53450a8eade84dbe18cf8e6c411b32443",
+    "results.yaml": "72bb539c3ed1ada2c7ef790d371ac772f68b8a97915a1490fb8c74c53f8f4e16",
+    "materials.json": "03db4bd202be6c33f58c78dcc0c8a7a8aeaa8420687b3e962d161038ee16954a",
+    "test_cases.json": "387665fc9a561185006cb2b8f596e0a252e9ddb84232e9608c1428102ba836d7",
+    "test_function.py": "833f0090c447e2daf95b602dbefaa6904c0d025462498010b0c49ac03ff7314f",
+    "example_answers.json": "87ae7f0a988934779abd7585f00cd1ddaa2a9c981841f5cfee5322f30f5c0af8",
+    "example_result.json": "be3e2e55b8cc1aca62934165e82c069897d5711583bdaa0affae03fc5efd3291",
+    "README.md": "c0450376c4a9b798dad6a38ef1d5bbd817be2c770575b820b772be293068b592",
+    "AUDIT.md": "9a3d1d7fe910e665018f27f29b0b3e7079d262ca77cb96c0633c2a58c8394098"
+  },
+  "shared_dependency_sha256": {
+    "clinical/mixed/_constants.py": "13957e3e3e38ad1d29e2cd51c7a7eaabab50509be41f0e2af2dc44349a542801",
+    "clinical/objective_data/_shared.py": "ed6a77d78444a6dd0fb5ebafcd8d6e8b795ae1eae118f1eeabc27e664bd3f1c9",
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

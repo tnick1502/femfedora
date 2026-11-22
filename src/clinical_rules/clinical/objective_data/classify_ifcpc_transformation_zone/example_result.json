@@ -1,0 +1,10 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "classify_ifcpc_transformation_zone",
+  "arguments": {
+    "junction_visibility": "fully_visible",
+    "endocervical_component": false
+  },
+  "result": 1,
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

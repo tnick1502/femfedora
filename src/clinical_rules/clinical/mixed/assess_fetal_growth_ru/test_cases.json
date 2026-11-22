@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_fetal_growth_ru",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "equal10",
+      "arguments": {
+        "efw_centile": 10,
+        "abdominal_circumference_centile": 10,
+        "reference_standard": "Synthetic reference v1",
+        "abnormal_doppler": false,
+        "growth_deceleration": false
+      },
+      "expected": {
+        "category": "no_listed_growth_trigger"
+      }
+    },
+    {
+      "id": "below10",
+      "arguments": {
+        "efw_centile": 9.9,
+        "abdominal_circumference_centile": 10,
+        "reference_standard": "Synthetic reference v1",
+        "abnormal_doppler": false,
+        "growth_deceleration": false
+      },
+      "expected": {
+        "category": "small_for_gestational_age_criteria"
+      }
+    },
+    {
+      "id": "equal3",
+      "arguments": {
+        "efw_centile": 3,
+        "abdominal_circumference_centile": 10,
+        "reference_standard": "Synthetic reference v1",
+        "abnormal_doppler": false,
+        "growth_deceleration": false
+      },
+      "expected": {
+        "category": "small_for_gestational_age_criteria"
+      }
+    },
+    {
+      "id": "below3",
+      "arguments": {
+        "efw_centile": 2.9,
+        "abdominal_circumference_centile": 10,
+        "reference_standard": "Synthetic reference v1",
+        "abnormal_doppler": false,
+        "growth_deceleration": false
+      },
+      "expected": {
+        "category": "fgr_criterion_met"
+      }
+    },
+    {
+      "id": "small_doppler",
+      "arguments": {
+        "efw_centile": 9,
+        "abdominal_circumference_centile": 10,
+        "reference_standard": "Synthetic reference v1",
+        "abnormal_doppler": true,
+        "growth_deceleration": false
+      },
+      "expected": {
+        "category": "fgr_criterion_met"
+      }
+    },
+    {
+      "id": "deceleration_above10",
+      "arguments": {
+        "efw_centile": 50,
+        "abdominal_circumference_centile": 10,
+        "reference_standard": "Synthetic reference v1",
+        "abnormal_doppler": false,
+        "growth_deceleration": true
+      },
+      "expected": {
+        "category": "fgr_criterion_met"
+      }
+    },
+    {
+      "id": "missing",
+      "arguments": {
+        "efw_centile": null,
+        "abdominal_circumference_centile": 10,
+        "reference_standard": "Synthetic reference v1",
+        "abnormal_doppler": false,
+        "growth_deceleration": false
+      },
+      "expected": {
+        "category": "insufficient_data"
+      }
+    },
+    {
+      "id": "positive_with_missing",
+      "arguments": {
+        "efw_centile": 2,
+        "abdominal_circumference_centile": null,
+        "reference_standard": "Synthetic reference v1",
+        "abnormal_doppler": false,
+        "growth_deceleration": false
+      },
+      "expected": {
+        "category": "fgr_criterion_met"
+      }
+    },
+    {
+      "id": "missing_standard",
+      "arguments": {
+        "efw_centile": 10,
+        "abdominal_circumference_centile": 10,
+        "reference_standard": " ",
+        "abnormal_doppler": false,
+        "growth_deceleration": false
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

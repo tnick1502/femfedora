@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_sf_mpq2",
+  "title_ru": "SF-MPQ-2: характеристики боли",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "Lovejoy et al., PMC3513374: Methods / Measures; архивная форма 22 пунктов.",
+  "verified_ru": "Подтверждены 22 ответа 0–10 за неделю, среднее total и четыре состава подшкал. Проверены все 22 отдельные позиции. Пункты 23–24 архивного PDF не суммируются.",
+  "residual_limits_ru": [
+    "Подшкала neuropathic не устанавливает механизм боли.",
+    "Полная форма обязательна; пропуски не импутируются.",
+    "Краткие русские дескрипторы не являются подтверждённым валидированным переводом."
+  ],
+  "issue_ids": [
+    "D01"
+  ],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+    }
+  ],
+  "primary_source_ids": [
+    "sf_mpq2"
+  ],
+  "form_fields_reviewed": 22,
+  "signature": "(item_scores: 'Sequence[float]') -> 'dict[str, float]'",
+  "russian_guidelines": {
+    "api": "calculate_sf_mpq2",
+    "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_sf_mpq2.function.calculate_sf_mpq2",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "not_confirmed_in_reviewed_sources",
+    "source_ids": [],
+    "pdf_pages": [],
+    "section": null,
+    "role": "validated_questionnaire_scoring",
+    "reason_ru": "Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "e8ae83857c874167d1d10429bdf4835e8fbedcf34b0d8db6f7781107b822cdc3",
+    "form.yaml": "3fde1751ec7e829db3d506ddb90171de4c3240f9631af000f5cc6d3a7cd592df",
+    "results.yaml": "981b5b54f80f0f3e9f7603861c84db3dba1072bb28a3910973219581f57e29c0",
+    "materials.json": "930f3562158c06d680c7c792e9ff9cd63916d1d3e26cb79b1fce24fd76549778",
+    "test_cases.json": "4bf806d4db1a94323a3e1885db34775fa648598d35edbdfc49db2a25c8693f39",
+    "test_function.py": "958f791a23d80c46ba72699bb2613b61f1d38f1969f57efb8da557c8295671d5",
+    "example_answers.json": "b863913ae38b1e70a53b83a5c808fad27039a6d23e56bd986b5b5976e3455476",
+    "example_result.json": "2d0f3cce3078a9987d3a65ca2e96329db7c7da4c44f0de37dfe0687f18ab7ead",
+    "README.md": "fcb20efa44e82952b03a3acb02e6ea79294da4892a137ab1795ac6c7e831d8e9",
+    "AUDIT.md": "8f0c9197eef51aab6a5d94c4bf5dfdd4b9ef87fbc7c39ba22ef8ecece204d229"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

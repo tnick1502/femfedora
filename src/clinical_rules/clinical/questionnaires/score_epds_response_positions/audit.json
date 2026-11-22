@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "score_epds_response_positions",
+  "title_ru": "Кодирование стандартной формы EPDS",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "COPE и КР послеродового периода 2024: пункты 1,2,4 прямо, 3,5–10 обратно.",
+  "verified_ru": "Перебраны все 4^10 позиций исходной формы. Проверена точная обратная индексация и последующее соответствие обеим версиям EPDS.",
+  "residual_limits_ru": [
+    "Это адаптер кодирования, не отдельный медицинский тест и не проверка срочности.",
+    "Неприменим к форме с переставленными вариантами или к уже закодированным баллам."
+  ],
+  "issue_ids": [
+    "D01"
+  ],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+    }
+  ],
+  "primary_source_ids": [
+    "cope_epds"
+  ],
+  "form_fields_reviewed": 10,
+  "signature": "(response_positions: 'Sequence[int]') -> 'tuple[int, ...]'",
+  "russian_guidelines": {
+    "api": "score_epds_response_positions",
+    "canonical_api": "src.clinical_rules.clinical.questionnaires.score_epds_response_positions.function.score_epds_response_positions",
+    "original_disposition": "clinical",
+    "included": true,
+    "status": "documented_in_reviewed_russian_guideline",
+    "source_ids": [
+      "ru_postpartum_care_2024"
+    ],
+    "pdf_pages": [
+      40,
+      41,
+      42
+    ],
+    "section": "Приложение Г1",
+    "role": "response_coding_adapter",
+    "reason_ru": "Кодирование вариантов той же EPDS; не самостоятельная шкала.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "f5d178fddcb60468ec233fa81fb423bdea908d84b7dac5f604c5687c281397f3",
+    "form.yaml": "362629f337968d67c8a8d26b54e804cf1a83a9055870345cdfd5b65ba30cf5f4",
+    "results.yaml": "45f33d5de6e819f9e24d90c564d9efbd388745d0d05ae87b0e657b770ff1185e",
+    "materials.json": "c33e30893b3df56b74cc7b220dc5154103c6668d95ecfb1f8fe7113b0c481f5b",
+    "test_cases.json": "b49e5847e57f02b9acad73d4d7427fd34d005fb4378f30ebbf0fb3dd9f6dd656",
+    "test_function.py": "02e881d1bfd26c99fa6beb50dd591e0801c894c795ae308604abaab6df6fec28",
+    "example_answers.json": "43900606b4e7b44e3be06709bca807c24ab5ec2cb57c2cbfc979a436bf65eb05",
+    "example_result.json": "4fdd2afef74d27e456d96207ca26ab3341210052c804993df1d976d943300980",
+    "README.md": "978a4190251c816e5a156422f1660391f5aba6fca8c643a5d532559156401d28",
+    "AUDIT.md": "4c966dc1b1426bf7cdd8b9cf8a7085c7fac0be25add18ab9be6cd8d0fe1658e0"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

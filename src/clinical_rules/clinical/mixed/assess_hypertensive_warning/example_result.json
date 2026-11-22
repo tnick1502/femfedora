@@ -1,0 +1,32 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "assess_hypertensive_warning",
+  "arguments": {
+    "factors": {
+      "severe_headache": false,
+      "visual_symptoms": false,
+      "severe_epigastric_or_ruq_pain": false,
+      "dyspnoea": false,
+      "seizure": false,
+      "organ_dysfunction_confirmed": false,
+      "uteroplacental_dysfunction_confirmed": false
+    },
+    "systolic_mmhg": 110,
+    "diastolic_mmhg": 70,
+    "gestational_age_days": 140,
+    "urine_pcr_mg_mmol": 3
+  },
+  "result": {
+    "value": null,
+    "category": "no_listed_warning_trigger",
+    "rule_id": "hypertensive_warning_nice_isshp_v1",
+    "source_ids": [
+      "nice_ng133",
+      "isshp_2021"
+    ],
+    "reasons": [],
+    "missing": [],
+    "urgent": false
+  },
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

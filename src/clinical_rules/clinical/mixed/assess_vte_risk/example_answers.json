@@ -1,0 +1,32 @@
+{
+  "form_id": "assess_vte_risk",
+  "synthetic_example_only": true,
+  "answers": {
+    "factors_medical_comorbidity": false,
+    "factors_family_history": false,
+    "factors_smoking": false,
+    "factors_gross_varicose_veins": false,
+    "factors_preeclampsia": false,
+    "factors_art_ivf": false,
+    "factors_multiple_pregnancy": false,
+    "factors_prolonged_labour": false,
+    "factors_postpartum_haemorrhage": false,
+    "factors_preterm_birth": false,
+    "factors_stillbirth": false,
+    "factors_other_surgery": false,
+    "factors_hyperemesis": false,
+    "factors_ohss": false,
+    "factors_systemic_infection": false,
+    "factors_immobility_dehydration": false,
+    "factors_hospital_admission": false,
+    "factors_active_bleeding": false,
+    "age_years": 30,
+    "bmi_at_booking": 24,
+    "parity": 0,
+    "previous_vte": "none",
+    "thrombophilia": "none",
+    "delivery_mode": "undelivered",
+    "gestational_age_days": 140,
+    "phase": "antenatal"
+  }
+}

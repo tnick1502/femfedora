@@ -1,0 +1,725 @@
+{
+  "run_at_utc": "2026-11-03T19:20:41.086509+00:00",
+  "source_files_modified": false,
+  "input_sha256": {
+    "src/clinical_rules/clinical/objective_data/calculate_bmi/function.py": "9a89c2f0406ba5feb5293778e8f6d0b3b3bf21a615738d3fee4c08cad4bfd6d2",
+    "src/clinical_rules/clinical/objective_data/calculate_bmi/test_cases.json": "b5ddc3ea831109b9c332648ee13a00a8969ad0ffad74498285b53eac68fe8018",
+    "src/clinical_rules/clinical/objective_data/calculate_free_androgen_index/function.py": "41c3c3950c513326d09074bd1421b6acbf46820e6c9f0bf13361afe1c0cf6bb7",
+    "src/clinical_rules/clinical/objective_data/calculate_free_androgen_index/test_cases.json": "df1da54d8334ecc97e1eed3ef95abafd893162c20303c372fe5f24180f7d5d88",
+    "src/clinical_rules/clinical/mixed/calculate_rmi_i/function.py": "54e59b87368f40462824180ca7304017ff37a96fe7614e3ca3661f091862bb42",
+    "src/clinical_rules/clinical/mixed/calculate_rmi_i/test_cases.json": "be3ac3197b5a0c9ef6dc879adb21fa06cb36af3af411b4867cacc239772e3699",
+    "src/clinical_rules/clinical/objective_data/calculate_ferriman_gallwey/function.py": "042e59ea470bb6164dc0687baab672ddbdcd175d023940ae5c1c93a3285a8d4c",
+    "src/clinical_rules/clinical/objective_data/calculate_ferriman_gallwey/test_cases.json": "317089a498256b2c286d48857e633cf19b79957849a35cfec132a4e5fe88e32a",
+    "src/clinical_rules/clinical/questionnaires/calculate_pedt/function.py": "5dd1cae902ddbe638f43dc0847a3867c415fdeb98bfadb82228f0eb07e89d481",
+    "src/clinical_rules/clinical/questionnaires/calculate_pedt/test_cases.json": "94955626d9c243d9afeb922ff08f4ccab9ac4c96c717e2c70f7e8724d3625bf8",
+    "src/clinical_rules/clinical/questionnaires/calculate_ams/function.py": "fb3658ddac41fe05a4751e6e6b5552215b61c6f48fc0e29c6f7785638175bd16",
+    "src/clinical_rules/clinical/questionnaires/calculate_ams/test_cases.json": "921040854fd17b9caa6d10de6f12752a2011c7e4e819e057fbfa91ddb5b91172",
+    "src/clinical_rules/clinical/questionnaires/calculate_shim/function.py": "99133b68c6d4af39228c0f9e21bd1a89800173a36fbd081c71c9850dce9f4842",
+    "src/clinical_rules/clinical/questionnaires/calculate_shim/test_cases.json": "11a632f5b9f8a9db71d3ad4706d093aea610cb86a27bf11be391c692000b8c3c",
+    "src/clinical_rules/clinical/questionnaires/calculate_id_migraine/function.py": "69b950ae54cc925de69207fd7543fcaab7c0d979728cae5c0c1d8c96447c751b",
+    "src/clinical_rules/clinical/questionnaires/calculate_id_migraine/test_cases.json": "22cdaaa593bdf4f275ac1ae69cf4e8a8af3ef176939074723e1a00e06205f993",
+    "src/clinical_rules/clinical/questionnaires/calculate_epds/function.py": "2561c58310497296eef0ecd64e868679367f1be96e54b42a3a965d79a48f9dae",
+    "src/clinical_rules/clinical/questionnaires/calculate_epds/test_cases.json": "5417d07fbaf3db5c7ba2870925cfe663739249189267d85ac5d18ee48d933765",
+    "src/clinical_rules/clinical/questionnaires/score_epds_response_positions/function.py": "f5d178fddcb60468ec233fa81fb423bdea908d84b7dac5f604c5687c281397f3",
+    "src/clinical_rules/clinical/questionnaires/score_epds_response_positions/test_cases.json": "b49e5847e57f02b9acad73d4d7427fd34d005fb4378f30ebbf0fb3dd9f6dd656",
+    "src/clinical_rules/clinical/questionnaires/calculate_iciq_ui_sf/function.py": "d9528e3b9d67a13522414b3cc26027613d0d07b27b4ee7088e90df7980dfb522",
+    "src/clinical_rules/clinical/questionnaires/calculate_iciq_ui_sf/test_cases.json": "858bdfe4b114122da087f3f84b1cf5a9f00beb6e4b1db36f66be1a30ac1b6cb9",
+    "src/clinical_rules/clinical/questionnaires/calculate_pfdi20/function.py": "a7f576343a006a2d35de1a5b11e6be03c52b0d95e96558892edfbf48fcc8462c",
+    "src/clinical_rules/clinical/questionnaires/calculate_pfdi20/test_cases.json": "2ff276b81f83b916cadc24435ddfde8997544c480bfea2403faf126797ce389f",
+    "src/clinical_rules/clinical/questionnaires/calculate_pfiq7/function.py": "06cfae4891a21eeb91589c6adccf85623fe0d1d53d3a62bbbf1755ecb76afaa3",
+    "src/clinical_rules/clinical/questionnaires/calculate_pfiq7/test_cases.json": "e9de032a4d43c3dd4595a61916b5d8015114e5aaab8cdfcb4da55a291d248f71",
+    "src/clinical_rules/clinical/questionnaires/calculate_pisq12/function.py": "e0bcd9b0bc51bc6cffb20de2e311dc798867d89b1001536613e445a77ceedb8c",
+    "src/clinical_rules/clinical/questionnaires/calculate_pisq12/test_cases.json": "5a25ad08c1c02dff02f144a6b9c093ffa3d9dffe30c761ee7699d57dba71e7a2",
+    "src/clinical_rules/clinical/questionnaires/calculate_pain_nrs/function.py": "19098b700f035e844422adfd1f0847d52e3aa2db4470dd1697ce04f329eebabe",
+    "src/clinical_rules/clinical/questionnaires/calculate_pain_nrs/test_cases.json": "af9e09ece015bfdf664862d9906cb6b4b9cd32eea9c2086aed54cd6dc7e2ffaf",
+    "src/clinical_rules/clinical/questionnaires/calculate_wong_baker/function.py": "457d4e3a4eb9987f6357722f8380b4a0cd096f1d5830e9cbab0ebee5bfc8fd8c",
+    "src/clinical_rules/clinical/questionnaires/calculate_wong_baker/test_cases.json": "12557df6508c1d3a59024babd2ea55106b837f78bdb6b60ccb96d26e0f9bfe98",
+    "src/clinical_rules/clinical/questionnaires/calculate_ufs_qol/function.py": "029d119207fde2b6453fb65866200a472a59f30d1473900e61c7a6fabe8d4e56",
+    "src/clinical_rules/clinical/questionnaires/calculate_ufs_qol/test_cases.json": "25abb121236f3e72861dc8a71ad98d955c4a46d785aa8858ef5bf914061bcf1a",
+    "src/clinical_rules/clinical/questionnaires/calculate_sf_mpq2/function.py": "e8ae83857c874167d1d10429bdf4835e8fbedcf34b0d8db6f7781107b822cdc3",
+    "src/clinical_rules/clinical/questionnaires/calculate_sf_mpq2/test_cases.json": "4bf806d4db1a94323a3e1885db34775fa648598d35edbdfc49db2a25c8693f39",
+    "src/clinical_rules/clinical/objective_data/calculate_gestational_days/function.py": "0e79fd9eea4be2bf3dec420485bee26e87d09fae08cb1054ab5da68ce5d85c54",
+    "src/clinical_rules/clinical/objective_data/calculate_gestational_days/test_cases.json": "17e7b95837022641e201e5d4a80c067f9fd71471496666684a44fefd8311f889",
+    "src/clinical_rules/clinical/objective_data/calculate_due_date/function.py": "7dc6b6546d1107c337ff761c37c5ee6dc80087411c8a5c789ac02db423802861",
+    "src/clinical_rules/clinical/objective_data/calculate_due_date/test_cases.json": "0146ba16a2a6a04c271412e6fbda9cc5e24cf32182a314a71b4cbe69bdb89860",
+    "src/clinical_rules/clinical/objective_data/calculate_mean_arterial_pressure/function.py": "c5ec88bbb97c20fe7de73858ffe2b906ee9d5fb881378b6593e58a9592c3ea31",
+    "src/clinical_rules/clinical/objective_data/calculate_mean_arterial_pressure/test_cases.json": "741d84d5e04125ed69b8553fc8d1f0516604a73f9bdea7142732548ca7487292",
+    "src/clinical_rules/clinical/objective_data/calculate_urine_protein_creatinine_ratio/function.py": "e9ffcd5c963e8bf86be6ff3f42e6ca45b07a82f7ade9b6bff6413b1c1bce804e",
+    "src/clinical_rules/clinical/objective_data/calculate_urine_protein_creatinine_ratio/test_cases.json": "79809340a0b866b528abff791c295821d4d3b83ad31e1f6278bf04fdcaccdc66",
+    "src/clinical_rules/clinical/mixed/assess_hypertensive_warning/function.py": "806566fd18aa7df5d2e9f40037eb8e496191f4a5b73705c18d5a98c374167750",
+    "src/clinical_rules/clinical/mixed/assess_hypertensive_warning/test_cases.json": "387665fc9a561185006cb2b8f596e0a252e9ddb84232e9608c1428102ba836d7",
+    "src/clinical_rules/clinical/objective_data/assess_ogtt_75g/function.py": "c294a6e2322b531fd97c84a2e6c6b1bbe8ce8bbee04620144da3d3061f34086d",
+    "src/clinical_rules/clinical/objective_data/assess_ogtt_75g/test_cases.json": "fcf4fedf79d17a8219c6ad6cd7409cac39f2ffb2f8ef64d8175fd59b13d983a6",
+    "src/clinical_rules/clinical/mixed/assess_cervical_insufficiency_ru/function.py": "b67fd9ceeaf6e8f7a8752b629f5308634c2baecde43a71fa3d15c9d7637e6883",
+    "src/clinical_rules/clinical/mixed/assess_cervical_insufficiency_ru/test_cases.json": "cb16b6ffb6f6e1fa1ecec04fb22c31c7b875daa044faeacfc9e75b5b90d6a754",
+    "src/clinical_rules/clinical/mixed/assess_suspected_preterm_labour_nice/function.py": "9e4936453fb3705b9868cac2e1187aa82ac502ba04b405acb33f864b1e229247",
+    "src/clinical_rules/clinical/mixed/assess_suspected_preterm_labour_nice/test_cases.json": "9b9668e89ed37277df75108877dcafb9fb3a91eeb2f51420b3a8534f862be7ce",
+    "src/clinical_rules/clinical/mixed/assess_fetal_growth_ru/function.py": "63929c0ad02077d0a8f6c7875a8ae1864d357b2734b10b72af00aed9532c9b1f",
+    "src/clinical_rules/clinical/mixed/assess_fetal_growth_ru/test_cases.json": "1bf4457c104695f45f005f6f2769350d0b6b4af269aa023c765125a7ec843bf1",
+    "src/clinical_rules/clinical/objective_data/calculate_cerebroplacental_ratio/function.py": "6e051b861946d901c11fb870a2825d1e31d4eb2df8a9125409bbfe0ab7fed521",
+    "src/clinical_rules/clinical/objective_data/calculate_cerebroplacental_ratio/test_cases.json": "f73b81027a64578c19755421976d1192b263467d0197a2232a8289e15cfc130e",
+    "src/clinical_rules/clinical/objective_data/classify_intrapartum_ctg/function.py": "2485af79d9028610c452798da5de184ca38b56c511bb488dcf1a1063096cacdc",
+    "src/clinical_rules/clinical/objective_data/classify_intrapartum_ctg/test_cases.json": "745355745e03341850a32dbc6906347b841ca77f8b0b709697d9830124c29981",
+    "src/clinical_rules/clinical/objective_data/calculate_obstetric_shock_index/function.py": "3f3faf8a41d570f3518ed785f0d36cab96254495eea16a6b98877c02d2a178f3",
+    "src/clinical_rules/clinical/objective_data/calculate_obstetric_shock_index/test_cases.json": "51f4db2e23f5c4a169aec28207f05cfe9fe15c6bef474deb61d9f16e74b9bd2d",
+    "src/clinical_rules/clinical/mixed/assess_postpartum_haemorrhage/function.py": "b9fd2dcb07218cc80828dd273e16f4c1df102e625d83e9f0dbda58442f4eb403",
+    "src/clinical_rules/clinical/mixed/assess_postpartum_haemorrhage/test_cases.json": "e58d64555f0d6436c4482d52806175f36c9699281e0500f4b52d28c8199a0604",
+    "src/clinical_rules/clinical/objective_data/assess_pregnancy_anaemia_who/function.py": "b72ec38e6f6639a51edd2800653d078eeadce83d524da9b56f9d6ff078a862d1",
+    "src/clinical_rules/clinical/objective_data/assess_pregnancy_anaemia_who/test_cases.json": "10007c2abcdd3e22a4d176d30b7dadd6decd751fbcf6c333b67787865c903d3b",
+    "src/clinical_rules/clinical/objective_data/classify_confirmed_icp_rcog/function.py": "50f1aa53eddefe7ccd5dcf457437c68e559ed2d36912dbee395c181558c32937",
+    "src/clinical_rules/clinical/objective_data/classify_confirmed_icp_rcog/test_cases.json": "a463dcd986703d9119599832e1017eb78678c3a9fed2b2138aca7fb2492bd50d",
+    "src/clinical_rules/clinical/objective_data/classify_pop_q/function.py": "ca2d1d3e4a6d0b3b897286bdcd72f028595b7e2763fe645e0727ed6b826ef857",
+    "src/clinical_rules/clinical/objective_data/classify_pop_q/test_cases.json": "30245f1f8bfeeb2b49033c9d0e1b050c21f17c960b3e6c51d4b85ecff656ed88",
+    "src/clinical_rules/clinical/objective_data/describe_tanner_breast_stage/function.py": "77af7c068d25a8a648a7925d477faa947ff5a2820adb19930370cae031b01b55",
+    "src/clinical_rules/clinical/objective_data/describe_tanner_breast_stage/test_cases.json": "d2e58f5c6f578a5a07d16ff956827ea7459b7f78fcf8b0842934160c9aaab0ae",
+    "src/clinical_rules/clinical/objective_data/describe_figo_fibroid_type/function.py": "7e8b341ea4d235807f6bd15557dce8a6393542c64bc08154ab32c246dc22677c",
+    "src/clinical_rules/clinical/objective_data/describe_figo_fibroid_type/test_cases.json": "e1eb6d69142ee897254dbd94005f523ae441dd7af92159f8cc22679ba4c8f8d5",
+    "src/clinical_rules/clinical/objective_data/assess_musa_features/function.py": "bc5378b99883b6309a5fcb007597a77f7dba88cf459728cedd828da62a803e39",
+    "src/clinical_rules/clinical/objective_data/assess_musa_features/test_cases.json": "e96e44d34046e5605364eaca4643f615ced8ba621984ec96eb1afa45c9a32cdc",
+    "src/clinical_rules/clinical/objective_data/classify_ifcpc_transformation_zone/function.py": "591bddacbf1017e5bbe81f31d2c2b103938e75c28a218d128b31b3dc2087399d",
+    "src/clinical_rules/clinical/objective_data/classify_ifcpc_transformation_zone/test_cases.json": "cf297140dd420f25ddfb868f4256f162b6366ffb3e82882d8291ea265c5013c8",
+    "src/clinical_rules/clinical/mixed/assess_preeclampsia_history/function.py": "267689f5f5973bed872d20bd8db2c100b7f9f8942e6c525f9241ea0ccf35d447",
+    "src/clinical_rules/clinical/mixed/assess_preeclampsia_history/test_cases.json": "5c555aa5d380cf438204efd412175d8eccecae9440c69f068ecf6156a3ddb856",
+    "src/clinical_rules/clinical/mixed/assess_vte_risk/function.py": "e9b5fd4e6a0603df2951b2e6489704de128ab5776113c3971871eb43c4e408f1",
+    "src/clinical_rules/clinical/mixed/assess_vte_risk/test_cases.json": "709592cb71fb2cd47d17f7a9b27e989633c08133371e572963bf7e45ff491de6"
+  },
+  "tool_sha256": "7b732b2725c01186fd8f16f24133059bd412507f8e17da7d3c45c58d28540a2a",
+  "mutants": 79,
+  "detected": 79,
+  "survivors": [],
+  "results": [
+    {
+      "tool_id": "calculate_rmi_i",
+      "line": 38,
+      "original": "count == 0",
+      "mutation": "count != 0",
+      "detected": true,
+      "detected_by": "zero_u"
+    },
+    {
+      "tool_id": "calculate_rmi_i",
+      "line": 38,
+      "original": "count == 1",
+      "mutation": "count != 1",
+      "detected": true,
+      "detected_by": "one_sign"
+    },
+    {
+      "tool_id": "calculate_pedt",
+      "line": 17,
+      "original": "total <= 8",
+      "mutation": "total < 8",
+      "detected": true,
+      "detected_by": "total_8"
+    },
+    {
+      "tool_id": "calculate_pedt",
+      "line": 17,
+      "original": "total <= 10",
+      "mutation": "total < 10",
+      "detected": true,
+      "detected_by": "total_10"
+    },
+    {
+      "tool_id": "calculate_ams",
+      "line": 17,
+      "original": "total <= 26",
+      "mutation": "total < 26",
+      "detected": true,
+      "detected_by": "total_26"
+    },
+    {
+      "tool_id": "calculate_ams",
+      "line": 17,
+      "original": "total <= 36",
+      "mutation": "total < 36",
+      "detected": true,
+      "detected_by": "total_36"
+    },
+    {
+      "tool_id": "calculate_ams",
+      "line": 17,
+      "original": "total <= 49",
+      "mutation": "total < 49",
+      "detected": true,
+      "detected_by": "total_49"
+    },
+    {
+      "tool_id": "calculate_shim",
+      "line": 28,
+      "original": "total >= 22",
+      "mutation": "total > 22",
+      "detected": true,
+      "detected_by": "total_22"
+    },
+    {
+      "tool_id": "calculate_shim",
+      "line": 28,
+      "original": "total >= 17",
+      "mutation": "total > 17",
+      "detected": true,
+      "detected_by": "total_17"
+    },
+    {
+      "tool_id": "calculate_shim",
+      "line": 29,
+      "original": "total >= 12",
+      "mutation": "total > 12",
+      "detected": true,
+      "detected_by": "total_12"
+    },
+    {
+      "tool_id": "calculate_shim",
+      "line": 29,
+      "original": "total >= 8",
+      "mutation": "total > 8",
+      "detected": true,
+      "detected_by": "total_8"
+    },
+    {
+      "tool_id": "calculate_id_migraine",
+      "line": 19,
+      "original": "total >= 2",
+      "mutation": "total > 2",
+      "detected": true,
+      "detected_by": "yes_2"
+    },
+    {
+      "tool_id": "calculate_epds",
+      "line": 34,
+      "original": "values[9] > 0",
+      "mutation": "values[9] >= 0",
+      "detected": true,
+      "detected_by": "cope_2023_12"
+    },
+    {
+      "tool_id": "calculate_epds",
+      "line": 37,
+      "original": "total >= threshold",
+      "mutation": "total > threshold",
+      "detected": true,
+      "detected_by": "cope_2023_13"
+    },
+    {
+      "tool_id": "calculate_pisq12",
+      "line": 23,
+      "original": "len(missing) > 2",
+      "mutation": "len(missing) >= 2",
+      "detected": true,
+      "detected_by": "two_missing"
+    },
+    {
+      "tool_id": "assess_hypertensive_warning",
+      "line": 36,
+      "original": "number(urine_pcr_mg_mmol, 'urine_pcr_mg_mmol', 0, 100000) >= 30",
+      "mutation": "number(urine_pcr_mg_mmol, 'urine_pcr_mg_mmol', 0, 100000) > 30",
+      "detected": true,
+      "detected_by": "preeclampsia_equal"
+    },
+    {
+      "tool_id": "assess_hypertensive_warning",
+      "line": 37,
+      "original": "systolic >= 160",
+      "mutation": "systolic > 160",
+      "detected": true,
+      "detected_by": "severe_sbp"
+    },
+    {
+      "tool_id": "assess_hypertensive_warning",
+      "line": 37,
+      "original": "diastolic >= 110",
+      "mutation": "diastolic > 110",
+      "detected": true,
+      "detected_by": "severe_dbp"
+    },
+    {
+      "tool_id": "assess_hypertensive_warning",
+      "line": 38,
+      "original": "systolic >= 140",
+      "mutation": "systolic > 140",
+      "detected": true,
+      "detected_by": "preeclampsia_equal"
+    },
+    {
+      "tool_id": "assess_hypertensive_warning",
+      "line": 38,
+      "original": "diastolic >= 90",
+      "mutation": "diastolic > 90",
+      "detected": true,
+      "detected_by": "isolated_diastolic_equal90"
+    },
+    {
+      "tool_id": "assess_hypertensive_warning",
+      "line": 46,
+      "original": "ga >= 140",
+      "mutation": "ga > 140",
+      "detected": true,
+      "detected_by": "preeclampsia_equal"
+    },
+    {
+      "tool_id": "assess_ogtt_75g",
+      "line": 49,
+      "original": "ga < 168",
+      "mutation": "ga <= 168",
+      "detected": true,
+      "detected_by": "window_day_168"
+    },
+    {
+      "tool_id": "assess_ogtt_75g",
+      "line": 49,
+      "original": "ga > 202",
+      "mutation": "ga >= 202",
+      "detected": true,
+      "detected_by": "window_day_202"
+    },
+    {
+      "tool_id": "assess_ogtt_75g",
+      "line": 43,
+      "original": "observed[name] >= threshold",
+      "mutation": "observed[name] > threshold",
+      "detected": true,
+      "detected_by": "diabetes_fasting"
+    },
+    {
+      "tool_id": "assess_ogtt_75g",
+      "line": 45,
+      "original": "observed[name] >= threshold",
+      "mutation": "observed[name] > threshold",
+      "detected": true,
+      "detected_by": "fasting_equal"
+    },
+    {
+      "tool_id": "assess_cervical_insufficiency_ru",
+      "line": 33,
+      "original": "ga >= 259",
+      "mutation": "ga > 259",
+      "detected": true,
+      "detected_by": "37weeks"
+    },
+    {
+      "tool_id": "assess_cervical_insufficiency_ru",
+      "line": 35,
+      "original": "length <= 25",
+      "mutation": "length < 25",
+      "detected": true,
+      "detected_by": "equal25"
+    },
+    {
+      "tool_id": "assess_cervical_insufficiency_ru",
+      "line": 36,
+      "original": "dilation >= 10",
+      "mutation": "dilation > 10",
+      "detected": true,
+      "detected_by": "equal10"
+    },
+    {
+      "tool_id": "assess_suspected_preterm_labour_nice",
+      "line": 39,
+      "original": "ga >= 259",
+      "mutation": "ga > 259",
+      "detected": true,
+      "detected_by": "exactly_37weeks_not_applicable"
+    },
+    {
+      "tool_id": "assess_suspected_preterm_labour_nice",
+      "line": 43,
+      "original": "ga < 210",
+      "mutation": "ga <= 210",
+      "detected": true,
+      "detected_by": "length_negative"
+    },
+    {
+      "tool_id": "assess_suspected_preterm_labour_nice",
+      "line": 47,
+      "original": "length <= 15",
+      "mutation": "length < 15",
+      "detected": true,
+      "detected_by": "equal15"
+    },
+    {
+      "tool_id": "assess_suspected_preterm_labour_nice",
+      "line": 47,
+      "original": "ffn > 50",
+      "mutation": "ffn >= 50",
+      "detected": true,
+      "detected_by": "ffn_equal50"
+    },
+    {
+      "tool_id": "assess_fetal_growth_ru",
+      "line": 35,
+      "original": "value < 3",
+      "mutation": "value <= 3",
+      "detected": true,
+      "detected_by": "equal3"
+    },
+    {
+      "tool_id": "assess_fetal_growth_ru",
+      "line": 36,
+      "original": "value < 10",
+      "mutation": "value <= 10",
+      "detected": true,
+      "detected_by": "equal10"
+    },
+    {
+      "tool_id": "classify_intrapartum_ctg",
+      "line": 35,
+      "original": "len(amber) >= 2",
+      "mutation": "len(amber) > 2",
+      "detected": true,
+      "detected_by": "two_amber"
+    },
+    {
+      "tool_id": "assess_postpartum_haemorrhage",
+      "line": 39,
+      "original": "heart_rate_bpm > 100",
+      "mutation": "heart_rate_bpm >= 100",
+      "detected": true,
+      "detected_by": "300_normal"
+    },
+    {
+      "tool_id": "assess_postpartum_haemorrhage",
+      "line": 39,
+      "original": "shock_index > 1",
+      "mutation": "shock_index >= 1",
+      "detected": true,
+      "detected_by": "all_vital_equalities_not_abnormal"
+    },
+    {
+      "tool_id": "assess_postpartum_haemorrhage",
+      "line": 39,
+      "original": "systolic < 100",
+      "mutation": "systolic <= 100",
+      "detected": true,
+      "detected_by": "all_vital_equalities_not_abnormal"
+    },
+    {
+      "tool_id": "assess_postpartum_haemorrhage",
+      "line": 39,
+      "original": "diastolic < 60",
+      "mutation": "diastolic <= 60",
+      "detected": true,
+      "detected_by": "all_vital_equalities_not_abnormal"
+    },
+    {
+      "tool_id": "assess_postpartum_haemorrhage",
+      "line": 42,
+      "original": "hours <= 24",
+      "mutation": "hours < 24",
+      "detected": true,
+      "detected_by": "24hours"
+    },
+    {
+      "tool_id": "assess_postpartum_haemorrhage",
+      "line": 47,
+      "original": "loss >= (500 if delivery == 'vaginal' else 1000)",
+      "mutation": "loss > (500 if delivery == 'vaginal' else 1000)",
+      "detected": true,
+      "detected_by": "ru_vaginal500"
+    },
+    {
+      "tool_id": "assess_postpartum_haemorrhage",
+      "line": 43,
+      "original": "loss >= 500",
+      "mutation": "loss > 500",
+      "detected": true,
+      "detected_by": "equal500"
+    },
+    {
+      "tool_id": "assess_postpartum_haemorrhage",
+      "line": 43,
+      "original": "loss >= 300",
+      "mutation": "loss > 300",
+      "detected": true,
+      "detected_by": "300_tachy"
+    },
+    {
+      "tool_id": "assess_pregnancy_anaemia_who",
+      "line": 23,
+      "original": "period == 2",
+      "mutation": "period != 2",
+      "detected": true,
+      "detected_by": "t1_hb109"
+    },
+    {
+      "tool_id": "assess_pregnancy_anaemia_who",
+      "line": 24,
+      "original": "period == 2",
+      "mutation": "period != 2",
+      "detected": true,
+      "detected_by": "t1_hb99"
+    },
+    {
+      "tool_id": "assess_pregnancy_anaemia_who",
+      "line": 25,
+      "original": "haemoglobin >= normal_threshold",
+      "mutation": "haemoglobin > normal_threshold",
+      "detected": true,
+      "detected_by": "t1_hb110"
+    },
+    {
+      "tool_id": "assess_pregnancy_anaemia_who",
+      "line": 25,
+      "original": "haemoglobin >= mild_threshold",
+      "mutation": "haemoglobin > mild_threshold",
+      "detected": true,
+      "detected_by": "t1_hb100"
+    },
+    {
+      "tool_id": "assess_pregnancy_anaemia_who",
+      "line": 26,
+      "original": "haemoglobin >= 70",
+      "mutation": "haemoglobin > 70",
+      "detected": true,
+      "detected_by": "t1_hb70"
+    },
+    {
+      "tool_id": "classify_confirmed_icp_rcog",
+      "line": 22,
+      "original": "bile_acids < 19",
+      "mutation": "bile_acids <= 19",
+      "detected": true,
+      "detected_by": "peak_19"
+    },
+    {
+      "tool_id": "classify_confirmed_icp_rcog",
+      "line": 22,
+      "original": "bile_acids < 40",
+      "mutation": "bile_acids <= 40",
+      "detected": true,
+      "detected_by": "peak_40"
+    },
+    {
+      "tool_id": "classify_confirmed_icp_rcog",
+      "line": 22,
+      "original": "bile_acids < 100",
+      "mutation": "bile_acids <= 100",
+      "detected": true,
+      "detected_by": "peak_100"
+    },
+    {
+      "tool_id": "classify_pop_q",
+      "line": 40,
+      "original": "aa == ba == ap == bp == -3",
+      "mutation": "aa != ba == ap == bp == -3",
+      "detected": true,
+      "detected_by": "zero"
+    },
+    {
+      "tool_id": "classify_pop_q",
+      "line": 40,
+      "original": "aa == ba == ap == bp == -3",
+      "mutation": "aa == ba != ap == bp == -3",
+      "detected": true,
+      "detected_by": "zero"
+    },
+    {
+      "tool_id": "classify_pop_q",
+      "line": 40,
+      "original": "aa == ba == ap == bp == -3",
+      "mutation": "aa == ba == ap != bp == -3",
+      "detected": true,
+      "detected_by": "zero"
+    },
+    {
+      "tool_id": "classify_pop_q",
+      "line": 40,
+      "original": "aa == ba == ap == bp == -3",
+      "mutation": "aa == ba == ap == bp != -3",
+      "detected": true,
+      "detected_by": "zero"
+    },
+    {
+      "tool_id": "classify_pop_q",
+      "line": 38,
+      "original": "ba < aa",
+      "mutation": "ba <= aa",
+      "detected": true,
+      "detected_by": "zero"
+    },
+    {
+      "tool_id": "classify_pop_q",
+      "line": 38,
+      "original": "bp < ap",
+      "mutation": "bp <= ap",
+      "detected": true,
+      "detected_by": "zero"
+    },
+    {
+      "tool_id": "classify_pop_q",
+      "line": 41,
+      "original": "d_cm <= -(tvl - 2) < c",
+      "mutation": "d_cm < -(tvl - 2) < c",
+      "detected": true,
+      "detected_by": "discordant_c_d_manual_staging"
+    },
+    {
+      "tool_id": "classify_pop_q",
+      "line": 41,
+      "original": "d_cm <= -(tvl - 2) < c",
+      "mutation": "d_cm <= -(tvl - 2) <= c",
+      "detected": true,
+      "detected_by": "both_apical_points_exact_stage_zero_boundary"
+    },
+    {
+      "tool_id": "classify_pop_q",
+      "line": 47,
+      "original": "c <= -(tvl - 2)",
+      "mutation": "c < -(tvl - 2)",
+      "detected": true,
+      "detected_by": "zero"
+    },
+    {
+      "tool_id": "classify_pop_q",
+      "line": 49,
+      "original": "leading_edge < -1",
+      "mutation": "leading_edge <= -1",
+      "detected": true,
+      "detected_by": "minus_one"
+    },
+    {
+      "tool_id": "classify_pop_q",
+      "line": 51,
+      "original": "leading_edge <= 1",
+      "mutation": "leading_edge < 1",
+      "detected": true,
+      "detected_by": "plus_one"
+    },
+    {
+      "tool_id": "classify_pop_q",
+      "line": 53,
+      "original": "leading_edge < tvl - 2",
+      "mutation": "leading_edge <= tvl - 2",
+      "detected": true,
+      "detected_by": "tvl_minus_two"
+    },
+    {
+      "tool_id": "assess_preeclampsia_history",
+      "line": 52,
+      "original": "len(positive_moderate) >= 2",
+      "mutation": "len(positive_moderate) > 2",
+      "detected": true,
+      "detected_by": "two_moderate"
+    },
+    {
+      "tool_id": "assess_preeclampsia_history",
+      "line": 43,
+      "original": "age >= 40",
+      "mutation": "age > 40",
+      "detected": true,
+      "detected_by": "age_equal"
+    },
+    {
+      "tool_id": "assess_preeclampsia_history",
+      "line": 44,
+      "original": "bmi >= 35",
+      "mutation": "bmi > 35",
+      "detected": true,
+      "detected_by": "two_moderate"
+    },
+    {
+      "tool_id": "assess_vte_risk",
+      "line": 84,
+      "original": "age > 35",
+      "mutation": "age >= 35",
+      "detected": true,
+      "detected_by": "age_35"
+    },
+    {
+      "tool_id": "assess_vte_risk",
+      "line": 86,
+      "original": "bmi >= 30",
+      "mutation": "bmi > 30",
+      "detected": true,
+      "detected_by": "bmi_30"
+    },
+    {
+      "tool_id": "assess_vte_risk",
+      "line": 88,
+      "original": "births >= 3",
+      "mutation": "births > 3",
+      "detected": true,
+      "detected_by": "known_threshold_missing"
+    },
+    {
+      "tool_id": "assess_vte_risk",
+      "line": 68,
+      "original": "births == 0",
+      "mutation": "births != 0",
+      "detected": true,
+      "detected_by": "postpartum_threshold"
+    },
+    {
+      "tool_id": "assess_vte_risk",
+      "line": 76,
+      "original": "ga >= 98",
+      "mutation": "ga > 98",
+      "detected": true,
+      "detected_by": "ohss_exactly14weeks_rejected"
+    },
+    {
+      "tool_id": "assess_vte_risk",
+      "line": 105,
+      "original": "ga < 196",
+      "mutation": "ga <= 196",
+      "detected": true,
+      "detected_by": "three_at28"
+    },
+    {
+      "tool_id": "assess_vte_risk",
+      "line": 105,
+      "original": "known_score == 3",
+      "mutation": "known_score != 3",
+      "detected": true,
+      "detected_by": "none"
+    },
+    {
+      "tool_id": "assess_vte_risk",
+      "line": 74,
+      "original": "factors['preterm_birth'] != (ga < 259)",
+      "mutation": "factors['preterm_birth'] == (ga < 259)",
+      "detected": true,
+      "detected_by": "postpartum_threshold"
+    },
+    {
+      "tool_id": "assess_vte_risk",
+      "line": 101,
+      "original": "ga >= 196",
+      "mutation": "ga > 196",
+      "detected": true,
+      "detected_by": "three_at28"
+    },
+    {
+      "tool_id": "assess_vte_risk",
+      "line": 103,
+      "original": "known_score >= threshold",
+      "mutation": "known_score > threshold",
+      "detected": true,
+      "detected_by": "rcog_bmi_50"
+    },
+    {
+      "tool_id": "assess_vte_risk",
+      "line": 74,
+      "original": "ga < 259",
+      "mutation": "ga <= 259",
+      "detected": true,
+      "detected_by": "postpartum_ga259_preterm_boundary"
+    },
+    {
+      "tool_id": "assess_vte_risk",
+      "line": 87,
+      "original": "bmi >= 50",
+      "mutation": "bmi > 50",
+      "detected": true,
+      "detected_by": "rcog_bmi_50"
+    },
+    {
+      "tool_id": "assess_vte_risk",
+      "line": 87,
+      "original": "bmi >= 40",
+      "mutation": "bmi > 40",
+      "detected": true,
+      "detected_by": "bmi_40"
+    }
+  ],
+  "independent_clinical_validation": false
+}

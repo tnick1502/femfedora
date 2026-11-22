@@ -1,0 +1,46 @@
+schema_version: '1.0'
+tool_id: calculate_pisq12
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: 12 × среднее отвеченных, уже направленно закодированных пунктов 0–4.
+unit_ru: баллы 0–48
+missing_data_ru: Допустимо не более двух пропусков; неактивность не приравнивается к низкому баллу.
+rules:
+- condition_ru: sexually_active=False; первый приоритет
+  code: not_applicable
+  conclusion_ru: Форма PISQ-12 неприменима в выбранном контексте сексуальной активности.
+  urgent: false
+- condition_ru: Активна, пропущено более 2 пунктов
+  code: insufficient_data
+  conclusion_ru: Данных для расчёта PISQ-12 недостаточно.
+  urgent: false
+- condition_ru: Все 12 ответов
+  code: complete
+  conclusion_ru: Полная оценка; больше соответствует лучшей сексуальной функции по PISQ-12.
+  urgent: false
+- condition_ru: Пропущены 1–2 пункта
+  code: prorated
+  conclusion_ru: Пропорционально восстановленная оценка; пропуски перечислены.
+  urgent: false
+notes_ru: Вводятся готовые баллы по ключу оригинального PISQ-12; код не меняет направление отдельных ответов. Не
+  смешивать с PISQ-IR.
+recall_period_ru: Последние шесть месяцев по исходной форме.
+source_ids:
+- pisq12_original
+- fomin_pisq12
+- pisq12_erratum_2004
+python_return_annotation: Assessment
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru:
+  value: Числовое значение, стадия или null; смысл специфичен для функции.
+  category: Код результата; русская расшифровка в rules.
+  rule_id: Версия реализованного правила.
+  source_ids: Идентификаторы первоисточников.
+  reasons: Известные основания, не обязательно переведённые внутренние коды.
+  missing: Неизвестные/пропущенные компоненты; не равны отрицательным.
+  urgent: Сигнал срочности только внутри области данного алгоритма; False не гарантирует отсутствие срочности.
+codes_match_returned_category: true

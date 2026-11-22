@@ -1,0 +1,24 @@
+schema_version: '1.0'
+tool_id: score_epds_response_positions
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: 'Позиции ответов сверху вниз 0–3. Пункты 1,2,4: балл=позиция; пункты 3,5,6,7,8,9,10: балл=3−позиция.'
+unit_ru: кортеж из 10 баллов 0–3
+missing_data_ru: Все десять позиций обязательны; это адаптер кодирования, не оценка риска.
+rules:
+- condition_ru: Корректные десять позиций стандартной исходной формы
+  code: coded_items
+  conclusion_ru: Получены баллы EPDS; для суммы и срочности передайте их в calculate_epds с явно выбранным протоколом.
+  urgent: null
+notes_ru: Не применять к форме с переставленными вариантами. Сама функция не выполняет скрининг и не проверяет срочность.
+recall_period_ru: Последние семь дней для последующей EPDS.
+source_ids:
+- cope_epds
+python_return_annotation: tuple[int, ...]
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru: null
+codes_match_returned_category: false

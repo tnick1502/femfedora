@@ -1,0 +1,13 @@
+{
+  "form_id": "assess_postpartum_haemorrhage",
+  "synthetic_example_only": true,
+  "answers": {
+    "measured_blood_loss_ml": 100,
+    "heart_rate_bpm": 90,
+    "systolic_mmhg": 110,
+    "diastolic_mmhg": 70,
+    "hours_after_birth": 1,
+    "delivery_mode": "vaginal",
+    "haemodynamic_instability": false
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_pfdi20",
+  "title_ru": "PFDI-20: симптомы тазового дна",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "Barber, Walters, Bump 2005: приложение PFDI-20, PDF 11 / печатная 113; формула mean×25.",
+  "verified_ru": "Подтверждены порядок 6+8+6, якоря bother, три средних и сумма 0–300. Изображение первичной страницы приложено. Архивная замена выраженности беспокойства частотой помечена как расхождение.",
+  "residual_limits_ru": [
+    "Полностью пустая подшкала отклоняется; нет произвольной импутации между подшкалами.",
+    "Нет универсального порога операции.",
+    "Краткие русские подписи не являются валидированной полной анкетой."
+  ],
+  "issue_ids": [
+    "D01",
+    "D06"
+  ],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+    },
+    {
+      "id": "D06",
+      "severity": "P1",
+      "status": "mitigated",
+      "description_ru": "PFDI-20: архивный перевод частоты не заменяет исходный bother; добавлен оригинальный ключ и предупреждение."
+    }
+  ],
+  "primary_source_ids": [
+    "pelvic_short_forms_2005",
+    "pelvic_short_forms_scoring",
+    "fomin_pfdi20"
+  ],
+  "form_fields_reviewed": 20,
+  "signature": "(popdi6: 'Sequence[int | None]', cradi8: 'Sequence[int | None]', udi6: 'Sequence[int | None]') -> 'Assessment'",
+  "russian_guidelines": {
+    "api": "calculate_pfdi20",
+    "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_pfdi20.function.calculate_pfdi20",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "named_form_not_confirmed",
+    "source_ids": [
+      "ru_prolapse_2024"
+    ],
+    "pdf_pages": [],
+    "section": null,
+    "role": "validated_questionnaire_scoring",
+    "reason_ru": "В проверенной КР пролапса 2024 конкретный PFDI-20 не найден. Это не утверждение, что метод запрещен или нигде в РФ не используется.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "a7f576343a006a2d35de1a5b11e6be03c52b0d95e96558892edfbf48fcc8462c",
+    "form.yaml": "4c155ccb30d4b3a1a28f393edbfcdb5d38840ea15c338aca35dbf25b6fad1c1d",
+    "results.yaml": "e620f7ec0e058322faffa9b75f9eba87bd7254a5b835152a31a4c7897e131faa",
+    "materials.json": "47e30e4687b1569a02b4e918634af17fe8f5035fdb79f040508629d2148f17d4",
+    "test_cases.json": "2ff276b81f83b916cadc24435ddfde8997544c480bfea2403faf126797ce389f",
+    "test_function.py": "4c40ad0543e12bfd921e3b24661c3652e9c31c7844ae525ef8acf16af8929e4c",
+    "example_answers.json": "3d62baab524d83b31983f627243531d3db8e7dcca4fe277869d138825af24afc",
+    "example_result.json": "bfa4da416a55a0025ae32ee4f68a041eba909a2770f0b54a832117317c0f7cff",
+    "README.md": "d786f8f59a8da4b077fd6ebc14414d77a7b428564deb1076a8e6795e76ffe863",
+    "AUDIT.md": "af4781635f3d5e55ae655b3b37289fb9918d643508801a1728075b7099d8da54"
+  },
+  "shared_dependency_sha256": {
+    "clinical/questionnaires/_shared.py": "14f573756f0860af07fcb8411151f1b07cc55b086e0c35ef28e1dcd8ac3fd773",
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

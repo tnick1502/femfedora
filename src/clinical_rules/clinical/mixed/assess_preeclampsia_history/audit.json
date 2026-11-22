@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_preeclampsia_history",
+  "title_ru": "Анамнестический порог NICE для обсуждения профилактики ПЭ",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "NICE NG133 1.1.2–1.1.3: высокий фактор или более одного умеренного.",
+  "verified_ru": "Проверены все бинарные комбинации анамнеза при возрастных/ИМТ границах: ≥40, ≥35, многоплодие умеренное, предыдущее гипертензивное заболевание высокое. Пропуски не выдают отрицательный результат.",
+  "residual_limits_ru": [
+    "Не FMF, не абсолютная вероятность и не назначение аспирина.",
+    "Не объявляется российским правилом по одному совпадению темы."
+  ],
+  "issue_ids": [],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [],
+  "primary_source_ids": [
+    "nice_ng133"
+  ],
+  "form_fields_reviewed": 13,
+  "signature": "(age_years: 'float', bmi_at_booking: 'float', factors: 'Mapping[str, bool | None]', *, protocol: 'str') -> 'Assessment'",
+  "russian_guidelines": {
+    "api": "assess_preeclampsia_history",
+    "canonical_api": "src.clinical_rules.clinical.mixed.assess_preeclampsia_history.function.assess_preeclampsia_history",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "foreign_protocol",
+    "source_ids": [
+      "ru_pe_2024"
+    ],
+    "pdf_pages": [],
+    "section": null,
+    "role": "guideline_criteria_component",
+    "reason_ru": "Реализован NICE NG133; совпадение темы не означает совпадения возраста, ИМТ и состава факторов с КР РФ.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "267689f5f5973bed872d20bd8db2c100b7f9f8942e6c525f9241ea0ccf35d447",
+    "form.yaml": "fef781e654fcb4c1d7484b61172d8f28565d58f9457b9282013e8832416b4017",
+    "results.yaml": "35244317701e9555847734d239919d917f3b358f275a74d7559ba8bf17d53d73",
+    "materials.json": "cbff25bdf54465bd1a108348b670b15f06775f844e3fa60aa5d42129e2a8130d",
+    "test_cases.json": "5c555aa5d380cf438204efd412175d8eccecae9440c69f068ecf6156a3ddb856",
+    "test_function.py": "ca8ace5ddff9750d280bcff29cfcd23dfb198e2c187d316c7985f4dfbd2fef2c",
+    "example_answers.json": "a47f2204031916de5c0ccb4f2e038561fc68ab8a2ed2c274b609950c7166a87f",
+    "example_result.json": "7649d64aa3dd06d4cd4cb9a406f857cdfacee220da00e94e3b81442a106df141",
+    "README.md": "cb8239077feb927d68ae794d29520cbafc6019ed047991a76e7e6647b9023277",
+    "AUDIT.md": "c003ff9bdca26c541a6217904812e7c9eb867a73c261570b0e843e6dc91af227"
+  },
+  "shared_dependency_sha256": {
+    "clinical/mixed/_constants.py": "13957e3e3e38ad1d29e2cd51c7a7eaabab50509be41f0e2af2dc44349a542801",
+    "clinical/mixed/_shared.py": "e88c0c53abfc6a96a30436bf09e7ff5aaaab6c22388fa66cd418f6b3dc1383b4",
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "form_id": "calculate_quicki",
+  "synthetic_example_only": true,
+  "answers": {
+    "glucose_mmol_l": {
+      "value": 5,
+      "unit": "mmol/L"
+    },
+    "insulin_miu_l": {
+      "value": 10,
+      "unit": "m[IU]/L"
+    },
+    "fasting": true
+  }
+}

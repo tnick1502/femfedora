@@ -1,0 +1,20 @@
+{
+  "form_id": "assess_hypertensive_warning",
+  "synthetic_example_only": true,
+  "answers": {
+    "factors_severe_headache": false,
+    "factors_visual_symptoms": false,
+    "factors_severe_epigastric_or_ruq_pain": false,
+    "factors_dyspnoea": false,
+    "factors_seizure": false,
+    "factors_organ_dysfunction_confirmed": false,
+    "factors_uteroplacental_dysfunction_confirmed": false,
+    "systolic_mmhg": 110,
+    "diastolic_mmhg": 70,
+    "gestational_age_days": 140,
+    "urine_pcr_mg_mmol": {
+      "value": 3,
+      "unit": "mg/mmol"
+    }
+  }
+}

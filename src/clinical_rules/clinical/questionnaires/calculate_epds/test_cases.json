@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_epds",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "cope_2023_12",
+      "arguments": {
+        "item_scores": [
+          3,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "protocol": "cope_2023"
+      },
+      "expected": {
+        "value": 12,
+        "category": "below_screening_threshold",
+        "urgent": false
+      }
+    },
+    {
+      "id": "cope_2023_13",
+      "arguments": {
+        "item_scores": [
+          3,
+          3,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "protocol": "cope_2023"
+      },
+      "expected": {
+        "value": 13,
+        "category": "further_assessment",
+        "urgent": false
+      }
+    },
+    {
+      "id": "ru_postpartum_2024_9",
+      "arguments": {
+        "item_scores": [
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "protocol": "ru_postpartum_2024"
+      },
+      "expected": {
+        "value": 9,
+        "category": "below_screening_threshold",
+        "urgent": false
+      }
+    },
+    {
+      "id": "ru_postpartum_2024_10",
+      "arguments": {
+        "item_scores": [
+          3,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "protocol": "ru_postpartum_2024"
+      },
+      "expected": {
+        "value": 10,
+        "category": "further_assessment",
+        "urgent": false
+      }
+    },
+    {
+      "id": "incomplete",
+      "arguments": {
+        "item_scores": [
+          null,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "value": null,
+        "category": "insufficient_data",
+        "urgent": false
+      }
+    },
+    {
+      "id": "safety_with_missing",
+      "arguments": {
+        "item_scores": [
+          null,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "expected": {
+        "value": null,
+        "category": "immediate_assessment",
+        "urgent": true
+      }
+    },
+    {
+      "id": "safety_full",
+      "arguments": {
+        "item_scores": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "expected": {
+        "value": 1,
+        "category": "immediate_assessment",
+        "urgent": true
+      }
+    },
+    {
+      "id": "invalid_protocol",
+      "arguments": {
+        "item_scores": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "protocol": "auto"
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

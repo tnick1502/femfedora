@@ -1,0 +1,68 @@
+schema_version: '1.0'
+id: describe_baden_walker_stage
+title: 'Baden–Walker: описание выбранной степени'
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.reference_only.classifications.describe_baden_walker_stage
+  fixed_arguments: {}
+  containers: {}
+clinical_status: reference_only
+software_clinical_approval: false
+russian_guidelines:
+  api: describe_baden_walker_stage
+  canonical_api: src.clinical_rules.reference_only.classifications.describe_baden_walker_stage
+  original_disposition: reference_only
+  included: true
+  status: documented_in_reviewed_russian_guideline
+  source_ids:
+  - ru_prolapse_2024
+  pdf_pages:
+  - 7
+  - 8
+  section: '1.5'
+  role: manual_reference_description
+  reason_ru: Система упомянута в КР; функция лишь описывает вручную установленную степень. Справочный статус сохранен.
+  fixed_arguments: {}
+  software_clinical_approval: false
+instructions_ru:
+- Это отдельная ручная система, не алгоритм пересчета POP-Q. Оставлена только в справочном разделе.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+sources:
+- id: fomin
+  title: 'Клиника Фомина: снимок всех 34 разделов'
+  url: https://calculator.fomin-clinic.ru/
+- id: ru_prolapse_2024
+  title: 'КР РФ: Выпадение женских половых органов'
+  url: https://drive.google.com/file/d/1-8Jt5XpGOImtd3M3yShY8EbiAMHz4_Lk/view
+fields:
+- id: observed_stage
+  question: Какую стадию установил специалист при осмотре?
+  data_kind: clinical_examination
+  respondent: clinician
+  binding:
+  - observed_stage
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Пролапс отсутствует.
+    - value: 1
+      label: Опущение до половины расстояния к гимену.
+    - value: 2
+      label: Ведущая точка достигает гимена.
+    - value: 3
+      label: Выход за гимен до половины длины влагалища.
+    - value: 4
+      label: Полное выпадение.
+  range_kind: software_input_range_not_reference_interval
+rules: []
+result:
+  description_ru: описание; не пересчет из POP-Q и не автоматическое распознавание
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: forms/examples/describe_baden_walker_stage.json

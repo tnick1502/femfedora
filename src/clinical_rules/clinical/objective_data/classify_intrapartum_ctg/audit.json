@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "classify_intrapartum_ctg",
+  "title_ru": "NICE NG229: объединение экспертных категорий КТГ",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "NICE NG229, рекомендации 1.4.10–1.4.31: четыре признака и общая категория.",
+  "verified_ru": "Перебраны все 54 допустимые комбинации цветов; ≥1 red или ≥2 amber дают pathological. Документация схваток исправлена: white/amber, без red.",
+  "residual_limits_ru": [
+    "Не анализ сигнала; признаки уже категоризированы врачом с учётом длительности и формы.",
+    "Только в родах; острые клинические события могут требовать действий независимо от агрегированной категории."
+  ],
+  "issue_ids": [
+    "D14"
+  ],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [
+    {
+      "id": "D14",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "КТГ: docstring больше не предлагает недопустимую красную категорию схваток."
+    }
+  ],
+  "primary_source_ids": [
+    "nice_ng229"
+  ],
+  "form_fields_reviewed": 5,
+  "signature": "(contractions: 'str', baseline: 'str', variability: 'str', decelerations: 'str', *, in_labour: 'bool') -> 'Assessment'",
+  "russian_guidelines": {
+    "api": "classify_intrapartum_ctg",
+    "canonical_api": "src.clinical_rules.clinical.objective_data.classify_intrapartum_ctg.function.classify_intrapartum_ctg",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "foreign_protocol",
+    "source_ids": [],
+    "pdf_pages": [],
+    "section": null,
+    "role": "guideline_criteria_component",
+    "reason_ru": "Используются экспертные категории и правило NICE NG229; российское применение КТГ не подтверждает именно этот алгоритм.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "2485af79d9028610c452798da5de184ca38b56c511bb488dcf1a1063096cacdc",
+    "form.yaml": "9488efc0b9e47797eab9e00465b6228cb280076e8a322ae6a6ab63d0a443ffe2",
+    "results.yaml": "59062b6ecd92a82a9e50e7f7cb6b3905f7095608b9a9352d95b51347be1ac3ae",
+    "materials.json": "d2e1ce078e325141a850bd08fb5b16e8422210183c6e42daf98170ceb5cae0dc",
+    "test_cases.json": "745355745e03341850a32dbc6906347b841ca77f8b0b709697d9830124c29981",
+    "test_function.py": "519f63c0e52e3e061376811688a006d53709a528281a39213d312864163accea",
+    "example_answers.json": "b8f769f957d1d920400581c96b13474cf1018d72e988ed91922267c0c07a2a16",
+    "example_result.json": "10804daf658186ff924668c1f2946a9eba0d207e70d4f9b959e0e3cd6b5c3f1d",
+    "README.md": "756439ffb1db5b7c473c0ef4637b66f2d18191fbb8925ea251eabaed470276b0",
+    "AUDIT.md": "6f8e7d231951938876d9ba772dc3f4e5d7f094676232bd855f2daa94a4eed33c"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

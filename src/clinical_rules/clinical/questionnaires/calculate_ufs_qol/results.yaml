@@ -1,0 +1,30 @@
+schema_version: '1.0'
+tool_id: calculate_ufs_qol
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: 'Симптомы: (Σ8−8)/32×100. HRQoL: (145−Σ29)/116×100. Каждая QoL-подшкала: (5n−Σ)/4n×100.'
+unit_ru: 0–100 для всех восьми выходных показателей
+missing_data_ru: Все 37 ответов 1–5 обязательны; импутация отключена.
+rules:
+- condition_ru: 'symptom_severity: 0→100'
+  code: symptom_severity
+  conclusion_ru: Чем выше, тем сильнее симптомы.
+  urgent: null
+- condition_ru: 'health_related_quality_of_life и шесть подшкал: 0→100'
+  code: quality_of_life
+  conclusion_ru: Чем выше, тем лучше качество жизни в соответствующей области.
+  urgent: null
+notes_ru: 'Подшкалы: concern 9,15,22,28,32; activities 10,11,13,19,20,27,29; energy_mood 12,17,23,24,25,31,35; control
+  14,16,26,30,34; self_consciousness 18,21,33; sexual_function 36,37. Русские подписи YAML являются интерфейсом
+  ввода, а не валидированным переводом всей шкалы.'
+recall_period_ru: Последние три месяца; не смешивать с формой за один месяц.
+source_ids:
+- ufs_qol
+python_return_annotation: dict[str, float]
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru: null
+codes_match_returned_category: false

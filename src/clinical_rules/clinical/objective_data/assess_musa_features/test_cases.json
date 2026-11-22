@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_musa_features",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "none",
+      "arguments": {
+        "signs": {
+          "myometrial_cysts": false,
+          "hyperechogenic_islands": false,
+          "subendometrial_lines_or_buds": false,
+          "globular_uterus": false,
+          "asymmetrical_thickening": false,
+          "fan_shaped_shadowing": false,
+          "translesional_vascularity": false,
+          "irregular_junctional_zone": false,
+          "interrupted_junctional_zone": false
+        }
+      },
+      "expected": {
+        "category": "no_features_endorsed"
+      }
+    },
+    {
+      "id": "direct",
+      "arguments": {
+        "signs": {
+          "myometrial_cysts": true,
+          "hyperechogenic_islands": false,
+          "subendometrial_lines_or_buds": false,
+          "globular_uterus": false,
+          "asymmetrical_thickening": false,
+          "fan_shaped_shadowing": false,
+          "translesional_vascularity": false,
+          "irregular_junctional_zone": false,
+          "interrupted_junctional_zone": false
+        }
+      },
+      "expected": {
+        "category": "direct_features_present"
+      }
+    },
+    {
+      "id": "indirect",
+      "arguments": {
+        "signs": {
+          "myometrial_cysts": false,
+          "hyperechogenic_islands": false,
+          "subendometrial_lines_or_buds": false,
+          "globular_uterus": true,
+          "asymmetrical_thickening": false,
+          "fan_shaped_shadowing": false,
+          "translesional_vascularity": false,
+          "irregular_junctional_zone": false,
+          "interrupted_junctional_zone": false
+        }
+      },
+      "expected": {
+        "category": "indirect_features_only"
+      }
+    },
+    {
+      "id": "missing",
+      "arguments": {
+        "signs": {
+          "myometrial_cysts": null,
+          "hyperechogenic_islands": false,
+          "subendometrial_lines_or_buds": false,
+          "globular_uterus": false,
+          "asymmetrical_thickening": false,
+          "fan_shaped_shadowing": false,
+          "translesional_vascularity": false,
+          "irregular_junctional_zone": false,
+          "interrupted_junctional_zone": false
+        }
+      },
+      "expected": {
+        "category": "insufficient_data"
+      }
+    },
+    {
+      "id": "direct_with_missing",
+      "arguments": {
+        "signs": {
+          "myometrial_cysts": true,
+          "hyperechogenic_islands": false,
+          "subendometrial_lines_or_buds": false,
+          "globular_uterus": null,
+          "asymmetrical_thickening": false,
+          "fan_shaped_shadowing": false,
+          "translesional_vascularity": false,
+          "irregular_junctional_zone": false,
+          "interrupted_junctional_zone": false
+        }
+      },
+      "expected": {
+        "category": "direct_features_present"
+      }
+    },
+    {
+      "id": "incomplete_keys",
+      "arguments": {
+        "signs": {}
+      },
+      "raises": "ClinicalInputError"
+    },
+    {
+      "id": "indirect_with_unassessed_direct",
+      "arguments": {
+        "signs": {
+          "myometrial_cysts": null,
+          "hyperechogenic_islands": false,
+          "subendometrial_lines_or_buds": false,
+          "globular_uterus": true,
+          "asymmetrical_thickening": false,
+          "fan_shaped_shadowing": false,
+          "translesional_vascularity": false,
+          "irregular_junctional_zone": false,
+          "interrupted_junctional_zone": false
+        }
+      },
+      "expected": {
+        "category": "insufficient_data",
+        "reasons": [
+          "indirect:globular_uterus"
+        ],
+        "missing": [
+          "myometrial_cysts"
+        ]
+      }
+    }
+  ]
+}

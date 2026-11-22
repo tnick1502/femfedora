@@ -1,0 +1,36 @@
+schema_version: '1.0'
+tool_id: calculate_id_migraine
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: 'Количество ответов «да» из трёх: тошнота, светобоязнь, ограничение активности.'
+unit_ru: 0–3 положительных ответа
+missing_data_ru: Три явных bool; числовые 0/1 не заменяют bool.
+rules:
+- condition_ru: 0–1 положительный ответ
+  code: screen_negative
+  conclusion_ru: Порог ID Migraine не достигнут; мигрень не исключена.
+  urgent: false
+- condition_ru: 2–3 положительных ответа
+  code: screen_positive
+  conclusion_ru: Положительный скрининг на мигрень; требуется клиническая диагностика.
+  urgent: false
+notes_ru: Не оценивает вторичную головную боль и не проверяет полный перечень опасных симптомов.
+recall_period_ru: Временной контекст оригинального ID Migraine, последние три месяца.
+source_ids:
+- id_migraine_2003
+- id_migraine_form
+python_return_annotation: Assessment
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru:
+  value: Числовое значение, стадия или null; смысл специфичен для функции.
+  category: Код результата; русская расшифровка в rules.
+  rule_id: Версия реализованного правила.
+  source_ids: Идентификаторы первоисточников.
+  reasons: Известные основания, не обязательно переведённые внутренние коды.
+  missing: Неизвестные/пропущенные компоненты; не равны отрицательным.
+  urgent: Сигнал срочности только внутри области данного алгоритма; False не гарантирует отсутствие срочности.
+codes_match_returned_category: true

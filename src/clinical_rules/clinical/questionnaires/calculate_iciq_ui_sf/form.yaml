@@ -1,0 +1,116 @@
+schema_version: '1.0'
+id: calculate_iciq_ui_sf
+title: 'ICIQ-UI SF: выраженность недержания мочи'
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.questionnaires.calculate_iciq_ui_sf.function.calculate_iciq_ui_sf
+  fixed_arguments: {}
+  containers: {}
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: calculate_iciq_ui_sf
+  canonical_api: src.clinical_rules.clinical.questionnaires.calculate_iciq_ui_sf.function.calculate_iciq_ui_sf
+  original_disposition: clinical
+  included: false
+  status: named_form_not_confirmed
+  source_ids:
+  - ru_urinary_incontinence_2024
+  pdf_pages: []
+  section: null
+  role: validated_questionnaire_scoring
+  reason_ru: В проверенной КР недержания мочи 2024 представлены OAB-q/SF и другой опросник; общая рекомендация использовать
+    анкеты не доказывает включение именно ICIQ-UI SF.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- Три оцениваемых вопроса, сумма 0–21; отдельный вопрос о ситуациях утечки не суммируется.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+- 'Архивный PDF сайта не является эталоном подсчёта: в нём отсутствует 0 влияния и приведены дополнительные степени,
+  не используемые этой функцией.'
+sources:
+- id: iciq_ui_sf
+  title: 'ICIQ official module: UI Short Form, score 0–21'
+  url: https://iciq.net/iciq-ui-sf
+- id: ru_urinary_incontinence_2024
+  title: 'КР РФ: Недержание мочи'
+  url: https://drive.google.com/file/d/1XL1aIw_I3Jw80pzHpaU2ansODfUElry-/view
+fields:
+- id: frequency_score
+  question: Какой балл частоты непроизвольной утечки мочи получен в исходной форме ICIQ-UI SF?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - frequency_score
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 5
+    options:
+    - value: 0
+      label: Никогда
+    - value: 1
+      label: Один раз в неделю или реже
+    - value: 2
+      label: Два–три раза в неделю
+    - value: 3
+      label: Примерно один раз в день
+    - value: 4
+      label: Несколько раз в день
+    - value: 5
+      label: Постоянно
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: '1'
+    label: балл
+- id: amount_score
+  question: Какой балл объема утечки мочи получен в исходной форме ICIQ-UI SF?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - amount_score
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 6
+    options:
+    - value: 0
+      label: Утечки нет
+    - value: 2
+      label: Небольшое количество
+    - value: 4
+      label: Умеренное количество
+    - value: 6
+      label: Большое количество
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: '1'
+    label: балл
+- id: impact_score
+  question: Насколько утечка мочи влияет на повседневную жизнь по шкале от 0 до 10?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - impact_score
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 10
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: '1'
+    label: балл
+rules: []
+result:
+  description_ru: сумма 0–21; описательный вопрос о ситуациях не суммируется
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/questionnaires/calculate_iciq_ui_sf/example_answers.json

@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_pfdi20",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "all_0",
+      "arguments": {
+        "popdi6": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cradi8": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "udi6": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "value": 0,
+        "category": "complete"
+      }
+    },
+    {
+      "id": "all_4",
+      "arguments": {
+        "popdi6": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "cradi8": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "udi6": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "expected": {
+        "value": 300,
+        "category": "complete"
+      }
+    },
+    {
+      "id": "prorated_in_one_subscale",
+      "arguments": {
+        "popdi6": [
+          4,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cradi8": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "udi6": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "value": 100,
+        "category": "prorated"
+      }
+    },
+    {
+      "id": "empty_subscale",
+      "arguments": {
+        "popdi6": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "cradi8": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "udi6": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

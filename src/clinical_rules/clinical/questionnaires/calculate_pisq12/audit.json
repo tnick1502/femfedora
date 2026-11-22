@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_pisq12",
+  "title_ru": "PISQ-12: сексуальная функция при пролапсе/недержании",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "Rogers 2003 + официальный erratum 2004, DOI 10.1007/s00192-004-1167-3; ключ архивного PDF.",
+  "verified_ru": "Проверены готовые направленные баллы 0–4, сумма 0–48, максимум два пропуска. Первый пункт исправлен на частоты ежедневно/еженедельно/ежемесячно/реже/никогда по erratum; переключатель применимости перемещён перед вопросами.",
+  "residual_limits_ru": [
+    "Исходная популяция — сексуально активные гетеросексуальные женщины с UI/POP.",
+    "Код принимает готовые баллы и не выполняет повторное обращение пунктов 1–4.",
+    "PISQ-IR не взаимозаменяем с PISQ-12; русский PDF сайта имеет старый якорь первого пункта."
+  ],
+  "issue_ids": [
+    "D01",
+    "D08"
+  ],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+    },
+    {
+      "id": "D08",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "PISQ-12: найден и применён официальный erratum 2004 для вариантов первого пункта; исправление приложено."
+    }
+  ],
+  "primary_source_ids": [
+    "pisq12_original",
+    "fomin_pisq12",
+    "pisq12_erratum_2004"
+  ],
+  "form_fields_reviewed": 13,
+  "signature": "(item_scores: 'Sequence[int | None]', *, sexually_active: 'bool') -> 'Assessment'",
+  "russian_guidelines": {
+    "api": "calculate_pisq12",
+    "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_pisq12.function.calculate_pisq12",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "named_form_not_confirmed",
+    "source_ids": [
+      "ru_prolapse_2024"
+    ],
+    "pdf_pages": [],
+    "section": null,
+    "role": "validated_questionnaire_scoring",
+    "reason_ru": "В проверенной КР пролапса 2024 конкретный PISQ-12 не найден.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "e0bcd9b0bc51bc6cffb20de2e311dc798867d89b1001536613e445a77ceedb8c",
+    "form.yaml": "561d14dfab637575a16f1b1f9d9a3c5a5002f1822dca109acea5087d848a6af8",
+    "results.yaml": "d2a20d21811c22de74863349a8b618c0a7dd6eaa33213e1851e78b6b796333eb",
+    "materials.json": "d94d2425f7f63edf3ae93afdfb1f7c284860155a55cc0cec2f0ecd4dc7e68a46",
+    "test_cases.json": "5a25ad08c1c02dff02f144a6b9c093ffa3d9dffe30c761ee7699d57dba71e7a2",
+    "test_function.py": "f34d6724bc6d2735d558e959fdf348847bb6bac1fcf4543bb9f8699436f0832e",
+    "example_answers.json": "b047be909d5f407c65bce550e596569bc9edd945bda5c0bc1dde040fcd6fd4c7",
+    "example_result.json": "dd6c684102e203ecf2b73f8c3d6830fd928d597d26a1c3d32d8262724fc2f3c8",
+    "README.md": "90a866867fbffdfe0910e553e5383bbf7859e6690b6671fe5d3470b8b8584dec",
+    "AUDIT.md": "ce97730ff2f678c855d5a64263c9d5eb9e769cca4c4484301bba0ba0639370de"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

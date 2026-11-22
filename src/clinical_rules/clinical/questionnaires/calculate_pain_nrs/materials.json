@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_pain_nrs",
+  "checked_on": "2026-11-03",
+  "assets": [
+    {
+      "path": "assets/guide.svg",
+      "label_ru": "Схема формулы и правил вывода",
+      "role": "explanatory_diagram_not_validated_scale",
+      "sha256": "424409ca1fb4987fad54d561336b46b6c328e118f93f0feeb9978c225f84c182",
+      "origin": "Собственная текстовая схема алгоритма function.py, по results.yaml; не клинический атлас."
+    }
+  ],
+  "sources": [
+    {
+      "id": "pain_nrs_2001",
+      "title": "Farrar et al. 2001: 11-пунктовая NRS боли",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11690728/",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/pain_nrs_2001.html",
+      "sha256": "8b40b1199e1b0318a10cbcfa549845d99e81dd0e31b229028896adf0e5b20fb4",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Локальная копия первоисточника.",
+      "download_url": "https://pubmed.ncbi.nlm.nih.gov/11690728/",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/pain_nrs_2001.html",
+      "role": "algorithm_primary_source"
+    }
+  ],
+  "visual_scope_ru": "guide.svg — схема правил, не новый валидированный атлас. Архивные изображения используются только с указанной ролью и источником.",
+  "original_scale_access_url": null
+}

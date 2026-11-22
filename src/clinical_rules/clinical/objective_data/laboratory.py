@@ -1,0 +1,7 @@
+"""Совместимые импорты: единственные реализации находятся в папках функций."""
+
+from .calculate_free_androgen_index.function import calculate_free_androgen_index
+from .calculate_urine_protein_creatinine_ratio.function import calculate_urine_protein_creatinine_ratio
+from .assess_ogtt_75g.function import assess_ogtt_75g
+from .assess_pregnancy_anaemia_who.function import assess_pregnancy_anaemia_who
+from .classify_confirmed_icp_rcog.function import classify_confirmed_icp_rcog

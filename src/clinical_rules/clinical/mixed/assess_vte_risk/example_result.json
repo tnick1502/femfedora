@@ -1,0 +1,48 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "assess_vte_risk",
+  "arguments": {
+    "protocol": "ru_vte_2025",
+    "factors": {
+      "medical_comorbidity": false,
+      "family_history": false,
+      "smoking": false,
+      "gross_varicose_veins": false,
+      "preeclampsia": false,
+      "art_ivf": false,
+      "multiple_pregnancy": false,
+      "prolonged_labour": false,
+      "postpartum_haemorrhage": false,
+      "preterm_birth": false,
+      "stillbirth": false,
+      "other_surgery": false,
+      "hyperemesis": false,
+      "ohss": false,
+      "systemic_infection": false,
+      "immobility_dehydration": false,
+      "hospital_admission": false,
+      "active_bleeding": false
+    },
+    "age_years": 30,
+    "bmi_at_booking": 24,
+    "parity": 0,
+    "previous_vte": "none",
+    "thrombophilia": "none",
+    "delivery_mode": "undelivered",
+    "gestational_age_days": 140,
+    "phase": "antenatal",
+    "postpartum_days": null
+  },
+  "result": {
+    "value": 0,
+    "category": "below_score_threshold",
+    "rule_id": "ru_vte_2025_v1",
+    "source_ids": [
+      "ru_vte_2025"
+    ],
+    "reasons": [],
+    "missing": [],
+    "urgent": false
+  },
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

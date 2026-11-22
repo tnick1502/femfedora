@@ -1,0 +1,282 @@
+schema_version: '1.0'
+id: assess_preeclampsia_history
+title: Анамнестический порог NICE для обсуждения профилактики ПЭ
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.mixed.assess_preeclampsia_history.function.assess_preeclampsia_history
+  fixed_arguments: {}
+  containers:
+    factors:
+      type: object
+      keys:
+      - previous_preeclampsia
+      - chronic_hypertension
+      - pregestational_diabetes
+      - chronic_kidney_disease
+      - autoimmune_disease
+      - multiple_pregnancy
+      - previous_other_hypertensive_pregnancy
+      - nulliparity
+      - family_history_preeclampsia
+      - pregnancy_interval_over_10_years
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: assess_preeclampsia_history
+  canonical_api: src.clinical_rules.clinical.mixed.assess_preeclampsia_history.function.assess_preeclampsia_history
+  original_disposition: clinical
+  included: false
+  status: foreign_protocol
+  source_ids:
+  - ru_pe_2024
+  pdf_pages: []
+  section: null
+  role: guideline_criteria_component
+  reason_ru: Реализован NICE NG133; совпадение темы не означает совпадения возраста, ИМТ и состава факторов с КР
+    РФ.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- Анамнез+возраст+ИМТ; не абсолютный риск и не FMF. Версия Fomin удалена; автоматического назначения аспирина нет.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+sources:
+- id: nice_ng133
+  title: 'NICE NG133: hypertension in pregnancy'
+  url: https://www.nice.org.uk/guidance/ng133/chapter/recommendations
+- id: ru_pe_2024
+  title: 'РФ/РОАГ: преэклампсия и эклампсия, 2024, ID637'
+  url: https://drive.google.com/file/d/1_XxcivLg5KpPTrNNBtExJYa83Yg29suj/view
+fields:
+- id: factors_previous_preeclampsia
+  question: Была ли преэклампсия в предыдущей беременности?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - previous_preeclampsia
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_chronic_hypertension
+  question: Установлена ли хроническая артериальная гипертензия?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - chronic_hypertension
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_pregestational_diabetes
+  question: Был ли сахарный диабет до беременности?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - pregestational_diabetes
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_chronic_kidney_disease
+  question: Установлено ли хроническое заболевание почек?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - chronic_kidney_disease
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_autoimmune_disease
+  question: Есть ли системная красная волчанка или антифосфолипидный синдром?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - autoimmune_disease
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_multiple_pregnancy
+  question: Подтверждена ли многоплодная беременность?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - multiple_pregnancy
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_previous_other_hypertensive_pregnancy
+  question: Было ли другое гипертензивное расстройство в предыдущей беременности?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - previous_other_hypertensive_pregnancy
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_nulliparity
+  question: Предстоят ли первые роды?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - nulliparity
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_family_history_preeclampsia
+  question: Была ли преэклампсия у близких родственниц?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - family_history_preeclampsia
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: factors_pregnancy_interval_over_10_years
+  question: Превышает ли интервал между беременностями десять лет?
+  data_kind: clinical_history
+  respondent: clinician
+  binding:
+  - factors
+  - pregnancy_interval_over_10_years
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: age_years
+  question: Каков возраст пациентки на момент оценки?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - age_years
+  answer:
+    type: number
+    required: true
+    nullable: false
+    minimum: 10
+    maximum: 65
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: a
+    label: лет
+- id: bmi_at_booking
+  question: Каков ИМТ при постановке на учет или исходный ИМТ по выбранному протоколу?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - bmi_at_booking
+  answer:
+    type: number
+    required: true
+    nullable: false
+    minimum: 10
+    maximum: 100
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: kg/m2
+    label: кг/м²
+- id: protocol
+  question: Какая версия клинического протокола выбрана?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - protocol
+  answer:
+    type: string
+    required: true
+    nullable: false
+    options:
+    - value: nice_ng133
+      label: NICE NG133
+rules: []
+result:
+  description_ru: критерии и пропуски, без диагноза и назначения аспирина
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/mixed/assess_preeclampsia_history/example_answers.json

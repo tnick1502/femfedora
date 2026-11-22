@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_ogtt_75g",
+  "checked_on": "2026-11-03",
+  "assets": [
+    {
+      "path": "assets/guide.svg",
+      "label_ru": "Схема формулы и правил вывода",
+      "role": "explanatory_diagram_not_validated_scale",
+      "sha256": "545fc2cfcd08457d79d9cdc48412e2128a55dde74bfad77a622431e68c66c1f9",
+      "origin": "Собственная текстовая схема алгоритма function.py, по results.yaml; не клинический атлас."
+    }
+  ],
+  "sources": [
+    {
+      "id": "who_gdm_2013",
+      "title": "WHO: Diagnostic criteria and classification of hyperglycaemia first detected in pregnancy, 2013",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK169020/",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/who_gdm_2013.html",
+      "sha256": "9444b1250ff54b2d005a66372e6feadfe69b00cfe87ecfd38cd190f443a17c9d",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Сохранена веб-страница/страница публикации; не обязательно полный документ.",
+      "download_url": "https://www.who.int/publications/i/item/WHO-NMH-MND-13.2",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/who_gdm_2013.html",
+      "role": "algorithm_primary_source"
+    },
+    {
+      "id": "ru_gdm_pdf",
+      "title": "РФ/РОАГ/РАЭ: гестационный сахарный диабет, 2024; с. 15, приложение Г2",
+      "url": "https://drive.google.com/file/d/1VsGbb6LQ1kfiG4wHYwoAbK56z0L8Ik9s/view",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/ru_gdm.pdf",
+      "sha256": "3ca2c2498f22a15915b8b02fa13d271ec9768e690df1d9e5c13772d8306d3e67",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Локальная копия первичного документа.",
+      "download_url": "https://drive.google.com/uc?export=download&id=1VsGbb6LQ1kfiG4wHYwoAbK56z0L8Ik9s",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/ru_gdm.pdf",
+      "role": "russian_guideline_selection_review"
+    }
+  ],
+  "visual_scope_ru": "guide.svg — схема правил, не новый валидированный атлас. Архивные изображения используются только с указанной ролью и источником.",
+  "original_scale_access_url": null
+}

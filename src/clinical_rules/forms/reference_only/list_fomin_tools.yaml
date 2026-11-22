@@ -1,0 +1,39 @@
+schema_version: '1.0'
+id: list_fomin_tools
+title: Каталог исходных 34 разделов
+language: ru
+form_kind: service_query
+function:
+  import_path: src.clinical_rules.reference_only.catalog.list_fomin_tools
+  fixed_arguments: {}
+  containers: {}
+clinical_status: reference_only
+software_clinical_approval: false
+russian_guidelines:
+  api: list_fomin_tools
+  canonical_api: src.clinical_rules.reference_only.catalog.list_fomin_tools
+  original_disposition: reference_only
+  included: false
+  status: service_function_not_a_clinical_recommendation
+  source_ids: []
+  pdf_pages: []
+  section: null
+  role: reference_access
+  reason_ru: Служебная функция доступа к данным; не пациентский медицинский тест.
+  fixed_arguments: {}
+  software_clinical_approval: false
+instructions_ru:
+- Возвращает архивный каталог, а не список клинически допущенных инструментов.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+- Это служебная форма запроса, а не медицинская анкета пациента.
+sources:
+- id: fomin
+  title: 'Клиника Фомина: снимок всех 34 разделов'
+  url: https://calculator.fomin-clinic.ru/
+fields: []
+rules: []
+result:
+  description_ru: новые словари с идентификаторами, названиями и исходными URL
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: forms/examples/list_fomin_tools.json

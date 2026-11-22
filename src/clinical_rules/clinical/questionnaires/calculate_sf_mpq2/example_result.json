@@ -1,0 +1,38 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "calculate_sf_mpq2",
+  "arguments": {
+    "item_scores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "result": {
+    "total": 1.0,
+    "continuous": 1.0,
+    "intermittent": 1.0,
+    "neuropathic": 1.0,
+    "affective": 1.0
+  },
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

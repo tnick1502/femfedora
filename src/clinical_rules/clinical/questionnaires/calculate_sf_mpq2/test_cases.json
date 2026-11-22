@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_sf_mpq2",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "all_0",
+      "arguments": {
+        "item_scores": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "total": 0,
+        "continuous": 0,
+        "intermittent": 0,
+        "neuropathic": 0,
+        "affective": 0
+      }
+    },
+    {
+      "id": "all_10",
+      "arguments": {
+        "item_scores": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "expected": {
+        "total": 10,
+        "continuous": 10,
+        "intermittent": 10,
+        "neuropathic": 10,
+        "affective": 10
+      }
+    },
+    {
+      "id": "first_descriptor_only",
+      "arguments": {
+        "item_scores": [
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "total": 0.2727272727272727,
+        "continuous": 1,
+        "intermittent": 0,
+        "neuropathic": 0,
+        "affective": 0
+      }
+    },
+    {
+      "id": "invalid_length",
+      "arguments": {
+        "item_scores": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

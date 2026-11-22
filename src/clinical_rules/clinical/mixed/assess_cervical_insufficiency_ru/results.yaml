@@ -1,0 +1,49 @@
+schema_version: '1.0'
+tool_id: assess_cervical_insufficiency_ru
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: 'До 37+0: трансвагинальная длина ≤25 мм и/или расширение канала на всём протяжении ≥10 мм в применимом
+  клиническом контексте.'
+unit_ru: категория и основания
+missing_data_ru: Длина обязательна; неизвестное расширение None. Известный размерный критерий сохраняется.
+rules:
+- condition_ru: Есть симптомы родов ИЛИ оболочки не целы; первый приоритет
+  code: symptomatic_obstetric_assessment
+  conclusion_ru: Требуется срочная акушерская оценка по соответствующему протоколу.
+  urgent: true
+- condition_ru: Не трансвагинальное измерение ИЛИ срок≥37+0
+  code: not_applicable
+  conclusion_ru: Размерная ветвь ИЦН в этом виде неприменима.
+  urgent: false
+- condition_ru: Длина≤25 ИЛИ полное расширение≥10
+  code: size_criterion_met
+  conclusion_ru: Размерный критерий достигнут; диагноз и вмешательство определяет врач.
+  urgent: false
+- condition_ru: Длина>25, расширение неизвестно
+  code: insufficient_data
+  conclusion_ru: Не хватает оценки расширения для отрицательного заключения.
+  urgent: false
+- condition_ru: Длина>25 и расширение<10
+  code: size_criteria_not_met
+  conclusion_ru: Перечисленные размерные критерии не достигнуты.
+  urgent: false
+notes_ru: Не подменяет клинический диагноз и не выбирает прогестерон, серкляж или пессарий. Воронкообразование не
+  приравнивается автоматически к раскрытию всего канала.
+recall_period_ru: По клиническому протоколу и дате обследования
+source_ids:
+- ru_icn_2024
+python_return_annotation: Assessment
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru:
+  value: Числовое значение, стадия или null; смысл специфичен для функции.
+  category: Код результата; русская расшифровка в rules.
+  rule_id: Версия реализованного правила.
+  source_ids: Идентификаторы первоисточников.
+  reasons: Известные основания, не обязательно переведённые внутренние коды.
+  missing: Неизвестные/пропущенные компоненты; не равны отрицательным.
+  urgent: Сигнал срочности только внутри области данного алгоритма; False не гарантирует отсутствие срочности.
+codes_match_returned_category: true

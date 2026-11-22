@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_pedt",
+  "title_ru": "PEDT: выраженность признаков преждевременной эякуляции",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "Symonds 2007, PMID 17275165, раздел Results: ≤8, 9–10, ≥11; сопоставление с архивным PDF сайта.",
+  "verified_ru": "Сумма и включающие границы подтверждены исходной публикацией. Перебраны все 5^5 ответов. Архивный PDF с >11 и <8 помечен как неэталонный.",
+  "residual_limits_ru": [
+    "Скрининг пяти закодированных ответов; не самостоятельный диагноз.",
+    "Полный валидированный русский вариант и права использования нужно подтверждать отдельно."
+  ],
+  "issue_ids": [
+    "D01",
+    "D04"
+  ],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+    },
+    {
+      "id": "D04",
+      "severity": "P1",
+      "status": "mitigated",
+      "description_ru": "PEDT: строгие знаки >11/<8 архивного сайта несовместимы с первичным ключом; бланк явно архивный, код остаётся ≤8/9–10/≥11."
+    }
+  ],
+  "primary_source_ids": [
+    "pedt_2007"
+  ],
+  "form_fields_reviewed": 5,
+  "signature": "(item_scores: 'Sequence[int]') -> 'Assessment'",
+  "russian_guidelines": {
+    "api": "calculate_pedt",
+    "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_pedt.function.calculate_pedt",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "approved_version_not_confirmed",
+    "source_ids": [],
+    "pdf_pages": [],
+    "section": null,
+    "role": "validated_questionnaire_scoring",
+    "reason_ru": "Найден документ РОУ 2025 со статусом обсуждения; проект не считается утвержденной КР.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "5dd1cae902ddbe638f43dc0847a3867c415fdeb98bfadb82228f0eb07e89d481",
+    "form.yaml": "35420a3193145dde611253baa4672c982ab27af5a02b6993d85f2a5e6cbb788e",
+    "results.yaml": "76fe1348fcbcf01e06b7fe5a22ed735d54f373c4f8d3d71e4ba86af4d3da2d56",
+    "materials.json": "1a04fdd5c52602f33e0301f0c1b32daa2f92ff68a4d1962f4605923d422ed6c2",
+    "test_cases.json": "94955626d9c243d9afeb922ff08f4ccab9ac4c96c717e2c70f7e8724d3625bf8",
+    "test_function.py": "2a049aa6ab56da9edc58aa65a867471ad108ef315bfd39211b2baec78baacc9b",
+    "example_answers.json": "cdbe89631d2f1afa266f33b47782825d1367197138eed6255f4e9de70f05c7b9",
+    "example_result.json": "05876d4949563df4ff5d78f316c3ad34d4e9971f4dded35148995ff2f857f9ce",
+    "README.md": "e51f666fb43ae4e06db6f8673b4a9c6cc5923f7980f2be354ec99fb25350fb76",
+    "AUDIT.md": "fb06e1b3662d2cd8d5ceddf0e5322663a12cec87da03ae5d7b57a70fa8fc3be9"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

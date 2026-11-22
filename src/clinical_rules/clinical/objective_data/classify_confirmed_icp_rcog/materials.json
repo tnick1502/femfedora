@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "classify_confirmed_icp_rcog",
+  "checked_on": "2026-11-03",
+  "assets": [
+    {
+      "path": "assets/guide.svg",
+      "label_ru": "Схема формулы и правил вывода",
+      "role": "explanatory_diagram_not_validated_scale",
+      "sha256": "861fa0c44a90dc03dbcfec6aec9c323cb968dbd09071e5ae5827f1cffb6428a6",
+      "origin": "Собственная текстовая схема алгоритма function.py, по results.yaml; не клинический атлас."
+    }
+  ],
+  "sources": [
+    {
+      "id": "rcog_icp_2022",
+      "title": "RCOG GTG43: intrahepatic cholestasis of pregnancy, 2022",
+      "url": "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/intrahepatic-cholestasis-of-pregnancy-green-top-guideline-no-43/",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/rcog_icp_2022.html",
+      "sha256": "03926941256b58013f04754e836c23e6636394b861213c0e7c9e5f05ea045c86",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Сохранена веб-страница/страница публикации; не обязательно полный документ.",
+      "download_url": "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/intrahepatic-cholestasis-of-pregnancy-green-top-guideline-no-43/",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/rcog_icp_2022.html",
+      "role": "algorithm_primary_source"
+    },
+    {
+      "id": "ru_icp_2024",
+      "title": "КР РФ: Внутрипеченочный холестаз при беременности",
+      "year": 2024,
+      "guideline_id": "289",
+      "url": "https://drive.google.com/file/d/1JKKkMW9tjGUhyqD2_vudCWIAQwvXV7Sl/view",
+      "publisher_catalog_url": "https://roag-portal.ru/recommendations_obstetrics",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/russian_guidelines/ru_icp.pdf",
+      "sha256": "59d86a3d1d40c7bd05051290c06d4b6816fc1ff1b9f8718383e46388c0b8ee8f",
+      "download_url": "https://drive.google.com/uc?export=download&id=1JKKkMW9tjGUhyqD2_vudCWIAQwvXV7Sl",
+      "verification": "primary_document_from_professional_society_catalog_reviewed; no software clinical approval",
+      "archive_note": "Копия из текущего каталога РОАГ; номер/версия указаны только при наличии в документе.",
+      "review_overdue": false,
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/russian_guidelines/ru_icp.pdf",
+      "role": "russian_guideline_selection_review"
+    }
+  ],
+  "visual_scope_ru": "guide.svg — схема правил, не новый валидированный атлас. Архивные изображения используются только с указанной ролью и источником.",
+  "original_scale_access_url": null
+}

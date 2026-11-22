@@ -1,0 +1,122 @@
+schema_version: '1.0'
+id: classify_intrapartum_ctg
+title: 'NICE NG229: объединение экспертных категорий КТГ'
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.objective_data.classify_intrapartum_ctg.function.classify_intrapartum_ctg
+  fixed_arguments: {}
+  containers: {}
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: classify_intrapartum_ctg
+  canonical_api: src.clinical_rules.clinical.objective_data.classify_intrapartum_ctg.function.classify_intrapartum_ctg
+  original_disposition: clinical
+  included: false
+  status: foreign_protocol
+  source_ids: []
+  pdf_pages: []
+  section: null
+  role: guideline_criteria_component
+  reason_ru: Используются экспертные категории и правило NICE NG229; российское применение КТГ не подтверждает именно
+    этот алгоритм.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- Только в родах. Четыре признака уже оценены специалистом; не анализ сырого сигнала, не антенатальная КТГ и не
+  вся тактика NG229.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+sources:
+- id: nice_ng229
+  title: 'NICE NG229: fetal monitoring in labour, обновление 25 марта 2026'
+  url: https://www.nice.org.uk/guidance/ng229/chapter/recommendations
+fields:
+- id: contractions
+  question: Какую категорию схваток по NICE NG229 установил специалист?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - contractions
+  answer:
+    type: string
+    required: true
+    nullable: false
+    options:
+    - value: white
+      label: Белая категория NICE
+    - value: amber
+      label: Желтая категория NICE
+- id: baseline
+  question: Какую категорию базального ритма по NICE NG229 установил специалист?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - baseline
+  answer:
+    type: string
+    required: true
+    nullable: false
+    options:
+    - value: white
+      label: Белая категория NICE
+    - value: amber
+      label: Желтая категория NICE
+    - value: red
+      label: Красная категория NICE
+- id: variability
+  question: Какую категорию вариабельности по NICE NG229 установил специалист?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - variability
+  answer:
+    type: string
+    required: true
+    nullable: false
+    options:
+    - value: white
+      label: Белая категория NICE
+    - value: amber
+      label: Желтая категория NICE
+    - value: red
+      label: Красная категория NICE
+- id: decelerations
+  question: Какую категорию децелераций по NICE NG229 установил специалист?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - decelerations
+  answer:
+    type: string
+    required: true
+    nullable: false
+    options:
+    - value: white
+      label: Белая категория NICE
+    - value: amber
+      label: Желтая категория NICE
+    - value: red
+      label: Красная категория NICE
+- id: in_labour
+  question: Подтверждено ли, что оценка КТГ выполняется во время родов?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - in_labour
+  answer:
+    type: boolean
+    required: true
+    nullable: false
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+rules: []
+result:
+  description_ru: normal, suspicious (1 amber), pathological (≥2 amber или ≥1 red)
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/objective_data/classify_intrapartum_ctg/example_answers.json

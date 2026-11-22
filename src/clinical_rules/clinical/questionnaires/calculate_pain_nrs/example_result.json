@@ -1,0 +1,9 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "calculate_pain_nrs",
+  "arguments": {
+    "pain_score": 1
+  },
+  "result": 1,
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

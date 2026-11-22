@@ -1,0 +1,196 @@
+schema_version: '1.0'
+id: calculate_pedt
+title: 'PEDT: выраженность признаков преждевременной эякуляции'
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.questionnaires.calculate_pedt.function.calculate_pedt
+  fixed_arguments: {}
+  containers:
+    item_scores:
+      type: array
+      length: 5
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: calculate_pedt
+  canonical_api: src.clinical_rules.clinical.questionnaires.calculate_pedt.function.calculate_pedt
+  original_disposition: clinical
+  included: false
+  status: approved_version_not_confirmed
+  source_ids: []
+  pdf_pages: []
+  section: null
+  role: validated_questionnaire_scoring
+  reason_ru: Найден документ РОУ 2025 со статусом обсуждения; проект не считается утвержденной КР.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- Пять баллов оригинальной анкеты; скрининг, клиническое подтверждение обязательно.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+- Это готовая форма переноса ответов/баллов из указанной оригинальной анкеты. Описательные подписи не являются новым
+  валидированным переводом ее полного текста.
+- В PDF сайта ошибочно напечатаны строгие >11 и <8 с пропущенными границами. Используйте ≤8, 9–10, ≥11 по Symonds
+  2007; файл сайта сохранён только как архив.
+sources:
+- id: pedt_2007
+  title: 'Symonds et al.: PEDT development and validation, 2007'
+  url: https://pubmed.ncbi.nlm.nih.gov/17275165/
+fields:
+- id: item_scores_01
+  question: Какой балл по оригинальному ключу получен в пункте 1 «Трудность управления временем эякуляции»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 0
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Почти нет трудностей
+    - value: 1
+      label: Небольшие трудности
+    - value: 2
+      label: Умеренные трудности
+    - value: 3
+      label: Серьезные трудности
+    - value: 4
+      label: Крайне серьезные трудности
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 1
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_02
+  question: Какой балл по оригинальному ключу получен в пункте 2 «Эякуляция раньше желаемого»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 1
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Почти никогда
+    - value: 1
+      label: Реже чем в половине случаев
+    - value: 2
+      label: Примерно в половине случаев
+    - value: 3
+      label: Чаще чем в половине случаев
+    - value: 4
+      label: Почти всегда
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 2
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_03
+  question: Какой балл по оригинальному ключу получен в пункте 3 «Эякуляция при небольшой стимуляции»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 2
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Почти никогда
+    - value: 1
+      label: Реже чем в половине случаев
+    - value: 2
+      label: Примерно в половине случаев
+    - value: 3
+      label: Чаще чем в половине случаев
+    - value: 4
+      label: Почти всегда
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 3
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_04
+  question: Какой балл по оригинальному ключу получен в пункте 4 «Беспокойство из-за ранней эякуляции»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 3
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Практически не беспокоит
+    - value: 1
+      label: Немного беспокоит
+    - value: 2
+      label: Умеренно беспокоит
+    - value: 3
+      label: Сильно беспокоит
+    - value: 4
+      label: Крайне сильно беспокоит
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 4
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+- id: item_scores_05
+  question: Какой балл по оригинальному ключу получен в пункте 5 «Опасение неудовлетворенности партнера»?
+  data_kind: questionnaire
+  respondent: patient
+  binding:
+  - item_scores
+  - 4
+  answer:
+    type: integer
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 4
+    options:
+    - value: 0
+      label: Практически не беспокоит
+    - value: 1
+      label: Немного беспокоит
+    - value: 2
+      label: Умеренно беспокоит
+    - value: 3
+      label: Сильно беспокоит
+    - value: 4
+      label: Крайне сильно беспокоит
+  range_kind: software_input_range_not_reference_interval
+  original_item_number: 5
+  unit:
+    code: '1'
+    label: балл
+  wording_status: coded_result_entry_from_original_form
+rules: []
+result:
+  description_ru: 'сумма 0–20 и скрининговая категория: ≤8, 9–10, ≥11'
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/questionnaires/calculate_pedt/example_answers.json

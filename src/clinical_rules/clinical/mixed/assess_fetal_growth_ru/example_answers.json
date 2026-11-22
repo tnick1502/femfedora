@@ -1,0 +1,11 @@
+{
+  "form_id": "assess_fetal_growth_ru",
+  "synthetic_example_only": true,
+  "answers": {
+    "efw_centile": 50,
+    "abdominal_circumference_centile": 50,
+    "reference_standard": "Синтетический пример: внешний центиль уже рассчитан",
+    "abnormal_doppler": false,
+    "growth_deceleration": false
+  }
+}

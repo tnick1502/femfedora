@@ -1,0 +1,46 @@
+schema_version: '1.0'
+tool_id: assess_fetal_growth_ru
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: 'КР РФ 2025 таблица 2, частичный компонент: ПМП/ОЖ<3; либо <10 + патологический допплер; либо подтверждённое
+  замедление по серии УЗИ.'
+unit_ru: категория и основания
+missing_data_ru: Центили и контекст могут быть None; известное основание сохраняется. Имя и версия стандарта обязательны.
+rules:
+- condition_ru: Любой центиль<3 ИЛИ (<10 и abnormal_doppler=True) ИЛИ growth_deceleration=True
+  code: fgr_criterion_met
+  conclusion_ru: Выявлен учитываемый критерий ЗРП; требуется полная акушерская оценка.
+  urgent: false
+- condition_ru: Оснований нет, есть неизвестные компоненты
+  code: insufficient_data
+  conclusion_ru: Данных для завершения этой ветви недостаточно.
+  urgent: false
+- condition_ru: Все данные, любой центиль<10 без других оснований
+  code: small_for_gestational_age_criteria
+  conclusion_ru: Есть критерий малого размера для срока; не приравнивать автоматически к ЗРП.
+  urgent: false
+- condition_ru: Все данные, перечисленных оснований нет
+  code: no_listed_growth_trigger
+  conclusion_ru: Перечисленные триггеры не выявлены; требуется учёт всей динамики и контекста.
+  urgent: false
+notes_ru: Центили поступают из отдельного проверенного стандарта, функция их не вычисляет. Значение ровно 3 не <3,
+  ровно 10 не <10. Замедление роста требует серии измерений и может быть значимо выше 10-го центиля. Это не полная
+  классификация тяжести ЗРП.
+recall_period_ru: По клиническому протоколу и дате обследования
+source_ids:
+- ru_fgr_2025
+python_return_annotation: Assessment
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru:
+  value: Числовое значение, стадия или null; смысл специфичен для функции.
+  category: Код результата; русская расшифровка в rules.
+  rule_id: Версия реализованного правила.
+  source_ids: Идентификаторы первоисточников.
+  reasons: Известные основания, не обязательно переведённые внутренние коды.
+  missing: Неизвестные/пропущенные компоненты; не равны отрицательным.
+  urgent: Сигнал срочности только внутри области данного алгоритма; False не гарантирует отсутствие срочности.
+codes_match_returned_category: true

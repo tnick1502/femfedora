@@ -1,0 +1,19 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "calculate_ferriman_gallwey",
+  "arguments": {
+    "site_scores": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "result": 0,
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

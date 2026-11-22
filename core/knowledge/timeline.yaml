@@ -1,0 +1,66 @@
+# Таймлайн беременности — единственное место, где задано «когда».
+# Неделя = полные недели срока: 23+4 — это неделя 23. Диапазон 0–41.
+# К периоду (одна неделя или диапазон) прикрепляются:
+#   expect  — что должно быть в наличии (id из checks.yaml)
+#   risks   — какие калькуляторы и модели считать (id из calculators.yaml или ML-адаптер в коде)
+#   know    — какие тексты показать (id из weeks/*.md)
+#   typical — какие симптомы типичны в этот период и что сказать пациентке
+# Один и тот же элемент можно прикрепить к нескольким периодам: каждое прикрепление проверяется отдельно.
+# Окна и состав — ЧЕРНОВИК структуры, сверить с утверждённой версией КР.
+weeks: [0, 41]
+trimesters: {1: [0, 13], 2: [14, 27], 3: [28, 41]}
+
+periods:
+  # --- вся беременность
+  - id: always
+    weeks: [4, 41]
+    expect: [dating, anamnesis, body, blood_group, bp_week, weight_2weeks, wellbeing_week]
+    risks: [calc.weight_gain, calc.anaemia_who]
+
+  # --- I триместр
+  - id: pe_window
+    weeks: [4, 28]
+    risks: [calc.preeclampsia_history]   # одно прикрепление на всё окно решения об аспирине
+
+  - id: booking
+    weeks: [4, 12]
+    expect: [first_visit_labs, hb]
+  - weeks: [5, 8]
+    know: [week.05-08]
+    typical:
+      nausea: "Тошнота часто бывает в первом триместре и обычно проходит к 14–16 неделям."
+      headache: "Головная боль часто встречается в первой половине беременности."
+  - weeks: [9, 13]
+    know: [week.09-13]
+    typical:
+      nausea: "Тошнота часто бывает в первом триместре и обычно проходит к 14–16 неделям."
+      headache: "Головная боль часто встречается в первой половине беременности."
+  - weeks: [11, 13]
+    expect: [t1_screening]
+
+  # --- II триместр
+  - weeks: [14, 19]
+    typical:
+      headache: "Головная боль часто встречается в первой половине беременности."
+  - weeks: [18, 20]
+    expect: [t2_ultrasound, hb]           # гемоглобин — второе прикрепление
+  - weeks: [20, 23]
+    know: [week.20-23]
+  - weeks: [20, 36]
+    risks: [ml.preterm_woman]
+  - weeks: [24, 27]
+    know: [week.24-27]
+  - weeks: [24, 28]
+    expect: [ogtt]
+    risks: [calc.ogtt_who]
+  - weeks: [27, 28]
+    expect: [rh_antibodies]
+
+  # --- III триместр
+  - weeks: [28, 30]
+    expect: [hb]                          # гемоглобин — третье прикрепление
+  - weeks: [28, 32]
+    expect: [epds]                        # анкета: ответы -> калькулятор из clinical_rules
+    risks: [calc.epds]
+  - weeks: [35, 37]
+    expect: [gbs]

@@ -1,0 +1,33 @@
+schema_version: '1.0'
+tool_id: classify_ifcpc_transformation_zone
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: Тип по видимости плоскоклеточно-цилиндрического стыка и эндоцервикальному компоненту.
+unit_ru: тип 1–3
+missing_data_ru: Два параметра обязательны; неполная/нулевая видимость без эндоцервикального компонента отклоняется.
+rules:
+- condition_ru: Стык полностью виден, эндоцервикального компонента нет
+  code: type_1
+  conclusion_ru: Тип 1 зоны трансформации.
+  urgent: null
+- condition_ru: Стык полностью виден, эндоцервикальный компонент есть
+  code: type_2
+  conclusion_ru: Тип 2 зоны трансформации.
+  urgent: null
+- condition_ru: Стык частично виден или не виден; эндоцервикальный компонент подтверждён
+  code: type_3
+  conclusion_ru: Тип 3 зоны трансформации.
+  urgent: null
+notes_ru: Тип зоны не является диагнозом CIN, оценкой инвазии или самостоятельным показанием к вмешательству. Требуется
+  кольпоскопический осмотр.
+recall_period_ru: По клиническому протоколу и дате обследования
+source_ids:
+- iarc_ifcpc
+python_return_annotation: int
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru: null
+codes_match_returned_category: false

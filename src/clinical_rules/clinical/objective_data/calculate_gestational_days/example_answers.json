@@ -1,0 +1,8 @@
+{
+  "form_id": "calculate_gestational_days",
+  "synthetic_example_only": true,
+  "answers": {
+    "weeks": 20,
+    "days": 0
+  }
+}

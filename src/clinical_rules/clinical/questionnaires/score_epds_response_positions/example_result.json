@@ -1,0 +1,31 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "score_epds_response_positions",
+  "arguments": {
+    "response_positions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "result": [
+    0,
+    0,
+    3,
+    0,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

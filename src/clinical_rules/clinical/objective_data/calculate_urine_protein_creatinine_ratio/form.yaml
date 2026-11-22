@@ -1,0 +1,96 @@
+schema_version: '1.0'
+id: calculate_urine_protein_creatinine_ratio
+title: Белок/креатинин мочи
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.objective_data.calculate_urine_protein_creatinine_ratio.function.calculate_urine_protein_creatinine_ratio
+  fixed_arguments: {}
+  containers: {}
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: calculate_urine_protein_creatinine_ratio
+  canonical_api: src.clinical_rules.clinical.objective_data.calculate_urine_protein_creatinine_ratio.function.calculate_urine_protein_creatinine_ratio
+  original_disposition: clinical
+  included: false
+  status: different_analyte_and_units
+  source_ids:
+  - ru_pe_2024
+  pdf_pages: []
+  section: null
+  role: clinical_formula
+  reason_ru: В проверенном российском документе указано альбумин/креатинин в мг/г; эта функция считает общий белок/креатинин
+    в мг/ммоль. Их нельзя считать одним тестом.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- Белок мг/л, креатинин ммоль/л; результат мг/ммоль. Не суточная протеинурия и не диагноз ПЭ.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+sources:
+- id: nice_ng133
+  title: 'NICE NG133: hypertension in pregnancy'
+  url: https://www.nice.org.uk/guidance/ng133/chapter/recommendations
+- id: ru_pe_2024
+  title: 'РФ/РОАГ: преэклампсия и эклампсия, 2024, ID637'
+  url: https://drive.google.com/file/d/1_XxcivLg5KpPTrNNBtExJYa83Yg29suj/view
+fields:
+- id: protein_mg_l
+  question: Какова концентрация общего белка в разовой порции мочи?
+  data_kind: laboratory_analysis
+  respondent: laboratory_record
+  binding:
+  - protein_mg_l
+  answer:
+    type: number
+    required: true
+    nullable: false
+    minimum: 0
+    maximum: 100000
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: mg/L
+    label: мг/л
+  analysis:
+    name_ru: Общий белок мочи
+    specimen_ru: Разовая порция мочи
+    is_laboratory_test: true
+    reference_interval: null
+    source_required: true
+    unit_submission_required: true
+  help_ru: Перенесите значение из лабораторного результата в указанных единицах. Референсный интервал зависит от
+    метода; границы ввода не являются нормой.
+  submission_format: quantity
+- id: creatinine_mmol_l
+  question: Какова концентрация креатинина в той же порции мочи?
+  data_kind: laboratory_analysis
+  respondent: laboratory_record
+  binding:
+  - creatinine_mmol_l
+  answer:
+    type: number
+    required: true
+    nullable: false
+    maximum: 1000
+    exclusive_minimum: 0
+  range_kind: software_input_range_not_reference_interval
+  unit:
+    code: mmol/L
+    label: ммоль/л
+  analysis:
+    name_ru: Креатинин мочи
+    specimen_ru: Та же разовая порция мочи, что и для белка
+    is_laboratory_test: true
+    reference_interval: null
+    source_required: true
+    unit_submission_required: true
+  help_ru: Перенесите значение из лабораторного результата в указанных единицах. Референсный интервал зависит от
+    метода; границы ввода не являются нормой.
+  submission_format: quantity
+rules: []
+result:
+  description_ru: мг/ммоль; не мг/г и не г/сутки
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/objective_data/calculate_urine_protein_creatinine_ratio/example_answers.json

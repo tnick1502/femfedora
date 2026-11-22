@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_epds",
+  "checked_on": "2026-11-03",
+  "assets": [
+    {
+      "path": "assets/guide.svg",
+      "label_ru": "Схема формулы и правил вывода",
+      "role": "explanatory_diagram_not_validated_scale",
+      "sha256": "9f293c9db674f9f81b8cecf37949efb719645d2ab964a9cbbfdd80def50a6b77",
+      "origin": "Собственная текстовая схема алгоритма function.py, по results.yaml; не клинический атлас."
+    },
+    {
+      "path": "assets/archived_site_form.pdf",
+      "label_ru": "Архивный бланк сайта: выявлено расхождение с эталоном. Перед применением прочитайте AUDIT.md.",
+      "role": "archived_site_form_with_known_discrepancy",
+      "sha256": "dff6b8107137097336dd0d18a36dac75a16b9b54de4c19f973cd1f17b757d47b",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/docs/postnatal-depression.pdf",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/docs/postnatal-depression.pdf",
+      "source_id": null,
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение.",
+      "clinical_scoring_reference": false
+    },
+    {
+      "path": "assets/ru_guideline_page_41.png",
+      "label_ru": "EPDS в российских КР, страница 41; статистические проценты не входят в алгоритм",
+      "role": "verified_source_page",
+      "sha256": "a8b96b7e411a6f23c1ce99045978b37e3ec7a3450b7dd9c81735108930066227",
+      "source_id": "ru_postpartum_care_2024",
+      "pdf_page_1_based": 41,
+      "origin_url": "https://drive.google.com/file/d/1p-cpmWJEEHf9CCUIMF-f2HaaJya-V3oz/view",
+      "origin_path": "research/sources/clinical_rules/russian_guidelines/ru_postpartum_care.pdf",
+      "rights": "Права сохраняются за правообладателями исходного документа."
+    },
+    {
+      "path": "assets/ru_guideline_page_42.png",
+      "label_ru": "EPDS в российских КР, страница 42; статистические проценты не входят в алгоритм",
+      "role": "verified_source_page",
+      "sha256": "bcbbb387e45c1c3c3b09785f59adc633e6f2e98cf47292ecd19efe25adde9668",
+      "source_id": "ru_postpartum_care_2024",
+      "pdf_page_1_based": 42,
+      "origin_url": "https://drive.google.com/file/d/1p-cpmWJEEHf9CCUIMF-f2HaaJya-V3oz/view",
+      "origin_path": "research/sources/clinical_rules/russian_guidelines/ru_postpartum_care.pdf",
+      "rights": "Права сохраняются за правообладателями исходного документа."
+    }
+  ],
+  "sources": [
+    {
+      "id": "cope_epds",
+      "title": "COPE: EPDS screening, ≥13 and any positive item 10",
+      "url": "https://www.cope.org.au/health-professionals/screening-and-assessment-tools/using-the-epds-as-a-screening-tool",
+      "checked_on": "2026-11-03",
+      "local_path": null,
+      "sha256": null,
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Первичный источник проверен через веб-поиск; полная локальная копия недоступна.",
+      "download_url": null,
+      "relative_archive_path": null,
+      "role": "algorithm_primary_source"
+    },
+    {
+      "id": "ru_postpartum_care_2024",
+      "title": "КР РФ: Нормальный послеродовый период (послеродовая помощь и обследование)",
+      "year": 2024,
+      "guideline_id": null,
+      "url": "https://drive.google.com/file/d/1p-cpmWJEEHf9CCUIMF-f2HaaJya-V3oz/view",
+      "publisher_catalog_url": "https://roag-portal.ru/recommendations_obstetrics",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/russian_guidelines/ru_postpartum_care.pdf",
+      "sha256": "dc100eacd3c7ef230e4378e8c330d979347ca5826e451e71771392b3c36f5649",
+      "download_url": "https://drive.google.com/uc?export=download&id=1p-cpmWJEEHf9CCUIMF-f2HaaJya-V3oz",
+      "verification": "primary_document_from_professional_society_catalog_reviewed; no software clinical approval",
+      "archive_note": "Копия из текущего каталога РОАГ; номер/версия указаны только при наличии в документе.",
+      "review_overdue": false,
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/russian_guidelines/ru_postpartum_care.pdf",
+      "role": "algorithm_primary_source"
+    }
+  ],
+  "visual_scope_ru": "guide.svg — схема правил, не новый валидированный атлас. Архивные изображения используются только с указанной ролью и источником.",
+  "original_scale_access_url": null
+}

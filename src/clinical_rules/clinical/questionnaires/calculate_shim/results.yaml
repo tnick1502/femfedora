@@ -1,0 +1,52 @@
+schema_version: '1.0'
+tool_id: calculate_shim
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: 'Сумма пяти пунктов: первый 1–5, остальные 0–5.'
+unit_ru: баллы 1–25
+missing_data_ru: Все ответы обязательны; отсутствие активности кодируется отдельно.
+rules:
+- condition_ru: Недостаточно активности для интерпретации ИЛИ хотя бы один пункт равен 0; приоритет над суммой
+  code: insufficient_activity_for_interpretation
+  conclusion_ru: Активности недостаточно для интерпретации выраженности эректильной дисфункции.
+  urgent: false
+- condition_ru: При интерпретируемой активности 22–25
+  code: screen_negative
+  conclusion_ru: Скрининговый порог эректильной дисфункции не достигнут.
+  urgent: false
+- condition_ru: 17–21
+  code: mild
+  conclusion_ru: Лёгкая степень по SHIM.
+  urgent: false
+- condition_ru: 12–16
+  code: mild_to_moderate
+  conclusion_ru: Лёгкая–умеренная степень по SHIM.
+  urgent: false
+- condition_ru: 8–11
+  code: moderate
+  conclusion_ru: Умеренная степень по SHIM.
+  urgent: false
+- condition_ru: 5–7 при всех пяти ненулевых ответах
+  code: severe
+  conclusion_ru: Выраженная степень по SHIM.
+  urgent: false
+notes_ru: Используется оригинальный SHIM/IIEF-5. Модифицированный МИЭФ с сайта не является взаимозаменяемой формой.
+recall_period_ru: Последние шесть месяцев.
+source_ids:
+- shim_1999
+- shim_form
+python_return_annotation: Assessment
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru:
+  value: Числовое значение, стадия или null; смысл специфичен для функции.
+  category: Код результата; русская расшифровка в rules.
+  rule_id: Версия реализованного правила.
+  source_ids: Идентификаторы первоисточников.
+  reasons: Известные основания, не обязательно переведённые внутренние коды.
+  missing: Неизвестные/пропущенные компоненты; не равны отрицательным.
+  urgent: Сигнал срочности только внутри области данного алгоритма; False не гарантирует отсутствие срочности.
+codes_match_returned_category: true

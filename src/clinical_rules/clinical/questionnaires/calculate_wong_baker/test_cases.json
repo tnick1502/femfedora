@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_wong_baker",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "valid_0",
+      "arguments": {
+        "face_score": 0
+      },
+      "expected": 0
+    },
+    {
+      "id": "valid_2",
+      "arguments": {
+        "face_score": 2
+      },
+      "expected": 2
+    },
+    {
+      "id": "valid_4",
+      "arguments": {
+        "face_score": 4
+      },
+      "expected": 4
+    },
+    {
+      "id": "valid_6",
+      "arguments": {
+        "face_score": 6
+      },
+      "expected": 6
+    },
+    {
+      "id": "valid_8",
+      "arguments": {
+        "face_score": 8
+      },
+      "expected": 8
+    },
+    {
+      "id": "valid_10",
+      "arguments": {
+        "face_score": 10
+      },
+      "expected": 10
+    },
+    {
+      "id": "invalid_score",
+      "arguments": {
+        "face_score": 3
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

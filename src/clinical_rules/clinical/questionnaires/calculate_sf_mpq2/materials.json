@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_sf_mpq2",
+  "checked_on": "2026-11-03",
+  "assets": [
+    {
+      "path": "assets/guide.svg",
+      "label_ru": "Схема формулы и правил вывода",
+      "role": "explanatory_diagram_not_validated_scale",
+      "sha256": "8b269b9c4793d31cc8024401c0fc4e9df25248bf0b7d0ce020ba67dc5340be22",
+      "origin": "Собственная текстовая схема алгоритма function.py, по results.yaml; не клинический атлас."
+    },
+    {
+      "path": "assets/original_form.pdf",
+      "label_ru": "Архивный полный бланк шкалы; проверяйте версию и ключ",
+      "role": "original_form",
+      "sha256": "e58f37999ed2edac11902875ec9f1d5891f1fa858fb6f6bd8adb0a4466c90fe6",
+      "origin_path": "research/sources/clinical_rules/fomin/assets/docs/pelvis_pain.pdf",
+      "origin_url": "https://calculator.fomin-clinic.ru/assets/docs/pelvis_pain.pdf",
+      "source_id": null,
+      "rights": "Права сохраняются за авторами/правообладателями; открытый доступ не означает разрешение на любое распространение."
+    }
+  ],
+  "sources": [
+    {
+      "id": "sf_mpq2",
+      "title": "SF-MPQ-2: psychometric evaluation and scoring",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3513374/",
+      "checked_on": "2026-11-03",
+      "local_path": "research/sources/clinical_rules/guidelines/sf_mpq2_validation.html",
+      "sha256": "187387a3414c10cd3183bc165b39e84a19a85c6757531670f3d7e1d58af04350",
+      "verification": "primary_source_reviewed; no independent clinical validation",
+      "archive_note": "Ключ подсчета в первичной публикации/валидационном исследовании.",
+      "download_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3513374/",
+      "relative_archive_path": "../../../../../research/sources/clinical_rules/guidelines/sf_mpq2_validation.html",
+      "role": "algorithm_primary_source"
+    }
+  ],
+  "visual_scope_ru": "guide.svg — схема правил, не новый валидированный атлас. Архивные изображения используются только с указанной ролью и источником.",
+  "original_scale_access_url": null
+}

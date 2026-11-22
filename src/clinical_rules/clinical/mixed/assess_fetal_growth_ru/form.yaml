@@ -1,0 +1,121 @@
+schema_version: '1.0'
+id: assess_fetal_growth_ru
+title: Отдельные критерии ЗРП РФ 2025
+language: ru
+form_kind: clinical_data_entry
+function:
+  import_path: src.clinical_rules.clinical.mixed.assess_fetal_growth_ru.function.assess_fetal_growth_ru
+  fixed_arguments: {}
+  containers: {}
+clinical_status: clinical
+software_clinical_approval: false
+russian_guidelines:
+  api: assess_fetal_growth_ru
+  canonical_api: src.clinical_rules.clinical.mixed.assess_fetal_growth_ru.function.assess_fetal_growth_ru
+  original_disposition: clinical
+  included: true
+  status: documented_in_reviewed_russian_guideline
+  source_ids:
+  - ru_fgr_2025
+  pdf_pages:
+  - 10
+  - 11
+  section: Таблица 2
+  role: guideline_criteria_component
+  reason_ru: Проверяется часть признаков из таблицы; центильные стандарты и изменения роста подтверждает врач.
+  fixed_arguments: {}
+  software_clinical_approval: false
+  pdf_page_numbering: physical_1_based
+instructions_ru:
+- Внешние центильные стандарты и данные серии УЗИ/допплера; не вычисляет центиль, степень ЗРП, срок родов или полный
+  диагноз.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+sources:
+- id: ru_fgr_2025
+  title: 'РФ/РОАГ: задержка роста плода, 2025; таблица 2'
+  url: https://drive.google.com/file/d/1wY4larPpgCJINGcC3iT81Ovkj9VtnuV4/view
+fields:
+- id: efw_centile
+  question: Каков центиль предполагаемой массы плода по выбранному стандарту?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - efw_centile
+  answer:
+    type: number
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 100
+  unit:
+    code: '1'
+    label: центиль
+  range_kind: software_input_range_not_reference_interval
+- id: abdominal_circumference_centile
+  question: Каков центиль окружности живота плода по выбранному стандарту?
+  data_kind: measurement
+  respondent: clinician
+  binding:
+  - abdominal_circumference_centile
+  answer:
+    type: number
+    required: true
+    nullable: true
+    minimum: 0
+    maximum: 100
+  unit:
+    code: '1'
+    label: центиль
+  range_kind: software_input_range_not_reference_interval
+- id: reference_standard
+  question: Каковы название и версия стандарта, по которому получены центильные оценки?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - reference_standard
+  answer:
+    type: string
+    required: true
+    nullable: false
+    min_length: 1
+    strip_for_validation: true
+- id: abnormal_doppler
+  question: Подтвердил ли специалист патологические показатели допплерометрии?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - abnormal_doppler
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+- id: growth_deceleration
+  question: Подтвердил ли специалист замедление роста по серии ультразвуковых исследований?
+  data_kind: clinical_assessment
+  respondent: clinician
+  binding:
+  - growth_deceleration
+  answer:
+    type: boolean
+    required: true
+    nullable: true
+    options:
+    - value: true
+      label: Да
+    - value: false
+      label: Нет
+    - value: null
+      label: Неизвестно / результата нет
+rules: []
+result:
+  description_ru: совпадение с критериями/неполнота; самостоятельный диагноз не ставится
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: clinical/mixed/assess_fetal_growth_ru/example_answers.json

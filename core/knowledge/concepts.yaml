@@ -1,0 +1,76 @@
+# Словарь концептов: единственное место, где определено, какие факты ядро принимает.
+# type: number | tri (true/false/"unknown") | bool | enum | date | object | any | form
+#   form — ответы анкеты из src/clinical_rules: value = {поле формы: ответ}; проверяет forms/runtime.prepare_arguments.
+# Все факты хранятся на беременности. Анамнез для следующей беременности приложение копирует при онбординге.
+# min/max — границы биологической правдоподобности (в каноничной единице): вне них факт отклоняется при приёме.
+# unit — каноничная единица. Если она задана, клиент ОБЯЗАН прислать unit; допустимы unit или ключи convert
+# (множитель к каноничной). Каноничную единицу нельзя менять в новой версии базы: публикация это проверяет.
+concepts:
+  # --- датировка
+  dating.lmp: {type: object, label: "Датировка по ПМ", fields: {date: {type: date}}}
+  dating.us: {type: object, label: "Датировка по УЗИ", fields: {exam_date: {type: date}, ga_days: {min: 35, max: 300}}}
+  dating.ivf: {type: object, label: "Датировка по ЭКО", fields: {transfer_date: {type: date}, embryo_age_days: {min: 2, max: 7}}}
+
+  # --- женщина
+  person.birth_date: {type: date, label: "Дата рождения"}
+  person.height_cm: {type: number, min: 120, max: 220, unit: cm, convert: {m: 100}, label: "Рост, см"}
+  person.rh: {type: enum, values: [positive, negative, unknown], label: "Резус-фактор"}
+
+  # --- анамнез. Незаполненное поле ≠ «нет».
+  anamnesis.previous_live_births: {type: number, min: 0, max: 25, label: "Предыдущих живорождений"}
+  anamnesis.previous_terminations: {type: number, min: 0, max: 30, label: "Прерываний беременности"}
+  anamnesis.prev_preterm_birth: {type: tri, label: "Преждевременные роды в анамнезе"}
+  anamnesis.prev_preeclampsia: {type: tri, label: "Преэклампсия в анамнезе"}
+  anamnesis.chronic_hypertension: {type: tri, label: "Хроническая АГ"}
+  anamnesis.pregestational_diabetes: {type: tri, label: "Сахарный диабет до беременности"}
+  anamnesis.kidney_disease: {type: tri, label: "Заболевание почек"}
+  anamnesis.autoimmune_disease: {type: tri, label: "Аутоиммунное заболевание"}
+  anamnesis.family_history_pe: {type: tri, label: "Преэклампсия у матери/сестры"}
+  anamnesis.previous_cesarean: {type: tri, label: "Кесарево сечение в анамнезе"}
+  anamnesis.prev_gestational_hypertension: {type: tri, label: "Гипертензия в прошлой беременности (без ПЭ)"}
+  anamnesis.pregnancy_interval_over_10y: {type: tri, label: "Больше 10 лет с прошлой беременности"}
+
+  # --- эта беременность
+  pregnancy.weight_pre_kg: {type: number, min: 30, max: 250, unit: kg, convert: {lb: 0.45359237}, label: "Вес до беременности, кг"}
+  pregnancy.plurality: {type: number, min: 1, max: 5, label: "Число плодов"}
+  pregnancy.ivf: {type: tri, label: "Беременность после ЭКО"}
+  pregnancy.cigarettes_per_day_pre: {type: number, min: 0, max: 96, label: "Сигарет в день до беременности"}
+
+  # --- измерения
+  bp: {type: object, unit: "mm[Hg]", convert: {mmHg: 1}, label: "АД",
+       fields: {sys: {min: 50, max: 260}, dia: {min: 30, max: 160}, pulse: {min: 30, max: 220, required: false}}}
+  weight: {type: number, min: 30, max: 250, unit: kg, convert: {lb: 0.45359237}, label: "Вес"}
+  ring.daily: {type: object, label: "Кольцо: суточная сводка",
+               fields: {rhr: {min: 30, max: 160, required: false}, hrv_ms: {min: 1, max: 300, required: false},
+                        sleep_min: {min: 0, max: 1440, required: false}, temp_dev_c: {min: -5, max: 5, required: false}}}
+
+  # --- анализы и обследования (копия нужных значений из сервиса анализов; source_ref = id результата там)
+  lab.hb: {type: number, min: 30, max: 250, unit: g/L, convert: {g/dL: 10}, label: "Гемоглобин"}
+  lab.first_visit_panel: {type: any, label: "Анализы первого визита"}
+  screening.t1: {type: any, label: "Скрининг I триместра"}
+  us.t2: {type: any, label: "УЗИ II триместра"}
+  lab.ogtt: {type: object, unit: mmol/L, convert: {mg/dL: 0.0555}, label: "ПГТТ 75 г (лаборатория, венозная плазма)",
+             fields: {g0: {min: 1, max: 30}, g60: {min: 1, max: 40, required: false}, g120: {min: 1, max: 40, required: false}}}
+  lab.rh_antibodies: {type: enum, values: [detected, not_detected], label: "Антирезусные антитела"}
+  lab.gbs: {type: enum, values: [positive, negative], label: "Стрептококк группы B"}
+
+  # --- самочувствие: недельная отметка в дневнике (1 — плохо, 5 — отлично)
+  wellbeing.checkin: {type: object, label: "Самочувствие",
+                      fields: {mood: {min: 1, max: 5, required: false}, sleep: {min: 1, max: 5, required: false},
+                               energy: {min: 1, max: 5, required: false}}}
+
+  # --- анкеты из src/clinical_rules (ответы проверяет сама форма)
+  form.calculate_epds: {type: form, form: calculate_epds, label: "Анкета EPDS"}
+
+  # --- дневник симптомов (severity 1–3)
+  symptom.headache: {type: object, label: "Головная боль", fields: {severity: {min: 1, max: 3}}}
+  symptom.nausea: {type: object, label: "Тошнота", fields: {severity: {min: 1, max: 3}}}
+  symptom.bleeding: {type: object, label: "Кровянистые выделения", fields: {severity: {min: 1, max: 3}}}
+  symptom.vision: {type: object, label: "Мушки/пелена перед глазами", fields: {severity: {min: 1, max: 3}}}
+
+  # --- действия по таймлайну: отказ/перенос (item = id проверки) и задачи, добавленные врачом
+  careplan.action: {type: object, label: "Действие по плану", sources: [doctor],
+                    fields: {item: {type: str}, action: {type: enum, values: [declined, deferred]},  # deferred: до даты until
+                             reason: {type: str, required: false}, until: {type: date, required: false}}}
+  careplan.custom: {type: object, label: "Задача врача", sources: [doctor],
+                    fields: {id: {type: str}, title: {type: str}, from: {min: 0, max: 41}, to: {min: 0, max: 41}, satisfied_by: {type: str}}}

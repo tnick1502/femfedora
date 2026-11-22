@@ -1,0 +1,23 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "calculate_id_migraine",
+  "arguments": {
+    "answers": [
+      false,
+      false,
+      false
+    ]
+  },
+  "result": {
+    "value": 0,
+    "category": "screen_negative",
+    "rule_id": "id_migraine_2003_v1",
+    "source_ids": [
+      "id_migraine_2003"
+    ],
+    "reasons": [],
+    "missing": [],
+    "urgent": false
+  },
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

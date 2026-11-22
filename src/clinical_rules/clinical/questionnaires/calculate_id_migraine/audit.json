@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_id_migraine",
+  "title_ru": "ID Migraine: скрининг мигрени",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "Lipton 2003, PMID 12913201; National Headache Foundation, Self-Screeners / ID Migraine.",
+  "verified_ru": "Тошнота, светобоязнь и ограничение деятельности не менее одного дня за три месяца; ≥2 положительных. В YAML восстановлена отсутствовавшая длительность ограничения.",
+  "residual_limits_ru": [
+    "Скрининг в популяции с головной болью; не проверка всех вторичных причин.",
+    "Порядок Python: тошнота, светобоязнь, ограничение; порядок на внешнем сайте может отличаться."
+  ],
+  "issue_ids": [
+    "D01",
+    "D03"
+  ],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [
+    {
+      "id": "D01",
+      "severity": "P2",
+      "status": "fixed",
+      "description_ru": "Бинарные буферы принимались за последовательность баллов; bytearray и memoryview теперь отклоняются."
+    },
+    {
+      "id": "D03",
+      "severity": "P1",
+      "status": "fixed",
+      "description_ru": "ID Migraine: восстановлен отсутствовавший в YAML порог ограничения деятельности на один день или более."
+    }
+  ],
+  "primary_source_ids": [
+    "id_migraine_2003",
+    "id_migraine_form"
+  ],
+  "form_fields_reviewed": 3,
+  "signature": "(answers: 'Sequence[bool]') -> 'Assessment'",
+  "russian_guidelines": {
+    "api": "calculate_id_migraine",
+    "canonical_api": "src.clinical_rules.clinical.questionnaires.calculate_id_migraine.function.calculate_id_migraine",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "not_confirmed_in_reviewed_sources",
+    "source_ids": [],
+    "pdf_pages": [],
+    "section": null,
+    "role": "validated_questionnaire_scoring",
+    "reason_ru": "Прямое включение именно этой функции/версии в проверенные российские КР не подтверждено.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "69b950ae54cc925de69207fd7543fcaab7c0d979728cae5c0c1d8c96447c751b",
+    "form.yaml": "66e306b1b2e00b4cd4fd28d82dbc7fdfaf5991716220b1de28ac98caab04f5ce",
+    "results.yaml": "ffafa861fe5761ba6dfd226fc1c61d0c3fc9c061d21e009f91780801f20faf60",
+    "materials.json": "558b08b148ab9dbe08e8f8019598202a7236bb1c8e0f05c1dfc444b6663dfb5c",
+    "test_cases.json": "22cdaaa593bdf4f275ac1ae69cf4e8a8af3ef176939074723e1a00e06205f993",
+    "test_function.py": "d3ead93a9878b0acf51b5216c2ab0970f80a6719d1e7f57d108e7079c7b6cc2e",
+    "example_answers.json": "9a6712b274c77b487b9655897308c63ec5a874e4a830a596bc6ffc4e11ce4cc1",
+    "example_result.json": "e419d39b6835333c5f1cf30ec1801e0c9da93c59c751c25f55dc7401ebd41021",
+    "README.md": "cbb3c7227184fad4423b08f7fdb9aa6abeec0cce99f6816796dac66b0d4ec601",
+    "AUDIT.md": "2e05f5de3383acf61be4667c367299d3dccf3f89d9ad35e98c094580b21a1a0b"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

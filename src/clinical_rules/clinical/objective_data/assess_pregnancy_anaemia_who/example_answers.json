@@ -1,0 +1,12 @@
+{
+  "form_id": "assess_pregnancy_anaemia_who",
+  "synthetic_example_only": true,
+  "answers": {
+    "haemoglobin_g_l": {
+      "value": 110,
+      "unit": "g/L"
+    },
+    "trimester": 1,
+    "altitude_adjusted": true
+  }
+}

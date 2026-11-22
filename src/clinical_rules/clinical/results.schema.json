@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Описание правил и выводов одной клинической функции",
+  "type": "object",
+  "required": [
+    "schema_version", "tool_id", "language", "execution_owner",
+    "documentation_is_not_executable_rule_engine", "formula_ru", "unit_ru",
+    "missing_data_ru", "rules", "notes_ru", "recall_period_ru", "source_ids",
+    "python_return_annotation", "automatic_treatment", "software_clinical_approval",
+    "rule_order_ru", "assessment_fields_ru", "codes_match_returned_category"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "tool_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]+$"},
+    "language": {"const": "ru"},
+    "execution_owner": {"const": "function.py"},
+    "documentation_is_not_executable_rule_engine": {"const": true},
+    "formula_ru": {"type": "string", "minLength": 1},
+    "unit_ru": {"type": "string", "minLength": 1},
+    "missing_data_ru": {"type": "string", "minLength": 1},
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["condition_ru", "code", "conclusion_ru", "urgent"],
+        "additionalProperties": false,
+        "properties": {
+          "condition_ru": {"type": "string", "minLength": 1},
+          "code": {"type": "string", "minLength": 1},
+          "conclusion_ru": {"type": "string", "minLength": 1},
+          "urgent": {"type": ["boolean", "null"]}
+        }
+      }
+    },
+    "notes_ru": {"type": "string", "minLength": 1},
+    "recall_period_ru": {"type": "string", "minLength": 1},
+    "source_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+    "python_return_annotation": {"type": "string", "minLength": 1},
+    "automatic_treatment": {"const": false},
+    "software_clinical_approval": {"const": false},
+    "rule_order_ru": {"type": "string", "minLength": 1},
+    "assessment_fields_ru": {"type": ["object", "null"]},
+    "codes_match_returned_category": {"type": "boolean"},
+    "factor_weights": {"type": "object"}
+  },
+  "additionalProperties": false
+}

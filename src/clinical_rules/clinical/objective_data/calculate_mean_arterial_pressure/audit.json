@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "calculate_mean_arterial_pressure",
+  "title_ru": "Приближенное среднее артериальное давление",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "ISSHP 2021; приближение DBP+(SBP−DBP)/3.",
+  "verified_ru": "Проверены мм рт. ст., САД>ДАД, обе границы и алгебраически эквивалентная формула.",
+  "residual_limits_ru": [
+    "Не интегральное среднее по кривой давления.",
+    "Не FMF и не самостоятельный риск ПЭ; стандартизированный протокол измерения обязателен вне функции."
+  ],
+  "issue_ids": [],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [],
+  "primary_source_ids": [
+    "isshp_2021"
+  ],
+  "form_fields_reviewed": 2,
+  "signature": "(systolic_mmhg: 'float', diastolic_mmhg: 'float') -> 'float'",
+  "russian_guidelines": {
+    "api": "calculate_mean_arterial_pressure",
+    "canonical_api": "src.clinical_rules.clinical.objective_data.calculate_mean_arterial_pressure.function.calculate_mean_arterial_pressure",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "formula_not_confirmed",
+    "source_ids": [
+      "ru_pe_2024"
+    ],
+    "pdf_pages": [],
+    "section": null,
+    "role": "clinical_formula",
+    "reason_ru": "Наличие измерений АД не подтверждает включение именно формулы (САД+2ДАД)/3 в проверенную КР.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "c5ec88bbb97c20fe7de73858ffe2b906ee9d5fb881378b6593e58a9592c3ea31",
+    "form.yaml": "f5cb24213814df166beb40951f85b9cf043f2bd701b179da19dc9b5fd0824aaf",
+    "results.yaml": "c9041cb9c85ac55e4886b8a9caf6efb70b040849882404ebb3a94d9d2260160c",
+    "materials.json": "e6a512bbf910d8c9d63871c6401abe4ce6d71a648ccbea6d7698ddbca3f6e102",
+    "test_cases.json": "741d84d5e04125ed69b8553fc8d1f0516604a73f9bdea7142732548ca7487292",
+    "test_function.py": "0eaa70c9693827c09939b4247c9ff1356c17268a36ec969bb9e0a8588f8a6628",
+    "example_answers.json": "78ce800aade0b6d659db4f507a6f6ae988a51bd1ff6d0f4f126bedf5e942e21d",
+    "example_result.json": "f6c0d80e8ae262acb94f31c4d5b77dd1ea19b558b0dadbedc57efa324a4d2989",
+    "README.md": "43a18faad31c01ee45149a8c1d4dc5f9eba4d2c52fba4eceae55df62896386fc",
+    "AUDIT.md": "d0e6d8a5446624a7dd2b4c4b3464904b2ede231e7c700408b0c4d9764df32aa0"
+  },
+  "shared_dependency_sha256": {
+    "clinical/objective_data/_shared.py": "ed6a77d78444a6dd0fb5ebafcd8d6e8b795ae1eae118f1eeabc27e664bd3f1c9",
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

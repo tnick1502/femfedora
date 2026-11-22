@@ -1,0 +1,48 @@
+schema_version: '1.0'
+tool_id: classify_confirmed_icp_rcog
+language: ru
+execution_owner: function.py
+documentation_is_not_executable_rule_engine: true
+formula_ru: 'RCOG 2022: максимальные общие желчные кислоты 19–<40, 40–<100, ≥100 мкмоль/л.'
+unit_ru: пиковая концентрация мкмоль/л и категория
+missing_data_ru: Требуется пик за наблюдение и подтверждение клинического диагноза.
+rules:
+- condition_ru: icp_confirmed=False; приоритет
+  code: clinical_confirmation_required
+  conclusion_ru: Без подтверждённого клинического контекста тяжесть ВХБ не классифицируется.
+  urgent: false
+- condition_ru: Подтверждён ВХБ, значение <19
+  code: below_rcog_classification_threshold
+  conclusion_ru: Значение ниже диапазона этой классификации RCOG; пересмотрите контекст и динамику.
+  urgent: false
+- condition_ru: 19≤пик<40
+  code: mild
+  conclusion_ru: Лёгкая категория ВХБ по RCOG.
+  urgent: false
+- condition_ru: 40≤пик<100
+  code: moderate
+  conclusion_ru: Умеренная категория ВХБ по RCOG.
+  urgent: false
+- condition_ru: пик≥100
+  code: severe
+  conclusion_ru: Тяжёлая категория ВХБ по RCOG; тактика требует отдельной врачебной оценки.
+  urgent: false
+notes_ru: 'Не заменяет диагностику причин зуда и не назначает срок родоразрешения. В российском архивном документе
+  отличается граница 100: профиль намеренно не объявлен российским.'
+recall_period_ru: По клиническому протоколу и дате обследования
+source_ids:
+- rcog_icp_2022
+python_return_annotation: Assessment
+automatic_treatment: false
+software_clinical_approval: false
+rule_order_ru: Приоритеты и точные неравенства заданы в правилах и function.py. Для числового результата коды правил
+  являются описательной интерпретацией и не добавляются к возвращаемому числу.
+assessment_fields_ru:
+  value: Числовое значение, стадия или null; смысл специфичен для функции.
+  category: Код результата; русская расшифровка в rules.
+  rule_id: Версия реализованного правила.
+  source_ids: Идентификаторы первоисточников.
+  reasons: Известные основания, не обязательно переведённые внутренние коды.
+  missing: Неизвестные/пропущенные компоненты; не равны отрицательным.
+  urgent: Сигнал срочности только внутри области данного алгоритма; False не гарантирует отсутствие срочности.
+codes_match_returned_category: true

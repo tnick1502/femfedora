@@ -1,0 +1,46 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "calculate_pfiq7",
+  "arguments": {
+    "urinary": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "colorectal": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "prolapse": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "result": {
+    "value": 0.0,
+    "category": "complete",
+    "rule_id": "pfiq7_v1",
+    "source_ids": [
+      "pelvic_short_forms_2005",
+      "fomin_pfiq7"
+    ],
+    "reasons": [],
+    "missing": [],
+    "urgent": false
+  },
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

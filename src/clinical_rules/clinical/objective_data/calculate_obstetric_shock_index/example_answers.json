@@ -1,0 +1,8 @@
+{
+  "form_id": "calculate_obstetric_shock_index",
+  "synthetic_example_only": true,
+  "answers": {
+    "heart_rate_bpm": 90,
+    "systolic_mmhg": 110
+  }
+}

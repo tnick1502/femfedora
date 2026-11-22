@@ -1,0 +1,166 @@
+schema_version: '1.0'
+id: get_clinical_source
+title: Доступ к реестру первоисточников
+language: ru
+form_kind: service_query
+function:
+  import_path: src.clinical_rules.common.sources.get_clinical_source
+  fixed_arguments: {}
+  containers: {}
+clinical_status: common
+software_clinical_approval: false
+russian_guidelines:
+  api: get_clinical_source
+  canonical_api: src.clinical_rules.common.sources.get_clinical_source
+  original_disposition: common
+  included: false
+  status: service_function_not_a_clinical_recommendation
+  source_ids: []
+  pdf_pages: []
+  section: null
+  role: source_access
+  reason_ru: Служебная функция доступа к данным; не пациентский медицинский тест.
+  fixed_arguments: {}
+  software_clinical_approval: false
+instructions_ru:
+- Служебная функция; возвращает документ и статус его сохранения, а не клиническую оценку.
+- Неизвестный результат указывайте явно; пропуск не равен нулю.
+- Это служебная форма запроса, а не медицинская анкета пациента.
+sources:
+- id: fomin
+  title: 'Клиника Фомина: снимок всех 34 разделов'
+  url: https://calculator.fomin-clinic.ru/
+fields:
+- id: source_id
+  question: Какой первоисточник требуется получить из реестра?
+  data_kind: service
+  respondent: clinician
+  binding:
+  - source_id
+  answer:
+    type: string
+    required: true
+    nullable: false
+    options:
+    - value: fomin
+      label: 'Клиника Фомина: снимок всех 34 разделов'
+    - value: nice_ng133
+      label: 'NICE NG133: hypertension in pregnancy'
+    - value: nice_ng25
+      label: 'NICE NG25: preterm labour and birth'
+    - value: nice_ng229
+      label: 'NICE NG229: fetal monitoring in labour; amendments 2025'
+    - value: nice_cg122
+      label: 'NICE CG122: RMI I'
+    - value: fda_roma_elecsys
+      label: 'FDA K153607: ROMA calculation using Elecsys assays'
+    - value: rcog_37a_2023
+      label: 'RCOG GTG37a: 2015, amended 2023'
+    - value: rcog_position_2026
+      label: RCOG GTG37a position statement, available 2026-11-03
+    - value: isshp_2021
+      label: ISSHP 2021 recommendations
+    - value: ru_vte_2025
+      label: 'РФ/РОАГ: венозные осложнения, 2025; приложение Г3'
+    - value: ru_gdm_pdf
+      label: 'РФ/РОАГ/РАЭ: гестационный сахарный диабет, 2024; с. 15, приложение Г2'
+    - value: ru_pe_2024
+      label: 'РФ/РОАГ: преэклампсия и эклампсия, 2024, ID637'
+    - value: ru_icn_2024
+      label: 'РФ/РОАГ: истмико-цервикальная недостаточность, 2024, ID671'
+    - value: ru_ptl_2024
+      label: 'РФ/РОАГ: преждевременные роды, 2024, ID331'
+    - value: ru_fgr_2025
+      label: 'РФ/РОАГ: задержка роста плода, 2025; таблица 2'
+    - value: ru_pph_2025
+      label: 'РФ/РОАГ: послеродовое кровотечение, 2025'
+    - value: who_gdm_2013
+      label: 'WHO: Diagnostic criteria and classification of hyperglycaemia first detected in pregnancy, 2013'
+    - value: who_pph_2025
+      label: 'WHO: consolidated postpartum haemorrhage guideline, recommendation 22, 2025'
+    - value: who_anaemia_2024
+      label: 'WHO: haemoglobin cutoffs, table 3, 2024'
+    - value: who_mec_2025
+      label: 'WHO: Medical eligibility criteria for contraceptive use, sixth edition, 2025'
+    - value: rcog_icp_2022
+      label: 'RCOG GTG43: intrahepatic cholestasis of pregnancy, 2022'
+    - value: cope_epds
+      label: 'COPE: EPDS screening, ≥13 and any positive item 10'
+    - value: pedt_2007
+      label: 'Symonds et al.: PEDT development and validation, 2007'
+    - value: shim_1999
+      label: 'Rosen et al.: original IIEF-5/SHIM, 1999'
+    - value: ams_original
+      label: 'Heinemann et al.: Aging Males Symptoms scale and international versions'
+    - value: quicki_2000
+      label: 'Katz et al.: QUICKI, 2000'
+    - value: id_migraine_2003
+      label: 'Lipton et al.: ID Migraine validation study, 2003'
+    - value: musa_2022
+      label: MUSA consensus, revised definitions of adenomyosis, 2022
+    - value: ics_popq
+      label: 'ICS educational material: POP-Q staging'
+    - value: iciq_ui_sf
+      label: 'ICIQ official module: UI Short Form, score 0–21'
+    - value: wong_baker
+      label: 'Wong-Baker FACES Foundation: инструкции для самооценки пациента'
+    - value: fomin_pfdi20
+      label: PFDI-20.pdf — ключ подсчета в исходном PDF
+    - value: fomin_pfiq7
+      label: PFIQ-7.pdf — ключ подсчета в исходном PDF
+    - value: fomin_pisq12
+      label: PISQ12.pdf — ключ подсчета в исходном PDF
+    - value: rcog_pms
+      label: 'RCOG: Management of PMS; проспективный дневник двух циклов'
+    - value: ufs_qol
+      label: 'UFS-QOL: scoring manual, Appendix B; primary validation study'
+    - value: sf_mpq2
+      label: 'SF-MPQ-2: psychometric evaluation and scoring'
+    - value: asrm_pcos_2023
+      label: 'Международные рекомендации СПКЯ 2023: 1.2.1, 1.3.5, 1.9.12, 3.1.10'
+    - value: who_bmi
+      label: 'WHO: определение ИМТ'
+    - value: pelvic_short_forms_2005
+      label: 'Barber, Walters, Bump 2005: исходная валидация PFDI-20/PFIQ-7'
+    - value: pelvic_short_forms_scoring
+      label: 'Barber et al. 2005: полный текст с ключом PFDI-20/PFIQ-7'
+    - value: pisq12_original
+      label: 'Rogers et al. 2003: оригинальная валидация PISQ-12'
+    - value: pain_nrs_2001
+      label: 'Farrar et al. 2001: 11-пунктовая NRS боли'
+    - value: iarc_ifcpc
+      label: 'IARC: типы зоны трансформации по видимости стыка'
+    - value: figo_fibroids
+      label: 'FIGO: система классификации лейомиом'
+    - value: tanner_1969
+      label: 'Marshall, Tanner 1969: оригинальные стадии развития молочных желез'
+    - value: nice_ng25_pdf
+      label: 'NICE NG25: действующие рекомендации, одноплодная беременность, раздел 1.7'
+    - value: shim_form
+      label: Оригинальная форма AUA SHIM, опубликованная Australian Urology Associates
+    - value: acog_due_date
+      label: 'ACOG Committee Opinion 700: Methods for Estimating the Due Date; reaffirmed 2025'
+    - value: ru_urinary_incontinence_2024
+      label: 'КР РФ: Недержание мочи'
+    - value: ru_fibroids_2024
+      label: 'КР РФ: Миома матки'
+    - value: ru_prolapse_2024
+      label: 'КР РФ: Выпадение женских половых органов'
+    - value: ru_pcos_2025
+      label: 'КР РФ: Синдром поликистозных яичников'
+    - value: ru_adnexal_mass_2025
+      label: 'КР РФ: Доброкачественные новообразования яичников'
+    - value: ru_cervix_2024
+      label: 'КР РФ: Цервикальная интраэпителиальная неоплазия, эрозия и эктропион шейки матки'
+    - value: ru_icp_2024
+      label: 'КР РФ: Внутрипеченочный холестаз при беременности'
+    - value: ru_normal_pregnancy_2023
+      label: 'КР РФ: Нормальная беременность'
+    - value: ru_postpartum_care_2024
+      label: 'КР РФ: Нормальный послеродовый период (послеродовая помощь и обследование)'
+rules: []
+result:
+  description_ru: название, URL, дата проверки и контрольная сумма локальной копии
+  calculation_owner: python_function
+  automatic_treatment: false
+example_path: forms/examples/get_clinical_source.json

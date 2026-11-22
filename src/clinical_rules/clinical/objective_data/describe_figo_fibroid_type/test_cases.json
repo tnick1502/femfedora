@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "describe_figo_fibroid_type",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "type_0",
+      "arguments": {
+        "observed_type": "0"
+      },
+      "expected": "Полностью внутриполостной узел на ножке."
+    },
+    {
+      "id": "type_1",
+      "arguments": {
+        "observed_type": "1"
+      },
+      "expected": "Субмукозный узел, интрамуральная часть <50%."
+    },
+    {
+      "id": "type_2",
+      "arguments": {
+        "observed_type": "2"
+      },
+      "expected": "Субмукозный узел, интрамуральная часть ≥50%."
+    },
+    {
+      "id": "type_3",
+      "arguments": {
+        "observed_type": "3"
+      },
+      "expected": "Полностью интрамуральный узел, контактирующий с эндометрием."
+    },
+    {
+      "id": "type_4",
+      "arguments": {
+        "observed_type": "4"
+      },
+      "expected": "Интрамуральный узел без контакта с эндометрием или серозой."
+    },
+    {
+      "id": "type_5",
+      "arguments": {
+        "observed_type": "5"
+      },
+      "expected": "Субсерозный узел, интрамуральная часть ≥50%."
+    },
+    {
+      "id": "type_6",
+      "arguments": {
+        "observed_type": "6"
+      },
+      "expected": "Субсерозный узел, интрамуральная часть <50%."
+    },
+    {
+      "id": "type_7",
+      "arguments": {
+        "observed_type": "7"
+      },
+      "expected": "Субсерозный узел на ножке."
+    },
+    {
+      "id": "type_8",
+      "arguments": {
+        "observed_type": "8"
+      },
+      "expected": "Иная локализация, например шейка или паразитарный узел."
+    },
+    {
+      "id": "type_2-5",
+      "arguments": {
+        "observed_type": "2-5"
+      },
+      "expected": "Гибридный узел с отношением к эндометрию типа 2 и к серозе типа 5."
+    },
+    {
+      "id": "unsupported_hybrid",
+      "arguments": {
+        "observed_type": "3-5"
+      },
+      "raises": "ClinicalInputError"
+    }
+  ]
+}

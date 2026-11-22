@@ -1,0 +1,1297 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_vte_risk",
+  "synthetic_cases_only": true,
+  "expected_values_origin": "Ручные арифметические и граничные ожидания; не автоматически снятые ответы реализации.",
+  "independent_clinical_validation": false,
+  "cases": [
+    {
+      "id": "none",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 0,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "undelivered",
+        "gestational_age_days": 140,
+        "phase": "antenatal",
+        "postpartum_days": null,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "expected": {
+        "value": 0,
+        "category": "below_score_threshold"
+      }
+    },
+    {
+      "id": "age_35",
+      "arguments": {
+        "age_years": 35,
+        "bmi_at_booking": 24,
+        "parity": 0,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "undelivered",
+        "gestational_age_days": 140,
+        "phase": "antenatal",
+        "postpartum_days": null,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "expected": {
+        "value": 0
+      }
+    },
+    {
+      "id": "age_above_35",
+      "arguments": {
+        "age_years": 35.1,
+        "bmi_at_booking": 24,
+        "parity": 0,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "undelivered",
+        "gestational_age_days": 140,
+        "phase": "antenatal",
+        "postpartum_days": null,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "expected": {
+        "value": 1
+      }
+    },
+    {
+      "id": "bmi_30",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 30,
+        "parity": 0,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "undelivered",
+        "gestational_age_days": 140,
+        "phase": "antenatal",
+        "postpartum_days": null,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "expected": {
+        "value": 1
+      }
+    },
+    {
+      "id": "bmi_40",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 40,
+        "parity": 0,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "undelivered",
+        "gestational_age_days": 140,
+        "phase": "antenatal",
+        "postpartum_days": null,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "expected": {
+        "value": 2
+      }
+    },
+    {
+      "id": "ru_bmi_50",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 50,
+        "parity": 0,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "undelivered",
+        "gestational_age_days": 140,
+        "phase": "antenatal",
+        "postpartum_days": null,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "expected": {
+        "value": 2
+      }
+    },
+    {
+      "id": "rcog_bmi_50",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 50,
+        "parity": 0,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "undelivered",
+        "gestational_age_days": 140,
+        "phase": "antenatal",
+        "postpartum_days": null,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "rcog_2026"
+      },
+      "expected": {
+        "value": 4,
+        "category": "risk_threshold_met"
+      }
+    },
+    {
+      "id": "three_before28",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 0,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "undelivered",
+        "gestational_age_days": 140,
+        "phase": "antenatal",
+        "postpartum_days": null,
+        "factors": {
+          "medical_comorbidity": true,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "expected": {
+        "value": 3,
+        "category": "review_from_28_weeks"
+      }
+    },
+    {
+      "id": "three_at28",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 0,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "undelivered",
+        "gestational_age_days": 196,
+        "phase": "antenatal",
+        "postpartum_days": null,
+        "factors": {
+          "medical_comorbidity": true,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "expected": {
+        "value": 3,
+        "category": "risk_threshold_met"
+      }
+    },
+    {
+      "id": "prior_vte",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 0,
+        "previous_vte": "single_major_surgery",
+        "thrombophilia": "none",
+        "delivery_mode": "undelivered",
+        "gestational_age_days": 140,
+        "phase": "antenatal",
+        "postpartum_days": null,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "expected": {
+        "value": 3,
+        "category": "specialist_review"
+      }
+    },
+    {
+      "id": "hospital",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 0,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "undelivered",
+        "gestational_age_days": 140,
+        "phase": "antenatal",
+        "postpartum_days": null,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": true,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "expected": {
+        "value": 0,
+        "category": "specialist_review"
+      }
+    },
+    {
+      "id": "missing_weight",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 0,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "undelivered",
+        "gestational_age_days": 140,
+        "phase": "antenatal",
+        "postpartum_days": null,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": null,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "expected": {
+        "value": null,
+        "category": "insufficient_data"
+      }
+    },
+    {
+      "id": "missing_bleeding",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 0,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "undelivered",
+        "gestational_age_days": 140,
+        "phase": "antenatal",
+        "postpartum_days": null,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": null
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "expected": {
+        "value": 0,
+        "category": "insufficient_data"
+      }
+    },
+    {
+      "id": "known_threshold_missing",
+      "arguments": {
+        "age_years": 40,
+        "bmi_at_booking": 40,
+        "parity": 3,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "undelivered",
+        "gestational_age_days": 140,
+        "phase": "antenatal",
+        "postpartum_days": null,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": null,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "expected": {
+        "value": null,
+        "category": "risk_threshold_met"
+      }
+    },
+    {
+      "id": "ru_surgery",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 0,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "undelivered",
+        "gestational_age_days": 140,
+        "phase": "antenatal",
+        "postpartum_days": null,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": true,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "expected": {
+        "value": 3,
+        "category": "review_from_28_weeks"
+      }
+    },
+    {
+      "id": "rcog_surgery",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 0,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "undelivered",
+        "gestational_age_days": 140,
+        "phase": "antenatal",
+        "postpartum_days": null,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": true,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "rcog_2026"
+      },
+      "expected": {
+        "value": 4,
+        "category": "risk_threshold_met"
+      }
+    },
+    {
+      "id": "postpartum_threshold",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 1,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "caesarean_in_labour",
+        "gestational_age_days": 280,
+        "phase": "postpartum",
+        "postpartum_days": 0,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "expected": {
+        "value": 2,
+        "category": "risk_threshold_met"
+      }
+    },
+    {
+      "id": "postpartum_zero_parity",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 0,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "caesarean_in_labour",
+        "gestational_age_days": 280,
+        "phase": "postpartum",
+        "postpartum_days": 0,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "raises": "ClinicalInputError"
+    },
+    {
+      "id": "invalid_ohss_time",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 0,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "undelivered",
+        "gestational_age_days": 140,
+        "phase": "antenatal",
+        "postpartum_days": null,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": true,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "raises": "ClinicalInputError"
+    },
+    {
+      "id": "antenatal_delivery_rejected",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 0,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "vaginal",
+        "gestational_age_days": 140,
+        "phase": "antenatal",
+        "postpartum_days": null,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "raises": "ClinicalInputError"
+    },
+    {
+      "id": "antenatal_birth_outcome_rejected",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 0,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "undelivered",
+        "gestational_age_days": 140,
+        "phase": "antenatal",
+        "postpartum_days": null,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": true,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "raises": "ClinicalInputError"
+    },
+    {
+      "id": "postpartum_undelivered_rejected",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 1,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "undelivered",
+        "gestational_age_days": 280,
+        "phase": "postpartum",
+        "postpartum_days": 1,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "raises": "ClinicalInputError"
+    },
+    {
+      "id": "postpartum_ivf_rejected",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 1,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "vaginal",
+        "gestational_age_days": 280,
+        "phase": "postpartum",
+        "postpartum_days": 1,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": true,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "raises": "ClinicalInputError"
+    },
+    {
+      "id": "postpartum_preterm_inconsistent",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 1,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "vaginal",
+        "gestational_age_days": 280,
+        "phase": "postpartum",
+        "postpartum_days": 1,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": true,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "raises": "ClinicalInputError"
+    },
+    {
+      "id": "low_thrombophilia_with_vte_needs_individual_review",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 0,
+        "previous_vte": "other",
+        "thrombophilia": "low",
+        "delivery_mode": "undelivered",
+        "gestational_age_days": 140,
+        "phase": "antenatal",
+        "postpartum_days": null,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "raises": "ClinicalInputError"
+    },
+    {
+      "id": "high_thrombophilia",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 0,
+        "previous_vte": "none",
+        "thrombophilia": "high",
+        "delivery_mode": "undelivered",
+        "gestational_age_days": 140,
+        "phase": "antenatal",
+        "postpartum_days": null,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "expected": {
+        "value": 3,
+        "category": "specialist_review"
+      }
+    },
+    {
+      "id": "low_thrombophilia_without_vte",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 0,
+        "previous_vte": "none",
+        "thrombophilia": "low",
+        "delivery_mode": "undelivered",
+        "gestational_age_days": 140,
+        "phase": "antenatal",
+        "postpartum_days": null,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "expected": {
+        "value": 1,
+        "category": "below_score_threshold"
+      }
+    },
+    {
+      "id": "ru_delivery_caesarean_before_labour",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 1,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "caesarean_before_labour",
+        "gestational_age_days": 280,
+        "phase": "postpartum",
+        "postpartum_days": 1,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "expected": {
+        "value": 1
+      }
+    },
+    {
+      "id": "ru_delivery_operative_midcavity_or_rotational",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 1,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "operative_midcavity_or_rotational",
+        "gestational_age_days": 280,
+        "phase": "postpartum",
+        "postpartum_days": 1,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "expected": {
+        "value": 1
+      }
+    },
+    {
+      "id": "ru_delivery_operative_vaginal_other",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 1,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "operative_vaginal_other",
+        "gestational_age_days": 280,
+        "phase": "postpartum",
+        "postpartum_days": 1,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "expected": {
+        "value": 1
+      }
+    },
+    {
+      "id": "rcog_other_instrumental_no_point",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 1,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "operative_vaginal_other",
+        "gestational_age_days": 280,
+        "phase": "postpartum",
+        "postpartum_days": 1,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "rcog_2026"
+      },
+      "expected": {
+        "value": 0
+      }
+    },
+    {
+      "id": "ohss_exactly14weeks_rejected",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 0,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "undelivered",
+        "gestational_age_days": 98,
+        "phase": "antenatal",
+        "postpartum_days": null,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": true,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "raises": "ClinicalInputError"
+    },
+    {
+      "id": "postpartum_ga258_preterm_boundary",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 1,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "vaginal",
+        "gestational_age_days": 258,
+        "phase": "postpartum",
+        "postpartum_days": 1,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": true,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "expected": {
+        "value": 1
+      }
+    },
+    {
+      "id": "postpartum_ga259_preterm_boundary",
+      "arguments": {
+        "age_years": 30,
+        "bmi_at_booking": 24,
+        "parity": 1,
+        "previous_vte": "none",
+        "thrombophilia": "none",
+        "delivery_mode": "vaginal",
+        "gestational_age_days": 259,
+        "phase": "postpartum",
+        "postpartum_days": 1,
+        "factors": {
+          "medical_comorbidity": false,
+          "family_history": false,
+          "smoking": false,
+          "gross_varicose_veins": false,
+          "preeclampsia": false,
+          "art_ivf": false,
+          "multiple_pregnancy": false,
+          "prolonged_labour": false,
+          "postpartum_haemorrhage": false,
+          "preterm_birth": false,
+          "stillbirth": false,
+          "other_surgery": false,
+          "hyperemesis": false,
+          "ohss": false,
+          "systemic_infection": false,
+          "immobility_dehydration": false,
+          "hospital_admission": false,
+          "active_bleeding": false
+        },
+        "protocol": "ru_vte_2025"
+      },
+      "expected": {
+        "value": 0
+      }
+    }
+  ]
+}

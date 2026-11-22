@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "tool_id": "assess_pregnancy_anaemia_who",
+  "title_ru": "Анемия при беременности: WHO 2024",
+  "review_date": "2026-11-03",
+  "review_type": "source_and_software_audit",
+  "status": "reviewed_with_documented_limits",
+  "source_anchor_ru": "WHO 2024, таблица cutoffs to define anaemia and severity: I/III 110/100/70, II 105/95/70 г/л.",
+  "verified_ru": "Проверены все целые Hb 20–250 во всех триместрах, точные границы и коррекция высоты. Hb<70 сохраняет сигнал срочности при применимости.",
+  "residual_limits_ru": [
+    "Не диагноз железодефицита и не доза железа.",
+    "Флаг коррекции не выполняет пересчёт высоты автоматически."
+  ],
+  "issue_ids": [],
+  "review_method_ru": "Локальный первоисточник и реализация; сверка опубликованного ключа, области применения и вывода",
+  "findings": [],
+  "primary_source_ids": [
+    "who_anaemia_2024"
+  ],
+  "form_fields_reviewed": 3,
+  "signature": "(haemoglobin_g_l: 'float', trimester: 'int', *, altitude_adjusted: 'bool') -> 'Assessment'",
+  "russian_guidelines": {
+    "api": "assess_pregnancy_anaemia_who",
+    "canonical_api": "src.clinical_rules.clinical.objective_data.assess_pregnancy_anaemia_who.function.assess_pregnancy_anaemia_who",
+    "original_disposition": "clinical",
+    "included": false,
+    "status": "foreign_protocol",
+    "source_ids": [],
+    "pdf_pages": [],
+    "section": null,
+    "role": "guideline_classification",
+    "reason_ru": "WHO 2024 нельзя объявить российской классификацией без подтверждения всех триместровых порогов и степеней в КР РФ.",
+    "fixed_arguments": {},
+    "software_clinical_approval": false,
+    "pdf_page_numbering": "physical_1_based"
+  },
+  "scope_of_review_ru": [
+    "Публикация, версия и конкретное место подтверждения",
+    "Популяция, условия применения, временной контекст",
+    "Формула, направление балла, включающие/строгие границы",
+    "Типы, диапазоны, единицы, пропуски и взаимная согласованность",
+    "Русские подписи, порядок пунктов, ключ и неоднозначности перевода",
+    "Положительный/срочный сигнал при неполных данных",
+    "Источники изображений, расхождения архивных PDF и контрольные суммы",
+    "Ручные ожидаемые результаты и расширенные проверки"
+  ],
+  "reviewer": "AI-assisted source and implementation review; no clinician sign-off",
+  "independent_clinical_validation": false,
+  "software_clinical_approval": false,
+  "automated_checks_report": "research/reports/clinical_deep_audit_checks_2026_11_03.json",
+  "artefact_sha256": {
+    "function.py": "b72ec38e6f6639a51edd2800653d078eeadce83d524da9b56f9d6ff078a862d1",
+    "form.yaml": "0886fa77dad0683d541ccd28441890251dbf2dbce93c58d815ea00dcf80f97d6",
+    "results.yaml": "27a5075c3c28497d34fcf16fb6355d60f05f38d2ee018321639e6c3da850c5d1",
+    "materials.json": "04a9ba8638ae17dbc71501ab957bc75b61cebff1e78952ccd1c9139d5ca9db5b",
+    "test_cases.json": "10007c2abcdd3e22a4d176d30b7dadd6decd751fbcf6c333b67787865c903d3b",
+    "test_function.py": "9f7b77336f3ddc1127fe53baabe473a8a35fcd3353427536af50315f856773bf",
+    "example_answers.json": "61f1e3470ef834d59ed09d9b535cae01d611b05294b2b4ab897bdc437fc2e421",
+    "example_result.json": "9bb814a5b1f0d784f4521bf2e23f14398a7745822679d1a7ca8a7a847a9f88f3",
+    "README.md": "cd88e7ca7fe95bf8d387dc6fd9063332b48d0477c68875e77e68d4072eb869d9",
+    "AUDIT.md": "3243e9c7e8e60bc2fe80c8407fe303a21c6c770aecf3e725a1546bace1bc9571"
+  },
+  "shared_dependency_sha256": {
+    "common/results.py": "790c67c1483fd919fd6d462fa758aa7bb020283fb618cf199141e4b0084f099c",
+    "common/validation.py": "1bdccacbf89a69e9a57c0e300e7c028d0bd7ae9b02f327235e0d4c8fb566805b",
+    "forms/runtime.py": "99f33ec27b664fa9f86e17da63a3b30a2441e2fa858e9b468e061458363e2c31"
+  }
+}

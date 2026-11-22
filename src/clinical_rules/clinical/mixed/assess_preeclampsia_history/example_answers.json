@@ -1,0 +1,19 @@
+{
+  "form_id": "assess_preeclampsia_history",
+  "synthetic_example_only": true,
+  "answers": {
+    "factors_previous_preeclampsia": false,
+    "factors_chronic_hypertension": false,
+    "factors_pregestational_diabetes": false,
+    "factors_chronic_kidney_disease": false,
+    "factors_autoimmune_disease": false,
+    "factors_multiple_pregnancy": false,
+    "factors_previous_other_hypertensive_pregnancy": false,
+    "factors_nulliparity": false,
+    "factors_family_history_preeclampsia": false,
+    "factors_pregnancy_interval_over_10_years": false,
+    "age_years": 30,
+    "bmi_at_booking": 24,
+    "protocol": "nice_ng133"
+  }
+}

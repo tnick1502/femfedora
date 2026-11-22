@@ -1,0 +1,27 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "assess_ogtt_75g",
+  "arguments": {
+    "fasting_mmol_l": 4.5,
+    "one_hour_mmol_l": 8,
+    "two_hour_mmol_l": 7,
+    "gestational_age_days": 140,
+    "venous_plasma": true,
+    "preparation_valid": true,
+    "protocol": "who_2013"
+  },
+  "result": {
+    "value": null,
+    "category": "thresholds_not_met",
+    "rule_id": "who_2013_ogtt_v1",
+    "source_ids": [
+      "who_gdm_2013"
+    ],
+    "reasons": [
+      "Вне обычного скринингового окна 24+0–28+6; отрицательный тест не исключает последующий ГСД."
+    ],
+    "missing": [],
+    "urgent": false
+  },
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}

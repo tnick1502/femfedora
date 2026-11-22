@@ -1,0 +1,11 @@
+{
+  "form_id": "classify_confirmed_icp_rcog",
+  "synthetic_example_only": true,
+  "answers": {
+    "peak_bile_acids_umol_l": {
+      "value": 20,
+      "unit": "umol/L"
+    },
+    "icp_confirmed": true
+  }
+}

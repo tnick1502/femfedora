@@ -1,0 +1,11 @@
+{
+  "synthetic_example_only": true,
+  "form_id": "calculate_iciq_ui_sf",
+  "arguments": {
+    "frequency_score": 1,
+    "amount_score": 0,
+    "impact_score": 1
+  },
+  "result": 2,
+  "purpose_ru": "Пример формата результата, снятый с текущей реализации; независимые ожидаемые значения находятся в test_cases.json."
+}
