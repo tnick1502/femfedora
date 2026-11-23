@@ -1,0 +1,23 @@
+{
+  "revision": "d303cd12c3f854269e0b941ad8f9f66e45bf2531",
+  "previous": "f5d146ba195b73d4360612fa029c8e2c5f4a1813",
+  "image": "sha256:7a414e115173c128c0a26338a4d45a6177b0fc249a4093a24e02a3154c8fe2e0",
+  "backup": "emo-20261123T080500Z.dump",
+  "migration": "a184c6d2f903 (head)",
+  "files_verified": 102,
+  "window": 8192,
+  "margin": 512,
+  "output": 600,
+  "api": "healthy",
+  "db": "healthy",
+  "worker": "running",
+  "sqlite_passed": 533,
+  "postgres_specific_passed": 10,
+  "https_health": 200,
+  "anonymous_conversations": 401,
+  "https_matching_assets": [
+    "app.js",
+    "diagnostics.js",
+    "styles.css"
+  ]
+}

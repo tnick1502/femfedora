@@ -1,0 +1,94 @@
+[
+  {
+    "pairs": 4,
+    "window": 8192,
+    "estimated_original": 3417,
+    "sent": 3401,
+    "verdict": "ok",
+    "steps": [
+      "hygiene"
+    ],
+    "summarized": 0,
+    "dropped": 0,
+    "fallback": null,
+    "first_recalled": true,
+    "last_recalled": true
+  },
+  {
+    "pairs": 4,
+    "window": 256000,
+    "estimated_original": 3417,
+    "sent": 3401,
+    "verdict": "ok",
+    "steps": [
+      "hygiene"
+    ],
+    "summarized": 0,
+    "dropped": 0,
+    "fallback": null,
+    "first_recalled": true,
+    "last_recalled": true
+  },
+  {
+    "pairs": 30,
+    "window": 8192,
+    "estimated_original": 7277,
+    "sent": 3842,
+    "verdict": "ok",
+    "steps": [
+      "hygiene",
+      "summary_generated"
+    ],
+    "summarized": 49,
+    "dropped": 0,
+    "fallback": null,
+    "first_recalled": true,
+    "last_recalled": true
+  },
+  {
+    "pairs": 30,
+    "window": 256000,
+    "estimated_original": 7277,
+    "sent": 7261,
+    "verdict": "ok",
+    "steps": [
+      "hygiene"
+    ],
+    "summarized": 0,
+    "dropped": 0,
+    "fallback": null,
+    "first_recalled": true,
+    "last_recalled": true
+  },
+  {
+    "pairs": 65,
+    "window": 8192,
+    "estimated_original": 12482,
+    "sent": 6340,
+    "verdict": "ok",
+    "steps": [
+      "hygiene",
+      "summary_generated"
+    ],
+    "summarized": 86,
+    "dropped": 0,
+    "fallback": null,
+    "first_recalled": true,
+    "last_recalled": true
+  },
+  {
+    "pairs": 65,
+    "window": 256000,
+    "estimated_original": 12482,
+    "sent": 12466,
+    "verdict": "ok",
+    "steps": [
+      "hygiene"
+    ],
+    "summarized": 0,
+    "dropped": 0,
+    "fallback": null,
+    "first_recalled": true,
+    "last_recalled": true
+  }
+]

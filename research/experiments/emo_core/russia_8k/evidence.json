@@ -1,0 +1,12 @@
+{
+  "archive": "ru8k_20261123_evidence.tar.gz",
+  "sha256": "bc7dd239660cafcab5a93de9bdc6b1df7ea82495dc226faeacee06b2e2eacf65",
+  "bytes": 937023,
+  "study_sha256": "9e4595c3a84ca151878a05970e3ccac9c2f988c5914a6eee5fea6eee20d97ea7",
+  "primary_responses": 316,
+  "repeat_cards": 14,
+  "primary_official_decisions": 2970,
+  "primary_product_decisions": 908,
+  "repeat_decisions": 166,
+  "archive_rescore_matches": true
+}

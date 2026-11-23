@@ -1,0 +1,50 @@
+{
+  "rows": 316,
+  "paired_wins_ties_losses": {
+    "external_hb": [
+      65,
+      19,
+      30
+    ],
+    "external_local": [
+      13,
+      89,
+      12
+    ],
+    "navigation": [
+      0,
+      10,
+      0
+    ],
+    "product": [
+      0,
+      19,
+      1
+    ],
+    "no_goal": [
+      4,
+      20,
+      0
+    ],
+    "no_guide": [
+      1,
+      21,
+      2
+    ],
+    "routing_without_guide": [
+      6,
+      17,
+      1
+    ]
+  },
+  "external_weight_contributions_pp": {
+    "emo": {
+      "positive": 38.764722519764874,
+      "penalty": -15.63671710947344
+    },
+    "base": {
+      "positive": 32.05044466888762,
+      "penalty": -18.569874334730642
+    }
+  }
+}
