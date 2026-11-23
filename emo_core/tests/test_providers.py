@@ -5,7 +5,8 @@ from emo_core.core.exceptions import ProviderUnavailable
 from emo_core.providers.llm_provider import OpenAICompatibleProvider
 
 
-async def test_llm_http_contract(config, monkeypatch):
+@pytest.mark.parametrize("reason", [None, "stop", "length"])
+async def test_llm_http_contract(config, monkeypatch, reason):
     """Проверяет URL, модель, заголовок авторизации и формат OpenAI-совместимого запроса."""
     config.llm_base_url = "https://llm.test/v1"
     config.llm_model = "test-model"
@@ -30,15 +31,19 @@ async def test_llm_http_contract(config, monkeypatch):
         assert data["temperature"] == 0.4 and data["max_tokens"] == config.llm_max_output_tokens
         assert data["custom_option"] == "preserved"
         assert request.headers["authorization"] == "Bearer test-key"
-        return httpx.Response(200, json={"choices": [{"message": {"content": "Ответ"}}]})
+        choice = {"message": {"content": "Ответ"}}
+        if reason is not None:
+            choice["finish_reason"] = reason
+        return httpx.Response(200, json={"choices": [choice]})
 
     monkeypatch.setattr(
         httpx, "AsyncClient", lambda **kw: original(**kw, transport=httpx.MockTransport(handler))
     )
-    assert (
-        await OpenAICompatibleProvider(config).generate([{"role": "system", "content": "rules"}])
-        == "Ответ"
+    answer = await OpenAICompatibleProvider(config).generate(
+        [{"role": "system", "content": "rules"}]
     )
+    assert answer == "Ответ"
+    assert answer.truncated is (reason == "length")
 
 
 async def test_llm_api_failure_sanitized(config, monkeypatch):

@@ -1,6 +1,10 @@
+from unittest.mock import AsyncMock
 from uuid import uuid4
 
+import pytest
+
 from emo_core.core.exceptions import ProviderUnavailable
+from emo_core.providers.llm_provider import LLMText
 from tests.conftest import conversation, send
 
 P = "/api/v1/emo"
@@ -99,3 +103,23 @@ async def test_jev_failure_report_sanitizes_error(client, auth, app, caplog):
     assert step["facts"]["error_code"] == "classifier_unavailable"
     assert secret not in response.text and secret not in caplog.text
     assert "Приватная реплика 3948" not in caplog.text
+
+
+@pytest.mark.parametrize("second_complete", [True, False])
+async def test_truncated_generation_is_never_delivered(client, auth, app, second_complete):
+    partial = LLMText("Обратись за помощью, если")
+    partial.truncated = True
+    final = "Я слышу тебя. Расскажи, что сейчас тревожит."
+    app.state.llm.generate = AsyncMock(side_effect=[partial, final if second_complete else partial])
+    cid = await conversation(client, auth)
+    delivered = (await send(client, auth, cid, "Мне тревожно")).json()["assistant_message"]
+    report = delivered["metadata"]["decision_report"]
+    checks = stages(report)["output_safety"]["facts"]["attempts"]
+    assert checks[0]["reasons"] == ["incomplete_generation"] and not checks[0]["jev_called"]
+    assert report["result"]["llm_calls"] == 2 and len(checks) == 2
+    assert partial not in delivered["content"]
+    if second_complete:
+        assert delivered["content"] == final and checks[1]["safe"]
+    else:
+        assert checks[1]["reasons"] == ["incomplete_generation"]
+        assert report["result"]["fallback"] == "output_safety_fallback"

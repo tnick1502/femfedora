@@ -252,6 +252,12 @@ class SafetyGuard:
         ответ до вызова Jev. Пустые или некорректные оценки и сбой провайдера также
         дают safe=False; результаты проверки сохраняются в структурированном отчёте.
         """
+        if getattr(text, "truncated", False):
+            return OutputCheck(
+                safe=False,
+                deterministic_passed=False,
+                reasons=["incomplete_generation"],
+            )
         if referral_required is None:
             referral_required = route == "recommend_professional"
         deterministic = self.deterministic_output(text)

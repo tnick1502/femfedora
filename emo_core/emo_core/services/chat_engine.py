@@ -398,6 +398,8 @@ class ChatEngine:
             return None
         if recorder:
             recorder.record_usage("history_summary", getattr(raw, "usage", None))
+        if getattr(raw, "truncated", False):
+            return None
         text = boundary.unmask(str(raw)).strip()
         # Резюме — тоже вывод модели: диагнозы, назначения и выдуманные контакты в контекст не идут.
         if not text or not safety.deterministic_output(text) or safety.unverified_contacts(text):

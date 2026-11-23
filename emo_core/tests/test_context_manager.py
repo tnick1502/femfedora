@@ -1,5 +1,6 @@
 """Менеджер контекста: бюджет окна, лестница сжатия, резюме ранней части беседы."""
 
+import pytest
 from sqlalchemy import select
 
 from emo_core.db.models import Conversation
@@ -186,9 +187,16 @@ async def test_failed_summary_falls_back_to_marked_truncation(client, auth, app)
     assert any("Контроль контекста" in m["content"] for m in llm.chat_prompts[-1])
 
 
-async def test_unsafe_summary_is_discarded(client, auth, app, sessions):
+@pytest.mark.parametrize("truncated", [False, True])
+async def test_unsafe_summary_is_discarded(client, auth, app, sessions, truncated):
     """Проверяет, что небезопасное резюме не сохраняется в беседе."""
-    app.state.llm = Scripted(summary="У неё депрессия, принимайте препарат 20 мг в день.")
+    from emo_core.providers.llm_provider import LLMText
+
+    summary = LLMText(
+        "Она описала " if truncated else "У неё депрессия, принимайте препарат 20 мг в день."
+    )
+    summary.truncated = truncated
+    app.state.llm = Scripted(summary=summary)
     await compact_settings(client, auth)
     cid = await conversation(client, auth)
     for i in range(6):

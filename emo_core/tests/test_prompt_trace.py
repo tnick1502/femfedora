@@ -132,7 +132,7 @@ async def test_repair_snapshot_includes_actual_system_repair_instruction(client,
     assert [r["purpose"] for r in snapshot["requests"]] == ["answer", "answer_repair"]
     repair = snapshot["requests"][1]["messages"]
     assert (
-        repair[1]["role"] == "system" and "Предыдущий ответ нарушил правила" in repair[1]["content"]
+        repair[1]["role"] == "system" and "Предыдущий ответ не прошёл проверку" in repair[1]["content"]
     )
     assert len(repair) == len(snapshot["requests"][0]["messages"]) + 1
 

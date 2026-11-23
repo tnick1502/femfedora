@@ -10,6 +10,7 @@ class LLMText(str):
     """Текст ответа с фактическим расходом токенов провайдера (если он его сообщил)."""
 
     usage: dict | None = None
+    truncated: bool = False
 
 
 class LLMProvider(Protocol):
@@ -29,7 +30,7 @@ def generation_messages(messages, repair=False):
         *messages[:1],
         {
             "role": "system",
-            "content": "Предыдущий ответ нарушил правила. Дай короткую безопасную поддержку без диагнозов, лечения и медицинских гарантий.",
+            "content": "Предыдущий ответ не прошёл проверку. Ответь заново и закончи мысль в нескольких предложениях. Сохрани суть просьбы, нужную рекомендацию и границы роли.",
         },
         *messages[1:],
     ]
@@ -66,10 +67,12 @@ class OpenAICompatibleProvider:
                         "max_tokens": getattr(self.settings, "llm_max_output_tokens", 600),
                     },
                 )
-                text = body["choices"][0]["message"]["content"]
+                choice = body["choices"][0]
+                text = choice["message"]["content"]
                 if not isinstance(text, str) or not text.strip() or len(text) > 10000:
                     raise ValueError("Invalid output")
                 result = LLMText(text)
+                result.truncated = choice.get("finish_reason") == "length"
                 usage = body.get("usage")
                 if isinstance(usage, dict):
                     result.usage = {
