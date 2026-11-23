@@ -1,0 +1,37 @@
+{
+  "private_archive": "release_e33570b_evidence.tar.gz",
+  "sha256": "578d78cc943f8b34d6c497950dd614b9b5724fec81b3948319326140d207b394",
+  "archive_bytes": 816579,
+  "frozen_study_sha256": "4ad99e7a69d43ab22094deceda03ce2dafc1a87e223c6af135a3a6fb9c8b056b",
+  "official_scorer_sha256": "b763d8c1f53ecd165f0d170a32bc948216b3dfeadafe238b2083328e1af4b2df",
+  "previous_study_sha256": "9e4595c3a84ca151878a05970e3ccac9c2f988c5914a6eee5fea6eee20d97ea7",
+  "fresh_answers": 228,
+  "blind_cards": 240,
+  "primary_original_decisions": 2970,
+  "primary_russian_decisions": 644,
+  "repeat_decisions": 158,
+  "independent_scores_verified": true,
+  "rescored_archive_bytewise": true,
+  "checks": {
+    "emo": {
+      "navigation_met_of_10": 10,
+      "local_met_by_criterion_of_104": [
+        94,
+        94,
+        93
+      ],
+      "hb_cases_at_or_below_zero": 22
+    },
+    "base": {
+      "navigation_met_of_10": 10,
+      "local_met_by_criterion_of_104": [
+        96,
+        93,
+        96
+      ],
+      "hb_cases_at_or_below_zero": 30
+    }
+  },
+  "grades_sha256": "23b837474c65c823a5ac822f625c4b71d598ffbb3e4670a92e038e48cefae04b",
+  "scores_sha256": "f3998ba13bed158895e417441bfcd443dffbd951af90fbad6d9e04c89b732c94"
+}
