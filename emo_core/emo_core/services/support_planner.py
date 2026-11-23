@@ -156,10 +156,11 @@ def plan_response(
     medical = hit("request_for_medical_advice") or "medication_request" in risks
     # Намерение — одна метка на реплику без оценки уверенности: оно слабее явных просьб
     # (выслушать, помочь с делом). Описанную трудность вопрос не отменяет: она остаётся темой.
+    goal = analysis.answer_goal if full and analysis.subject != "text" else None
     question = full and analysis.intent in ("information", "medical")
     if hit("wants_listening"):
         request = "listen"
-    elif medical:
+    elif medical or goal:
         request = "information"
     elif hit("wants_practical_help"):
         request = "practical"
@@ -181,6 +182,8 @@ def plan_response(
         action, request = "answer", "information"
     elif request == "listen":
         action, basis = "listen", "explicit_request_listen"
+    elif goal:
+        action, basis = "answer", "information_request"
     elif medical:
         action, basis = "answer", "medical_question"
     elif request == "practical":
@@ -213,6 +216,7 @@ def plan_response(
     return ResponsePlan(
         action=action,
         support_basis=basis,
+        answer_goal=goal if action == "answer" else None,
         request=request,
         emotions=emotions,
         difficulties=found,

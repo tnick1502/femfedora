@@ -57,3 +57,32 @@ async def test_classifier_failure_has_no_fabricated_complaints(client, auth, app
     response = await send(client, auth, cid, "Мне тревожно")
     assert response.json()["assistant_message"]["metadata"]["analysis_available"] is False
     assert (await client.get("/api/v1/emo/complaints", headers=auth["anna"])).json()["items"] == []
+
+
+async def test_long_message_keeps_every_safety_question_across_batches(config):
+    provider = TypeSafeJevProvider(config)
+    config.jev_gate_enabled = False
+    message = "а" * 12_000
+    seen = []
+
+    async def ask(state, questions):
+        assert state["message"] == message
+        seen.extend(questions)
+        return SimpleNamespace(
+            nouls={k: SimpleNamespace(noul=0.8) for k in questions if k in MARKERS},
+            choices={
+                k: SimpleNamespace(choice=v)
+                for k, v in {
+                    "intent": "information",
+                    "subject": "self",
+                    "answer_goal": "access",
+                }.items()
+                if k in questions
+            },
+        )
+
+    provider.ask = ask
+    result = await provider.analyze(message)
+    assert result.input_calls > 1 and len(seen) == len(set(seen))
+    assert set(result.markers) == set(MARKERS)
+    assert result.answer_goal == "access"

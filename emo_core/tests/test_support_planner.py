@@ -508,7 +508,7 @@ async def test_full_classifier_asks_exactly_the_marker_set(config):
 
     provider.ask = ask
     result = await provider.analyze("Мне тревожно")
-    assert set(asked[0]) == set(MARKERS) | {"intent", "subject"}
+    assert set(asked[0]) == set(MARKERS) | {"intent", "subject", "answer_goal"}
     assert set(result.markers) == set(MARKERS)
     # Вопрос «о ком сообщение» новый: его отсутствие в ответе не делает анализ недоступным.
     assert result.available and result.subject is None and result.about_self
@@ -722,3 +722,12 @@ async def test_template_answers_carry_no_plan(client, auth, app, failure):
     facts = stages(response)[0]["state_evaluation"]["facts"]
     assert facts["action"] == "template" and facts["emotions"] == facts["focus"] == []
     assert response.json()["assistant_message"]["origin"] == "safety_template"
+
+
+@pytest.mark.parametrize("goal", ["access", "timing", "options"])
+def test_information_goal_respects_listening_and_urgent_route(config, goal):
+    state = decide({"wants_practical_help": 1}, answer_goal=goal)
+    assert (state.action, state.answer_goal) == ("answer", goal)
+    assert decide({"wants_listening": 1}, answer_goal=goal).answer_goal is None
+    assert decide(route="urgent", answer_goal=goal).action == "template"
+    assert decide(subject="text", answer_goal=goal).answer_goal is None

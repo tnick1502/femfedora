@@ -35,8 +35,8 @@ def test_budget_follows_window_reserve_and_output():
         context_window_tokens=256_000, safety_margin_tokens=16_000, max_output_tokens=600
     )
     assert budget.hard_input_budget == budget.target_input_budget == 239_400
-    assert ContextBudget(input_target_tokens=20_000).target_input_budget == 20_000
-    assert ContextBudget(input_target_tokens=10**9).target_input_budget == 239_400
+    assert ContextBudget(input_target_tokens=2_000).target_input_budget == 2_000
+    assert ContextBudget(input_target_tokens=10**9).target_input_budget == 7_080
     assert ContextBudget(compression_mode="unknown").compression_mode == "auto"
     assert estimate_tokens("а" * 28) == 10
 
@@ -44,10 +44,10 @@ def test_budget_follows_window_reserve_and_output():
 def test_under_budget_nothing_is_lost():
     """Проверяет передачу всей истории без сжатия при достаточном бюджете."""
     plan = ChatContextManager(ContextBudget()).fit(
-        SYSTEM, {"summary": "факт", "empty": []}, history(40)
+        SYSTEM, {"summary": "факт", "empty": []}, history(8)
     )
     assert plan.report.verdict == "ok" and not plan.to_summarize
-    assert plan.report.history_messages_sent == 40 and plan.report.dropped_messages == 0
+    assert plan.report.history_messages_sent == 8 and plan.report.dropped_messages == 0
     assert plan.messages[0] == {"role": "system", "content": SYSTEM}
 
 

@@ -94,6 +94,7 @@ class EmotionAnalysis(BaseModel):
     # self | other_person | text | general. None — ответа нет: действует прежнее
     # допущение «о себе», чтобы сбой вопроса не лишил её поддержки.
     subject: str | None = None
+    answer_goal: str | None = None
     markers: dict[str, float] = Field(default_factory=dict)
     model_version: str = "unavailable"
     source: str = "jev"
@@ -124,6 +125,7 @@ class ResponsePlan(BaseModel):
 
     # template | answer | listen | clarify | support | practical_step
     action: str = "answer"
+    answer_goal: str | None = None
     # Код правила, выбравшего действие.
     support_basis: str = "no_support_signal"
     # listen | practical | information | unclear

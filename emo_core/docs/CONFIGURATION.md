@@ -65,8 +65,8 @@ poetry run emo-config check-config
 | `JEV_OUTPUT_THRESHOLD` | `0.5` | Отдельный порог блокировки готового ответа |
 | `ALLOWED_LLM_HOSTS` | пусто | Разрешённые HTTPS-хосты LLM через запятую |
 | `ALLOWED_JEV_HOSTS` | `api.typesafe.ai` | Разрешённые HTTPS-хосты Jev через запятую |
-| `CONTEXT_WINDOW_TOKENS` | `256000` | Окно запроса к LLM, 8192–4000000 |
-| `CONTEXT_SAFETY_MARGIN_TOKENS` | `16000` | Резерв внутри окна; дополнительно вычитается максимум ответа |
+| `CONTEXT_WINDOW_TOKENS` | `8192` | Окно запроса к LLM, 8192–4000000 |
+| `CONTEXT_SAFETY_MARGIN_TOKENS` | `512` | Резерв внутри окна; дополнительно вычитается максимум ответа |
 | `ANONYMIZE_OUTBOUND` | `user` | `user` — личный выбор с включением по умолчанию; `always`/`never` — решение оператора |
 
 Для live нужны оба ключа, ID LLM, разрешение оператора, регион и разрешённые HTTPS-адреса. Дополнительно каждый профиль должен передать `external_ai_consent=true` через `PATCH /settings`. Без согласия его текст моделям не отправляется.

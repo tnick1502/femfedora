@@ -217,8 +217,8 @@ async def test_settings_expose_defaults_and_server_limits(client, auth):
         "input_target_tokens": 0,
         "keep_recent_messages": 12,
     }
-    assert data["limits"]["context_window_tokens"] == 256_000
-    assert data["limits"]["hard_input_budget_tokens"] == 256_000 - 16_000 - 600
+    assert data["limits"]["context_window_tokens"] == 8_192
+    assert data["limits"]["hard_input_budget_tokens"] == 8_192 - 512 - 600
     assert set(data["limits"]["compression_modes"]) == {"off", "auto", "compact"}
     assert "ai_preferences" not in data
 

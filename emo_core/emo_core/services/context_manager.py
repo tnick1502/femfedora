@@ -60,8 +60,8 @@ def normalize_mode(value) -> str:
 
 @dataclass(frozen=True)
 class ContextBudget:
-    context_window_tokens: int = 256_000
-    safety_margin_tokens: int = 16_000
+    context_window_tokens: int = 8_192
+    safety_margin_tokens: int = 512
     max_output_tokens: int = 600
     input_target_tokens: int = 0
     compression_mode: str = DEFAULT_COMPRESSION_MODE
@@ -109,8 +109,8 @@ class ContextBudget:
         """
         context = (user_preferences or {}).get("context") or {}
         return cls(
-            context_window_tokens=getattr(server_settings, "context_window_tokens", 256_000),
-            safety_margin_tokens=getattr(server_settings, "context_safety_margin_tokens", 16_000),
+            context_window_tokens=getattr(server_settings, "context_window_tokens", 8_192),
+            safety_margin_tokens=getattr(server_settings, "context_safety_margin_tokens", 512),
             max_output_tokens=max_output_tokens,
             input_target_tokens=context.get("input_target_tokens", 0),
             compression_mode=context.get("compression", DEFAULT_COMPRESSION_MODE),

@@ -54,8 +54,8 @@ class Settings(BaseSettings):
     chat_messages_per_hour: int = Field(default=120, ge=1, le=1000)
     chat_timeout_seconds: float = Field(default=180, ge=5, le=210)
     # Окно контекста одного запроса к LLM и резерв; цель входа пользователь задаёт в кабинете.
-    context_window_tokens: int = Field(default=256_000, ge=8_192, le=4_000_000)
-    context_safety_margin_tokens: int = Field(default=16_000, ge=0)
+    context_window_tokens: int = Field(default=8_192, ge=8_192, le=4_000_000)
+    context_safety_margin_tokens: int = Field(default=512, ge=0)
     context_summary_input_tokens: int = Field(default=12_000, ge=1024, le=64_000)
     # user — решает пользователь (по умолчанию включено); always / never — задаёт оператор.
     anonymize_outbound: Literal["user", "always", "never"] = "user"
