@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 from datetime import date, datetime, timedelta
+import math
 
 CLOCK_SKEW = timedelta(minutes=5)
 
@@ -32,9 +33,11 @@ def normalize(o: dict, kb, now: datetime) -> dict:
         raise IngestError(f"{o['concept']} принимается только от {spec['sources']}, пришло от {source!r}")
     try:
         observed = datetime.fromisoformat(o["observed_at"]) if isinstance(o["observed_at"], str) else o["observed_at"]
-    except ValueError:
+    except (TypeError, ValueError):
         raise IngestError("observed_at: не ISO-дата") from None
-    if observed.tzinfo is None:
+    if not isinstance(observed, datetime):
+        raise IngestError("observed_at: требуется datetime или строка ISO")
+    if observed.tzinfo is None or observed.utcoffset() is None:
         raise IngestError("observed_at без часового пояса")
     if observed > now + CLOCK_SKEW:
         raise IngestError("observed_at в будущем")
@@ -74,7 +77,7 @@ def _convert(value, unit: str | None, spec: dict):
 def check_value(value, spec: dict) -> None:
     t = spec["type"]
     if t == "tri":
-        if value not in (True, False, "unknown"):
+        if type(value) is not bool and value != "unknown":
             raise IngestError("expected true / false / 'unknown'")
     elif t == "bool":
         if not isinstance(value, bool):
@@ -124,5 +127,11 @@ def check_value(value, spec: dict) -> None:
 def _number(v, spec: dict, name: str) -> None:
     if isinstance(v, bool) or not isinstance(v, (int, float)):
         raise IngestError(f"{name}: expected number")
+    try:
+        finite = math.isfinite(v)
+    except OverflowError:
+        finite = False
+    if not finite:
+        raise IngestError(f"{name}: NaN и бесконечности недопустимы")
     if ("min" in spec and v < spec["min"]) or ("max" in spec and v > spec["max"]):
         raise IngestError(f"{name}={v} outside plausible range {spec.get('min')}–{spec.get('max')}")

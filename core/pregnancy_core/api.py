@@ -21,6 +21,8 @@ from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel
 
 from . import consilium as cons
+from .clinical import pregnancy_forms
+from .reasoning import ReasoningSignals, plan_reasoning
 
 
 class Observation(BaseModel):
@@ -41,6 +43,7 @@ class NewPregnancy(BaseModel):
 class ConsiliumRequest(BaseModel):
     task: str = "обзор недели"
     question: str | None = None
+    signals: ReasoningSignals | None = None
 
 
 log = logging.getLogger("pregnancy_core.api")
@@ -76,6 +79,10 @@ def create_app(core, llm=None, api_keys: dict[str, list[str]] | None = None) -> 
         core.db.q("SELECT 1")
         return {"ok": True, "engine": core.engine_version, "kb": core.kb.version}
 
+    @app.get("/v1/forms", dependencies=[Depends(rights)])
+    def forms():
+        return {"profile": "pregnancy", "forms": pregnancy_forms()}
+
     @app.post("/v1/pregnancies", status_code=201, dependencies=[Depends(rights)])
     def create(body: NewPregnancy):
         return {"id": core.create_pregnancy(body.person_id, body.tz)}
@@ -107,10 +114,11 @@ def create_app(core, llm=None, api_keys: dict[str, list[str]] | None = None) -> 
 
     @app.post("/v1/pregnancies/{pid}/consilium", dependencies=[Depends(rights)])
     def consilium(pid: str, body: ConsiliumRequest):
-        if llm is None:
-            raise HTTPException(501, "LLM не настроен: задайте FEMCORE_LLM_URL и FEMCORE_LLM_MODEL")
         ctx = call(core.get_context, pid, "consilium")
-        out = cons.run(ctx, llm, task=body.task, question=body.question, last_hashes=last_hashes.get(pid), cache=answers)
+        if llm is None and plan_reasoning(ctx, body.signals, body.question).action != "urgent_template":
+            raise HTTPException(501, "LLM не настроен: задайте FEMCORE_LLM_URL и FEMCORE_LLM_MODEL")
+        out = cons.run(ctx, llm, task=body.task, question=body.question, last_hashes=last_hashes.get(pid),
+                       cache=answers, signals=body.signals)
         last_hashes[pid] = out["section_hashes"]
         return out
 

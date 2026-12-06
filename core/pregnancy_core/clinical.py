@@ -23,16 +23,41 @@ def lib():
 
 
 def get_form(form_id: str) -> dict:
+    require_pregnancy_form(form_id)
     return lib()[0].get_form(form_id)
+
+
+def require_pregnancy_form(form_id: str) -> None:
+    """Ограничить основной продукт перинатальным каталогом без удаления библиотеки.
+
+    :param form_id: идентификатор запрашиваемой формы
+    :return: None; неподходящая форма вызывает ClinicalInputError
+    """
+    _, error = lib()
+    from src.clinical_rules.forms.profiles import get_form_selection
+    if get_form_selection(form_id)["profile"] != "pregnancy":
+        raise error(f"Форма {form_id} не входит в основной перинатальный профиль")
+
+
+def pregnancy_forms() -> tuple[dict, ...]:
+    """Перечислить формы основного ядра; доступность не заменяет показания и допуск.
+
+    :return: записи основного перинатального каталога
+    """
+    lib()
+    from src.clinical_rules.forms.profiles import list_profile_forms
+    return list_profile_forms()
 
 
 def check_answers(form_id: str, answers: dict) -> None:
     """Проверка анкеты при приёме: та же, что перед расчётом (типы, единицы, явный null, правила формы)."""
+    require_pregnancy_form(form_id)
     runtime, _ = lib()
     runtime.prepare_arguments(form_id, answers)
 
 
 def calculate(form_id: str, answers: dict):
+    require_pregnancy_form(form_id)
     return lib()[0].calculate_from_form(form_id, answers)
 
 

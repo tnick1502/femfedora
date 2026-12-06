@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 
 from .model import PregnancyState
 
@@ -130,8 +131,11 @@ def render_context(s: PregnancyState, kb, view: str = "consilium") -> dict:
                 "timeline": _timeline(s, kb), "risks": _risks(s, kb, hidden), "measurements": _measurements(s, kb),
                 "symptoms": _symptoms(s, kb), "todo": _todo(s, kb)}
     text = "\n\n".join(sections[k] for k in SECTION_ORDER)
-    return {"view": view, "context_md": text, "section_hashes": {k: _h(v) for k, v in sections.items()},
-            "context_hash": _h(text)}
+    safety = {"scope": "recorded_facts_only", "alerts": [a.model_dump() for a in s.alerts],
+              "pending_checks": [p.model_dump() for p in s.pending_checks]}
+    return {"view": view, "pregnancy_id": s.meta.pregnancy_id, "context_md": text,
+            "section_hashes": {k: _h(v) for k, v in sections.items()},
+            "context_hash": _h(text + json.dumps(safety, ensure_ascii=False, sort_keys=True)), "safety": safety}
 
 
 def patient_view(s: PregnancyState, kb) -> dict:

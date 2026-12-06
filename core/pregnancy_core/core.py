@@ -68,7 +68,7 @@ def code_version() -> str:
         pass
     for root in roots:
         for p in sorted(root.rglob("*")):
-            if p.suffix in (".py", ".yaml") and "__pycache__" not in p.parts:
+            if p.suffix in (".py", ".yaml", ".json") and "__pycache__" not in p.parts:
                 h.update(str(p.relative_to(root)).encode())
                 h.update(p.read_bytes())
     return f"{VERSION}+{h.hexdigest()[:10]}"
@@ -180,13 +180,13 @@ class Core:
         rejected, rows = [], []
         for i, o in enumerate(observations):
             try:
-                rows.append(normalize(o, self.kb, now))
+                rows.append((i, normalize(o, self.kb, now)))
             except IngestError as e:
                 rejected.append({"index": i, "source_ref": o.get("source_ref"), "error": str(e)})
         accepted = duplicates = corrected = 0
         with self.db.tx():                                 # 1) факты — и сразу коммит
             self.db.lock(pid)
-            for i, r in enumerate(rows):
+            for i, r in rows:
                 old = self.db.q("SELECT * FROM observation WHERE pregnancy_id = ? AND source = ? AND source_ref = ?",
                                 (pid, r["source"], r["source_ref"]))
                 if not old:

@@ -1,0 +1,384 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:femfedora:pregnancy-timeline:1.1",
+  "title": "FemFedora pregnancy timeline implementation specification",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "version",
+    "clinical_activation_approved",
+    "sources",
+    "time",
+    "fact_catalog",
+    "items",
+    "photo_reconciliation",
+    "legacy_module_migration",
+    "acceptance_gates",
+    "compatibility_projection"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "pregnancy-timeline/1.1"
+    },
+    "version": {
+      "const": "1.1.0"
+    },
+    "clinical_activation_approved": {
+      "const": false
+    },
+    "sources": {
+      "type": "object",
+      "minProperties": 3
+    },
+    "time": {
+      "type": "object"
+    },
+    "fact_catalog": {
+      "type": "object"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 89,
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    },
+    "photo_reconciliation": {
+      "type": "array",
+      "minItems": 58,
+      "maxItems": 58,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "trimester",
+          "row",
+          "image_claim",
+          "item_ids",
+          "decision",
+          "correction"
+        ]
+      }
+    },
+    "legacy_module_migration": {
+      "type": "array",
+      "minItems": 13,
+      "maxItems": 13
+    },
+    "acceptance_gates": {
+      "type": "array",
+      "minItems": 1
+    },
+    "compatibility_projection": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "const"
+          ],
+          "properties": {
+            "const": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "not"
+          ],
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/condition"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "all"
+          ],
+          "properties": {
+            "all": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/condition"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "any"
+          ],
+          "properties": {
+            "any": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/condition"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "fact",
+            "eq"
+          ],
+          "properties": {
+            "fact": {
+              "type": "string",
+              "minLength": 1
+            },
+            "eq": {}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "fact",
+            "gte"
+          ],
+          "properties": {
+            "fact": {
+              "type": "string",
+              "minLength": 1
+            },
+            "gte": {}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "fact",
+            "gt"
+          ],
+          "properties": {
+            "fact": {
+              "type": "string",
+              "minLength": 1
+            },
+            "gt": {}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "fact",
+            "lte"
+          ],
+          "properties": {
+            "fact": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lte": {}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "fact",
+            "lt"
+          ],
+          "properties": {
+            "fact": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lt": {}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "fact",
+            "in"
+          ],
+          "properties": {
+            "fact": {
+              "type": "string",
+              "minLength": 1
+            },
+            "in": {}
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "schedule": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "first_visit",
+            "ga_window",
+            "trimester",
+            "each_visit",
+            "repeat_interval",
+            "ongoing",
+            "on_indication",
+            "by_order",
+            "individual_repeat",
+            "target_day"
+          ]
+        },
+        "start_day": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_day": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "interval_days": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "ga_window"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "start",
+              "end",
+              "start_day",
+              "end_day",
+              "bounds",
+              "early_tolerance_days",
+              "late_tolerance_days",
+              "late_policy"
+            ]
+          }
+        }
+      ]
+    },
+    "item": {
+      "type": "object",
+      "required": [
+        "id",
+        "concept",
+        "title",
+        "kind",
+        "category",
+        "audience",
+        "phase",
+        "population",
+        "schedule",
+        "applies_if",
+        "source_refs",
+        "evidence",
+        "completion",
+        "status",
+        "notes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "enum": [
+            "routine",
+            "indicated",
+            "optional",
+            "local_order",
+            "clinician_review"
+          ]
+        },
+        "schedule": {
+          "$ref": "#/$defs/schedule"
+        },
+        "applies_if": {
+          "$ref": "#/$defs/condition"
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "source",
+              "section"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "section": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "evidence": {
+          "type": "object",
+          "required": [
+            "codes",
+            "require",
+            "confirmed",
+            "quality_required",
+            "same_episode",
+            "empty_payload_counts_as_completed"
+          ],
+          "properties": {
+            "codes": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "require": {
+              "const": "all"
+            },
+            "confirmed": {
+              "const": true
+            },
+            "quality_required": {
+              "const": true
+            },
+            "same_episode": {
+              "const": true
+            },
+            "empty_payload_counts_as_completed": {
+              "const": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

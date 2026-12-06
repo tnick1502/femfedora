@@ -214,7 +214,7 @@ def evaluate_all(components: list[Component], ctx, conflicts: list[dict], active
             try:
                 r = comp.compute({n: ctx.value(n) for n in comp.inputs}, ctx)
             except Exception as e:  # сломанный компонент роняет только свою карточку
-                r = result("COMPONENT_ERROR", reasons=[f"{type(e).__name__}: {e}"])
+                r = result("COMPONENT_ERROR", reasons=["component_failed", type(e).__name__])
         out.append({**base, **r})
     return out
 
@@ -228,6 +228,10 @@ def validate_components(components: list[Component], kb) -> list[str]:
     errors += [f"калькулятор {c} из calculators.yaml не создан" for c in kb.calculators if c not in ids]
     errors += [f"{i['id']}: {{risk: {leaf['risk']}}} — нет такого компонента" for i in kb.items.values()
                for k in ("applies_if", "trigger", "when") for leaf in leaves(i.get(k), "risk") if leaf["risk"] not in ids]
+    shadow = {c.id for c in components if c.mode == "SHADOW"}
+    errors += [f"{i['id']}: теневой компонент {leaf['risk']} не может влиять на клиническое правило"
+               for i in kb.items.values() for k in ("applies_if", "trigger", "when")
+               for leaf in leaves(i.get(k), "risk") if leaf["risk"] in shadow]
     for c in components:
         for name in c.inputs:
             if not kb.known(name):

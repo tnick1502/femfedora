@@ -12,10 +12,14 @@ TERM_DAYS = 280
 
 def parse_ga(text: str | int) -> int:
     """'24w3d' -> 171 days. Integers are returned unchanged (already days)."""
+    if isinstance(text, bool):
+        raise ValueError("GA must be an integer number of days, not bool")
     if isinstance(text, int):
+        if text < 0:
+            raise ValueError("GA must not be negative")
         return text
     m = _GA.match(str(text).strip())
-    if not m:
+    if not m or int(m.group(2) or 0) > 6:
         raise ValueError(f"bad GA literal: {text!r}, expected like '24w3d'")
     return int(m.group(1)) * 7 + int(m.group(2) or 0)
 

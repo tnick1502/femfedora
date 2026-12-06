@@ -1,0 +1,65 @@
+{
+  "completed_at_utc": "2026-12-06T13:46:51.546201+00:00",
+  "python": "3.11.9",
+  "artifact": "docs/FemFedora_Core_Logic_v1.0.md",
+  "logic_version": "1.0",
+  "document_kind": "Complete target logic specification; not a claim of full runtime implementation",
+  "inputs": [
+    "Reasoning.pdf, 7 pages",
+    "femfedora-ядро-простыми-словами (1).pdf, 12 pages",
+    "Current core and clinical registries",
+    "Prior reasoning audit",
+    "EMO architectural and implementation sources"
+  ],
+  "pytest": {
+    "tests": 842,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "passed": 842,
+  "deselected": 1,
+  "new_regressions_this_pass": 25,
+  "exclusion": "test_openai_compatible_adapter_talks_http; loopback bind forbidden by sandbox",
+  "fixed_findings": [
+    "AUD-01",
+    "AUD-02",
+    "AUD-03",
+    "AUD-04",
+    "AUD-05",
+    "AUD-06",
+    "AUD-07",
+    "AUD-08",
+    "AUD-25"
+  ],
+  "coverage": {
+    "forms": 53,
+    "primary_form_contracts": 20,
+    "plan_items": 89,
+    "legacy_safety_rules": 16,
+    "legacy_constraints": 12,
+    "main_sections": 26,
+    "parseable_json_blocks": 72
+  },
+  "no_formula_changes": true,
+  "full_runtime_implemented": false,
+  "clinical_release_approved": false,
+  "not_performed": [
+    "Target pinned runtime validation",
+    "PostgreSQL validation",
+    "Live LLM/Jev evaluation",
+    "HealthBench-114",
+    "Independent clinical validation"
+  ],
+  "sha256": {
+    "core/pregnancy_core/ingest.py": "4fccf67d165698c26d3908a3b85d14ce18539f394f5a90dce95104a4e8bf5d07",
+    "core/pregnancy_core/ga.py": "a259b503679652e38919a23c1a6188123ea69bb4deb263d736329699ea2a197a",
+    "core/pregnancy_core/conditions.py": "e47c4abbc8b248f591b3c0f179923015525ab12edb52b3ae184b099f2bbfa9c8",
+    "core/pregnancy_core/state.py": "25934c4d45ff65e71bdd972bcedbd8d7c098208bcda0fb4af74396e3509bf54f",
+    "core/pregnancy_core/risk.py": "8a6279d37585f8f3520ec95754efa965bd615578559d9a26ba5c4e06ab227d09",
+    "core/pregnancy_core/core.py": "55cb1a2082c7dd8e3f5587c4fccc423134ba23a55a52efa093d16d3b7db842ea",
+    "core/tests/test_independent_audit.py": "c5e8f0c24687bc8c45f2e537652c51033371dac929bbb0e3b2cb5236e3079439",
+    "tools/complete_core_logic_spec.py": "e2adbb3761e4c2b2af02a28907c19eba11951036108b70b318bf9e2979e29f7e",
+    "docs/FemFedora_Core_Logic_v1.0.md": "1651201476777255e1343f928375577097a99efa5cfebfdefe0c94c4b5503cf9"
+  }
+}

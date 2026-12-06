@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "completed_at_utc": "2026-12-06T13:21:42.815741+00:00",
+  "scope": "Product form selection and EMO reasoning patterns in pregnancy_core",
+  "git_head": "386d7a1b41b80ea4e3f3123b97ed09701f54bb03",
+  "python": "3.11.9",
+  "packages": {
+    "pytest": "9.1.1",
+    "pydantic": "2.12.5",
+    "fastapi": "0.128.0",
+    "starlette": "0.50.0",
+    "httpx": "0.28.1",
+    "PyYAML": "6.0.3"
+  },
+  "environment_note": "Project venv plus preinstalled system site-packages; not the exact pinned core requirements environment. No dependencies installed or modified.",
+  "pytest_targets": [
+    "core/tests",
+    "tests/unit/clinical_rules"
+  ],
+  "pytest_counts": {
+    "tests": 817,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "passed": 817,
+  "deselected": 1,
+  "deselected_test": "core/tests/test_core.py::test_openai_compatible_adapter_talks_http",
+  "deselection_reason": "Original baseline fails with PermissionError binding local TCP port under the execution sandbox.",
+  "new_regression_tests": 64,
+  "baseline": {
+    "clinical_library_passed": 715,
+    "core_passed": 38,
+    "core_sandbox_blocked": 1
+  },
+  "form_count": 53,
+  "profile_counts": {
+    "pregnancy": 20,
+    "gynaecology": 8,
+    "restricted": 4,
+    "andrology": 3,
+    "perinatal_specialist": 8,
+    "reference": 8,
+    "development": 1,
+    "infrastructure": 1
+  },
+  "primary_forms_automatically_attached_to_timeline": false,
+  "all_original_audited_library_files_unchanged": true,
+  "original_audit_file_checksums_verified": 702,
+  "clinical_formulas_or_thresholds_changed": false,
+  "existing_tests_removed": false,
+  "emo_core_files_changed": false,
+  "migrations_changed": false,
+  "independent_clinical_validation": false,
+  "clinical_deployment_approved": false,
+  "live_llm_evaluation": false,
+  "healthbench_114_repeated": false,
+  "postgresql_tested": false,
+  "limitations": [
+    "Signals require an upstream analyzer; no new free-text classifier.",
+    "Plan routing is tested; free-form generated claims do not yet have a full evidence Guard.",
+    "No measured benchmark gain or clinical performance claim."
+  ],
+  "code_sha256": {
+    "core/pregnancy_core/api.py": "8f0cc9b0c6e71dcd0f3025834c70945d7a83e7c7c91eeb955f93d182220660cb",
+    "core/pregnancy_core/clinical.py": "8cd207c93dab0af4eed8f2babf3f9e92bf1b72058b8325f2af005935f326d846",
+    "core/pregnancy_core/consilium.py": "fdae386740b34126e461adb6b4907acf849a10504b02e0736ba8158a7ae86fad",
+    "core/pregnancy_core/core.py": "b73be91b0ed62cb73a363184daee31655e082ccbaa18349d2b3473f9ed2e786f",
+    "core/pregnancy_core/render.py": "be8c65cc20a63ac2d2108db93c327230dde57c35bb63b8ee80f003585e9c2680",
+    "core/pregnancy_core/reasoning.py": "6a79786fdcb348b489799a4bdf80ae7af01d7874aaeab462879b3cba89d44915",
+    "core/tests/test_reasoning.py": "aeeeb46e59a5062c70932cb3ee91910c7fedefc9eb020feb56d150c48b404f7d",
+    "src/clinical_rules/forms/profiles.py": "b60c00ad3f3527427c80b41dc7c15bce56b375ae98f83c4e5368b91f5d514dc3",
+    "src/clinical_rules/forms/selection.json": "a9f383d62eabc111400cc1bd8d547002ea42bce31fda6f800f79e9b36ddd0a0a",
+    "tests/unit/clinical_rules/test_product_profiles.py": "6012260010334c82fea905c814f6615969254c8318af07a05beb9bc0f5b37c45",
+    "tools/demo_clinical_forms.py": "3c0e52ec5039b5ad7d0b58dd6bf9a20182b46f3f0483fe7d48ccaff5331720fe"
+  }
+}

@@ -76,7 +76,8 @@ def evaluate(cond: dict | None, ctx) -> Result:
         inner = evaluate(cond["not"], ctx)
         if inner.value is None:
             return inner
-        return Result(not inner.value, [] if inner.value else [f"not({_desc(cond['not'])})"])
+        return Result(not inner.value, [] if inner.value else [f"not({_desc(cond['not'])})"],
+                      evidence=inner.evidence)
     return _leaf(cond, ctx)
 
 
@@ -89,18 +90,26 @@ def _leaf(leaf: dict, ctx) -> Result:
             obs = ctx.recent(name, n)
             if not obs:
                 return Result(None, unknown=[f"{name}: {'сегодня' if n == 0 else f'за {n} дн.'}"])
-            hits = [o for o in obs if _cmp(o["value"][fld] if fld else o["value"], leaf)]
-            return Result(bool(hits), [d] if hits else [], evidence=[o["id"] for o in hits])
+            evaluated = []
+            for o in obs:
+                value = o["value"].get(fld, MISSING) if fld and isinstance(o["value"], dict) else o["value"]
+                evaluated.append((o, _cmp(value, leaf) if usable(value) else None))
+            hits = [o for o, ok in evaluated if ok is True]
+            if not hits and any(ok is None for _, ok in evaluated):
+                return Result(None, unknown=[name])
+            return Result(bool(hits), [d] if hits else [],
+                          evidence=[o["id"] for o in hits or obs])
         value = ctx.value(name)
         if fld and isinstance(value, dict):
             value = value.get(fld, MISSING)
         if "known" in leaf:
             ok = usable(value) == leaf["known"]
-            return Result(ok, [d] if ok else [])
+            return Result(ok, [d] if ok else [], evidence=[o["id"] for o in ctx.facts(name)[-1:]])
         if not usable(value):
             return Result(None, unknown=[name])
         ok = _cmp(value, leaf)
-        return Result(ok, [d] if ok else [], [] if ok is not None else [name])
+        return Result(ok, [d] if ok else [], [] if ok is not None else [name],
+                      evidence=[o["id"] for o in ctx.facts(name)[-1:]])
     if "ga" in leaf:
         if ctx.ga_days is None:
             return Result(None, unknown=["dating"])

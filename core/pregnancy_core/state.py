@@ -62,7 +62,8 @@ class Ctx:
         return [f for f in self.facts(concept) if self.within(f, days)]
 
     def risk(self, component_id: str):
-        return next((r for r in self.state.get("risks", []) if r["component_id"] == component_id), None)
+        return next((r for r in self.state.get("risks", []) if r["component_id"] == component_id
+                     and r.get("mode") != "SHADOW" and r.get("status") == "OK"), None)
 
 
 def _years(born: str, on: str) -> int:

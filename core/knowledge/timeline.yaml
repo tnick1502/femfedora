@@ -1,66 +1,4732 @@
-# Таймлайн беременности — единственное место, где задано «когда».
-# Неделя = полные недели срока: 23+4 — это неделя 23. Диапазон 0–41.
-# К периоду (одна неделя или диапазон) прикрепляются:
-#   expect  — что должно быть в наличии (id из checks.yaml)
-#   risks   — какие калькуляторы и модели считать (id из calculators.yaml или ML-адаптер в коде)
-#   know    — какие тексты показать (id из weeks/*.md)
-#   typical — какие симптомы типичны в этот период и что сказать пациентке
-# Один и тот же элемент можно прикрепить к нескольким периодам: каждое прикрепление проверяется отдельно.
-# Окна и состав — ЧЕРНОВИК структуры, сверить с утверждённой версией КР.
+schema_version: pregnancy-timeline/1.1
+id: femfedora-pregnancy-timeline-ru
+version: 1.1.0
+prepared_on: '2026-12-06'
+language: ru
+jurisdiction: RU
+status: complete_implementation_specification
+clinical_activation_approved: false
+default_population: normal_singleton_pregnancy_with_explicit_risk_branches
+implementation:
+  current_v05_binding: compatibility_projection_only
+  deployment_mode: development_until_acceptance_gates_pass
+  old_engine_must_not_silently_claim_full_schedule_support: true
+  reference_validator: tools/validate_pregnancy_timeline.py
+sources:
+  ru_normal_2023:
+    title: 'КР РФ: Нормальная беременность'
+    year: 2023
+    publisher: Российское общество акушеров-гинекологов
+    official_registry_url: https://cr.minzdrav.gov.ru/view-cr/288_2
+    publisher_index_url: https://roag-portal.ru/recommendations_obstetrics
+    publisher_document_url: https://drive.google.com/file/d/1phzHAPdlAJszo0kyR-nkzCLM4bCXRoa-/view
+    local_primary_pdf: research/sources/clinical_rules/russian_guidelines/ru_normal_pregnancy.pdf
+    sha256: 8bfacd2d4e582081e9073e3c5876a739c44590d41d0428e1dd53b1f08384cfef
+    verified_on: '2026-12-06'
+    verification_scope: publisher_link_and_archived_primary_full_text
+    latest_revision_guaranteed: false
+    clinical_activation_approved: false
+  ru_icn_2024:
+    title: 'РФ/РОАГ: истмико-цервикальная недостаточность, 2024, ID671'
+    year: 2024
+    publisher: Российское общество акушеров-гинекологов
+    official_registry_url: https://cr.minzdrav.gov.ru/
+    publisher_index_url: https://roag-portal.ru/recommendations_obstetrics
+    publisher_document_url: https://drive.google.com/file/d/1kvUL0_ETu7eXtZJUN22xAUXy2XY9RvEW/view
+    local_primary_pdf: research/sources/clinical_rules/guidelines/ru_cervical_insufficiency.pdf
+    sha256: f7b1fcbd87f4205bc04dae378ebb340143696bf83ac18fbdd702679d96f62a7c
+    verified_on: '2026-12-06'
+    verification_scope: publisher_link_and_archived_primary_full_text
+    latest_revision_guaranteed: false
+    clinical_activation_approved: false
+  submitted_images:
+    title: 'Два изображения пользователя: обследования по триместрам'
+    year: null
+    publisher: not_identified
+    verification_scope: request_material_cross_checked_against_primary_guidelines
+    latest_revision_guaranteed: false
+    clinical_activation_approved: false
+time:
+  unit: gestational_day
+  format: weeks+days
+  supported_days: [0, 293]
+  trimester_ranges:
+    1: [0, 97]
+    2: [98, 195]
+    3: [196, 293]
+  default_window_bounds: inclusive
+  week_clamping_allowed: false
+  global_7_day_tolerance_allowed: false
+  delivery_stops_antenatal_occurrences: true
+  unknown_ga: needs_dating_without_disabling_independent_safety
+condition_language:
+  operators:
+  - const
+  - all
+  - any
+  - not
+  - eq
+  - gte
+  - gt
+  - lte
+  - lt
+  - in
+  values: ['true', 'false', unknown]
+  unknown_default: needs_info
+  missing_is_false: false
+  shadow_dependencies_allowed: false
+fact_catalog:
+  proc.history_taken:
+    type: clinical_record
+    default: unknown
+  assessment.vte.completed:
+    type: clinical_record
+    default: unknown
+  completion.kr288.complaints:
+    type: clinical_record
+    default: unknown
+  completion.kr288.general_exam:
+    type: clinical_record
+    default: unknown
+  anthro.weight_kg:
+    type: quantity
+    default: unknown
+    canonical_unit: kg
+    finite_required: true
+    reference_interval_from: validated_laboratory_or_imaging_method
+  person.height_cm:
+    type: quantity
+    default: unknown
+    canonical_unit: cm
+    finite_required: true
+    reference_interval_from: validated_laboratory_or_imaging_method
+  vital.bp_systolic:
+    type: quantity
+    default: unknown
+    canonical_unit: mm[Hg]
+    finite_required: true
+    reference_interval_from: validated_laboratory_or_imaging_method
+  vital.bp_diastolic:
+    type: quantity
+    default: unknown
+    canonical_unit: mm[Hg]
+    finite_required: true
+    reference_interval_from: validated_laboratory_or_imaging_method
+  vital.pulse_bpm:
+    type: quantity
+    default: unknown
+    canonical_unit: /min
+    finite_required: true
+    reference_interval_from: validated_laboratory_or_imaging_method
+  completion.kr288.breast_exam:
+    type: clinical_record
+    default: unknown
+  completion.kr288.gyn_exam:
+    type: clinical_record
+    default: unknown
+  dating.method:
+    type: clinical_record
+    default: unknown
+  completion.kr288.fundal_height:
+    type: clinical_record
+    default: unknown
+  fact.movement_perception_established:
+    type: tri
+    default: unknown
+    writer: clinician_or_patient
+  completion.kr288.fetal_movements:
+    type: clinical_record
+    default: unknown
+  completion.kr288.presentation:
+    type: clinical_record
+    default: unknown
+  indication.kr288.hcg_t1:
+    type: tri
+    default: unknown
+    writer: clinician
+    meaning_ru: 1-я явка в I триместре и нет возможности УЗИ
+  lab.hcg:
+    type: clinical_record
+    default: unknown
+  lab.hiv_ag_ab:
+    type: clinical_record
+    default: unknown
+  lab.hbsag:
+    type: clinical_record
+    default: unknown
+  lab.anti_hcv:
+    type: clinical_record
+    default: unknown
+  lab.treponema_ab:
+    type: clinical_record
+    default: unknown
+  lab.rubella_igg:
+    type: clinical_record
+    default: unknown
+  lab.rubella_igm:
+    type: clinical_record
+    default: unknown
+  lab.vaginal_smear_microscopy:
+    type: clinical_record
+    default: unknown
+  lab.abo_group:
+    type: clinical_record
+    default: unknown
+  lab.rh_d:
+    type: clinical_record
+    default: unknown
+  partner.rh_d:
+    type: typed_fact
+    default: unknown
+  derived.rh_control_required:
+    type: tri
+    default: unknown
+    writer: rules
+    meaning_ru: RhD матери отрицательный; подтверждённый отрицательный RhD плода/партнёра может исключать ветвь;
+      неизвестный партнёр не исключает
+  lab.anti_rh_antibodies:
+    type: clinical_record
+    default: unknown
+  lab.cbc:
+    type: clinical_record
+    default: unknown
+  lab.total_protein:
+    type: quantity
+    default: unknown
+    canonical_unit: g/L
+    finite_required: true
+    reference_interval_from: validated_laboratory_or_imaging_method
+  lab.urea:
+    type: quantity
+    default: unknown
+    canonical_unit: mmol/L
+    finite_required: true
+    reference_interval_from: validated_laboratory_or_imaging_method
+  lab.creatinine:
+    type: quantity
+    default: unknown
+    canonical_unit: umol/L
+    finite_required: true
+    reference_interval_from: validated_laboratory_or_imaging_method
+  lab.bilirubin_total:
+    type: quantity
+    default: unknown
+    canonical_unit: umol/L
+    finite_required: true
+    reference_interval_from: validated_laboratory_or_imaging_method
+  lab.bilirubin_direct:
+    type: quantity
+    default: unknown
+    canonical_unit: umol/L
+    finite_required: true
+    reference_interval_from: validated_laboratory_or_imaging_method
+  lab.alt:
+    type: quantity
+    default: unknown
+    canonical_unit: U/L
+    finite_required: true
+    reference_interval_from: validated_laboratory_or_imaging_method
+  lab.ast:
+    type: quantity
+    default: unknown
+    canonical_unit: U/L
+    finite_required: true
+    reference_interval_from: validated_laboratory_or_imaging_method
+  lab.glucose_fasting_venous:
+    type: quantity
+    default: unknown
+    canonical_unit: mmol/L
+    finite_required: true
+    reference_interval_from: validated_laboratory_or_imaging_method
+  dx.carb_metabolism_disorder:
+    type: typed_fact
+    default: unknown
+  derived.ogtt_eligible:
+    type: tri
+    default: unknown
+    writer: rules
+    meaning_ru: Нет установленного нарушения углеводного обмена; показания/противопоказания и условия проведения
+      уточнены
+  lab.ogtt_75g:
+    type: clinical_record
+    default: unknown
+  lab.tsh:
+    type: quantity
+    default: unknown
+    canonical_unit: mIU/L
+    finite_required: true
+    reference_interval_from: validated_laboratory_or_imaging_method
+  lab.tpo_antibodies:
+    type: quantity
+    default: unknown
+    canonical_unit: IU/mL
+    finite_required: true
+    reference_interval_from: validated_laboratory_or_imaging_method
+  lab.urinalysis:
+    type: clinical_record
+    default: unknown
+  lab.urine_protein:
+    type: clinical_record
+    default: unknown
+  indication.cervical_cytology_due:
+    type: tri
+    default: unknown
+    writer: clinician
+    meaning_ru: Дата/результат прошлой цитологии, возраст и ВПЧ оценены по отдельному профилю
+  lab.cervical_cytology:
+    type: clinical_record
+    default: unknown
+  lab.urine_culture:
+    type: clinical_record
+    default: unknown
+  lab.gbs:
+    type: clinical_record
+    default: unknown
+  lab.papp_a_mom:
+    type: clinical_record
+    default: unknown
+  lab.free_bhcg_mom:
+    type: clinical_record
+    default: unknown
+  indication.kr288.us_early:
+    type: tri
+    default: unknown
+    writer: clinician
+    meaning_ru: 1-й визит в I триместре при задержке менструации ≥7 дней
+  proc.us_early:
+    type: clinical_record
+    default: unknown
+  proc.us_screening_t1:
+    type: clinical_record
+    default: unknown
+  us.uterine_artery_pi:
+    type: quantity
+    default: unknown
+    canonical_unit: '1'
+    finite_required: true
+    reference_interval_from: validated_laboratory_or_imaging_method
+  proc.us_screening_t2:
+    type: clinical_record
+    default: unknown
+  us.cervical_length_mm:
+    type: quantity
+    default: unknown
+    canonical_unit: mm
+    finite_required: true
+    reference_interval_from: validated_laboratory_or_imaging_method
+  proc.us_t3:
+    type: clinical_record
+    default: unknown
+  indication.kr288.us_repeat:
+    type: tri
+    default: unknown
+    writer: clinician
+    meaning_ru: высокий риск ХА/пороков по скринингу; в III тр. — подозрение на неправильное положение, нарушение
+      ЧСС, несоответствие размеров матки сроку
+  completion.kr288.us_repeat:
+    type: clinical_record
+    default: unknown
+  risk.high_obstetric_perinatal:
+    type: typed_fact
+    default: unknown
+  proc.doppler:
+    type: clinical_record
+    default: unknown
+  proc.ecg:
+    type: clinical_record
+    default: unknown
+  completion.kr288.auscultation:
+    type: clinical_record
+    default: unknown
+  proc.ctg:
+    type: clinical_record
+    default: unknown
+  proc.pelvimetry:
+    type: clinical_record
+    default: unknown
+  proc.consult/therapist:
+    type: clinical_record
+    default: unknown
+  proc.consult/dentist:
+    type: clinical_record
+    default: unknown
+  proc.consult/ophthalmologist:
+    type: clinical_record
+    default: unknown
+  risk.genetic_factors:
+    type: typed_fact
+    default: unknown
+  proc.consult/geneticist:
+    type: clinical_record
+    default: unknown
+  indication.kr288.cardiologist:
+    type: tri
+    default: unknown
+    writer: clinician
+    meaning_ru: патологические изменения ЭКГ
+  proc.consult/cardiologist:
+    type: clinical_record
+    default: unknown
+  proc.consult/psychologist:
+    type: clinical_record
+    default: unknown
+  completion.kr288.folic:
+    type: clinical_record
+    default: unknown
+  completion.kr288.iodine:
+    type: clinical_record
+    default: unknown
+  risk.hypovitaminosis_d_high:
+    type: typed_fact
+    default: unknown
+  completion.kr288.vitd:
+    type: clinical_record
+    default: unknown
+  proc.anti_d_given:
+    type: clinical_record
+    default: unknown
+  context.influenza_season:
+    type: tri
+    default: unknown
+    writer: clinic_policy
+  indication.influenza_vaccination:
+    type: tri
+    default: unknown
+    writer: clinician
+  proc.flu_vaccination:
+    type: clinical_record
+    default: unknown
+  completion.kr288.edu.weight:
+    type: clinical_record
+    default: unknown
+  completion.kr288.edu.activity:
+    type: clinical_record
+    default: unknown
+  completion.kr288.edu.work:
+    type: clinical_record
+    default: unknown
+  completion.kr288.edu.habits:
+    type: clinical_record
+    default: unknown
+  completion.kr288.edu.food:
+    type: clinical_record
+    default: unknown
+  completion.kr288.edu.travel:
+    type: clinical_record
+    default: unknown
+  completion.kr288.visits:
+    type: clinical_record
+    default: unknown
+  indication.iron_deficiency_assessment.t1:
+    type: tri
+    default: unknown
+    writer: clinician
+    scope: one_confirmed_order_in_this_trimester
+  lab.ferritin:
+    type: quantity
+    default: unknown
+    canonical_unit: ug/L
+    finite_required: true
+    reference_interval_from: validated_laboratory_or_imaging_method
+  indication.iron_deficiency_assessment.t2:
+    type: tri
+    default: unknown
+    writer: clinician
+    scope: one_confirmed_order_in_this_trimester
+  indication.iron_deficiency_assessment.t3:
+    type: tri
+    default: unknown
+    writer: clinician
+    scope: one_confirmed_order_in_this_trimester
+  consent.nipt:
+    type: tri
+    default: unknown
+    writer: patient
+  counseling.nipt:
+    type: clinical_record
+    default: unknown
+  lab.nipt.report:
+    type: clinical_record
+    default: unknown
+  indication.fetal_rhd_test:
+    type: tri
+    default: unknown
+    writer: clinician
+  lab.fetal_rhd:
+    type: clinical_record
+    default: unknown
+  indication.earlier_ptb_or_late_miscarriage:
+    type: tri
+    default: unknown
+    writer: clinician
+  indication.local.biochemistry.t3:
+    type: tri
+    default: unknown
+    writer: clinician
+  indication.local.glucose.t3:
+    type: tri
+    default: unknown
+    writer: clinician
+  indication.local.us28_30:
+    type: tri
+    default: unknown
+    writer: clinician
+  proc.us_extra:
+    type: clinical_record
+    default: unknown
+  indication.local.hematologist:
+    type: tri
+    default: unknown
+    writer: clinician
+  proc.consult/hematologist:
+    type: clinical_record
+    default: unknown
+  indication.local.gastroenterologist:
+    type: tri
+    default: unknown
+    writer: clinician
+  proc.consult/gastroenterologist:
+    type: clinical_record
+    default: unknown
+  screen.t1.risk_report:
+    type: clinical_record
+    default: unknown
+  lab.hemoglobin:
+    type: quantity
+    default: unknown
+    canonical_unit: g/L
+    finite_required: true
+    reference_interval_from: validated_laboratory_or_imaging_method
+  quality.fetal_rhd_valid:
+    type: typed_fact
+    default: unknown
+  indication.ogtt_contraindication:
+    type: typed_fact
+    default: unknown
+  screen.t2_biochemical:
+    type: policy_target
+    default: unknown
+  lab.anti_a_b:
+    type: policy_target
+    default: unknown
+  lab.toxoplasma:
+    type: policy_target
+    default: unknown
+  lab.cmv:
+    type: policy_target
+    default: unknown
+  lab.hsv:
+    type: policy_target
+    default: unknown
+  med.multivitamins:
+    type: policy_target
+    default: unknown
+  med.omega3:
+    type: policy_target
+    default: unknown
+  med.iron:
+    type: policy_target
+    default: unknown
+  med.vitamin_a:
+    type: policy_target
+    default: unknown
+  med.vitamin_e:
+    type: policy_target
+    default: unknown
+  med.vitamin_c:
+    type: policy_target
+    default: unknown
+  decision.termination_after_vaccine:
+    type: policy_target
+    default: unknown
+legacy_aliases:
+  lab.hb: lab.hemoglobin
+  person.rh: lab.rh_d
+  bp.sys: vital.bp_systolic
+  bp.dia: vital.bp_diastolic
+  weight: anthro.weight_kg
+  us.t2: proc.us_screening_t2
+  lab.ogtt: lab.ogtt_75g
+derived_rules:
+  derived.bmi_current:
+    inputs: [anthro.weight_kg, person.height_cm]
+    algorithm: confirmed finite positive kg / (confirmed finite positive cm / 100)^2; otherwise unknown; retain
+      both input IDs and measurement time
+    unit: kg/m2
+    substitutes_pre_pregnancy_bmi: false
+  derived.rh_control_required:
+    inputs: [lab.rh_d, partner.rh_d, lab.fetal_rhd, quality.fetal_rhd_valid]
+    algorithm: maternal RhD unknown -> unknown; maternal RhD positive -> false; confirmed partner RhD negative ->
+      false; validated confirmed fetal RhD negative -> false; otherwise maternal RhD negative -> true
+    unknown_partner_or_missing_fetal_test_excludes_followup: false
+    conflict_policy: contradictory_confirmed_partner_or_fetal_results -> unknown_and_manual_review
+  derived.ogtt_eligible:
+    inputs: [dx.carb_metabolism_disorder, indication.ogtt_contraindication, lab.glucose_fasting_venous, lab.ogtt_75g]
+    algorithm: clinical diabetes pathway resolves eligibility; established disorder or contraindication -> false;
+      confirmed eligible -> true; unresolved -> unknown
+    raw_high_glucose_is_automatically_diagnosis: false
+completion_contract:
+  required_fields:
+  - result_id
+  - subject_id
+  - episode_id
+  - code
+  - observed_at
+  - ga_days_at_observation
+  - value
+  - performed
+  - confirmation
+  - quality
+  - status
+  only_confirmed_valid_results: true
+  absence_of_positive_result_is_not_completion: true
+  same_specimen_for_biochemical_panel: true
+  late_result_cannot_close_a_different_clinical_window: true
+  composite_reuse_group:
+    t1_combined: [ru.t1_combined.completed, kr288.us_t1, kr288.screen_t1_bio]
+status_axes:
+  applicability: [applicable, not_applicable, needs_info, manual_review]
+  timing: [unscheduled, future, due, overdue, missed_window, closed]
+  fulfillment: [not_done, partial, performed, performed_late, satisfied, declined, deferred]
+order_contract:
+  required_fields: [order_id, episode_id, item_id, issuer_id, indication, created_at, schedule, expected_method]
+  require_clinician_signature: true
+  unverified_image_entry_creates_order: false
+  cadence_selection: explicit_values_within_source_range
+items:
+- id: kr288.history
+  concept: exam.history
+  title: Сбор анамнеза
+  kind: exam
+  category: routine
+  audience: clinician
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.1
+  evidence:
+    codes: [proc.history_taken]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: null
+  notes: [Наличие proc.visit не подтверждает полноту сбора анамнеза.]
+- id: kr288.vte_assess
+  concept: assess.vte
+  title: Оценка риска ТЭО (анкета ВТЭО)
+  kind: assessment
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: 'Прил. Б: «при 1-м визите, далее — по показаниям»'
+  evidence:
+    codes: [assessment.vte.completed]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Врач оценит риск тромбозов по анкете
+  notes: []
+- id: kr288.complaints
+  concept: exam.complaints
+  title: Оценка жалоб
+  kind: exam
+  category: routine
+  audience: clinician
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: each_visit
+    anchor_event: antenatal.visit.completed
+    start_day: 0
+    stop_event: delivery.completed
+    occurrence_key: visit_id
+    late_policy: review_visit_gap
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.1
+  evidence:
+    codes: [completion.kr288.complaints]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: null
+  notes: []
+- id: kr288.general_exam
+  concept: exam.general
+  title: Общий осмотр
+  kind: exam
+  category: routine
+  audience: clinician
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.2
+  evidence:
+    codes: [completion.kr288.general_exam]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: null
+  notes: []
+- id: kr288.weight_height
+  concept: measure.weight_bmi
+  title: Рост, масса тела, ИМТ
+  kind: measurement
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: each_visit
+    anchor_event: antenatal.visit.completed
+    start_day: 0
+    stop_event: delivery.completed
+    occurrence_key: visit_id
+    late_policy: review_visit_gap
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.2
+  evidence:
+    codes: [anthro.weight_kg, person.height_cm]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements:
+      anthro.weight_kg: kg
+      person.height_cm: cm
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Взвешивание на каждом приёме
+  notes: [Одной массы тела недостаточно для составного пункта. ИМТ рассчитывается из подтверждённых массы и роста;
+      текущий ИМТ и исходный до беременности хранятся раздельно.]
+- id: kr288.bp_pulse
+  concept: measure.bp
+  title: АД и пульс
+  kind: measurement
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: each_visit
+    anchor_event: antenatal.visit.completed
+    start_day: 0
+    stop_event: delivery.completed
+    occurrence_key: visit_id
+    late_policy: review_visit_gap
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.2
+  evidence:
+    codes: [vital.bp_systolic, vital.bp_diastolic, vital.pulse_bpm]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements:
+      vital.bp_systolic: mm[Hg]
+      vital.bp_diastolic: mm[Hg]
+      vital.pulse_bpm: /min
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Измерение давления на каждом приёме
+  notes: [Давление без измерения пульса не подтверждает весь пункт. Приём составного bp требует явного извлечения
+      трёх полей в адаптере.]
+- id: kr288.breast_exam
+  concept: exam.breast
+  title: Пальпация молочных желёз
+  kind: exam
+  category: routine
+  audience: clinician
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.2
+  evidence:
+    codes: [completion.kr288.breast_exam]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: null
+  notes: []
+- id: kr288.gyn_exam
+  concept: exam.gynecological
+  title: Гинекологический осмотр
+  kind: exam
+  category: routine
+  audience: clinician
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.2
+  evidence:
+    codes: [completion.kr288.gyn_exam]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: null
+  notes: []
+- id: kr288.dating
+  concept: exam.dating
+  title: Определение срока беременности и родов (ПМ + УЗИ)
+  kind: exam
+  category: routine
+  audience: clinician
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.2
+  evidence:
+    codes: [dating.method]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: null
+  notes: []
+- id: kr288.fundal_height
+  concept: measure.fundal_height
+  title: ОЖ, ВДМ, гравидограмма
+  kind: measurement
+  category: routine
+  audience: clinician
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: each_visit
+    anchor_event: antenatal.visit.completed
+    start_day: 140
+    stop_event: delivery.completed
+    occurrence_key: visit_id
+    late_policy: review_visit_gap
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: 'Прил. Б; 2.2: «после 20 недель»'
+  evidence:
+    codes: [completion.kr288.fundal_height]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: null
+  notes: []
+- id: kr288.fetal_movements
+  concept: exam.fetal_movements
+  title: Опрос о характере шевелений плода
+  kind: exam
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: each_visit
+    anchor_event: antenatal.visit.completed
+    start_day: 112
+    stop_event: delivery.completed
+    occurrence_key: visit_id
+    late_policy: review_visit_gap
+  applies_if:
+    fact: fact.movement_perception_established
+    eq: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.2
+  evidence:
+    codes: [completion.kr288.fetal_movements]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Врач спросит, как шевелится малыш
+  notes: ['КР: «после 16–20 недель (после начала ощущения шевелений)»']
+- id: kr288.presentation
+  concept: exam.presentation
+  title: Положение и предлежащая часть плода
+  kind: exam
+  category: routine
+  audience: clinician
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: each_visit
+    anchor_event: antenatal.visit.completed
+    start_day: 238
+    start_range_days: [238, 252]
+    selected_start_from: clinician_plan
+    stop_event: delivery.completed
+    occurrence_key: visit_id
+    late_policy: review_visit_gap
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.2
+  evidence:
+    codes: [completion.kr288.presentation]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: null
+  notes: ['КР: «после 34–36 недель»', 'КР содержит диапазон начала после 34–36 недель; конкретизация начала относится
+      к клиническому профилю, не к универсальному порогу 34+0.']
+- id: kr288.hcg_t1
+  concept: lab.hcg_diagnosis
+  title: ХГ в крови (или моче) для диагностики беременности
+  kind: lab
+  category: indicated
+  audience: clinician
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    fact: indication.kr288.hcg_t1
+    eq: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.hcg]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: null
+  notes: []
+- id: kr288.hiv.1
+  concept: lab.hiv
+  title: Антитела к ВИЧ-1/2 + антиген p24 (+ обследование партнёра)
+  kind: lab
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.hiv_ag_ab]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Анализ крови на ВИЧ
+  notes: []
+- id: kr288.hiv.3
+  concept: lab.hiv
+  title: Антитела к ВИЧ-1/2 + антиген p24
+  kind: lab
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: trimester
+    trimester: 3
+    start_day: 196
+    end_day: 293
+    stop_event: delivery.completed
+    late_policy: overdue_review
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.hiv_ag_ab]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Повторный анализ на ВИЧ
+  notes: []
+- id: kr288.hbsag.1
+  concept: lab.hbsag
+  title: HBsAg (+ обследование партнёра)
+  kind: lab
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.hbsag]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Анализ на гепатит B
+  notes: []
+- id: kr288.hbsag.3
+  concept: lab.hbsag
+  title: HBsAg
+  kind: lab
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: trimester
+    trimester: 3
+    start_day: 196
+    end_day: 293
+    stop_event: delivery.completed
+    late_policy: overdue_review
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.hbsag]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Повторный анализ на гепатит B
+  notes: []
+- id: kr288.hcv.1
+  concept: lab.hcv
+  title: anti-HCV IgM+IgG (+ обследование партнёра)
+  kind: lab
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.anti_hcv]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Анализ на гепатит C
+  notes: []
+- id: kr288.hcv.3
+  concept: lab.hcv
+  title: anti-HCV IgM+IgG
+  kind: lab
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: trimester
+    trimester: 3
+    start_day: 196
+    end_day: 293
+    stop_event: delivery.completed
+    late_policy: overdue_review
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.anti_hcv]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Повторный анализ на гепатит C
+  notes: []
+- id: kr288.syphilis.1
+  concept: lab.syphilis
+  title: Антитела к T. pallidum (+ обследование партнёра)
+  kind: lab
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.treponema_ab]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Анализ на сифилис
+  notes: []
+- id: kr288.syphilis.3
+  concept: lab.syphilis
+  title: Антитела к T. pallidum
+  kind: lab
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: trimester
+    trimester: 3
+    start_day: 196
+    end_day: 293
+    stop_event: delivery.completed
+    late_policy: overdue_review
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.treponema_ab]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Повторный анализ на сифилис
+  notes: []
+- id: kr288.rubella
+  concept: lab.rubella
+  title: IgG/IgM к вирусу краснухи
+  kind: lab
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.rubella_igg, lab.rubella_igm]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Анализ на антитела к краснухе
+  notes: []
+- id: kr288.smear.1
+  concept: lab.vaginal_smear
+  title: Микроскопия влагалищного мазка (гонококк, трихомонады, грибы)
+  kind: lab
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.vaginal_smear_microscopy]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Мазок
+  notes: []
+- id: kr288.smear.3
+  concept: lab.vaginal_smear
+  title: Микроскопия влагалищного мазка
+  kind: lab
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: trimester
+    trimester: 3
+    start_day: 196
+    end_day: 293
+    stop_event: delivery.completed
+    late_policy: overdue_review
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.vaginal_smear_microscopy]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Повторный мазок
+  notes: []
+- id: kr288.abo_rh
+  concept: lab.abo_rh
+  title: Группа крови AB0 и резус (+ резус партнёра при Rh−)
+  kind: lab
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.abo_group, lab.rh_d]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Группа крови и резус-фактор
+  notes: []
+- id: kr288.anti_rh.1
+  concept: lab.anti_rh
+  title: Антирезусные антитела
+  kind: lab
+  category: indicated
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    fact: derived.rh_control_required
+    eq: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.anti_rh_antibodies]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Анализ на антирезусные антитела
+  notes: ['Положительные антитела переводят в специализированный маршрут, а не в обычное повторение по календарю.']
+- id: kr288.anti_rh.2
+  concept: lab.anti_rh
+  title: Антирезусные антитела
+  kind: lab
+  category: indicated
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: ga_window
+    start: 18+0
+    end: 20+0
+    start_day: 126
+    end_day: 140
+    bounds: inclusive
+    early_tolerance_days: 0
+    late_tolerance_days: 0
+    late_policy: missed_window_review
+  applies_if:
+    all:
+    - fact: derived.rh_control_required
+      eq: true
+    - fact: lab.anti_rh_antibodies
+      eq: not_detected
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3 («в 18⁰–20⁰»)
+  evidence:
+    codes: [lab.anti_rh_antibodies]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Анализ на антирезусные антитела
+  notes: ['Положительные антитела переводят в специализированный маршрут, а не в обычное повторение по календарю.']
+- id: kr288.anti_rh.3
+  concept: lab.anti_rh
+  title: Антирезусные антитела
+  kind: lab
+  category: indicated
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: target_day
+    target_day: 196
+    label: 28+0
+    late_policy: review_before_anti_d
+    has_automatic_clinical_expiry: false
+  applies_if:
+    all:
+    - fact: derived.rh_control_required
+      eq: true
+    - fact: lab.anti_rh_antibodies
+      eq: not_detected
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3 («в 28⁰»)
+  evidence:
+    codes: [lab.anti_rh_antibodies]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Анализ на антирезусные антитела
+  notes: ['Положительные антитела переводят в специализированный маршрут, а не в обычное повторение по календарю.']
+- id: kr288.cbc.1
+  concept: lab.cbc
+  title: Общий анализ крови
+  kind: lab
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.cbc]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    required_metadata: [validated_complete_cbc_report]
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Общий анализ крови
+  notes: [Один гемоглобин не подтверждает выполнение полного ОАК.]
+- id: kr288.cbc.2
+  concept: lab.cbc
+  title: Общий анализ крови
+  kind: lab
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: trimester
+    trimester: 2
+    start_day: 98
+    end_day: 195
+    stop_event: delivery.completed
+    late_policy: overdue_review
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.cbc]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    required_metadata: [validated_complete_cbc_report]
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Общий анализ крови
+  notes: [Один гемоглобин не подтверждает выполнение полного ОАК.]
+- id: kr288.cbc.3
+  concept: lab.cbc
+  title: Общий анализ крови
+  kind: lab
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: trimester
+    trimester: 3
+    start_day: 196
+    end_day: 293
+    stop_event: delivery.completed
+    late_policy: overdue_review
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.cbc]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    required_metadata: [validated_complete_cbc_report]
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Общий анализ крови
+  notes: [Один гемоглобин не подтверждает выполнение полного ОАК.]
+- id: kr288.biochem
+  concept: lab.biochemistry
+  title: Биохимический общетерапевтический анализ крови
+  kind: lab
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.total_protein, lab.urea, lab.creatinine, lab.bilirubin_total, lab.bilirubin_direct, lab.alt, lab.ast,
+      lab.glucose_fasting_venous]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements:
+      lab.total_protein: g/L
+      lab.urea: mmol/L
+      lab.creatinine: umol/L
+      lab.bilirubin_total: umol/L
+      lab.bilirubin_direct: umol/L
+      lab.alt: U/L
+      lab.ast: U/L
+      lab.glucose_fasting_venous: mmol/L
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Биохимический анализ крови
+  notes: [Компоненты одного валидированного лабораторного отчёта; Hb или одна глюкоза не закрывают всю панель.]
+- id: kr288.glucose_repeat
+  concept: lab.glucose_confirm
+  title: Повторное исследование глюкозы (исключить манифестный СД)
+  kind: lab
+  category: indicated
+  audience: clinician
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: on_indication
+    anchor_event: indication.confirmed
+    deadline_from: clinician_order
+    late_policy: overdue_review
+  applies_if:
+    fact: lab.glucose_fasting_venous
+    gte: 7.0
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.glucose_fasting_venous]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements:
+      lab.glucose_fasting_venous: mmol/L
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: null
+  notes: ['в копии КР знак ≥ потерян: «натощак 7,0 ммоль/л»']
+- id: kr288.ogtt
+  concept: lab.ogtt
+  title: ПГТТ с 75 г глюкозы
+  kind: lab
+  category: indicated
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: ga_window
+    start: 24+0
+    end: 28+0
+    start_day: 168
+    end_day: 196
+    bounds: inclusive
+    early_tolerance_days: 0
+    late_tolerance_days: 0
+    late_policy: missed_window_review
+  applies_if:
+    fact: derived.ogtt_eligible
+    eq: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3 («в 24⁰–28⁰»)
+  evidence:
+    codes: [lab.ogtt_75g]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    required_metadata: [load_g, specimen_type, preparation_valid, measurement_timepoints]
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Глюкозотолерантный тест
+  notes: ['75 г; венозная плазма; точки 0/60/120 мин. Ветка завершения по диагностическому критерию определяется
+      профилем ГСД, пропуски не заполняются нормой.']
+- id: kr288.tsh_tpo
+  concept: lab.thyroid
+  title: ТТГ и АТ-ТПО
+  kind: lab
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.tsh, lab.tpo_antibodies]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements:
+      lab.tsh: mIU/L
+      lab.tpo_antibodies: IU/mL
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Анализ на гормоны щитовидной железы
+  notes: []
+- id: kr288.ua.1
+  concept: lab.urinalysis
+  title: Общий анализ мочи
+  kind: lab
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.urinalysis]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Общий анализ мочи
+  notes: []
+- id: kr288.ua.2
+  concept: lab.urinalysis
+  title: Общий анализ мочи
+  kind: lab
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: trimester
+    trimester: 2
+    start_day: 98
+    end_day: 195
+    stop_event: delivery.completed
+    late_policy: overdue_review
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.urinalysis]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Общий анализ мочи
+  notes: []
+- id: kr288.ua.3
+  concept: lab.urinalysis
+  title: Общий анализ мочи
+  kind: lab
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: trimester
+    trimester: 3
+    start_day: 196
+    end_day: 293
+    stop_event: delivery.completed
+    late_policy: overdue_review
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.urinalysis]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Общий анализ мочи
+  notes: []
+- id: kr288.urine_protein
+  concept: measure.urine_protein
+  title: Белок в моче (тест-полоски или лаборатория)
+  kind: measurement
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: each_visit
+    anchor_event: antenatal.visit.completed
+    start_day: 154
+    stop_event: delivery.completed
+    occurrence_key: visit_id
+    late_policy: review_visit_gap
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3 («после 22 недель»)
+  evidence:
+    codes: [lab.urine_protein]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Проверка белка в моче на каждом приёме
+  notes: []
+- id: kr288.cytology
+  concept: lab.cervical_cytology
+  title: Цитология шейки матки
+  kind: lab
+  category: indicated
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    fact: indication.cervical_cytology_due
+    eq: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.cervical_cytology]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Мазок на цитологию
+  notes: ['зависит от даты/результатов прошлого исследования, ВПЧ, возраста (КР «ЦИН» 2020)', 'Жидкостная цитология
+      — допустимый метод, но не обязательная единственная технология.']
+- id: kr288.urine_culture
+  concept: lab.urine_culture
+  title: Посев мочи (бессимптомная бактериурия)
+  kind: lab
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3
+  evidence:
+    codes: [lab.urine_culture]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Посев мочи
+  notes: ['Антибиотикочувствительность — при выделении возбудителя и по протоколу; отсутствие роста является результатом,
+      не пропуском.']
+- id: kr288.gbs
+  concept: lab.gbs
+  title: 'СГБ: посев или ПЦР (влагалище + прямая кишка)'
+  kind: lab
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: ga_window
+    start: 35+0
+    end: 37+0
+    start_day: 245
+    end_day: 259
+    bounds: inclusive
+    early_tolerance_days: 0
+    late_tolerance_days: 0
+    late_policy: missed_window_review
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3 («в 35⁰–37⁰»)
+  evidence:
+    codes: [lab.gbs]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    required_metadata: [vaginal_and_rectal_sampling, method_culture_or_validated_pcr]
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Мазок на стрептококк группы B
+  notes: [Один влагалищный образец не подтверждает автоматически предусмотренный источник двух зон забора.]
+- id: kr288.screen_t1_bio
+  concept: screen.t1_combined
+  title: 'Скрининг I триместра: св. β-ХГ + PAPP-A'
+  kind: lab
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: ga_window
+    start: 11+0
+    end: 13+6
+    start_day: 77
+    end_day: 97
+    bounds: inclusive
+    early_tolerance_days: 0
+    late_tolerance_days: 0
+    late_policy: missed_window_review
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.3 («в 11⁰–13⁶»)
+  evidence:
+    codes: [lab.papp_a_mom, lab.free_bhcg_mom]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Скрининг первого триместра (анализ крови)
+  notes: []
+- id: kr288.us_early
+  concept: us.early
+  title: УЗИ матки и придатков (до 9+6) / УЗИ плода (с 10+0) — диагностика беременности
+  kind: us
+  category: indicated
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    fact: indication.kr288.us_early
+    eq: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.4
+  evidence:
+    codes: [proc.us_early]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Первое УЗИ
+  notes: []
+- id: kr288.us_t1
+  concept: us.screening_t1
+  title: УЗИ плода в составе скрининга I триместра + PI маточных артерий
+  kind: us
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: ga_window
+    start: 11+0
+    end: 13+6
+    start_day: 77
+    end_day: 97
+    bounds: inclusive
+    early_tolerance_days: 0
+    late_tolerance_days: 0
+    late_policy: missed_window_review
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.4
+  evidence:
+    codes: [proc.us_screening_t1, us.uterine_artery_pi]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements:
+      us.uterine_artery_pi: '1'
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Скрининговое УЗИ первого триместра
+  notes: []
+- id: kr288.us_t2
+  concept: us.screening_t2
+  title: УЗ-скрининг II триместра + цервикометрия
+  kind: us
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: ga_window
+    start: 18+0
+    end: 20+6
+    start_day: 126
+    end_day: 146
+    bounds: inclusive
+    early_tolerance_days: 0
+    late_tolerance_days: 0
+    late_policy: missed_window_review
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.4 («в 18⁰–20⁶»)
+  evidence:
+    codes: [proc.us_screening_t2, us.cervical_length_mm]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements:
+      us.cervical_length_mm: mm
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Скрининговое УЗИ второго триместра (и длина шейки матки)
+  notes: []
+- id: kr288.us_t3
+  concept: us.t3
+  title: УЗИ плода (поздние пороки, крупный/маловесный плод)
+  kind: us
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: ga_window
+    start: 34+0
+    end: 35+6
+    start_day: 238
+    end_day: 251
+    bounds: inclusive
+    early_tolerance_days: 0
+    late_tolerance_days: 0
+    late_policy: missed_window_review
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.4 («в 34⁰–35⁶»)
+  evidence:
+    codes: [proc.us_t3]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: УЗИ третьего триместра
+  notes: []
+- id: kr288.us_repeat
+  concept: us.repeat
+  title: Повторное УЗИ плода
+  kind: us
+  category: indicated
+  audience: clinician
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: on_indication
+    anchor_event: indication.confirmed
+    deadline_from: clinician_order
+    late_policy: overdue_review
+  applies_if:
+    fact: indication.kr288.us_repeat
+    eq: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.4
+  evidence:
+    codes: [completion.kr288.us_repeat]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: null
+  notes: []
+- id: kr288.doppler.2
+  concept: us.doppler
+  title: Допплерография маточно-плацентарного и фетоплацентарного кровотока
+  kind: us
+  category: indicated
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: ga_window
+    start: 18+0
+    end: 20+6
+    start_day: 126
+    end_day: 146
+    bounds: inclusive
+    early_tolerance_days: 0
+    late_tolerance_days: 0
+    late_policy: missed_window_review
+  applies_if:
+    fact: risk.high_obstetric_perinatal
+    eq: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.4 — группа высокого риска (ПЭ, ПР, ЗРП)
+  evidence:
+    codes: [proc.doppler]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Допплер (кровоток)
+  notes: ['Допплер по группе высокого акушерского/перинатального риска, а не универсально всем.']
+- id: kr288.doppler.3
+  concept: us.doppler
+  title: Допплерография маточно-плацентарного и фетоплацентарного кровотока
+  kind: us
+  category: indicated
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: ga_window
+    start: 30+0
+    end: 33+6
+    start_day: 210
+    end_day: 237
+    bounds: inclusive
+    early_tolerance_days: 0
+    late_tolerance_days: 0
+    late_policy: missed_window_review
+  applies_if:
+    fact: risk.high_obstetric_perinatal
+    eq: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.4 («в 30⁰–33⁶»)
+  evidence:
+    codes: [proc.doppler]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Допплер (кровоток)
+  notes: ['Допплер по группе высокого акушерского/перинатального риска, а не универсально всем.']
+- id: kr288.ecg.1
+  concept: proc.ecg
+  title: ЭКГ
+  kind: exam
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.4
+  evidence:
+    codes: [proc.ecg]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: ЭКГ
+  notes: []
+- id: kr288.ecg.3
+  concept: proc.ecg
+  title: ЭКГ
+  kind: exam
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: trimester
+    trimester: 3
+    start_day: 196
+    end_day: 293
+    stop_event: delivery.completed
+    late_policy: overdue_review
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.4
+  evidence:
+    codes: [proc.ecg]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: ЭКГ
+  notes: []
+- id: kr288.auscultation
+  concept: exam.fetal_heart
+  title: Аускультация плода (фетальный допплер/стетоскоп)
+  kind: exam
+  category: routine
+  audience: clinician
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: each_visit
+    anchor_event: antenatal.visit.completed
+    start_day: 154
+    stop_event: delivery.completed
+    occurrence_key: visit_id
+    late_policy: review_visit_gap
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.4 («с 22⁰»)
+  evidence:
+    codes: [completion.kr288.auscultation]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: null
+  notes: []
+- id: kr288.ctg
+  concept: ctg.routine
+  title: КТГ плода
+  kind: ctg
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: repeat_interval
+    start_day: 224
+    end_day: 293
+    interval_days: 14
+    stop_event: delivery.completed
+    occurrence_key: anchor_day_and_episode
+    late_policy: overdue_review
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.4 («с 32⁰ 1 раз в 2 недели»)
+  evidence:
+    codes: [proc.ctg]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: КТГ (запись сердцебиения малыша)
+  notes: []
+- id: kr288.pelvimetry
+  concept: exam.pelvimetry
+  title: Пельвиометрия
+  kind: exam
+  category: routine
+  audience: clinician
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: trimester
+    trimester: 3
+    start_day: 196
+    end_day: 293
+    stop_event: delivery.completed
+    late_policy: overdue_review
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.4
+  evidence:
+    codes: [proc.pelvimetry]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: null
+  notes: []
+- id: kr288.therapist.1
+  concept: consult.therapist
+  title: Терапевт
+  kind: consult
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.5
+  evidence:
+    codes: [proc.consult/therapist]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Приём терапевта
+  notes: []
+- id: kr288.therapist.3
+  concept: consult.therapist
+  title: Терапевт
+  kind: consult
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: trimester
+    trimester: 3
+    start_day: 196
+    end_day: 293
+    stop_event: delivery.completed
+    late_policy: overdue_review
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.5
+  evidence:
+    codes: [proc.consult/therapist]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Приём терапевта
+  notes: []
+- id: kr288.dentist.1
+  concept: consult.dentist
+  title: Стоматолог
+  kind: consult
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.5
+  evidence:
+    codes: [proc.consult/dentist]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Приём стоматолога
+  notes: []
+- id: kr288.dentist.3
+  concept: consult.dentist
+  title: Стоматолог
+  kind: consult
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: trimester
+    trimester: 3
+    start_day: 196
+    end_day: 293
+    stop_event: delivery.completed
+    late_policy: overdue_review
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.5
+  evidence:
+    codes: [proc.consult/dentist]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Приём стоматолога
+  notes: []
+- id: kr288.ophthalmologist
+  concept: consult.ophthalmologist
+  title: Офтальмолог
+  kind: consult
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.5
+  evidence:
+    codes: [proc.consult/ophthalmologist]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Приём офтальмолога
+  notes: []
+- id: kr288.geneticist
+  concept: consult.geneticist
+  title: Генетик
+  kind: consult
+  category: indicated
+  audience: clinician
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: on_indication
+    anchor_event: indication.confirmed
+    deadline_from: clinician_order
+    late_policy: overdue_review
+  applies_if:
+    fact: risk.genetic_factors
+    eq: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.5
+  evidence:
+    codes: [proc.consult/geneticist]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: null
+  notes: []
+- id: kr288.cardiologist
+  concept: consult.cardiologist
+  title: Кардиолог
+  kind: consult
+  category: indicated
+  audience: clinician
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: on_indication
+    anchor_event: indication.confirmed
+    deadline_from: clinician_order
+    late_policy: overdue_review
+  applies_if:
+    fact: indication.kr288.cardiologist
+    eq: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.5
+  evidence:
+    codes: [proc.consult/cardiologist]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: null
+  notes: []
+- id: kr288.psychologist.1
+  concept: consult.psychologist
+  title: Медицинский психолог
+  kind: consult
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.5
+  evidence:
+    codes: [proc.consult/psychologist]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Консультация психолога
+  notes: []
+- id: kr288.psychologist.3
+  concept: consult.psychologist
+  title: Медицинский психолог
+  kind: consult
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: trimester
+    trimester: 3
+    start_day: 196
+    end_day: 293
+    stop_event: delivery.completed
+    late_policy: overdue_review
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 2.5
+  evidence:
+    codes: [proc.consult/psychologist]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Консультация психолога
+  notes: []
+- id: kr288.folic
+  concept: med.folic_acid
+  title: Фолиевая кислота 400–800 мкг/сут внутрь
+  kind: medication
+  category: clinician_review
+  audience: clinician
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: ongoing
+    start_day: 0
+    end_day: 84
+    stop_event: delivery.completed
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 3.3
+  evidence:
+    codes: [completion.kr288.folic]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: null
+  notes: ['Только проверка врачебного назначения; ядро не назначает препарат, дозу или схему.']
+- id: kr288.iodine
+  concept: med.iodine
+  title: Калия йодид 200 мкг/сут внутрь
+  kind: medication
+  category: clinician_review
+  audience: clinician
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: ongoing
+    start_day: 0
+    end_day: 293
+    stop_event: delivery.completed
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 3.3
+  evidence:
+    codes: [completion.kr288.iodine]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: null
+  notes: ['Только проверка врачебного назначения; ядро не назначает препарат, дозу или схему.']
+- id: kr288.vitd
+  concept: med.vitamin_d
+  title: Колекальциферол 500–1000 МЕ/сут (группа высокого риска гиповитаминоза D)
+  kind: medication
+  category: clinician_review
+  audience: clinician
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: ongoing
+    start_day: 0
+    end_day: 293
+    stop_event: delivery.completed
+  applies_if:
+    fact: risk.hypovitaminosis_d_high
+    eq: true
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 3.3
+  evidence:
+    codes: [completion.kr288.vitd]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: null
+  notes: ['Только проверка врачебного назначения; ядро не назначает препарат, дозу или схему.']
+- id: kr288.anti_d
+  concept: med.anti_d
+  title: Иммуноглобулин антирезус Rho(D) в/м по инструкции
+  kind: medication
+  category: clinician_review
+  audience: clinician
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: ga_window
+    start: 28+0
+    end: 30+0
+    start_day: 196
+    end_day: 210
+    bounds: inclusive
+    early_tolerance_days: 0
+    late_tolerance_days: 0
+    late_policy: missed_window_review
+  applies_if:
+    all:
+    - fact: derived.rh_control_required
+      eq: true
+    - fact: lab.anti_rh_antibodies
+      eq: not_detected
+  source_refs:
+  - source: ru_normal_2023
+    section: Прил. Б; 5.2
+  evidence:
+    codes: [proc.anti_d_given]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+    required_metadata: [anti_rh_sample_before_prophylaxis, clinician_order_id]
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: null
+  notes: [если не проведена в 28 нед — показана позже при отсутствии антител, 'Положительные антитела переводят
+      в специализированный маршрут, а не в обычное повторение по календарю.', 'Только проверка врачебного назначения;
+      ядро не назначает препарат, дозу или схему.']
+- id: kr288.flu
+  concept: vacc.influenza
+  title: Вакцинация против гриппа в сезон (II–III триместр; в группе риска — с I)
+  kind: vaccination
+  category: indicated
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: ongoing
+    start_day: 98
+    stop_event: delivery.completed
+  applies_if:
+    all:
+    - fact: context.influenza_season
+      eq: true
+    - fact: indication.influenza_vaccination
+      eq: true
+  source_refs:
+  - source: ru_normal_2023
+    section: '5.3'
+  evidence:
+    codes: [proc.flu_vaccination]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Прививка от гриппа в сезон — обсудите с врачом
+  notes: [Отдельная врачебная ветвь для I триместра у группы риска; источник не превращается в универсальный запрет
+      до 14 недель.]
+- id: kr288.edu.weight
+  concept: edu.weight_gain
+  title: Информировать о нормальной прибавке массы тела по исходному ИМТ
+  kind: education
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: '5.1'
+  evidence:
+    codes: [completion.kr288.edu.weight]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Сколько нормально прибавлять в весе
+  notes: []
+- id: kr288.edu.activity
+  concept: edu.physical_activity
+  title: Польза умеренной нагрузки 20–30 мин/день; избегать травмоопасного спорта
+  kind: education
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: '5.1'
+  evidence:
+    codes: [completion.kr288.edu.activity]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Какая физическая активность полезна
+  notes: []
+- id: kr288.edu.work
+  concept: edu.work
+  title: Отказ от работы стоя/ночью/с перегрузкой и с рентгеновским излучением
+  kind: education
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: '5.1'
+  evidence:
+    codes: [completion.kr288.edu.work]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Работа во время беременности
+  notes: []
+- id: kr288.edu.habits
+  concept: edu.smoking_alcohol
+  title: Отказ от курения и алкоголя
+  kind: education
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: '5.1'
+  evidence:
+    codes: [completion.kr288.edu.habits]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Курение и алкоголь
+  notes: []
+- id: kr288.edu.food
+  concept: edu.nutrition
+  title: 'Питание: кофеин, рыба с метилртутью, витамин A (печень), листериоз/сальмонеллёз'
+  kind: education
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: '5.1'
+  evidence:
+    codes: [completion.kr288.edu.food]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Питание и опасные продукты
+  notes: []
+- id: kr288.edu.travel
+  concept: edu.travel
+  title: Профилактика ТЭО при длительном перелёте; ремень безопасности
+  kind: education
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: '5.1'
+  evidence:
+    codes: [completion.kr288.edu.travel]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Перелёты и поездки на машине
+  notes: []
+- id: kr288.visits
+  concept: org.visit_count
+  title: Кратность визитов 5–7; первый визит — до 10 недель
+  kind: exam
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: first_visit
+    anchor_event: antenatal.booking.completed
+    operational_due_after_days: 14
+    due_offset_is_clinical_window: false
+    late_policy: overdue_review
+    late_booking: perform_applicable_baseline_without_recreating_t1_screen
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: '6'
+  evidence:
+    codes: [completion.kr288.visits]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Обычно 5–7 визитов к врачу; первый — желательно до 10 недель
+  notes: []
+- id: ru.ferritin.t1
+  concept: ru.ferritin.t1
+  title: Ферритин при уточнении дефицита железа
+  kind: lab
+  category: indicated
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: trimester
+    trimester: 1
+    start_day: 0
+    end_day: 97
+    late_policy: overdue_review
+  applies_if:
+    fact: indication.iron_deficiency_assessment.t1
+    eq: true
+  source_refs:
+  - source: ru_normal_2023
+    section: '2.3'
+  evidence:
+    codes: [lab.ferritin]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements:
+      lab.ferritin: ug/L
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Ферритин при уточнении дефицита железа
+  notes: ['На картинках перечислен всем; КР связывает с подтверждением дефицита железа, без обязательного трёхкратного
+      графика.']
+- id: ru.ferritin.t2
+  concept: ru.ferritin.t2
+  title: Ферритин при уточнении дефицита железа
+  kind: lab
+  category: indicated
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: trimester
+    trimester: 2
+    start_day: 98
+    end_day: 195
+    late_policy: overdue_review
+  applies_if:
+    fact: indication.iron_deficiency_assessment.t2
+    eq: true
+  source_refs:
+  - source: ru_normal_2023
+    section: '2.3'
+  evidence:
+    codes: [lab.ferritin]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements:
+      lab.ferritin: ug/L
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Ферритин при уточнении дефицита железа
+  notes: ['На картинках перечислен всем; КР связывает с подтверждением дефицита железа, без обязательного трёхкратного
+      графика.']
+- id: ru.ferritin.t3
+  concept: ru.ferritin.t3
+  title: Ферритин при уточнении дефицита железа
+  kind: lab
+  category: indicated
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: trimester
+    trimester: 3
+    start_day: 196
+    end_day: 293
+    late_policy: overdue_review
+  applies_if:
+    fact: indication.iron_deficiency_assessment.t3
+    eq: true
+  source_refs:
+  - source: ru_normal_2023
+    section: '2.3'
+  evidence:
+    codes: [lab.ferritin]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements:
+      lab.ferritin: ug/L
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Ферритин при уточнении дефицита железа
+  notes: ['На картинках перечислен всем; КР связывает с подтверждением дефицита железа, без обязательного трёхкратного
+      графика.']
+- id: ru.nipt.offer
+  concept: ru.nipt.offer
+  title: Обсуждение дополнительного НИПТ
+  kind: assessment
+  category: optional
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: ongoing
+    start_day: 70
+    end_day: 293
+    stop_event: delivery.completed
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: '2.3'
+  evidence:
+    codes: [counseling.nipt]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Обсуждение дополнительного НИПТ
+  notes: ['Дополнительный скрининг после 10 недель, не диагноз и не замена УЗИ/инвазивной диагностике.', Информирование
+      не равно согласию; не выполненный опциональный тест не становится просроченным обязательным.]
+- id: ru.nipt.test
+  concept: ru.nipt.test
+  title: НИПТ по информированному выбору
+  kind: lab
+  category: optional
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: by_order
+    minimum_ga_from: laboratory_assay_profile
+    stop_event: delivery.completed
+  applies_if:
+    fact: consent.nipt
+    eq: true
+  source_refs:
+  - source: ru_normal_2023
+    section: '2.3'
+  evidence:
+    codes: [lab.nipt.report]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: НИПТ по информированному выбору
+  notes: ['Чувствительность, фетальная фракция, область хромосом и неполученный результат зависят от валидированного
+      теста.', Обследование не считается необходимым всем только на основании списка с картинки.]
+- id: ru.fetal_rhd
+  concept: ru.fetal_rhd
+  title: Неинвазивное определение RhD плода
+  kind: lab
+  category: optional
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: by_order
+    minimum_ga_from: laboratory_assay_profile
+    stop_event: delivery.completed
+  applies_if:
+    fact: indication.fetal_rhd_test
+    eq: true
+  source_refs:
+  - source: ru_normal_2023
+    section: '2.3'
+  evidence:
+    codes: [lab.fetal_rhd]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Неинвазивное определение RhD плода
+  notes: ['Применимо в RhD-отрицательной ветви; минимальный срок задаётся валидированным методом, не угадывается
+      как срок НИПТ.', Только валидированный подтверждённый отрицательный результат может изменить дальнейшую RhD-ветвь.]
+- id: ru.cervical_length.serial
+  concept: ru.cervical_length.serial
+  title: Серийная УЗ-цервикометрия в группе риска
+  kind: us
+  category: indicated
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: individual_repeat
+    start_between_days: [105, 112]
+    end_day: 168
+    permitted_interval_days: [7, 14]
+    selected_interval_from: clinician_plan
+    selected_start_from: clinician_plan
+    selected_end_from: clinician_plan
+    stop_event: delivery.completed
+    late_policy: overdue_review
+  applies_if:
+    fact: indication.earlier_ptb_or_late_miscarriage
+    eq: true
+  source_refs:
+  - source: ru_icn_2024
+    section: '2.4'
+  evidence:
+    codes: [us.cervical_length_mm]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements:
+      us.cervical_length_mm: mm
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Серийная УЗ-цервикометрия в группе риска
+  notes: ['С 15–16 до 24 недель, 1 раз в 1–2 недели по выбранному плану; не автоматически всем.', Метод выбора трансвагинальный.
+      Не превращать диапазон 7–14 дней в обязательные еженедельные визиты для всех.]
+- id: local.biochemistry.t3
+  concept: local.biochemistry.t3
+  title: Биохимия III триместра по показаниям
+  kind: lab
+  category: local_order
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: by_order
+    deadline_from: clinician_order
+    stop_event: delivery.completed
+  applies_if:
+    fact: indication.local.biochemistry.t3
+    eq: true
+  source_refs:
+  - source: submitted_images
+    section: реестр расхождений; только назначение врача
+  evidence:
+    codes: [lab.total_protein, lab.urea, lab.creatinine, lab.bilirubin_total, lab.bilirubin_direct, lab.alt, lab.ast]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements:
+      lab.total_protein: g/L
+      lab.urea: mmol/L
+      lab.creatinine: umol/L
+      lab.bilirubin_total: umol/L
+      lab.bilirubin_direct: umol/L
+      lab.alt: U/L
+      lab.ast: U/L
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Биохимия III триместра по показаниям
+  notes: [Пункт из пользовательской схемы не подтверждён как универсальный рутинный график КР-288., Создаётся только
+      подтверждённым назначением врача; локальные клинические показания и окно приходят в назначении.]
+- id: local.glucose.t3
+  concept: local.glucose.t3
+  title: Повторная глюкоза III триместра по показаниям
+  kind: lab
+  category: local_order
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: by_order
+    deadline_from: clinician_order
+    stop_event: delivery.completed
+  applies_if:
+    fact: indication.local.glucose.t3
+    eq: true
+  source_refs:
+  - source: submitted_images
+    section: реестр расхождений; только назначение врача
+  evidence:
+    codes: [lab.glucose_fasting_venous]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements:
+      lab.glucose_fasting_venous: mmol/L
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Повторная глюкоза III триместра по показаниям
+  notes: [Пункт из пользовательской схемы не подтверждён как универсальный рутинный график КР-288., Создаётся только
+      подтверждённым назначением врача; локальные клинические показания и окно приходят в назначении.]
+- id: local.us28_30
+  concept: local.us28_30
+  title: Дополнительное УЗИ 28–30 недель по назначению
+  kind: us
+  category: local_order
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: by_order
+    deadline_from: clinician_order
+    stop_event: delivery.completed
+  applies_if:
+    fact: indication.local.us28_30
+    eq: true
+  source_refs:
+  - source: submitted_images
+    section: реестр расхождений; только назначение врача
+  evidence:
+    codes: [proc.us_extra]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Дополнительное УЗИ 28–30 недель по назначению
+  notes: [Пункт из пользовательской схемы не подтверждён как универсальный рутинный график КР-288., Создаётся только
+      подтверждённым назначением врача; локальные клинические показания и окно приходят в назначении.]
+- id: local.hematologist
+  concept: local.hematologist
+  title: Гематолог по показаниям
+  kind: consult
+  category: local_order
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: by_order
+    deadline_from: clinician_order
+    stop_event: delivery.completed
+  applies_if:
+    fact: indication.local.hematologist
+    eq: true
+  source_refs:
+  - source: submitted_images
+    section: реестр расхождений; только назначение врача
+  evidence:
+    codes: [proc.consult/hematologist]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Гематолог по показаниям
+  notes: [Пункт из пользовательской схемы не подтверждён как универсальный рутинный график КР-288., Создаётся только
+      подтверждённым назначением врача; локальные клинические показания и окно приходят в назначении.]
+- id: local.gastroenterologist
+  concept: local.gastroenterologist
+  title: Гастроэнтеролог по показаниям
+  kind: consult
+  category: local_order
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: by_order
+    deadline_from: clinician_order
+    stop_event: delivery.completed
+  applies_if:
+    fact: indication.local.gastroenterologist
+    eq: true
+  source_refs:
+  - source: submitted_images
+    section: реестр расхождений; только назначение врача
+  evidence:
+    codes: [proc.consult/gastroenterologist]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Гастроэнтеролог по показаниям
+  notes: [Пункт из пользовательской схемы не подтверждён как универсальный рутинный график КР-288., Создаётся только
+      подтверждённым назначением врача; локальные клинические показания и окно приходят в назначении.]
+- id: ru.t1_combined.completed
+  concept: ru.t1_combined.completed
+  title: Завершённый комбинированный скрининг I триместра
+  kind: assessment
+  category: routine
+  audience: both
+  phase: antenatal
+  population: ru_normal_singleton_or_explicit_specialist_plan
+  schedule:
+    kind: ga_window
+    start: 11+0
+    end: 13+6
+    start_day: 77
+    end_day: 97
+    bounds: inclusive
+    early_tolerance_days: 0
+    late_tolerance_days: 0
+    late_policy: missed_window_review
+  applies_if:
+    const: true
+  source_refs:
+  - source: ru_normal_2023
+    section: '2.3'
+  evidence:
+    codes: [proc.us_screening_t1, lab.papp_a_mom, lab.free_bhcg_mom, screen.t1.risk_report]
+    require: all
+    confirmed: true
+    quality_required: true
+    same_episode: true
+    positive_or_negative_report_both_count_as_performed: true
+    empty_payload_counts_as_completed: false
+    unit_requirements: {}
+  completion:
+    result_is_not_clinical_normality: true
+    one_result_per_occurrence: true
+    automatic_reuse_across_repeat_occurrences: false
+  status: source_checked_pending_clinical_activation
+  patient_title: Завершённый комбинированный скрининг I триместра
+  notes: [Родительское составное требование; общий occurrence/reuse_group=t1_combined разрешает использовать компоненты
+      для его дочерних пунктов без повторного исследования.]
+constraints:
+- id: kr288.no.bio_screen_t2
+  kind: not_routine
+  concept: screen.t2_biochemical
+  what: Биохимический скрининг II триместра (тройной/четверной тест)
+  source_refs:
+  - source: ru_normal_2023
+    section: '2.3'
+- id: kr288.no.anti_ab
+  kind: not_routine
+  concept: lab.anti_a_b
+  what: Антитела к антигенам групп крови (анти-A, анти-B)
+  source_refs:
+  - source: ru_normal_2023
+    section: '2.3'
+- id: kr288.no.toxo
+  kind: not_routine
+  concept: lab.toxoplasma
+  what: IgG/IgM к токсоплазме
+  source_refs:
+  - source: ru_normal_2023
+    section: '2.3'
+- id: kr288.no.cmv
+  kind: not_routine
+  concept: lab.cmv
+  what: IgM/IgG к цитомегаловирусу
+  source_refs:
+  - source: ru_normal_2023
+    section: '2.3'
+- id: kr288.no.hsv
+  kind: not_routine
+  concept: lab.hsv
+  what: Антитела к вирусу простого герпеса (вне зависимости от анамнеза)
+  source_refs:
+  - source: ru_normal_2023
+    section: '2.3'
+- id: kr288.no.multivit
+  kind: not_routine
+  concept: med.multivitamins
+  what: Поливитамины (с минералами) при низком риске гиповитаминоза
+  source_refs:
+  - source: ru_normal_2023
+    section: '3.3'
+- id: kr288.no.omega3
+  kind: not_routine
+  concept: med.omega3
+  what: Омега-3 ПНЖК
+  source_refs:
+  - source: ru_normal_2023
+    section: '3.3'
+- id: kr288.no.iron
+  kind: not_routine
+  concept: med.iron
+  what: Препараты железа при нормальном гемоглобине
+  unless:
+    manual: анемия — по КР «Железодефицитная анемия»
+  source_refs:
+  - source: ru_normal_2023
+    section: '3.3'
+- id: kr288.no.vit_a
+  kind: not_routine
+  concept: med.vitamin_a
+  what: Ретинол (витамин A)
+  source_refs:
+  - source: ru_normal_2023
+    section: '3.3'
+- id: kr288.no.vit_e
+  kind: not_routine
+  concept: med.vitamin_e
+  what: Витамин E
+  source_refs:
+  - source: ru_normal_2023
+    section: '3.3'
+- id: kr288.no.vit_c
+  kind: not_routine
+  concept: med.vitamin_c
+  what: Аскорбиновая кислота (витамин C)
+  source_refs:
+  - source: ru_normal_2023
+    section: '3.3'
+- id: kr288.no.abort_live_vaccine
+  kind: never
+  concept: decision.termination_after_vaccine
+  what: Прерывание беременности из-за непреднамеренного введения живой вакцины
+  source_refs:
+  - source: ru_normal_2023
+    section: '5.3'
+photo_reconciliation:
+- id: IMG-T1-01
+  trimester: 1
+  row: 1
+  image_claim: ОАК
+  item_ids: [kr288.cbc.1]
+  decision: confirmed
+  correction: При первом визите; полный отчёт ОАК.
+- id: IMG-T1-02
+  trimester: 1
+  row: 2
+  image_claim: ВИЧ-1/2 Ag/Ab
+  item_ids: [kr288.hiv.1]
+  decision: confirmed
+  correction: Первый визит; повтор в III триместре отдельной occurrence.
+- id: IMG-T1-03
+  trimester: 1
+  row: 3
+  image_claim: HBsAg
+  item_ids: [kr288.hbsag.1]
+  decision: confirmed
+  correction: HBsAg не подменять anti-HBs.
+- id: IMG-T1-04
+  trimester: 1
+  row: 4
+  image_claim: anti-HCV суммарные
+  item_ids: [kr288.hcv.1]
+  decision: confirmed
+  correction: По методу лаборатории и КР.
+- id: IMG-T1-05
+  trimester: 1
+  row: 5
+  image_claim: T. pallidum антитела
+  item_ids: [kr288.syphilis.1]
+  decision: confirmed
+  correction: Подтверждённое выполненное исследование.
+- id: IMG-T1-06
+  trimester: 1
+  row: 6
+  image_claim: Rubella IgG
+  item_ids: [kr288.rubella]
+  decision: confirmed
+  correction: Самостоятельный компонент пары IgG/IgM.
+- id: IMG-T1-07
+  trimester: 1
+  row: 7
+  image_claim: Rubella IgM
+  item_ids: [kr288.rubella]
+  decision: confirmed
+  correction: IgG не закрывает отсутствующий IgM в выбранном профиле.
+- id: IMG-T1-08
+  trimester: 1
+  row: 8
+  image_claim: Группа крови
+  item_ids: [kr288.abo_rh]
+  decision: confirmed
+  correction: AB0 и RhD нужны отдельно.
+- id: IMG-T1-09
+  trimester: 1
+  row: 9
+  image_claim: Резус-принадлежность
+  item_ids: [kr288.abo_rh]
+  decision: confirmed
+  correction: Положительный результат считается выполненным, не пропуском.
+- id: IMG-T1-10
+  trimester: 1
+  row: 10
+  image_claim: Аллоиммунные антитела
+  item_ids: [kr288.anti_rh.1]
+  decision: conditional
+  correction: КР-288 задаёт RhD-отрицательную ветвь; произвольная широкая панель не становится обязательной всем.
+- id: IMG-T1-11
+  trimester: 1
+  row: 11
+  image_claim: Белок, креатинин, мочевина, билирубин
+  item_ids: [kr288.biochem]
+  decision: confirmed
+  correction: Все компоненты панели; единицы по каждому аналиту.
+- id: IMG-T1-12
+  trimester: 1
+  row: 12
+  image_claim: АЛТ, АСТ, глюкоза, ферритин
+  item_ids: [kr288.biochem, ru.ferritin.t1]
+  decision: partly_corrected
+  correction: Ферритин отделён как исследование по показаниям.
+- id: IMG-T1-13
+  trimester: 1
+  row: 13
+  image_claim: ТТГ и АТ-ТПО
+  item_ids: [kr288.tsh_tpo]
+  decision: confirmed
+  correction: Один ТТГ не закрывает оба компонента.
+- id: IMG-T1-14
+  trimester: 1
+  row: 14
+  image_claim: Комбинированный скрининг 11–14 недель
+  item_ids: [ru.t1_combined.completed, kr288.us_t1, kr288.screen_t1_bio]
+  decision: corrected_window
+  correction: Точное окно 11+0–13+6; отчёт рассчитанного риска отдельно от биомаркеров.
+- id: IMG-T1-15
+  trimester: 1
+  row: 15
+  image_claim: НИПТ
+  item_ids: [ru.nipt.offer, ru.nipt.test]
+  decision: optional
+  correction: Дополнительный выбор после информирования; не обязательный тест всем.
+- id: IMG-T1-16
+  trimester: 1
+  row: 16
+  image_claim: Неинвазивный RhD плода
+  item_ids: [ru.fetal_rhd]
+  decision: conditional
+  correction: Отдельный тест и своя область применимости; не считать вариантом НИПТ на анеуплоидии.
+- id: IMG-T1-17
+  trimester: 1
+  row: 17
+  image_claim: ОАМ
+  item_ids: [kr288.ua.1]
+  decision: confirmed
+  correction: Первый визит.
+- id: IMG-T1-18
+  trimester: 1
+  row: 18
+  image_claim: Посев мочи и чувствительность
+  item_ids: [kr288.urine_culture]
+  decision: partly_corrected
+  correction: Чувствительность уместна при выделении возбудителя, отрицательный посев не требует такой таблицы.
+- id: IMG-T1-19
+  trimester: 1
+  row: 19
+  image_claim: Жидкостная цитология/PAP
+  item_ids: [kr288.cytology]
+  decision: conditional
+  correction: Зависит от прошлой цитологии, возраста/ВПЧ; жидкостный метод не универсально обязателен.
+- id: IMG-T1-20
+  trimester: 1
+  row: 20
+  image_claim: Микроскопия отделяемого
+  item_ids: [kr288.smear.1]
+  decision: confirmed
+  correction: Не подменять автоматически многокомпонентной ПЦР-панелью.
+- id: IMG-T1-21
+  trimester: 1
+  row: 21
+  image_claim: Терапевт
+  item_ids: [kr288.therapist.1]
+  decision: confirmed
+  correction: Первый визит и III триместр — разные назначения.
+- id: IMG-T1-22
+  trimester: 1
+  row: 22
+  image_claim: ЭКГ
+  item_ids: [kr288.ecg.1]
+  decision: confirmed
+  correction: Первый визит и III триместр.
+- id: IMG-T1-23
+  trimester: 1
+  row: 23
+  image_claim: Стоматолог
+  item_ids: [kr288.dentist.1]
+  decision: confirmed
+  correction: Первый визит и III триместр.
+- id: IMG-T1-24
+  trimester: 1
+  row: 24
+  image_claim: Офтальмолог
+  item_ids: [kr288.ophthalmologist]
+  decision: confirmed
+  correction: Однократно при первом визите в выбранном профиле.
+- id: IMG-T1-25
+  trimester: 1
+  row: 25
+  image_claim: Психолог
+  item_ids: [kr288.psychologist.1]
+  decision: confirmed
+  correction: Медицинский психолог; не дублировать как прохождение EPDS.
+- id: IMG-T1-26
+  trimester: 1
+  row: 26
+  image_claim: Генетик
+  item_ids: [kr288.geneticist]
+  decision: conditional
+  correction: По факторам риска/результатам, а не каждой пациентке автоматически.
+- id: IMG-T1-27
+  trimester: 1
+  row: 27
+  image_claim: Гематолог
+  item_ids: [local.hematologist]
+  decision: local_order
+  correction: Показания должен указать врач.
+- id: IMG-T1-28
+  trimester: 1
+  row: 28
+  image_claim: УЗИ беременности
+  item_ids: [kr288.us_early]
+  decision: conditional
+  correction: Уточнить клиническую цель раннего УЗИ; не дублировать скрининговое УЗИ без основания.
+- id: IMG-T1-29
+  trimester: 1
+  row: 29
+  image_claim: Гастроэнтеролог
+  item_ids: [local.gastroenterologist]
+  decision: local_order
+  correction: Показания должен указать врач.
+- id: IMG-T2-01
+  trimester: 2
+  row: 1
+  image_claim: ОАК к 28-й неделе
+  item_ids: [kr288.cbc.2]
+  decision: confirmed
+  correction: Один раз во II триместре, 14+0–27+6; не переносить в 28+6.
+- id: IMG-T2-02
+  trimester: 2
+  row: 2
+  image_claim: Ферритин
+  item_ids: [ru.ferritin.t2]
+  decision: conditional
+  correction: Для уточнения дефицита железа, а не универсальная повторная панель.
+- id: IMG-T2-03
+  trimester: 2
+  row: 3
+  image_claim: ПГТТ 24–28 недель
+  item_ids: [kr288.ogtt]
+  decision: confirmed
+  correction: 24+0–28+0 по КР-288; применимость уточняется по профилю ГСД.
+- id: IMG-T2-04
+  trimester: 2
+  row: 4
+  image_claim: Антитела 18–20 недель
+  item_ids: [kr288.anti_rh.2]
+  decision: conditional
+  correction: 18+0–20+0 в закреплённой версии; RhD-ветвь и прошлые антитела обязательны.
+- id: IMG-T2-05
+  trimester: 2
+  row: 5
+  image_claim: УЗИ и цервикометрия 19–20 недель
+  item_ids: [kr288.us_t2]
+  decision: corrected_window
+  correction: 'КР-288: 18+0–20+6, более узкое окно картинки не становится единственным.'
+- id: IMG-T2-06
+  trimester: 2
+  row: 6
+  image_claim: Серийная цервикометрия 15–16 до 24 недель
+  item_ids: [ru.cervical_length.serial]
+  decision: conditional
+  correction: Только группа риска, выбранный интервал 7 или 14 дней по КР ИЦН 2024.
+- id: IMG-T2-07
+  trimester: 2
+  row: 7
+  image_claim: Допплер в группе риска
+  item_ids: [kr288.doppler.2]
+  decision: conditional
+  correction: 18+0–20+6, высокий риск ПЭ/ПР/ЗРП.
+- id: IMG-T2-08
+  trimester: 2
+  row: 8
+  image_claim: ОАМ
+  item_ids: [kr288.ua.2]
+  decision: confirmed
+  correction: Один раз во II триместре в базовом профиле; чаще по показаниям.
+- id: IMG-T2-09
+  trimester: 2
+  row: 9
+  image_claim: Белок мочи с 22 недель
+  item_ids: [kr288.urine_protein]
+  decision: confirmed
+  correction: На каждом визите после порога профиля; анализ может быть лабораторным или полоской.
+- id: IMG-T3-01
+  trimester: 3
+  row: 1
+  image_claim: Антитела в 28 недель
+  item_ids: [kr288.anti_rh.3]
+  decision: conditional
+  correction: Целевая дата 28+0; перед анти-D, положительные антитела — отдельный маршрут.
+- id: IMG-T3-02
+  trimester: 3
+  row: 2
+  image_claim: ОАК
+  item_ids: [kr288.cbc.3]
+  decision: confirmed
+  correction: Один раз в III триместре, не каждые две недели.
+- id: IMG-T3-03
+  trimester: 3
+  row: 3
+  image_claim: ВИЧ
+  item_ids: [kr288.hiv.3]
+  decision: confirmed
+  correction: Повтор в III триместре.
+- id: IMG-T3-04
+  trimester: 3
+  row: 4
+  image_claim: HBsAg
+  item_ids: [kr288.hbsag.3]
+  decision: confirmed
+  correction: Повтор в III триместре.
+- id: IMG-T3-05
+  trimester: 3
+  row: 5
+  image_claim: anti-HCV
+  item_ids: [kr288.hcv.3]
+  decision: confirmed
+  correction: Повтор в III триместре.
+- id: IMG-T3-06
+  trimester: 3
+  row: 6
+  image_claim: T. pallidum
+  item_ids: [kr288.syphilis.3]
+  decision: confirmed
+  correction: Повтор в III триместре.
+- id: IMG-T3-07
+  trimester: 3
+  row: 7
+  image_claim: Биохимия
+  item_ids: [local.biochemistry.t3]
+  decision: local_order
+  correction: В КР-288 общая панель рутинно при первом визите; повтор — по назначению.
+- id: IMG-T3-08
+  trimester: 3
+  row: 8
+  image_claim: Глюкоза
+  item_ids: [local.glucose.t3]
+  decision: local_order
+  correction: Повтор по клиническим показаниям и профилю ГСД, не безусловно всем.
+- id: IMG-T3-09
+  trimester: 3
+  row: 9
+  image_claim: Ферритин
+  item_ids: [ru.ferritin.t3]
+  decision: conditional
+  correction: Уточнение дефицита железа, отдельное основание.
+- id: IMG-T3-10
+  trimester: 3
+  row: 10
+  image_claim: ОАМ
+  item_ids: [kr288.ua.3]
+  decision: confirmed
+  correction: Один раз в III триместре в базовом профиле.
+- id: IMG-T3-11
+  trimester: 3
+  row: 11
+  image_claim: Белок мочи
+  item_ids: [kr288.urine_protein]
+  decision: confirmed
+  correction: На каждом визите после 22 недель, а не только один анализ в III триместре.
+- id: IMG-T3-12
+  trimester: 3
+  row: 12
+  image_claim: Микроскопия отделяемого
+  item_ids: [kr288.smear.3]
+  decision: confirmed
+  correction: Один раз в III триместре.
+- id: IMG-T3-13
+  trimester: 3
+  row: 13
+  image_claim: СГБ 35–37 недель
+  item_ids: [kr288.gbs]
+  decision: confirmed
+  correction: 35+0–37+0; влагалищная и ректальная зоны, посев или валидированная ПЦР.
+- id: IMG-T3-14
+  trimester: 3
+  row: 14
+  image_claim: Терапевт
+  item_ids: [kr288.therapist.3]
+  decision: confirmed
+  correction: Повтор в III триместре.
+- id: IMG-T3-15
+  trimester: 3
+  row: 15
+  image_claim: ЭКГ
+  item_ids: [kr288.ecg.3]
+  decision: confirmed
+  correction: Повтор в III триместре.
+- id: IMG-T3-16
+  trimester: 3
+  row: 16
+  image_claim: Стоматолог
+  item_ids: [kr288.dentist.3]
+  decision: confirmed
+  correction: Повтор в III триместре.
+- id: IMG-T3-17
+  trimester: 3
+  row: 17
+  image_claim: Психолог
+  item_ids: [kr288.psychologist.3]
+  decision: confirmed
+  correction: Медицинский психолог, а шкала имеет отдельную попытку.
+- id: IMG-T3-18
+  trimester: 3
+  row: 18
+  image_claim: УЗИ 28–30 и 34–35,6 недель
+  item_ids: [local.us28_30, kr288.us_t3]
+  decision: partly_corrected
+  correction: 34+0–35+6 подтверждено; 28–30 — только отдельное назначение, не универсальная норма КР.
+- id: IMG-T3-19
+  trimester: 3
+  row: 19
+  image_claim: Допплер 30–33,6 недель в группе риска
+  item_ids: [kr288.doppler.3]
+  decision: conditional
+  correction: Точно 30+0–33+6; десятичная 33,6 не используется в вычислении срока.
+- id: IMG-T3-20
+  trimester: 3
+  row: 20
+  image_claim: КТГ с 32 недель
+  item_ids: [kr288.ctg]
+  decision: confirmed
+  correction: С 32+0, один раз в две недели в закреплённом профиле; дополнительные исследования по показаниям.
+excluded_image_reference_tables:
+- id: IMG-reference-uterine-size
+  decision: not_used_as_normative_threshold
+  reason: Размер матки не заменяет ВДМ/УЗИ и не создаёт самостоятельное клиническое заключение по такой таблице.
+- id: IMG-reference-cervix-ranges
+  decision: not_used_as_normative_threshold
+  reason: Оценка шейки зависит от метода, срока, анамнеза и профильных критериев ИЦН; усреднённые диапазоны не диагноз.
+- id: IMG-reference-progesterone
+  decision: not_used_as_routine_test_or_treatment_threshold
+  reason: Источник и метод не указаны; из картинки не выводятся рутинный анализ прогестерона и его назначение.
+acceptance_gates:
+- schema_and_references_valid
+- all_58_photo_rows_resolved
+- exact_day_boundary_tests_pass
+- unknown_and_negative_distinguished
+- completion_requires_all_components
+- optional_and_local_items_never_auto_overdue
+- validated_rhd_branch_tests_pass
+- approved_source_revision_selected
+- clinical_activation_manifest_signed
+- target_database_and_runtime_validated
+legacy_module_migration:
+- id: fr.pe_history
+  legacy_definition:
+    id: fr.pe_history
+    concept: assess.pe_history
+    kind: assessment
+    module: pe_history
+    what: Анамнестическая оценка риска ПЭ
+    when:
+      at: first_visit
+    evidence: [proc.assessment/pe_history]
+    source:
+      ref: project_canon
+      loc: '1-й визит: ВТЭО + ПЭ, ПР, ИЦН, ЗРП'
+  migration_status: separate_protocol_review_required
+  target_item_id: null
+  auto_activate: false
+  reason: Риск-расчёты и врачебная тактика требуют собственного утверждённого протокола; старые Fomin-пороги не
+    активируются этим календарём.
+- id: fr.ptb_history
+  legacy_definition:
+    id: fr.ptb_history
+    concept: assess.ptb_history
+    kind: assessment
+    module: ptb
+    what: Анамнестическая оценка риска ПР
+    when:
+      at: first_visit
+    evidence: [proc.assessment/ptb]
+    source:
+      ref: project_canon
+      loc: 1-й визит
+  migration_status: separate_protocol_review_required
+  target_item_id: null
+  auto_activate: false
+  reason: Риск-расчёты и врачебная тактика требуют собственного утверждённого протокола; старые Fomin-пороги не
+    активируются этим календарём.
+- id: fr.icn_history
+  legacy_definition:
+    id: fr.icn_history
+    concept: assess.icn_history
+    kind: assessment
+    module: icn
+    what: Анамнестические факторы ИЦН
+    when:
+      at: first_visit
+    evidence: [proc.assessment/icn]
+    source:
+      ref: project_canon
+      loc: 1-й визит
+  migration_status: separate_protocol_review_required
+  target_item_id: null
+  auto_activate: false
+  reason: Риск-расчёты и врачебная тактика требуют собственного утверждённого протокола; старые Fomin-пороги не
+    активируются этим календарём.
+- id: fr.fgr_history
+  legacy_definition:
+    id: fr.fgr_history
+    concept: assess.fgr_history
+    kind: assessment
+    module: fgr
+    what: Факторы риска ЗРП
+    when:
+      at: first_visit
+    evidence: [proc.assessment/fgr]
+    source:
+      ref: project_canon
+      loc: 1-й визит
+  migration_status: separate_protocol_review_required
+  target_item_id: null
+  auto_activate: false
+  reason: Риск-расчёты и врачебная тактика требуют собственного утверждённого протокола; старые Fomin-пороги не
+    активируются этим календарём.
+- id: fr.vte_reassess
+  legacy_definition:
+    id: fr.vte_reassess
+    concept: assess.vte
+    kind: assessment
+    module: vte
+    what: Повторная оценка риска ВТЭО
+    patient: Врач заново оценит риск тромбозов
+    when:
+      on_event: [episode.hospitalization.start, episode.intercurrent_illness.start, episode.surgery.start, delivery.date]
+    evidence: [proc.assessment/vte]
+    source:
+      ref: project_canon
+      loc: «при поступлении в стационар… или интеркуррентном заболевании»
+  migration_status: separate_protocol_review_required
+  target_item_id: null
+  auto_activate: false
+  reason: Риск-расчёты и врачебная тактика требуют собственного утверждённого протокола; старые Fomin-пороги не
+    активируются этим календарём.
+- id: fr.vte_ante_t1
+  legacy_definition:
+    id: fr.vte_ante_t1
+    concept: action.vte_prophylaxis_antenatal
+    kind: medication
+    audience: clinician
+    what: Рассмотреть тромбопрофилактику с I триместра
+    patient: Обсудите с врачом профилактику тромбозов
+    when:
+      asap: true
+    who:
+      card: vte
+      field: antenatal
+      is: from_t1
+    source:
+      ref: fomin_vte
+      loc: ≥4 баллов
+  migration_status: separate_protocol_review_required
+  target_item_id: null
+  auto_activate: false
+  reason: Риск-расчёты и врачебная тактика требуют собственного утверждённого протокола; старые Fomin-пороги не
+    активируются этим календарём.
+- id: fr.vte_ante_28
+  legacy_definition:
+    id: fr.vte_ante_28
+    concept: action.vte_prophylaxis_antenatal
+    kind: medication
+    audience: clinician
+    what: Рассмотреть тромбопрофилактику с 28 недель
+    patient: Обсудите с врачом профилактику тромбозов
+    when:
+      window: [28+0, delivery]
+    who:
+      card: vte
+      field: antenatal
+      gte: from_28w
+    source:
+      ref: fomin_vte
+      loc: 3 балла
+  migration_status: separate_protocol_review_required
+  target_item_id: null
+  auto_activate: false
+  reason: Риск-расчёты и врачебная тактика требуют собственного утверждённого протокола; старые Fomin-пороги не
+    активируются этим календарём.
+- id: fr.vte_history_pathway
+  legacy_definition:
+    id: fr.vte_history_pathway
+    concept: action.vte_history_pathway
+    kind: medication
+    audience: clinician
+    what: Тактика по ВТЭО/тромбофилии в анамнезе (уровень риска — в карточке)
+    patient: Обсудите с врачом профилактику тромбозов
+    when:
+      asap: true
+    who:
+      card: vte
+      field: history_tier
+      in: [very_high, high, moderate]
+    source:
+      ref: fomin_vte_history
+      loc: таблица уровней
+  migration_status: separate_protocol_review_required
+  target_item_id: null
+  auto_activate: false
+  reason: Риск-расчёты и врачебная тактика требуют собственного утверждённого протокола; старые Fomin-пороги не
+    активируются этим календарём.
+- id: fr.vte_hospital
+  legacy_definition:
+    id: fr.vte_hospital
+    concept: action.vte_inpatient
+    kind: medication
+    audience: clinician
+    what: Госпитализация в дородовом периоде — рассмотреть тромбопрофилактику
+    when:
+      on_event: [episode.hospitalization.start]
+    source:
+      ref: fomin_vte
+      loc: примечание
+  migration_status: separate_protocol_review_required
+  target_item_id: null
+  auto_activate: false
+  reason: Риск-расчёты и врачебная тактика требуют собственного утверждённого протокола; старые Fomin-пороги не
+    активируются этим календарём.
+- id: fr.vte_post
+  legacy_definition:
+    id: fr.vte_post
+    concept: action.vte_prophylaxis_postpartum
+    kind: medication
+    audience: clinician
+    what: 'Послеродовая тромбопрофилактика: 10 дней / 6 недель по карточке'
+    when:
+      on_event: [delivery.date]
+    who:
+      card: vte
+      field: postpartum
+      in: [d10, w6]
+    source:
+      ref: fomin_vte
+      loc: послеродовые пороги
+  migration_status: separate_protocol_review_required
+  target_item_id: null
+  auto_activate: false
+  reason: Риск-расчёты и врачебная тактика требуют собственного утверждённого протокола; старые Fomin-пороги не
+    активируются этим календарём.
+- id: fr.pe_aspirin
+  legacy_definition:
+    id: fr.pe_aspirin
+    concept: action.pe_aspirin
+    kind: medication
+    audience: clinician
+    what: 'Высокий риск ПЭ: АСК 150 мг/сут вечером с 12 до 36 недель'
+    patient: Обсудите с врачом профилактику преэклампсии
+    when:
+      ongoing:
+        from: 12+0
+        to: 36+0
+    who:
+      card: pe_history
+      field: category
+      is: high
+    source:
+      ref: fomin_pe
+      loc: результат «высокий риск»
+  migration_status: separate_protocol_review_required
+  target_item_id: null
+  auto_activate: false
+  reason: Риск-расчёты и врачебная тактика требуют собственного утверждённого протокола; старые Fomin-пороги не
+    активируются этим календарём.
+- id: fr.cervicometry_risk
+  legacy_definition:
+    id: fr.cervicometry_risk
+    concept: us.cervicometry_series
+    kind: us
+    what: Серийная цервикометрия в группе риска ПР/ИЦН
+    patient: УЗИ шейки матки
+    when:
+      window: [15+0, 24+0]
+    who:
+      any:
+      - card: icn
+        field: risk_group
+        is: true
+      - card: ptb
+        field: category
+        is: high
+    evidence: [us.cervical_length_mm]
+    note: окно и кратность — по КР ИЦН/ПР (сверить)
+    source:
+      ref: kr_icn
+      loc: todo
+  migration_status: separate_protocol_review_required
+  target_item_id: ru.cervical_length.serial
+  auto_activate: false
+  reason: Риск-расчёты и врачебная тактика требуют собственного утверждённого протокола; старые Fomin-пороги не
+    активируются этим календарём.
+- id: fr.epds_postpartum
+  legacy_definition:
+    id: fr.epds_postpartum
+    concept: assess.epds
+    kind: assessment
+    module: epds
+    what: EPDS после родов
+    patient: Короткий опрос о настроении после родов
+    when:
+      on_event: [delivery.date]
+    evidence: [epds.answers]
+    note: срок и повтор — по согласованному протоколу
+    source:
+      ref: fomin_epds
+      loc: описание шкалы
+  migration_status: separate_protocol_review_required
+  target_item_id: null
+  auto_activate: false
+  reason: Риск-расчёты и врачебная тактика требуют собственного утверждённого протокола; старые Fomin-пороги не
+    активируются этим календарём.
 weeks: [0, 41]
-trimesters: {1: [0, 13], 2: [14, 27], 3: [28, 41]}
-
+trimesters:
+  1: [0, 13]
+  2: [14, 27]
+  3: [28, 41]
 periods:
-  # --- вся беременность
-  - id: always
-    weeks: [4, 41]
-    expect: [dating, anamnesis, body, blood_group, bp_week, weight_2weeks, wellbeing_week]
-    risks: [calc.weight_gain, calc.anaemia_who]
-
-  # --- I триместр
-  - id: pe_window
-    weeks: [4, 28]
-    risks: [calc.preeclampsia_history]   # одно прикрепление на всё окно решения об аспирине
-
-  - id: booking
-    weeks: [4, 12]
-    expect: [first_visit_labs, hb]
-  - weeks: [5, 8]
-    know: [week.05-08]
-    typical:
-      nausea: "Тошнота часто бывает в первом триместре и обычно проходит к 14–16 неделям."
-      headache: "Головная боль часто встречается в первой половине беременности."
-  - weeks: [9, 13]
-    know: [week.09-13]
-    typical:
-      nausea: "Тошнота часто бывает в первом триместре и обычно проходит к 14–16 неделям."
-      headache: "Головная боль часто встречается в первой половине беременности."
-  - weeks: [11, 13]
-    expect: [t1_screening]
-
-  # --- II триместр
-  - weeks: [14, 19]
-    typical:
-      headache: "Головная боль часто встречается в первой половине беременности."
-  - weeks: [18, 20]
-    expect: [t2_ultrasound, hb]           # гемоглобин — второе прикрепление
-  - weeks: [20, 23]
-    know: [week.20-23]
-  - weeks: [20, 36]
-    risks: [ml.preterm_woman]
-  - weeks: [24, 27]
-    know: [week.24-27]
-  - weeks: [24, 28]
-    expect: [ogtt]
-    risks: [calc.ogtt_who]
-  - weeks: [27, 28]
-    expect: [rh_antibodies]
-
-  # --- III триместр
-  - weeks: [28, 30]
-    expect: [hb]                          # гемоглобин — третье прикрепление
-  - weeks: [28, 32]
-    expect: [epds]                        # анкета: ответы -> калькулятор из clinical_rules
-    risks: [calc.epds]
-  - weeks: [35, 37]
-    expect: [gbs]
+- id: always
+  weeks: [4, 41]
+  expect: [dating, anamnesis, body, blood_group, bp_week, weight_2weeks, wellbeing_week]
+  risks: [calc.weight_gain, calc.anaemia_who]
+- id: pe_window
+  weeks: [4, 28]
+  risks: [calc.preeclampsia_history]
+- id: booking
+  weeks: [4, 12]
+  expect: [first_visit_labs, hb]
+- weeks: [5, 8]
+  know: [week.05-08]
+  typical:
+    nausea: Тошнота часто бывает в первом триместре и обычно проходит к 14–16 неделям.
+    headache: Головная боль часто встречается в первой половине беременности.
+- weeks: [9, 13]
+  know: [week.09-13]
+  typical:
+    nausea: Тошнота часто бывает в первом триместре и обычно проходит к 14–16 неделям.
+    headache: Головная боль часто встречается в первой половине беременности.
+- weeks: [11, 13]
+  expect: [t1_screening]
+- weeks: [14, 19]
+  typical:
+    headache: Головная боль часто встречается в первой половине беременности.
+- weeks: [18, 20]
+  expect: [t2_ultrasound, hb]
+- weeks: [20, 23]
+  know: [week.20-23]
+- weeks: [20, 36]
+  risks: [ml.preterm_woman]
+- weeks: [24, 27]
+  know: [week.24-27]
+- weeks: [24, 28]
+  expect: [ogtt]
+  risks: [calc.ogtt_who]
+- weeks: [27, 28]
+  expect: [rh_antibodies]
+- weeks: [28, 30]
+  expect: [hb]
+- weeks: [28, 32]
+  expect: [epds]
+  risks: [calc.epds]
+- weeks: [35, 37]
+  expect: [gbs]
+compatibility_projection:
+  fields: [weeks, trimesters, periods]
+  consumer: pregnancy_core_v0.5
+  is_full_v1_1_schedule_execution: false
+  reason: Старое ядро понимает недельные periods; полный новый календарь определяется items и требует нового адаптера.

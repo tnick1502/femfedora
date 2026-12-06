@@ -1,0 +1,106 @@
+{
+  "prepared_on": "2026-12-06",
+  "scope": "pregnancy-timeline/1.1 and current core/clinical regression suite",
+  "clinical_activation_approved": false,
+  "independent_patient_validation": false,
+  "live_llm_evaluation": false,
+  "full_v1_1_schedule_runtime_implemented": false,
+  "current_api_binding": "v0.5 compatibility_projection_only",
+  "inventory": {
+    "items": 89,
+    "original_normal_plan_items": 76,
+    "new_items": 13,
+    "legacy_module_migration_decisions": 13,
+    "photo_rows": 58,
+    "excluded_unsourced_image_tables": 3,
+    "registered_concepts": 124
+  },
+  "validation": {
+    "json_schema": "Draft202012 validated against full YAML",
+    "semantic_validation": "passed",
+    "duplicate_yaml_keys": "rejected",
+    "source_pdf_sha256": "both checked",
+    "current_regression_tests_passed": 891,
+    "new_timeline_regressions_passed": 49,
+    "deselected_tests": 1,
+    "deselected_test": "test_openai_compatible_adapter_talks_http",
+    "deselection_reason": "execution environment denies local TCP bind; must run on target host",
+    "failures": 0,
+    "errors": 0,
+    "duration_seconds": 12.09,
+    "database_tested": "SQLite",
+    "postgresql_tested": false,
+    "target_pinned_build_installed_and_tested": false
+  },
+  "actual_test_environment": {
+    "python": "3.11.9",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "versions": {
+      "pytest": "9.1.1",
+      "pydantic": "2.12.5",
+      "fastapi": "0.128.0",
+      "PyYAML": "6.0.3",
+      "jsonschema": "4.25.1",
+      "httpx": "0.28.1",
+      "uvicorn": "0.31.1"
+    },
+    "psycopg": "not installed; SQLite used",
+    "system_site_packages_added_to_pythonpath": true,
+    "pytest_plugin_autoload": false
+  },
+  "commands_run": [
+    ".venv/bin/python tools/validate_pregnancy_timeline.py --verify-source-files",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages .venv/bin/python -m pytest core/tests tests/unit/clinical_rules -q -k 'not test_openai_compatible_adapter_talks_http' --junitxml=tmp/pregnancy_timeline_validation_2026_12_06.xml"
+  ],
+  "sources": {
+    "ru_normal_2023": {
+      "edition_year": 2023,
+      "sha256": "8bfacd2d4e582081e9073e3c5876a739c44590d41d0428e1dd53b1f08384cfef",
+      "local_primary_pdf": "research/sources/clinical_rules/russian_guidelines/ru_normal_pregnancy.pdf",
+      "publisher_index_url": "https://roag-portal.ru/recommendations_obstetrics",
+      "verified_on": "2026-12-06",
+      "latest_revision_guaranteed": false
+    },
+    "ru_icn_2024": {
+      "edition_year": 2024,
+      "sha256": "f7b1fcbd87f4205bc04dae378ebb340143696bf83ac18fbdd702679d96f62a7c",
+      "local_primary_pdf": "research/sources/clinical_rules/guidelines/ru_cervical_insufficiency.pdf",
+      "publisher_index_url": "https://roag-portal.ru/recommendations_obstetrics",
+      "verified_on": "2026-12-06",
+      "latest_revision_guaranteed": false
+    }
+  },
+  "release_requirements_not_asserted_complete": [
+    "resolve current official clinical edition",
+    "implement complete occurrence adapter and evidence allocation",
+    "signed clinical release manifest",
+    "target pinned dependencies and PostgreSQL acceptance",
+    "full real API golden scenarios",
+    "live LLM claim guard evaluation"
+  ],
+  "sha256": {
+    "core/knowledge/timeline.yaml": "415f8c89d2853e054289f0a793a82a026171db6a7b0b2cf92da127682beb32e4",
+    "core/knowledge/timeline.schema.json": "67b697ac4f469b212c09920d00916653406b405b3bf1a070b76af3af69e404be",
+    "core/pregnancy_core/timeline_spec.py": "5e57dc2be81dfb1fd244ce5a00252bf5f52c06504d5421cbec4d8fd9fc3b871f",
+    "core/pregnancy_core/kb.py": "056c27fd2fa9ea92a26b3df35197de039c96feb975416ae55c592fe85de6cd39",
+    "core/tests/test_timeline_spec.py": "18ed8d65a3c7fa0b6783d2f0abd15799d3c04050a55bc4de84dd5b1a8967fec6",
+    "tools/build_pregnancy_timeline_spec.py": "e823c7b8d93562a580a98574d51b83bc550c965d71393375b80d168372f8e9e7",
+    "tools/validate_pregnancy_timeline.py": "696edb59f03a6ab7342382f7013add5676909a4bf343d76d8afd5cf3ce45ef0f",
+    "core/requirements-dev.txt": "1e7296457f3b989ee5c380cdd1867abac0d91de411ea8f12c1e5a4721463e827"
+  },
+  "handoff_verification": {
+    "archive_extracted_to_fresh_directory": true,
+    "extracted_primary_pdf_checksums": "passed",
+    "extracted_regression_tests_passed": 891,
+    "extracted_deselected_tests": 1,
+    "extracted_test_duration_seconds": 12.29,
+    "archive_crc_and_per_file_sha256": "passed",
+    "unsafe_archive_paths_or_duplicate_names": false,
+    "runtime_databases_or_credentials_included": false,
+    "canonical_yaml_rebuild": "byte-for-byte identical",
+    "standalone_document_json_blocks_parsed": 74,
+    "standalone_document_yaml_blocks_parsed": 1,
+    "isolated_extraction_used_existing_test_interpreter": true,
+    "fresh_dependency_installation_tested": false
+  }
+}

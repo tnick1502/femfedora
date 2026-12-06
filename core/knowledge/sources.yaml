@@ -2,7 +2,19 @@
 sources:
   mz_kr_normal_pregnancy:
     title: "КР «Нормальная беременность» (Минздрав РФ)"
-    version: "TODO: год и ID из рубрикатора cr.minzdrav.gov.ru"
+    version: "2023; ID 288_2"
+    official_url: https://cr.minzdrav.gov.ru/view-cr/288_2
+    publisher_index_url: https://roag-portal.ru/recommendations_obstetrics
+    publisher_document_url: https://drive.google.com/file/d/1phzHAPdlAJszo0kyR-nkzCLM4bCXRoa-/view
+    source_text_verified_on: "2026-12-06"
+    verification_scope: "ссылка издателя, первичный полный текст и окна; последняя редакция перед клиническим выпуском проверяется отдельно"
+    source_verification_is_clinical_activation: false
+  ru_icn_2024:
+    title: "КР «Истмико-цервикальная недостаточность», 2024, ID 671"
+    version: "2024; раздел 2.4"
+    publisher_document_url: https://drive.google.com/file/d/1kvUL0_ETu7eXtZJUN22xAUXy2XY9RvEW/view
+    source_text_verified_on: "2026-12-06"
+    source_verification_is_clinical_activation: false
   uspstf_aspirin_pe_2021:
     title: "USPSTF 2021, аспирин для профилактики преэклампсии"
     version: "2021"

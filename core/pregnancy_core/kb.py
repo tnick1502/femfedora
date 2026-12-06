@@ -76,6 +76,12 @@ def load_kb(root, *, allow_draft: bool = False) -> KB:
         return [i for i in items if i["status"] == "reviewed" or (allow_draft and i["status"] == "draft")]
 
     timeline = _yaml(root / "timeline.yaml")
+    if timeline.get("schema_version") == "pregnancy-timeline/1.1":
+        from .timeline_spec import validate_timeline_spec
+        try:
+            validate_timeline_spec(timeline)
+        except ValueError as error:
+            raise KBError(f"полная спецификация таймлайна: {error}") from error
     for p in timeline["periods"]:
         p.setdefault("id", f"w{p['weeks'][0]}-{p['weeks'][1]}")
         for k in ("expect", "risks", "know"):

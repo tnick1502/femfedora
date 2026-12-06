@@ -1,0 +1,337 @@
+{
+  "version": 1,
+  "review_date": "2026-12-06",
+  "selection_is_clinical_approval": false,
+  "default_product_profile": "pregnancy",
+  "library_default_profile": "all",
+  "profiles": {
+    "pregnancy": "Основной перинатальный каталог: расчёты по сроку и показаниям, не список обязательных анкет",
+    "perinatal_specialist": "Перинатальные инструменты по специальным показаниям, вне обычного reasoning",
+    "gynaecology": "Отдельный гинекологический модуль",
+    "andrology": "Мужское здоровье: отдельный модуль",
+    "development": "Половое развитие: вне перинатального сценария",
+    "restricted": "Ограниченные методики: без включения в основной продукт",
+    "reference": "Справочные и архивные материалы, не действующие клинические тесты",
+    "infrastructure": "Доступ к источникам, не анкета пациентки"
+  },
+  "forms": [
+    {
+      "id": "calculate_bmi",
+      "profile": "pregnancy",
+      "stage": "antenatal",
+      "reason_ru": "ИМТ до беременности и контекст акушерских рисков; не повторный опрос без необходимости."
+    },
+    {
+      "id": "calculate_free_androgen_index",
+      "profile": "gynaecology",
+      "stage": "nonpregnant_gynaecology",
+      "reason_ru": "Отдельная эндокринная задача, не рутинное сопровождение беременности."
+    },
+    {
+      "id": "calculate_roma_percent",
+      "profile": "restricted",
+      "stage": "not_routine",
+      "reason_ru": "Сохранить ограниченный статус и прежние запреты; продуктовый отбор их не отменяет."
+    },
+    {
+      "id": "calculate_rmi_i",
+      "profile": "gynaecology",
+      "stage": "specialist_gynaecology",
+      "reason_ru": "Риск придаткового образования: отдельная экспертная задача; не универсальный риск беременности."
+    },
+    {
+      "id": "calculate_homa_ir",
+      "profile": "restricted",
+      "stage": "not_routine",
+      "reason_ru": "Сохранить ограниченный статус и прежние запреты; продуктовый отбор их не отменяет."
+    },
+    {
+      "id": "calculate_caro_index",
+      "profile": "restricted",
+      "stage": "not_routine",
+      "reason_ru": "Сохранить ограниченный статус и прежние запреты; продуктовый отбор их не отменяет."
+    },
+    {
+      "id": "calculate_quicki",
+      "profile": "restricted",
+      "stage": "not_routine",
+      "reason_ru": "Сохранить ограниченный статус и прежние запреты; продуктовый отбор их не отменяет."
+    },
+    {
+      "id": "calculate_ferriman_gallwey",
+      "profile": "gynaecology",
+      "stage": "nonpregnant_gynaecology",
+      "reason_ru": "Оценка гирсутизма: отдельные показания и популяция."
+    },
+    {
+      "id": "calculate_pedt",
+      "profile": "andrology",
+      "stage": "male",
+      "reason_ru": "Преждевременная эякуляция: не относится к состоянию беременной пациентки."
+    },
+    {
+      "id": "calculate_ams",
+      "profile": "andrology",
+      "stage": "male",
+      "reason_ru": "Симптомы стареющего мужчины: вне целевой популяции."
+    },
+    {
+      "id": "calculate_shim",
+      "profile": "andrology",
+      "stage": "male",
+      "reason_ru": "Эректильная функция SHIM/IIEF-5: вне целевой популяции."
+    },
+    {
+      "id": "calculate_id_migraine",
+      "profile": "perinatal_specialist",
+      "stage": "indication_only",
+      "reason_ru": "Скрининг за три месяца не исключает острую акушерскую или неврологическую причину головной боли."
+    },
+    {
+      "id": "calculate_epds",
+      "profile": "pregnancy",
+      "stage": "perinatal",
+      "reason_ru": "Сохранить валидированную перинатальную шкалу и отдельный safety-пункт; не диагноз по сумме."
+    },
+    {
+      "id": "score_epds_response_positions",
+      "profile": "pregnancy",
+      "stage": "perinatal",
+      "reason_ru": "Служебное кодирование ответов EPDS: не предлагать как второй самостоятельный тест."
+    },
+    {
+      "id": "calculate_iciq_ui_sf",
+      "profile": "perinatal_specialist",
+      "stage": "indication_only",
+      "reason_ru": "Недержание мочи может быть значимо после родов; отдельный сценарий тазового дна."
+    },
+    {
+      "id": "calculate_pfdi20",
+      "profile": "perinatal_specialist",
+      "stage": "indication_only",
+      "reason_ru": "Симптомы тазового дна: сохранить по жалобам и в послеродовой реабилитации."
+    },
+    {
+      "id": "calculate_pfiq7",
+      "profile": "perinatal_specialist",
+      "stage": "indication_only",
+      "reason_ru": "Влияние тазовых симптомов на жизнь: не дублировать без показаний другие шкалы."
+    },
+    {
+      "id": "calculate_pisq12",
+      "profile": "perinatal_specialist",
+      "stage": "indication_only",
+      "reason_ru": "Только сексуальная функция при пролапсе/недержании в популяции исходной шкалы."
+    },
+    {
+      "id": "calculate_pain_nrs",
+      "profile": "pregnancy",
+      "stage": "perinatal",
+      "reason_ru": "Краткая самооценка боли; число не исключает опасную причину и не заменяет триаж."
+    },
+    {
+      "id": "calculate_wong_baker",
+      "profile": "perinatal_specialist",
+      "stage": "indication_only",
+      "reason_ru": "Альтернативный формат самооценки боли при необходимости; нужен оригинальный разрешённый материал."
+    },
+    {
+      "id": "calculate_ufs_qol",
+      "profile": "gynaecology",
+      "stage": "specialist_gynaecology",
+      "reason_ru": "Качество жизни при миоме: отдельный профиль, без автоматического назначения беременным."
+    },
+    {
+      "id": "calculate_sf_mpq2",
+      "profile": "perinatal_specialist",
+      "stage": "indication_only",
+      "reason_ru": "Подробный болевой профиль из 22 пунктов; не нужен как обычный вход каждого диалога."
+    },
+    {
+      "id": "calculate_gestational_days",
+      "profile": "pregnancy",
+      "stage": "antenatal",
+      "reason_ru": "Служебное преобразование установленного срока в дни."
+    },
+    {
+      "id": "calculate_due_date",
+      "profile": "pregnancy",
+      "stage": "antenatal",
+      "reason_ru": "ПДР по установленной датировке, без самостоятельного выбора метода датировки."
+    },
+    {
+      "id": "calculate_mean_arterial_pressure",
+      "profile": "pregnancy",
+      "stage": "antenatal",
+      "reason_ru": "Расчёт из измеренного АД; не самостоятельное исключение преэклампсии."
+    },
+    {
+      "id": "calculate_urine_protein_creatinine_ratio",
+      "profile": "pregnancy",
+      "stage": "antenatal",
+      "reason_ru": "Расчёт лабораторного отношения при наличии показаний и правильных единиц."
+    },
+    {
+      "id": "assess_hypertensive_warning",
+      "profile": "pregnancy",
+      "stage": "antenatal",
+      "reason_ru": "Предупреждающие признаки требуют приоритета над поддерживающим ответом."
+    },
+    {
+      "id": "assess_ogtt_75g",
+      "profile": "pregnancy",
+      "stage": "antenatal",
+      "reason_ru": "Пороговая оценка ПГТТ только в области применимости выбранного протокола."
+    },
+    {
+      "id": "assess_cervical_insufficiency_ru",
+      "profile": "pregnancy",
+      "stage": "antenatal",
+      "reason_ru": "Размерные критерии ИЦН; неполные данные не превращать в отсутствие риска."
+    },
+    {
+      "id": "assess_suspected_preterm_labour_nice",
+      "profile": "pregnancy",
+      "stage": "antenatal",
+      "reason_ru": "Диагностическая ветвь при симптомах ПР; не универсальный прогноз для всех беременных."
+    },
+    {
+      "id": "assess_fetal_growth_ru",
+      "profile": "pregnancy",
+      "stage": "antenatal",
+      "reason_ru": "Отдельные критерии ЗРП по измерениям плода и сроку."
+    },
+    {
+      "id": "calculate_cerebroplacental_ratio",
+      "profile": "pregnancy",
+      "stage": "antenatal",
+      "reason_ru": "Допплеровский расчёт по назначенным исследованиям, не массовый опрос."
+    },
+    {
+      "id": "classify_intrapartum_ctg",
+      "profile": "perinatal_specialist",
+      "stage": "intrapartum",
+      "reason_ru": "Интранатальная экспертная классификация NICE NG229; не антенатальная КТГ из приложения."
+    },
+    {
+      "id": "calculate_obstetric_shock_index",
+      "profile": "pregnancy",
+      "stage": "acute_perinatal",
+      "reason_ru": "Сохранить для острых акушерских ситуаций; не фоновая анкета и не основание задерживать помощь."
+    },
+    {
+      "id": "assess_postpartum_haemorrhage",
+      "profile": "pregnancy",
+      "stage": "postpartum",
+      "reason_ru": "Сохранить ранний послеродовой сценарий; не применять как антенатальный тест."
+    },
+    {
+      "id": "assess_pregnancy_anaemia_who",
+      "profile": "pregnancy",
+      "stage": "antenatal",
+      "reason_ru": "Оценка гемоглобина с учётом триместра и условий протокола."
+    },
+    {
+      "id": "classify_confirmed_icp_rcog",
+      "profile": "pregnancy",
+      "stage": "antenatal",
+      "reason_ru": "Только классификация уже подтверждённого холестаза; не диагностика по жалобе на зуд."
+    },
+    {
+      "id": "classify_pop_q",
+      "profile": "gynaecology",
+      "stage": "specialist_gynaecology",
+      "reason_ru": "Экспертная стадия пролапса, не анкета обычного наблюдения беременности."
+    },
+    {
+      "id": "describe_baden_walker_stage",
+      "profile": "reference",
+      "stage": "not_routine",
+      "reason_ru": "Архив или справочное описание: сохранить для проверки происхождения, без выдачи за клинический тест."
+    },
+    {
+      "id": "describe_ludwig_pattern",
+      "profile": "reference",
+      "stage": "not_routine",
+      "reason_ru": "Архив или справочное описание: сохранить для проверки происхождения, без выдачи за клинический тест."
+    },
+    {
+      "id": "describe_tanner_breast_stage",
+      "profile": "development",
+      "stage": "puberty",
+      "reason_ru": "Половое развитие Tanner: не заменять стадией физиологические изменения молочных желёз при беременности."
+    },
+    {
+      "id": "describe_figo_fibroid_type",
+      "profile": "gynaecology",
+      "stage": "specialist_gynaecology",
+      "reason_ru": "Описание локализации миомы по визуализации; не самостоятельный скрининг."
+    },
+    {
+      "id": "assess_musa_features",
+      "profile": "gynaecology",
+      "stage": "specialist_gynaecology",
+      "reason_ru": "Описание признаков аденомиоза по УЗИ: отдельный модуль."
+    },
+    {
+      "id": "classify_ifcpc_transformation_zone",
+      "profile": "gynaecology",
+      "stage": "specialist_gynaecology",
+      "reason_ru": "Тип зоны трансформации при кольпоскопии: отдельный экспертный модуль."
+    },
+    {
+      "id": "screen_heavy_menstrual_bleeding",
+      "profile": "reference",
+      "stage": "not_routine",
+      "reason_ru": "Архив или справочное описание: сохранить для проверки происхождения, без выдачи за клинический тест."
+    },
+    {
+      "id": "get_contraception_questions",
+      "profile": "reference",
+      "stage": "not_routine",
+      "reason_ru": "Архив или справочное описание: сохранить для проверки происхождения, без выдачи за клинический тест."
+    },
+    {
+      "id": "screen_contraception_checklist",
+      "profile": "reference",
+      "stage": "not_routine",
+      "reason_ru": "Архив или справочное описание: сохранить для проверки происхождения, без выдачи за клинический тест."
+    },
+    {
+      "id": "assess_preeclampsia_history",
+      "profile": "pregnancy",
+      "stage": "antenatal",
+      "reason_ru": "Анамнестический риск ПЭ; не диагностика текущей ПЭ и не подмена российской версии протокола."
+    },
+    {
+      "id": "assess_vte_risk",
+      "profile": "pregnancy",
+      "stage": "perinatal",
+      "reason_ru": "Акушерская оценка ВТЭО с явной фазой и версией протокола."
+    },
+    {
+      "id": "assess_pmdd_symptoms",
+      "profile": "reference",
+      "stage": "not_routine",
+      "reason_ru": "Архив или справочное описание: сохранить для проверки происхождения, без выдачи за клинический тест."
+    },
+    {
+      "id": "list_fomin_tools",
+      "profile": "reference",
+      "stage": "not_routine",
+      "reason_ru": "Архив или справочное описание: сохранить для проверки происхождения, без выдачи за клинический тест."
+    },
+    {
+      "id": "get_fomin_reference",
+      "profile": "reference",
+      "stage": "not_routine",
+      "reason_ru": "Архив или справочное описание: сохранить для проверки происхождения, без выдачи за клинический тест."
+    },
+    {
+      "id": "get_clinical_source",
+      "profile": "infrastructure",
+      "stage": "not_routine",
+      "reason_ru": "Реестр доказательств доступен инженеру и reasoning, но не как тест пациентки."
+    }
+  ]
+}
