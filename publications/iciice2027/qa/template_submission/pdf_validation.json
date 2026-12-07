@@ -1,0 +1,71 @@
+{
+  "EN": {
+    "pages": 6,
+    "page_size_pt": [
+      612,
+      792
+    ],
+    "docx_sha256": "1cea1f2d0172d8532e5d2c9bd93741879d5b5d9a725dc888989ce576db59acdc",
+    "preview_pdf_sha256": "dd3663e8f7fda76a05e6c4bc5e1ce6db2a6d8a5519778ca6c8cd91222c5201f6",
+    "fonts_embedded": true,
+    "bibliography_numbers_1_to_18_present": true,
+    "blind_pdf_identity_check": false,
+    "render_path": "qa/disclosure_revision/render_en/FemFedora_ICIICE2027_EN.pdf",
+    "all_pages_visually_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "visual_result": "No clipping, overlaps, missing glyphs, split table rows or orphaned headings observed",
+    "latest_revision": "qa/disclosure_revision/review.md"
+  },
+  "RU": {
+    "pages": 6,
+    "page_size_pt": [
+      612,
+      792
+    ],
+    "docx_sha256": "3ed9b2c527689e5168afeec52f4eda933a00745722ee89907f5c9ffa4ae0cd94",
+    "preview_pdf_sha256": "410a44fd13073c8baa80de30bd825362011983f5e7d066ae0e10ea827b6cafe5",
+    "fonts_embedded": true,
+    "bibliography_numbers_1_to_18_present": true,
+    "blind_pdf_identity_check": false,
+    "render_path": "qa/disclosure_revision/render_ru/FemFedora_ICIICE2027_RU.pdf",
+    "all_pages_visually_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "visual_result": "No clipping, overlaps, missing glyphs, split table rows or orphaned headings observed",
+    "latest_revision": "qa/disclosure_revision/review.md"
+  },
+  "Blind": {
+    "pages": 6,
+    "page_size_pt": [
+      612,
+      792
+    ],
+    "docx_sha256": "3fd008fa6b024ed38a3f51b245a0d5a709b3d2ab5d581d40178e8b12ed007a1b",
+    "preview_pdf_sha256": "438952e760e6b1c39663510c637d173c46f44f043a4d3a4de64b8d75e39fcf71",
+    "fonts_embedded": true,
+    "bibliography_numbers_1_to_18_present": true,
+    "blind_pdf_identity_check": true,
+    "render_path": "qa/disclosure_revision/render_blind/FemFedora_ICIICE2027_Blind.pdf",
+    "all_pages_visually_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "visual_result": "No clipping, overlaps, missing glyphs, split table rows or orphaned headings observed",
+    "latest_revision": "qa/disclosure_revision/review.md"
+  }
+}

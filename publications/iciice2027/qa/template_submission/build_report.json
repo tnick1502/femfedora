@@ -1,0 +1,68 @@
+[
+  {
+    "file": "submission/FemFedora_ICIICE2027_EN.docx",
+    "sha256": "1cea1f2d0172d8532e5d2c9bd93741879d5b5d9a725dc888989ce576db59acdc",
+    "references": 18,
+    "images": 2,
+    "hyperlinks": 20,
+    "preserve_only_parts_unchanged": [
+      "word/styles.xml",
+      "word/numbering.xml",
+      "word/header1.xml",
+      "word/theme/theme1.xml",
+      "word/webSettings.xml",
+      "word/fontTable.xml",
+      "customXml/item1.xml",
+      "customXml/itemProps1.xml",
+      "customXml/_rels/item1.xml.rels",
+      "word/footnotes.xml",
+      "word/endnotes.xml",
+      "word/settings.xml"
+    ],
+    "source_sha256": "d55aff337464b9a1250e4f829d4e29c0762ac812b7651d1280c2cf155eed7121"
+  },
+  {
+    "file": "submission/FemFedora_ICIICE2027_RU.docx",
+    "sha256": "3ed9b2c527689e5168afeec52f4eda933a00745722ee89907f5c9ffa4ae0cd94",
+    "references": 18,
+    "images": 2,
+    "hyperlinks": 20,
+    "preserve_only_parts_unchanged": [
+      "word/styles.xml",
+      "word/numbering.xml",
+      "word/header1.xml",
+      "word/theme/theme1.xml",
+      "word/webSettings.xml",
+      "word/fontTable.xml",
+      "customXml/item1.xml",
+      "customXml/itemProps1.xml",
+      "customXml/_rels/item1.xml.rels",
+      "word/footnotes.xml",
+      "word/endnotes.xml",
+      "word/settings.xml"
+    ],
+    "source_sha256": "7234b67ed63e2bd2874156ee37d0e912f39d698404e5ff35272cbf13323d51cd"
+  },
+  {
+    "file": "submission/FemFedora_ICIICE2027_Blind.docx",
+    "sha256": "3fd008fa6b024ed38a3f51b245a0d5a709b3d2ab5d581d40178e8b12ed007a1b",
+    "references": 18,
+    "images": 2,
+    "hyperlinks": 20,
+    "preserve_only_parts_unchanged": [
+      "word/styles.xml",
+      "word/numbering.xml",
+      "word/header1.xml",
+      "word/theme/theme1.xml",
+      "word/webSettings.xml",
+      "word/fontTable.xml",
+      "customXml/item1.xml",
+      "customXml/itemProps1.xml",
+      "customXml/_rels/item1.xml.rels",
+      "word/footnotes.xml",
+      "word/endnotes.xml",
+      "word/settings.xml"
+    ],
+    "source_sha256": "d55aff337464b9a1250e4f829d4e29c0762ac812b7651d1280c2cf155eed7121"
+  }
+]

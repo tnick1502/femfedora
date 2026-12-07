@@ -1,0 +1,41 @@
+{
+  "EN": {
+    "scientific_numeric_occurrences_preserved": 109,
+    "bibliography_entries_unchanged": 18,
+    "table_cells": [
+      6,
+      5
+    ],
+    "unicode_equation_is_editable": true,
+    "equation_Times_New_Roman": true,
+    "template_page_geometry_preserved": true,
+    "no_comments_or_tracked_changes": true,
+    "identity_removed_from_all_package_xml": false
+  },
+  "RU": {
+    "scientific_numeric_occurrences_preserved": 109,
+    "bibliography_entries_unchanged": 18,
+    "table_cells": [
+      6,
+      5
+    ],
+    "unicode_equation_is_editable": true,
+    "equation_Times_New_Roman": true,
+    "template_page_geometry_preserved": true,
+    "no_comments_or_tracked_changes": true,
+    "identity_removed_from_all_package_xml": false
+  },
+  "Blind": {
+    "scientific_numeric_occurrences_preserved": 109,
+    "bibliography_entries_unchanged": 18,
+    "table_cells": [
+      6,
+      5
+    ],
+    "unicode_equation_is_editable": true,
+    "equation_Times_New_Roman": true,
+    "template_page_geometry_preserved": true,
+    "no_comments_or_tracked_changes": true,
+    "identity_removed_from_all_package_xml": true
+  }
+}

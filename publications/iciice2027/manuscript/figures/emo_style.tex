@@ -1,0 +1,49 @@
+% Shared colours and TikZ styles for the EMO Core figures (EN and RU builds).
+% Blue = deterministic code, amber = model call, grey = stored state / control, red = urgent bypass.
+\definecolor{emoBlue}{HTML}{2A78D6}
+\definecolor{emoBlueDark}{HTML}{184F95}
+\definecolor{llmLine}{HTML}{A86F00}
+\definecolor{llmFill}{HTML}{FCEFCF}
+\definecolor{urgRed}{HTML}{C83A3A}
+\definecolor{ink}{HTML}{1F1F1E}
+\definecolor{muted}{HTML}{5A5955}
+\definecolor{ctrlGrey}{HTML}{75746F}
+\tikzset{
+  emo/blk/.style={draw=emoBlue, fill=emoBlue!6, rounded corners=2pt, line width=0.6pt},
+  emo/plan/.style={draw=emoBlueDark, fill=emoBlue!14, rounded corners=2pt, line width=1.1pt},
+  emo/llm/.style={draw=llmLine, fill=llmFill, rounded corners=2pt, line width=0.6pt},
+  emo/store/.style={draw=black!42, fill=black!4, rounded corners=4pt, line width=0.5pt},
+  emo/ctrl/.style={draw=ctrlGrey, fill=black!3, rounded corners=2pt, line width=0.5pt},
+  emo/flow/.style={-{Latex[length=1.7mm,width=1.3mm]}, line width=0.7pt, draw=ink},
+  emo/thin/.style={-{Latex[length=1.4mm,width=1.1mm]}, line width=0.5pt, draw=muted},
+  emo/urgent/.style={-{Latex[length=1.7mm,width=1.3mm]}, line width=0.8pt, draw=urgRed, dash pattern=on 3.2pt off 1.6pt},
+  emo/num/.style={circle, draw=#1, fill=white, line width=0.55pt, inner sep=0pt, minimum size=3.5mm,
+                  font=\fontsize{6}{6}\selectfont\bfseries, text=#1},
+  emo/pill/.style={rounded corners=1.2pt, fill=llmLine, text=white, inner sep=1.3pt,
+                   font=\fontsize{6.2}{7}\selectfont\ttfamily},
+  emo/halo/.style={preaction={draw=white, line width=2.6pt, -}},
+}
+% \emoStage{name}{style}{x0}{width}{number}{number colour}{title}{body}
+% Draws a lane block between \laneB and \laneT, title pinned to the top edge.
+\newcommand{\emoStage}[8]{%
+  \pgfmathsetmacro{\xa}{#3}\pgfmathsetmacro{\xb}{#3+#4}\pgfmathsetmacro{\xc}{#3+#4/2}%
+  \pgfmathsetlengthmacro{\tw}{#4cm-0.2cm}%
+  \draw[#2] (\xa,\laneB) rectangle (\xb,\laneT);
+  \coordinate (#1-n) at (\xc,\laneT); \coordinate (#1-s) at (\xc,\laneB);
+  \coordinate (#1-w) at (\xa,\laneM); \coordinate (#1-e) at (\xb,\laneM);
+  \coordinate (#1-ne) at (\xb,\laneT); \coordinate (#1-nw) at (\xa,\laneT);
+  \node[anchor=north, text width=\tw, align=center, inner sep=0pt, text=ink,
+        font=\scriptsize, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\baselineskip}{8.2pt}}]
+       at (\xc,\laneT-0.17) {{\footnotesize\bfseries #7}\par\vspace{2.2pt}#8};
+  \node[emo/num=#6] at (\xa+0.02,\laneT-0.02) {#5};
+}
+% \emoStore{name}{x0}{width}{title}{body}
+\newcommand{\emoStore}[5]{%
+  \pgfmathsetmacro{\xa}{#2}\pgfmathsetmacro{\xb}{#2+#3}\pgfmathsetmacro{\xc}{#2+#3/2}%
+  \pgfmathsetlengthmacro{\tw}{#3cm-0.2cm}%
+  \draw[emo/store] (\xa,\storeB) rectangle (\xb,\storeT);
+  \coordinate (#1-n) at (\xc,\storeT);
+  \node[anchor=north, text width=\tw, align=center, inner sep=0pt, text=ink,
+        font=\scriptsize, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\setlength{\baselineskip}{8.2pt}}]
+       at (\xc,\storeT-0.13) {{\bfseries #4}\par\vspace{1.4pt}{\color{muted}#5}};
+}

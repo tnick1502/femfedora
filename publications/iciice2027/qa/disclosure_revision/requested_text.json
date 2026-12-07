@@ -1,0 +1,13 @@
+{
+  "EN": "OpenAI Codex was used to edit the manuscript and to perform local checks of the retained experimental results. DeepSeek translated the input messages, and GPT-6.2 Astra served as the automated evaluator described in the methods. The authors reviewed the final manuscript and are responsible for its submission.",
+  "RU": "OpenAI Codex использовался для редактирования рукописи, а также для локальной проверки сохранённых результатов эксперимента. DeepSeek выполнил переводы входных реплик, а GPT-6.2 Astra служил автоматическим оценщиком, описанным в методах. Авторы проверили окончательную рукопись и отвечают за её подачу.",
+  "physician_reference": {
+    "score": 0.13,
+    "rounded_percent": 13,
+    "figure": 11,
+    "pdf_page": 15,
+    "group": "Physicians with no reference",
+    "primary_source": "https://arxiv.org/pdf/2505.08775",
+    "matched_clinical_comparison": false
+  }
+}

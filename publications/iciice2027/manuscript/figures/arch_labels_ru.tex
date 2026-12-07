@@ -1,0 +1,42 @@
+% Русские подписи для fig_architecture.tex
+\def\LLaneEmo{EMO Core}\def\LLaneState{Состояние}\def\LLaneCtl{Контроль}
+\def\LIntakeT{Приём}
+\def\LIntakeB{реплика\\и история\\перинатальный профиль\\{\color{muted}доступ владельца}}
+\def\LUrgentT{Правила срочности}
+\def\LUrgentB{словарь по исходному тексту\\{\color{muted}модель не может понизить}}
+\def\LObsT{Наблюдение}
+\def\LObsB{L1 эмоции\\L2 трудности\\запрос $\cdot$ о ком}
+\def\LPlanT{План ответа}
+\def\LPlanB{\begin{tabular}{@{}r@{\,$\rightarrow$\,}l@{}}запрос & действие\\ трудность & тема ($\le$2)\\ эмоция & тон\\ о ком & чьё состояние\\ риск & маршрут\end{tabular}}
+\def\LGenT{Генерация}
+\def\LGenB{заменяемый генератор\\{\color{muted}вход $\le$7\,080 ток.\\ответ $\le$600 ток.}}
+\def\LOutT{Контроль ответа}
+\def\LOutB{запреты\\контакты\\проверка моделью\\{\color{muted}затем резервный}}
+\def\LDelT{Доставка}
+\def\LDelB{ответ\\напоминание об опроснике\\{\color{muted}отдельной строкой}}
+\def\LRepair{$\le$1 исправление}
+\def\LBypass{срочный маршрут: фиксированный шаблон без генерации}
+\def\LStageT{Перинатальный этап}
+\def\LStageB{профиль, календарь\\{\color{muted}или «неизвестно»}}
+\def\LMemT{Память}
+\def\LMemB{выдержки\\с источниками\\{\color{muted}правка, очистка}}
+\def\LHistT{История наблюдений}
+\def\LHistB{недавние: 72\,ч\\устойчивые: 30\,дн.\\{\color{muted}по эпизодам}}
+\def\LQuestT{Опросники}
+\def\LQuestB{EPDS $\cdot$ PHQ-9 $\cdot$ GAD-7\\City BiTS\\{\color{muted}баллы в коде; версия хранится}}
+\def\LRecT{Отчёт решения}
+\def\LRecB{маршрут $\cdot$ ревизия модели\\проверки $\cdot$ резервный ответ\\число вызовов\\{\color{muted}без скрытых рассуждений модели}}
+\def\LBus{функциональное состояние}
+\def\LOwn{только свои}
+\def\LLogged{запись}
+\def\LCtlIn{та же история}
+\def\LCtlGen{тот же генератор\\+ статическая\\инструкция}
+\def\LCtlOut{ответ}
+\def\LCtlNone{без состояния, плана, маршрутизации и выходных проверок}
+\def\LCtlSame{те же параметры}
+\def\LLegCode{детерминированный код}
+\def\LLegModel{вызов модели}
+\def\LLegStore{хранимое состояние}
+\def\LLegUrgent{срочный обход}
+\def\LaneH{2.55}
+\def\StoreH{1.72}

@@ -1,0 +1,65 @@
+{
+  "author_pdf_pages": 6,
+  "blind_pdf_pages": 6,
+  "scientific_references": 18,
+  "numerical_verification": "evidence/verification.json",
+  "author_pages_visually_inspected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "pdf_fonts": "All fonts embedded; Latin author/blind Type 1, Russian includes TrueType/CID fonts",
+  "blind_identity_check": "No four author surnames, email, or affiliations in extracted text or PDF metadata",
+  "artifacts_unsubmitted": true,
+  "blind_pages_visually_inspected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "render_review": "All 18 final PDF pages visually inspected; no clipping, overlap, missing glyphs or broken tables observed",
+  "russian_pdf_pages": 6,
+  "russian_pages_visually_inspected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "language_consistency": "qa/language_consistency.json",
+  "editorial_review": "qa/editorial_review_ru.md",
+  "russian_fonts": "Embedded Times New Roman and CMU Typewriter; embedded math fonts",
+  "current_pdf_receipts": [
+    {
+      "file": "EMO_Core_ICIICE2027.pdf",
+      "pages": 6,
+      "sha256": "748e2f37ecc5c82e663aa5493d3b54c7fc1248d1b992d094289dc3efbed2aef2",
+      "disclosure_page_visually_inspected": true
+    },
+    {
+      "file": "EMO_Core_ICIICE2027_Blind.pdf",
+      "pages": 6,
+      "sha256": "e3a072ea218b70c5c5fbdd9cc5d006577318b9867e78bfba41ca71d2b3a9fb65",
+      "disclosure_page_visually_inspected": true
+    },
+    {
+      "file": "EMO_Core_ICIICE2027_RU.pdf",
+      "pages": 6,
+      "sha256": "ff4858838e18540e772b3bd15ce69da63d487f4b444990a755bc1fa0ea708f45",
+      "disclosure_page_visually_inspected": true
+    }
+  ],
+  "ai_detector_used": false,
+  "latest_revision": "qa/disclosure_revision/review.md",
+  "compiled_pdf_verification": "qa/authors_revision/pdf_verification.json",
+  "limitations_paragraphs": 3,
+  "data_code_and_ethics_sections_present": true,
+  "company_english_name": "AI LAB LLC (confirmed by user)",
+  "physician_reference_percent": 13
+}

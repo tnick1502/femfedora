@@ -1,0 +1,12 @@
+% Standalone export of Fig. 2 (Russian), xelatex.
+\documentclass[border=4pt]{standalone}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Liberation Serif}}
+\IfFontExistsTF{Menlo}{\setmonofont{Menlo}[Scale=MatchLowercase]}{\setmonofont{Liberation Mono}[Scale=MatchLowercase]}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{Liberation Sans}}
+\usepackage{polyglossia}\setdefaultlanguage{russian}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,positioning}
+\input{emo_style}\input{arch_labels_ru}
+\begin{document}
+\input{fig_architecture}
+\end{document}

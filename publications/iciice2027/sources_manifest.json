@@ -1,0 +1,105 @@
+{
+  "retrieved_date_local": "2026-11-23",
+  "timezone": "Europe/Moscow",
+  "sources": [
+    {
+      "file": "conference/cfp.html",
+      "url": "https://ams.techfist.org/ICIICE/cfp",
+      "origin": "download",
+      "bytes": 26890,
+      "sha256": "e398ddebb07602f828fe7578f111804e13efdf53c9f1a28658063c6d2f5e323e"
+    },
+    {
+      "file": "conference/guidelines.html",
+      "url": "https://ams.techfist.org/ICIICE/guidelines",
+      "origin": "download",
+      "bytes": 28742,
+      "sha256": "37dc50a45c94e59392efbae118428d086bd005d8cca06f8e5c732b85cc23bffe"
+    },
+    {
+      "file": "conference/review_policy.html",
+      "url": "https://ams.techfist.org/ICIICE/review_policy",
+      "origin": "download",
+      "bytes": 25284,
+      "sha256": "78d69974cf637b9dcded69bfb1969fb507b908c722afa8e318233403edb94e08"
+    },
+    {
+      "file": "conference/apc.html",
+      "url": "https://ams.techfist.org/ICIICE/apc",
+      "origin": "download",
+      "bytes": 27821,
+      "sha256": "1eaa698f018d2cfa6f1668aa8cca666cbc5c3bbeeeaa1a4c9a148821705fdf3e"
+    },
+    {
+      "file": "conference/CFP_poster.jpg",
+      "url": "https://ams.techfist.org/uploads/website/14/pages/cfp_eaa9ed15619b.jpg",
+      "origin": "download",
+      "bytes": 581161,
+      "sha256": "dfb6d55a1f7535c5b26f676a822691813f241aa6641e94ec9584addb1cde8e64"
+    },
+    {
+      "file": "conference/ieee_templates_mirror.html",
+      "url": "https://wifs2024.signalprocessingsociety.org/www.ieee.org/conferences/publishing/templates.html",
+      "origin": "download",
+      "bytes": 104005,
+      "sha256": "588b84589365048790dd4e0e5c01eb6e5639be69e88d48d127938a2ba5021130"
+    },
+    {
+      "file": "templates/IEEE_A4_INFORINO_reference.docx",
+      "url": "https://inforino.mpei.ru/Documents/conference-template-a4_2025.docx",
+      "origin": "download",
+      "bytes": 45650,
+      "sha256": "980aff8e9749f5f876e063fdcf83e0b26dac4a5fbfa55ab5ee03d11a59408de1"
+    },
+    {
+      "file": "literature/Anian_2608.26162.pdf",
+      "url": "https://arxiv.org/pdf/2608.26162v1",
+      "origin": "download",
+      "bytes": 11711078,
+      "sha256": "75a913ed6aed666e74bbd63840a0f85eec7f10a2c63de8ae8f936bc0e376753b"
+    },
+    {
+      "file": "literature/HealthBench_2505.08775.pdf",
+      "url": "https://cdn.openai.com/pdf/bd7a39d5-9e9f-47b3-903c-8b847ca650c7/healthbench_paper.pdf",
+      "origin": "download",
+      "bytes": 8758185,
+      "sha256": "d4897673fef79ae2e13b64228b221b3f6d062798ef9e8d5189c5908b7a9a8f8c"
+    },
+    {
+      "file": "templates/bare_conf.tex",
+      "origin": "existing TeX Live 2025 canonical IEEEtran distribution",
+      "source_path": "/usr/local/texlive/2025/texmf-dist/doc/latex/IEEEtran/bare_conf.tex",
+      "sha256": "cc4fa258aa90115ad6afbd8ca5555f448880b29a971398bf1a20ee5f240b45f7"
+    },
+    {
+      "file": "templates/IEEEtran.cls",
+      "origin": "existing TeX Live 2025 canonical IEEEtran distribution",
+      "source_path": "/usr/local/texlive/2025/texmf-dist/tex/latex/ieeetran/IEEEtran.cls",
+      "sha256": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7"
+    },
+    {
+      "file": "templates/IEEEtran.bst",
+      "origin": "existing TeX Live 2025 canonical IEEEtran distribution",
+      "source_path": "/usr/local/texlive/2025/texmf-dist/bibtex/bst/IEEEtran/IEEEtran.bst",
+      "sha256": "314f0ece704568faf827011bac498650691b2b5ee06320720830e782416d5a5f"
+    }
+  ],
+  "unavailable_downloads": [
+    {
+      "url": "https://www.ieee.org/content/dam/ieee-org/ieee/web/org/conferences/conference-template-a4.docx",
+      "result": "empty body; not retained"
+    },
+    {
+      "url": "https://www.ieee.org/content/dam/ieee-org/ieee/web/org/conferences/conference-latex-template.zip",
+      "result": "empty body; not retained"
+    },
+    {
+      "url": "https://ams.techfist.org/ICIICE/ethics",
+      "result": "web tool displayed heading without detailed policy text; terminal SSL timeout"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2608.25071",
+      "result": "terminal SSL timeout; bibliographic record verified online"
+    }
+  ]
+}

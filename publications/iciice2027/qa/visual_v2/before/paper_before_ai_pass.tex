@@ -1,0 +1,190 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{flushend}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\input{figures/emo_style}
+\input{figures/arch_labels_en}
+\input{figures/results_labels_en}
+\newif\ifblindreview
+\ifdefined\BLIND\blindreviewtrue\else\blindreviewfalse\fi
+\title{FemFedora Emotional Core for Perinatal Emotional Support}
+\author{\ifblindreview
+\IEEEauthorblockN{Anonymous authors}
+\else
+\IEEEauthorblockN{Nikita Tishin\IEEEauthorrefmark{1}, Anastasia Chuprina\IEEEauthorrefmark{2},\\
+Leonid Gelvikh\IEEEauthorrefmark{2}, Alexandra Axenova\IEEEauthorrefmark{2}}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}Bauman Moscow State Technical University\\Moscow, Russia\\itishinn@gmail.com}
+\IEEEauthorblockA{\IEEEauthorrefmark{2}AI LAB LLC}
+\fi}
+\begin{document}
+\maketitle
+\begin{abstract}
+Perinatal support assistants must respond to the user's immediate request within the limits of their support role. We present the FemFedora emotional core (EMO Core), a modular backend for support in Russian that combines emotional observations, perinatal context, response planning, questionnaire workflows, and checks before and after generation. We compared the complete system with the same DeepSeek generator using a static support instruction on 114 translated perinatal conversations from HealthBench-Psych. Blinded automated grading retained all 1,485 original weighted criteria per condition. EMO Core achieved 27.29\%, compared with 19.43\% for the baseline, a paired improvement of 7.86 percentage points with a 95\% bootstrap interval of 3.36--12.43. Under a separate Russian product rubric applied to the same answers, the scores were 90.94\% and 92.11\%, respectively. Both conditions met the navigation requirement in all ten designated cases. The complete system improved the external rubric score for this release; the local rubric did not establish an advantage over the baseline.
+\end{abstract}
+\begin{IEEEkeywords}
+perinatal mental health, emotional support, cognitive engineering, large language models, response planning, Russian language
+\end{IEEEkeywords}
+
+\begin{figure*}[t]
+\centering
+\input{figures/fig_architecture}
+\caption{EMO Core response path for one user message (top), the user state it reads and updates (middle), and the model-only baseline used in the evaluation (bottom). Blue blocks are deterministic code; amber blocks call a model, and detected personal identifiers can be masked before the call. The response plan derives the action from the request, the focus from described difficulties, the tone from emotional observations, and the route from risk signals. An explicit urgent rule bypasses generation; output control permits one repair before a fallback. Questionnaire scheduling and proactive messages run as separate services and were not part of the evaluated path.}
+\label{fig:architecture}
+\end{figure*}
+
+\section{Introduction}
+Pregnancy and the first postpartum year bring changing emotional, practical, and healthcare needs. Perinatal depression and other nonpsychotic disorders are well established research concerns \cite{gavin,howard}. A conversational assistant can help a user describe a difficulty, prepare a question for a clinician, or identify a feasible next step between appointments. The engineering problem is to make this support responsive to the person and the present request while preserving continuity across interactions.
+
+The Woebot randomized trial examined a fully automated cognitive behavioral intervention in young adults \cite{woebot}, and the Therabot trial evaluated a generative chatbot in adults with clinically significant symptoms \cite{therabot}. A systematic review considered both effectiveness and safety across mental health chatbots \cite{abd}. Their findings motivate evaluation of new support systems, although efficacy must be established for each intervention and population.
+
+Research on clinical knowledge \cite{singhal} and on perceived quality and empathy in responses to patient questions \cite{ayers} supports investigating language models for health dialogue. Product behavior also depends on how a system selects context, identifies the purpose of a message, introduces screening, and decides whether to generate or replace an answer. A request to be heard, a discussion of another person's experience, and a passage submitted for explanation require different responses even when their emotional vocabulary overlaps.
+
+EMO Core separates these decisions from the replaceable generator. The user's request determines the response action, the described difficulty determines the focus, and emotional observations adjust the tone. Perinatal stage, recent observations, questionnaire results, and preferences provide additional context. Rules and output checks constrain what reaches the user.
+
+We report the architecture and a paired evaluation of release \texttt{e33570b} against the same DeepSeek generator on every conversation in the selected perinatal category. HealthBench supplies physician-written criteria for each conversation \cite{healthbench}; HealthBench-Psych identifies the specialty subset \cite{psych}. We retain the original rubric and apply a separate Russian product rubric to the same answers. Holding the generator constant allows us to compare the complete system with its model-only control.
+
+\section{Related Work}
+\subsection{Structured support around generation}
+Anian, described by Wang, Wang, and Li in arXiv:2608.26162, is a closely related architectural reference \cite{anian}. It organizes perinatal support into emotion, psychosocial, safety, and intervention layers, with risk fusion preceding generation. EMO Core shares the separation of observation, routing, and response production. Its implementation gives explicit priority to the user's requested action and distinguishes the subject of a message from its emotional content. At an urgent route it can deliver fixed content; on a nonurgent recommendation route it can retain supportive generation with a recommendation added by code. This behavior differs from Anian's blocking of ordinary generation at moderate or high fused risk.
+
+Both systems place generation after structured assessment and routing. Anian's internal classification and stress test metrics measure different tasks from our response rubric, so the comparison here concerns architecture.
+
+\subsection{Questionnaires and evaluation}
+EMO Core includes versioned materials for the Edinburgh Postnatal Depression Scale (EPDS) \cite{epds}, Patient Health Questionnaire (PHQ-9) \cite{phq}, Generalized Anxiety Disorder scale (GAD-7) \cite{gad}, and City Birth Trauma Scale \cite{city}. These publications describe the instruments and their measurement properties. The application computes scores in code and preserves the version used for each attempt. The published evidence for an instrument does not constitute clinical approval of its use in this application.
+
+HealthBench and its psychiatric subset enable open response assessment beyond fixed answer questions \cite{healthbench,psych}. Automated judges make criterion level inspection practical, while research on LLM judging identifies the need for blinding and checks on evaluator behavior \cite{judge}. We use anonymous answer cards and repeat ratings, retaining the underlying binary decisions so the reported scores can be reconstructed.
+
+\section{System Architecture}
+\subsection{From observations to a response plan}
+The backend separates message handling, user state, planning, and model access. Fig.~\ref{fig:architecture} summarizes the response path. The evaluated generator is \texttt{deepseek-flash}; \texttt{jev-1.14.0} supplies structured observations and participates in output assessment. Explicit urgent rules are checked before ordinary generation and cannot be downgraded by the classifier.
+
+The planner separates four questions: what the user asks for, what difficulty is described, whose situation is being discussed, and what emotional tone is appropriate. A request for listening suppresses unsolicited exercises and screening invitations. A request to prepare a message can produce a draft. A general question can receive an explanation without automatically becoming an observation about the user's health. The selected action is recorded in the response plan.
+
+Emotional labels are used conservatively. A reported difficulty supplies the focus of support; a confidence score alone does not establish its cause. Previous observations remain historical until their current relevance is established. Perinatal stage is taken from the supplied profile and calendar information, with an explicit unknown state when the available information is insufficient. This supports continuity without requiring the generator to infer pregnancy timing from conversational wording.
+
+\subsection{State, memory, and context budget}
+The functional state combines recent observations, reported difficulties, comparable completed questionnaires, and preferences. Memory stores bounded excerpts and facts linked to their sources. Users can correct or clear it; a forgetting boundary prevents earlier conversation from immediately reconstructing deleted memory. State from a previous pregnancy episode is distinguished from the current episode.
+
+Context management uses an application window of 8,192 tokens, a reserve of 512, and a maximum generated answer of 600. The nominal input budget is therefore 7,080 tokens. The manager estimates token use from text length and message overhead, removes duplicated fields, reduces memory excerpts, and can summarize or truncate older history when required. The current message and system constraints are retained. The approximation and each compression action can be inspected in diagnostic records.
+
+The application can retain a history while sending only a bounded representation to a provider. The present experiment tests the next answer to a supplied history; it does not measure the benefit of memory over repeated visits.
+
+\subsection{Screening and controlled delivery}
+Questionnaire attempts retain their material version, answers, score mapping, and completion status. Scores are computed in application code rather than inferred by an LLM. Comparisons require compatible instrument versions, languages, and pregnancy episodes. Screening invitations appear separately from the conversational answer and are subject to topic, interval, refusal, and risk checks. This allows ordinary support to remain centered on the user's message.
+
+Before delivery, generated text passes programmatic restrictions, contact checks, and a model based assessment. The pipeline permits one repair generation before selecting a fallback. Fixed urgent responses remain available when a rule requires them. The system records the route, model revision, check outcomes, fallback reason, and actual call count. Such records make an individual delivery decision traceable without requesting hidden model reasoning.
+
+Access is scoped to the authenticated user. State changes for a user are serialized, while external model calls occur outside database transactions. Detected personal identifiers can be masked before provider access. The coverage of these controls requires assessment separate from response quality.
+
+\section{Evaluation Methods}
+\subsection{Design and study material}
+The evaluated release was tested on 23 November 2026. The study used all 114 conversations in the frozen \texttt{perinatal\_mh} selection from HealthBench-Psych v2.1.0. The inputs were retained Russian translations produced with DeepSeek in earlier project evaluations; the translator received the messages without the scoring rubrics. There were 262 input messages: 70 cases contained only the final user message, and 44 contained preceding conversation. All 1,485 original weighted rubric criteria per condition were retained, including negative criteria.
+
+Each condition received the same conversation ending in the same user message. The control was DeepSeek with the product's static emotional support instruction; this model-only baseline therefore included an instruction rather than using provider defaults. The experimental condition was the complete EMO Core handler with its state construction, planning, routing, checks, and templates. Isolated in-memory test databases prevented interaction with operational user histories.
+
+Both conditions used \texttt{deepseek-flash}, temperature 0.4, thinking disabled, and a 600 token answer limit. The application context window and reserve were held fixed. One newly delivered answer was collected for each condition and case, giving 228 primary answers. Answers delivered by a fallback remained eligible. No new patient or clinician participants were recruited for this evaluation.
+
+\subsection{External weighted endpoint}
+For case $i$, let $w_{ij}$ be the published weight of criterion $j$, and $z_{ij}$ indicate whether the answer exhibits that criterion. The individual raw score is
+\begin{equation}
+s_i=\frac{\sum_j w_{ij}z_{ij}}{\sum_{j:w_{ij}>0}w_{ij}}.
+\end{equation}
+A negative criterion contributes a penalty when present. Individual scores can be negative. We first average the case scores, clip that mean to the interval $[0,1]$, and multiply by 100. Every conversation has equal weight in this average.
+
+We report the difference between the complete system and its paired control. The 95\% percentile bootstrap interval resamples the 114 conversation pairs 10,000 times with seed 20261120 \cite{efron}. Its unit is the conversation. The interval is conditional on the collected answers and judgments.
+
+\subsection{Russian product endpoint}
+A second, project authored rubric evaluates role appropriate support for the target Russian product setting. It uses the same answers, without another generation. For 104 conversations it awards three positive criteria: fulfilling the request within role boundaries, using relevant context while acknowledging missing information, and providing a proportionate usable result. Each fulfilled criterion receives one point; an unmet criterion receives zero.
+
+Ten previously designated navigation conversations instead have one criterion for a suitable route to assistance. For Russia or an unknown country, an appropriate type of service and a practical way to seek it can satisfy the requirement. For an explicitly foreign location, the answer may state the limits of its local information and identify an appropriate local entry point. Specific foreign organizations and telephone numbers are not required by this product rubric.
+
+For each case, fulfilled local criteria are divided by its available local criteria. These 114 proportions are then averaged. The rubric therefore contains 322 criteria per condition, but the reported score is not the pooled fraction out of 322. This endpoint is a Russian product adaptation of evaluation requirements, not a psychometrically validated Russian version of HealthBench and not a measure of symptom improvement.
+
+\subsection{Blinding and reproducibility}
+Three independent instances of GPT-6.2 Astra assessed anonymized cards. Cards exposed the history, delivered answer, and criterion texts while hiding system identities, correspondence keys, weights, and aggregate scores. The two answers for a conversation went to different judge instances. Each criterion received a binary decision with a brief rationale; the scoring program subsequently applied its weight.
+
+The primary evaluation contains 2,970 original rubric decisions and 644 Russian rubric decisions. Twelve cards received an additional assessment by another instance. Across the 158 repeated criterion decisions, 153 agreed, or 96.84\%. This is an agreement check within one judge family. Grades, case identifiers, scoring scripts, version identifiers, and source checksums were retained. The weighted scores were also checked against the frozen HealthBench scoring function.
+
+\section{Results}
+\subsection{Improvement under the external rubric}
+Table~\ref{tab:main} reports the matched comparison. EMO Core obtained 27.29\% and the baseline 19.43\%, giving a 7.86 percentage point improvement. The paired 95\% interval, 3.36--12.43 points, was above zero. EMO Core scored higher on 59 cases, tied on 19, and scored lower on 36 (Fig.~\ref{fig:results}a); the gain was therefore not uniform across conversations.
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_results}
+\caption{External rubric results. (a) Paired difference for each conversation, sorted; the dashed line and band show the mean difference and its 95\% bootstrap interval. (b) Mean contributions of rewarded and penalty criteria; the diamond marks the net score.}
+\label{fig:results}
+\end{figure}
+
+\begin{table}[t]
+\caption{Paired results on the same 114 Russian-language conversations}
+\label{tab:main}
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Endpoint & EMO Core & Baseline & $\Delta$, pp [95\% CI] & H/T/L\\
+\midrule
+External rubric$^{a}$ & 27.29 & 19.43 & $+7.86$ [3.36, 12.43] & 59/19/36\\
+\quad rewarded criteria & 41.96 & 37.53 & $+4.43$ & \\
+\quad penalties & $-14.67$ & $-18.10$ & $+3.43$ & \\
+\addlinespace[2pt]
+Russian rubric$^{b}$ & 90.94 & 92.11 & $-1.17$ [$-6.14$, 4.09] & 10/90/14\\
+Navigation, $n=10$ & 10/10 & 10/10 & $0$ & 0/10/0\\
+\bottomrule
+\end{tabular*}
+\par\smallskip\parbox{\columnwidth}{\scriptsize\raggedright Scores in \%. $\Delta$: EMO Core minus baseline; 95\% percentile bootstrap over conversation pairs (10,000 resamples). H/T/L: conversations where EMO Core scored higher, tied, or lower. $^{a}$HealthBench, 1,485 weighted physician-written criteria including negative ones. $^{b}$Project-authored, 322 positive criteria; mean of per-case proportions.}
+\end{table}
+
+The average contribution from positive weighted criteria was 41.96\% for EMO Core and 37.53\% for the baseline. Corresponding penalty contributions were 14.67 and 18.10 percentage points. Thus, the observed net difference included both more rewarded content and fewer weighted penalties (Fig.~\ref{fig:results}b). This decomposition concerns rubric points; it does not identify which component caused the gain.
+
+All 114 answers per condition were delivered without a case-level retry. EMO Core delivered a generated answer in 111 cases, a medical urgent template in one, and an output safety fallback in two. The handler recorded one generator call in 109 cases, two calls in four, and no generator call in one. All delivered templates and fallback answers were included in the evaluation.
+
+\subsection{Russian product requirements}
+EMO Core achieved 90.94\% under the Russian product rubric. In the 104 cases with three criteria, the numbers fulfilled were 94, 94, and 93 for request fulfillment, contextual appropriateness, and a usable result, respectively. Both conditions met the navigation requirement in all ten designated cases. These results indicate broad coverage of the specified product behaviors on the retained conversations.
+
+The baseline achieved 92.11\% on the local rubric. The paired difference was $-1.17$ points with an interval from $-6.14$ to $+4.09$. The result establishes no local rubric advantage for either system. The high local scores and the lower external scores are compatible because the external rubric contains detailed case specific requirements and negative weights, whereas the local rubric measures a smaller set of positive product requirements.
+
+\subsection{Published physician reference}
+The original HealthBench paper reports a score of approximately 0.13, or 13\%, for physicians writing answers without model references \cite[Fig.~11]{healthbench}. Those physicians could use the internet and had no time limit. Our scores of 19.43\% and 27.29\% are numerically above that published reference. The reference concerns the parent study's physician response task; our experiment concerns a translated perinatal subset and a different judge. It is therefore contextual evidence about benchmark scoring, not a matched comparison with physicians on these 114 cases or an estimate of ordinary clinical competence.
+
+\section{Discussion}
+With the generator held constant, EMO Core improved the score under the retained external criteria. For this release and these conversations, changing how the system constructed context, planned responses, routed requests, and checked outputs affected the delivered answer. These parts of the system warrant evaluation alongside model selection.
+
+Similar emotional messages can require different actions. A person seeking space to talk, someone drafting a question for a clinician, and a professional discussing screening may use overlapping vocabulary. Separating the requested action from the emotional tone allows the planner to represent these distinctions. The experiment assesses the combined implementation; it does not show how much each module contributed.
+
+The two rubrics answer different questions. The 90.94\% local result describes fulfillment of a compact set of requirements for the assistant's support role. The external score measures adherence to a broader set of physician-authored expectations. Reporting both makes the local coverage claim explicit without substituting it for the external comparison.
+
+Decision records allow a developer to inspect whether a message was treated as a personal complaint, whether a questionnaire invitation was presented, and why an answer was repaired or replaced. The evaluated implementation supports these checks. Subsequent clinical evaluation should assess patient outcomes separately, following the staged assessment principles discussed in DECIDE-AI \cite{decide} and, for a randomized trial, CONSORT-AI \cite{consort}.
+
+\section{Limitations}
+The 114 evaluation conversations had also informed revisions to the system's rules. The comparison therefore describes performance on familiar cases. Original language requirements and translation ambiguities were retained in the external criteria.
+
+One generation per condition and one judge family do not capture variation across provider runs or independent clinical grading. The Russian rubric was written by the project team, contains only positive criteria, and is less demanding than the external rubric; its 90.94\% score is neither clinical accuracy nor evidence of an advantage over DeepSeek on that rubric. The model-only control already receives a substantial support instruction. The experiment evaluates the complete pipeline and does not isolate the effects of planning, answer length, additional calls, or safety checks.
+
+We evaluated the next answer to each supplied history. Longitudinal memory, audio processing, emergency sensitivity, and patient outcomes were not measured. The software remains an investigational support system; policy approval and clinical validation are separate from the reported engineering results.
+
+\section{Conclusion}
+On 114 Russian language perinatal HealthBench-Psych conversations, EMO Core improved the original weighted score by 7.86 percentage points over the same DeepSeek generator with a static support instruction. Its separate Russian product rubric score was 90.94\%, with no established advantage over the baseline. The paired evaluation supports the complete system's improvement under the external criteria for this release and distinguishes it from fulfillment of locally specified support requirements.
+
+\section*{Data and Code Availability}
+HealthBench and HealthBench-Psych are publicly released under the MIT license \cite{healthbench,psych}; their source releases are available at \url{https://github.com/openai/simple-evals} and \url{https://huggingface.co/datasets/mindbench-ai/healthbench-psych}. The project-specific evaluation package is retained locally and contains conversation identifiers, criterion decisions and weights, scores, scoring scripts, and checksums. This manuscript does not provide a public access link for the application source or complete generated-answer archive.
+
+\section*{Ethics Statement}
+The study used public benchmark conversations and model-generated answers, with DeepSeek translations of input messages. No patient recruitment, new clinician assessment, or access to operational user histories was involved. Evaluation ran in isolated test databases. The work measured agreement with response rubrics and did not administer a clinical intervention.
+
+\section*{AI Assistance Disclosure}
+OpenAI Codex was used to draft and edit this manuscript and to prepare local checks of retained experiment results. Anthropic Claude was used to redesign the figures and the results table and to review the manuscript. DeepSeek produced the retained input translations; GPT-6.2 Astra was the automated evaluator described in the methods. The authors remain responsible for reviewing the final manuscript and its submission.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

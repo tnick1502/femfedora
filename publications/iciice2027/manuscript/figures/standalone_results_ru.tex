@@ -1,0 +1,11 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{fontspec}\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Liberation Serif}}\usepackage{polyglossia}\setdefaultlanguage{russian}
+\usepackage{pgfplots}\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\input{emo_style}\input{results_labels_ru}
+\setlength{\columnwidth}{252pt}
+\begin{document}
+\begin{minipage}{252pt}\centering
+\input{fig_results}
+\end{minipage}
+\end{document}

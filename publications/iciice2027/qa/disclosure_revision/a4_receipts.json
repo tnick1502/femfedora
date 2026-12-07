@@ -1,0 +1,14 @@
+{
+  "EMO_Core_ICIICE2027": {
+    "pages": 6,
+    "sha256": "748e2f37ecc5c82e663aa5493d3b54c7fc1248d1b992d094289dc3efbed2aef2"
+  },
+  "EMO_Core_ICIICE2027_Blind": {
+    "pages": 6,
+    "sha256": "e3a072ea218b70c5c5fbdd9cc5d006577318b9867e78bfba41ca71d2b3a9fb65"
+  },
+  "EMO_Core_ICIICE2027_RU": {
+    "pages": 6,
+    "sha256": "ff4858838e18540e772b3bd15ce69da63d487f4b444990a755bc1fa0ea708f45"
+  }
+}

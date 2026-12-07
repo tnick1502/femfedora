@@ -1,0 +1,42 @@
+% English labels for fig_architecture.tex
+\def\LLaneEmo{EMO Core}\def\LLaneState{User state}\def\LLaneCtl{Baseline}
+\def\LIntakeT{Intake}
+\def\LIntakeB{message, history\\perinatal profile\\{\color{muted}scoped to the user}}
+\def\LUrgentT{Urgent rules}
+\def\LUrgentB{lexicon on raw text\\{\color{muted}cannot be downgraded by a model}}
+\def\LObsT{Observation}
+\def\LObsB{L1 emotions\\L2 difficulties\\request $\cdot$ subject}
+\def\LPlanT{Response plan}
+\def\LPlanB{\begin{tabular}{@{}r@{\,$\rightarrow$\,}l@{}}request & action\\ difficulty & focus ($\le$2)\\ emotion & tone\\ subject & whose state\\ risk & route\end{tabular}}
+\def\LGenT{Generation}
+\def\LGenB{replaceable generator\\{\color{muted}input $\le$7,080 tok.\\answer $\le$600 tok.}}
+\def\LOutT{Output control}
+\def\LOutB{rules $\cdot$ contacts\\model review\\{\color{muted}then fallback}}
+\def\LDelT{Delivery}
+\def\LDelB{answer\\screening hint\\{\color{muted}on a separate line}}
+\def\LRepair{$\le$1 repair}
+\def\LBypass{urgent route: fixed template, no generation}
+\def\LStageT{Perinatal stage}
+\def\LStageB{profile + calendar\\{\color{muted}or explicit unknown}}
+\def\LMemT{Memory}
+\def\LMemB{bounded excerpts\\sourced facts\\{\color{muted}user edits or clears}}
+\def\LHistT{Observation history}
+\def\LHistB{recent: 72\,h\\patterns: 30\,d\\{\color{muted}per pregnancy}}
+\def\LQuestT{Questionnaires}
+\def\LQuestB{EPDS $\cdot$ PHQ-9 $\cdot$ GAD-7\\City BiTS\\{\color{muted}scored in code; version kept}}
+\def\LRecT{Decision record}
+\def\LRecB{route $\cdot$ model revision $\cdot$ checks\\fallback reason $\cdot$ call count\\{\color{muted}no hidden model reasoning}}
+\def\LBus{functional state}
+\def\LOwn{own only}
+\def\LLogged{logged}
+\def\LCtlIn{same history}
+\def\LCtlGen{same generator\\+ static instruction}
+\def\LCtlOut{answer}
+\def\LCtlNone{no state, planning, routing or output checks}
+\def\LCtlSame{same settings}
+\def\LLegCode{deterministic code}
+\def\LLegModel{model call}
+\def\LLegStore{stored state}
+\def\LLegUrgent{urgent bypass}
+\def\LaneH{2.30}
+\def\StoreH{1.45}

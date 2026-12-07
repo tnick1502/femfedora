@@ -1,0 +1,65 @@
+{
+  "EN": {
+    "docx": "submission/FemFedora_ICIICE2027_EN.docx",
+    "sha256": "1cea1f2d0172d8532e5d2c9bd93741879d5b5d9a725dc888989ce576db59acdc",
+    "only_changed_package_part": "word/document.xml",
+    "changed_paragraphs": 1,
+    "requested_disclosure_exact_match": true,
+    "physician_rounded_reference_percent": 13,
+    "six_pages": true,
+    "all_other_document_content_unchanged": true,
+    "body_and_metadata_anonymized": false,
+    "visually_verified_changed_pages": [
+      "page-5.png"
+    ],
+    "previously_verified_pages_unchanged_pixel_for_pixel": [
+      "page-1.png",
+      "page-2.png",
+      "page-3.png",
+      "page-4.png",
+      "page-6.png"
+    ]
+  },
+  "RU": {
+    "docx": "submission/FemFedora_ICIICE2027_RU.docx",
+    "sha256": "3ed9b2c527689e5168afeec52f4eda933a00745722ee89907f5c9ffa4ae0cd94",
+    "only_changed_package_part": "word/document.xml",
+    "changed_paragraphs": 1,
+    "requested_disclosure_exact_match": true,
+    "physician_rounded_reference_percent": 13,
+    "six_pages": true,
+    "all_other_document_content_unchanged": true,
+    "body_and_metadata_anonymized": false,
+    "visually_verified_changed_pages": [
+      "page-6.png"
+    ],
+    "previously_verified_pages_unchanged_pixel_for_pixel": [
+      "page-1.png",
+      "page-2.png",
+      "page-3.png",
+      "page-4.png",
+      "page-5.png"
+    ]
+  },
+  "Blind": {
+    "docx": "submission/FemFedora_ICIICE2027_Blind.docx",
+    "sha256": "3fd008fa6b024ed38a3f51b245a0d5a709b3d2ab5d581d40178e8b12ed007a1b",
+    "only_changed_package_part": "word/document.xml",
+    "changed_paragraphs": 1,
+    "requested_disclosure_exact_match": true,
+    "physician_rounded_reference_percent": 13,
+    "six_pages": true,
+    "all_other_document_content_unchanged": true,
+    "body_and_metadata_anonymized": true,
+    "visually_verified_changed_pages": [
+      "page-5.png"
+    ],
+    "previously_verified_pages_unchanged_pixel_for_pixel": [
+      "page-1.png",
+      "page-2.png",
+      "page-3.png",
+      "page-4.png",
+      "page-6.png"
+    ]
+  }
+}

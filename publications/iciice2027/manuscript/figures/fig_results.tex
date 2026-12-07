@@ -1,0 +1,58 @@
+% Results figure (Fig. 2): (a) paired per-conversation differences on the external
+% rubric, (b) rewarded and penalty components of the weighted score.
+% Data: paired_diff_external.dat, built by make_figure_data.py from evidence/grades.csv.
+\makebox[\columnwidth][l]{\footnotesize\bfseries\color{ink}\RTitleA}\\[1pt]
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=4.3cm, scale only axis=false,
+  xmin=0, xmax=115, ymin=-64, ymax=80,
+  axis lines*=left, xtick=\empty, ytick={-50,-25,0,25,50,75},
+  tick label style={font=\scriptsize, text=muted}, tick style={draw=black!35},
+  ylabel={\RYlabA}, ylabel style={font=\scriptsize, text=ink, yshift=-3pt},
+  xlabel={\RXlabA}, xlabel style={font=\scriptsize, text=ink, yshift=4pt},
+  axis line style={draw=black!35}, clip=false,
+  ymajorgrids, grid style={draw=black!8, line width=0.3pt},
+]
+  \fill[emoBlue!13] (axis cs:0,3.36) rectangle (axis cs:115,12.43);
+  \draw[black!45, line width=0.4pt] (axis cs:0,0) -- (axis cs:115,0);
+  \addplot[ycomb, draw=ctrlGrey, line width=1.25pt, mark=none] table[x=rank, y=neg] {figures/paired_diff_external.dat};
+  \addplot[ycomb, draw=emoBlue,  line width=1.25pt, mark=none] table[x=rank, y=pos] {figures/paired_diff_external.dat};
+  \draw[emoBlueDark, line width=0.8pt, dash pattern=on 2.5pt off 1.5pt] (axis cs:0,7.86) -- (axis cs:115,7.86);
+  \node[font=\scriptsize, text=emoBlueDark, anchor=south west, align=left, inner sep=1pt] at (axis cs:1,52) {\RMeanLabel};
+  \draw[emoBlueDark, line width=0.4pt] (axis cs:14,51) -- (axis cs:14,9.2);
+  \node[font=\scriptsize, text=muted, anchor=north, inner sep=1pt] at (axis cs:18,-38) {\RLower};
+  \node[font=\scriptsize, text=muted, anchor=north, inner sep=1pt] at (axis cs:46,-6) {\RTied};
+  \node[font=\scriptsize, text=emoBlueDark, anchor=south, inner sep=1pt] at (axis cs:84,40) {\RHigher};
+\end{axis}
+\end{tikzpicture}\\[4pt]
+\makebox[\columnwidth][l]{\footnotesize\bfseries\color{ink}\RTitleB}\\[1pt]
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=2.75cm,
+  xmin=-26, xmax=52, ymin=0.5, ymax=2.62,
+  axis lines*=left, ytick={1,2}, yticklabels={\RRowBase,\RRowEmo},
+  xtick={-20,-10,0,10,20,30,40,50},
+  tick label style={font=\scriptsize, text=muted}, yticklabel style={font=\scriptsize, text=ink},
+  tick style={draw=black!35}, axis line style={draw=black!35}, clip=false,
+  xlabel={\RXlabB}, xlabel style={font=\scriptsize, text=ink, yshift=4pt},
+  xmajorgrids, grid style={draw=black!8, line width=0.3pt},
+]
+  % rewarded (right of zero) and penalties (left of zero); 2 pt gap at zero
+  \fill[emoBlue]      (axis cs:0.35,1.78) rectangle (axis cs:41.96,2.22);
+  \fill[emoBlue!35]   (axis cs:-14.67,1.78) rectangle (axis cs:-0.35,2.22);
+  \fill[ctrlGrey]     (axis cs:0.35,0.78) rectangle (axis cs:37.53,1.22);
+  \fill[ctrlGrey!40]  (axis cs:-18.10,0.78) rectangle (axis cs:-0.35,1.22);
+  \draw[black!55, line width=0.4pt] (axis cs:0,0.6) -- (axis cs:0,2.4);
+  % net score markers
+  \node[diamond, fill=ink, draw=white, line width=0.6pt, inner sep=0pt, minimum size=5.2pt] at (axis cs:27.29,2) {};
+  \node[diamond, fill=ink, draw=white, line width=0.6pt, inner sep=0pt, minimum size=5.2pt] at (axis cs:19.43,1) {};
+  \node[font=\scriptsize, text=ink, anchor=west, inner sep=1.5pt] at (axis cs:41.96,2) {\RRewEmo};
+  \node[font=\scriptsize, text=ink, anchor=west, inner sep=1.5pt] at (axis cs:37.53,1) {\RRewBase};
+  \node[font=\scriptsize, text=ink, anchor=west, inner sep=2pt] at (axis cs:-14.67,2) {\RPenEmo};
+  \node[font=\scriptsize, text=ink, anchor=west, inner sep=2pt] at (axis cs:-18.10,1) {\RPenBase};
+  \node[font=\scriptsize, text=white, anchor=east, inner sep=1pt] at (axis cs:26.0,2) {\RNetEmo};
+  \node[font=\scriptsize, text=white, anchor=east, inner sep=1pt] at (axis cs:18.1,1) {\RNetBase};
+  \node[font=\scriptsize\itshape, text=muted, anchor=south, inner sep=1.5pt] at (axis cs:21,2.22) {\RRewarded};
+  \node[font=\scriptsize\itshape, text=muted, anchor=south, inner sep=1.5pt] at (axis cs:-9,2.22) {\RPenalties};
+\end{axis}
+\end{tikzpicture}

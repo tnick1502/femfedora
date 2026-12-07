@@ -1,0 +1,19 @@
+{
+  "numeric_occurrences_in_prose": 121,
+  "numeric_values_and_counts_identical_en_ru": true,
+  "numeric_values_and_counts_preserved_from_baseline": true,
+  "baseline": "qa/disclosure_revision/before/manuscript/paper.tex",
+  "citation_groups_in_identical_order": 20,
+  "scientific_references": 18,
+  "references_with_urls": 18,
+  "equation_identical": true,
+  "section_hierarchy_matched": true,
+  "ai_disclosures_present": true,
+  "limitations_paragraphs": 3,
+  "data_code_and_ethics_sections_present": true,
+  "all_four_authors_in_author_versions": true,
+  "bibliography_sha256": "09b594553878394291cc4aa530fcf1279f6ebdc360570e6f7fb99dee7a368133",
+  "en_source_sha256": "d55aff337464b9a1250e4f829d4e29c0762ac812b7651d1280c2cf155eed7121",
+  "ru_source_sha256": "7234b67ed63e2bd2874156ee37d0e912f39d698404e5ff35272cbf13323d51cd",
+  "scope": "Deterministic consistency checks only; qualitative prose review is recorded separately."
+}

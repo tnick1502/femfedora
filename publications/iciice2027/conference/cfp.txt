@@ -1,0 +1,116 @@
+2nd International Conference on Integrated Intelligence and Cognitive Engineering · Article Management System Skip to content 
+ICIICE 
+Powered by Article Management System Submit a paper 
+About Call for Papers For Authors Peer Review Ethics Committee APC Speakers Sponsors 
+
+
+
+
+
+CONFERENCE · ICIICE 2027 
+2nd International Conference on Integrated Intelligence and Cognitive Engineering 
+conference.iciice@gmail.com, iciice@techfist.org 
+Dubai, UAE 27 Mar 2027 – 28 Mar 2027 Millennium Place Mirdif Hotel Submit a paper 
+
+
+Call for Papers 
+The 2027 International Conference on Integrated Intelligence and Cognitive Engineering (ICIICE) March 27-28, 2027 | Dubai, UAE 
+Call for Papers ↗ 
+The ICIICE 2027 organizing committee cordially invites researchers and practitioners to submit original research papers for the inaugural conference. ICIICE aims to be a premier platform for discussing the cutting-edge fusion of complex AI systems and human-centered design principles, hosted in the global innovation hub of Dubai. 
+
+Topics of interest include, but are not limited to: 
+Track 1: Foundations of Integrated Intelligence 
+Track Focus: core hardware, networking, and control principles that enable intelligent systems. 
+
+Distributed and Federated Learning 
+Hardware for AI and FPGA/ASIC Design for AI 
+Intelligent Control Systems and Automation 
+Multi-Agent Systems and Swarm Intelligence 
+Advanced Signal Processing for Communication and AI 
+Cloud-Edge AI Orchestration 
+Software-Defined Networking (SDN) and Network Function Virtualization (NFV) 
+Intelligent and 6G Communication Systems 
+High-Performance and Quantum Computing 
+
+Track 2: Advances in Cognitive Engineering 
+Track Focus: human-AI interface, interaction, and collaboration, ensuring systems are understandable, usable, and work synergistically with people. 
+
+Human-Computer Interaction (HCI) and User Experience (UX) 
+Explainable AI (XAI) and Interpretable Models 
+Augmented, Virtual, and Mixed Reality (AR/VR/MR) 
+Cognitive Robotics and Human-Robot Interaction 
+Brain-Computer Interfaces (BCI) 
+Human-in-the-Loop Systems 
+Trustworthy AI and Digital Ethics 
+Cyber-Physical System Security and Human Factors 
+Blockchain Technologies and Secure Transactions 
+
+Track 3: Applications and Synergies 
+Track Focus: practical impact and synergy of intelligent and cognitive technologies in solving real-world problems. 
+
+Smart Grids, Renewable Energy Systems, and Microgrids 
+AI for Power Electronics and Motor Drives 
+AI-Driven Autonomous Systems (Vehicles, Drones) 
+Intelligent Transportation Systems 
+Intelligent Systems in Healthcare and Medicine 
+Cognitive Engineering for Industry 4.0 and Smart Manufacturing 
+Cybersecurity for Critical Infrastructure 
+Digital Twins and Metaverse Technologies 
+Generative AI in Engineering Design and Scientific Discovery 
+
+Submission Link: https://ams.techfist.org/iciice2027 
+
+We look forward to receiving your contributions and welcoming you to Dubai. 
+
+Sincerely, 
+
+Prof. Dr. Montasir Qasymeh, 
+
+College of Engineering, Abu Dhabi University, UAE 
+
+General Chair, ICIICE 2027 
+
+
+Sponsors & partners 
+See all sponsors → 
+
+Call for papers Read the full call → 
+
+Key dates 
+Event 27 Mar 2027 – 28 Mar 2027 
+Submission deadline 27 Dec 2026 
+Acceptance notification 27 Jan 2027 
+APC 07 Feb 2027 
+Camera-ready 27 Feb 2027 
+Program Announcement 17 Mar 2027 
+
+Venue 
+Millennium Place Mirdif Hotel 
+Address: Mirdif Hills Avenue – 78th St – Dubai 
+Phone: +9714 605 7777 
+Email: h1018.Sales@millenniumhotels.com Open in maps → 
+
+
+
+ICIICE 
+conference.iciice@gmail.com, iciice@techfist.org Submit a paper 
+
+Explore 
+About 
+Call for Papers 
+Author Guidelines 
+Review Policy 
+Publication Ethics 
+Committee 
+APC 
+
+Key info 
+27 Mar 2027 – 28 Mar 2027 
+Submit by 27 Dec 2026 
+Dubai, UAE 
+
+© 2026 2nd International Conference on Integrated Intelligence and Cognitive Engineering. All rights reserved. Powered by Article Management System · Privacy 
+Top Bottom 
+
+
+Cookies on this site. We use cookies to keep you signed in and remember your preferences. By continuing, you agree to our We use cookies to keep you signed in. Privacy Policy . Got it 

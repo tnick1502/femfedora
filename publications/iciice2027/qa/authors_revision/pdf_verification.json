@@ -1,0 +1,65 @@
+{
+  "paper": {
+    "pages": 6,
+    "identity_tokens": [
+      "Tishin",
+      "Chuprina",
+      "Gelvikh",
+      "Axenova",
+      "itishinn",
+      "Bauman",
+      "AI LAB"
+    ],
+    "metadata": {
+      "/Producer": "pdfTeX-1.40.27",
+      "/Author": "",
+      "/Title": "",
+      "/Subject": "",
+      "/Creator": "LaTeX with hyperref",
+      "/Keywords": "",
+      "/CreationDate": "D:20261123135633+03'00'",
+      "/ModDate": "D:20261123135633+03'00'",
+      "/Trapped": "/False",
+      "/PTEX.Fullbanner": "This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) kpathsea version 6.4.1"
+    },
+    "unique_external_links": 20,
+    "all_fonts_embedded": true
+  },
+  "paper_blind": {
+    "pages": 6,
+    "identity_tokens": [],
+    "metadata": {
+      "/Producer": "pdfTeX-1.40.27",
+      "/Author": "",
+      "/Title": "",
+      "/Subject": "",
+      "/Creator": "LaTeX with hyperref",
+      "/Keywords": "",
+      "/CreationDate": "D:20261123135633+03'00'",
+      "/ModDate": "D:20261123135633+03'00'",
+      "/Trapped": "/False",
+      "/PTEX.Fullbanner": "This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) kpathsea version 6.4.1"
+    },
+    "unique_external_links": 20,
+    "all_fonts_embedded": true
+  },
+  "paper_ru": {
+    "pages": 6,
+    "identity_tokens": [
+      "Tishin",
+      "Chuprina",
+      "Gelvikh",
+      "Axenova",
+      "itishinn",
+      "АИ ЛАБ",
+      "Баумана"
+    ],
+    "metadata": {
+      "/Creator": "LaTeX with hyperref",
+      "/Producer": "xdvipdfmx (20250205)",
+      "/CreationDate": "D:20261123135753+03'00'"
+    },
+    "unique_external_links": 20,
+    "all_fonts_embedded": true
+  }
+}

@@ -1,0 +1,93 @@
+% EMO Core architecture figure (Fig. 1). Geometry only; all words come from
+% arch_labels_{en,ru}.tex, which also set \LaneH and \StoreH for the language.
+\begin{tikzpicture}[x=1cm, y=1cm, line join=round, line cap=round]
+\pgfmathsetmacro{\laneB}{0.25}
+\pgfmathsetmacro{\laneT}{\laneB+\LaneH}
+\pgfmathsetmacro{\laneM}{(\laneB+\laneT)/2}
+\pgfmathsetmacro{\bypassY}{\laneT+0.95}
+\pgfmathsetmacro{\repairY}{\laneT+0.52}
+\pgfmathsetmacro{\busY}{-0.27}
+\pgfmathsetmacro{\storeT}{-0.72}
+\pgfmathsetmacro{\storeB}{\storeT-\StoreH}
+\pgfmathsetmacro{\storeM}{(\storeT+\storeB)/2}
+\pgfmathsetmacro{\sepY}{\storeB-0.26}
+\pgfmathsetmacro{\ctlT}{\sepY-0.26}
+\pgfmathsetmacro{\ctlB}{\ctlT-0.98}
+\pgfmathsetmacro{\ctlM}{(\ctlT+\ctlB)/2}
+\pgfmathsetmacro{\legY}{\ctlB-0.45}
+
+% ---- lane labels (left gutter) -------------------------------------------
+\node[rotate=90, font=\scriptsize\bfseries, text=muted] at (0.2,\laneM) {\LLaneEmo};
+\node[rotate=90, font=\scriptsize\bfseries, text=muted] at (0.2,\storeM) {\LLaneState};
+\node[rotate=90, font=\scriptsize\bfseries, text=muted] at (0.2,\ctlM) {\LLaneCtl};
+\draw[black!18, line width=0.4pt] (0.0,\sepY) -- (18.08,\sepY);
+
+% ---- main lane -----------------------------------------------------------
+\emoStage{s1}{emo/blk}{0.55}{1.90}{1}{emoBlue}{\LIntakeT}{\LIntakeB}
+\emoStage{s2}{emo/blk}{2.77}{2.00}{2}{emoBlue}{\LUrgentT}{\LUrgentB}
+\emoStage{s3}{emo/llm}{5.09}{2.45}{3}{llmLine}{\LObsT}{\LObsB}
+\emoStage{s4}{emo/plan}{7.86}{3.30}{4}{emoBlueDark}{\LPlanT}{\LPlanB}
+\emoStage{s5}{emo/llm}{11.48}{2.15}{5}{llmLine}{\LGenT}{\LGenB}
+\emoStage{s6}{emo/blk}{13.95}{2.03}{6}{emoBlue}{\LOutT}{\LOutB}
+\emoStage{s7}{emo/blk}{16.30}{1.78}{7}{emoBlue}{\LDelT}{\LDelB}
+% model identifiers as pills on the bottom edge of the model-call blocks
+\node[emo/pill] at (6.315,\laneB+0.24) {jev-1.14.0};
+\node[emo/pill] at (12.555,\laneB+0.24) {deepseek-flash};
+
+\foreach \a/\b in {s1/s2, s2/s3, s3/s4, s4/s5, s5/s6, s6/s7}
+  \draw[emo/flow] (\a-e) -- (\b-w);
+
+% one repair: output control back to the generator
+\draw[emo/thin, draw=ink] (14.35,\laneT) .. controls (14.35,\repairY) and (13.2,\repairY) .. (13.2,\laneT);
+\node[font=\scriptsize, text=ink, fill=white, inner sep=1pt] at (13.775,\repairY-0.05) {\LRepair};
+
+% urgent bypass over the generative stages
+\draw[emo/urgent] (3.77,\laneT) -- (3.77,\bypassY) -- (17.19,\bypassY) -- (17.19,\laneT);
+\node[font=\scriptsize, text=urgRed, anchor=south, inner sep=1.5pt] at (10.48,\bypassY) {\LBypass};
+
+% ---- user state ----------------------------------------------------------
+\emoStore{t1}{0.55}{2.40}{\LStageT}{\LStageB}
+\emoStore{t2}{3.17}{2.40}{\LMemT}{\LMemB}
+\emoStore{t3}{5.79}{2.40}{\LHistT}{\LHistB}
+\emoStore{t4}{8.41}{3.20}{\LQuestT}{\LQuestB}
+\emoStore{t5}{13.95}{4.13}{\LRecT}{\LRecB}
+
+% state bus: stores feed the planner (nothing is stored on the generator side)
+\draw[line width=0.6pt, draw=muted] (1.75,\busY) -- (10.01,\busY);
+\foreach \x in {1.75, 4.37, 6.30, 10.01} \draw[line width=0.6pt, draw=muted] (\x,\storeT) -- (\x,\busY);
+\draw[emo/thin, line width=0.6pt] (8.60,\busY) -- (8.60,\laneB);
+\node[font=\scriptsize\itshape, text=muted, anchor=west, inner sep=1pt] at (8.67,{(\busY+\laneB)/2}) {\LBus};
+% observations are written back only when the message concerns the user herself
+\draw[emo/thin, draw=llmLine, line width=0.6pt, emo/halo] (7.25,\laneB) -- (7.25,\storeT);
+\node[font=\scriptsize\itshape, text=llmLine, anchor=west, inner sep=1pt] at (7.31,{(\busY+\storeT)/2}) {\LOwn};
+% every delivery leaves a decision record
+\draw[emo/thin, line width=0.6pt] (17.19,\laneB) -- (17.19,\storeT);
+\draw[emo/thin, line width=0.6pt] (14.97,\laneB) -- (14.97,\storeT);
+\node[font=\scriptsize\itshape, text=muted, anchor=west, inner sep=1pt] at (15.03,\busY) {\LLogged};
+
+% ---- model-only control used in the evaluation --------------------------
+\draw[emo/ctrl] (0.55,\ctlB) rectangle (2.45,\ctlT);
+\node[font=\scriptsize, text=ink, align=center, text width=1.7cm] at (1.50,\ctlM) {\LCtlIn};
+\draw[emo/llm] (11.48,\ctlB) rectangle (13.63,\ctlT);
+\node[font=\scriptsize, text=ink, align=center, text width=1.98cm,
+      execute at begin node=\setlength{\baselineskip}{8.2pt}] at (12.555,\ctlM) {\LCtlGen};
+\draw[emo/ctrl] (16.30,\ctlB) rectangle (18.08,\ctlT);
+\node[font=\scriptsize, text=ink, align=center, text width=1.6cm] at (17.19,\ctlM) {\LCtlOut};
+\draw[emo/flow, draw=ctrlGrey] (2.45,\ctlM) -- (11.48,\ctlM);
+\draw[emo/flow, draw=ctrlGrey] (13.63,\ctlM) -- (16.30,\ctlM);
+\node[font=\scriptsize\itshape, text=muted, anchor=south, inner sep=2pt] at (6.97,\ctlM) {\LCtlNone};
+\node[font=\scriptsize\itshape, text=muted, anchor=south, inner sep=2pt] at (14.965,\ctlM) {\LCtlSame};
+
+% ---- legend (chained left to right) -------------------------------------
+\begin{scope}[font=\scriptsize, text=ink, inner sep=0pt]
+  \node[emo/blk, minimum width=4.2mm, minimum height=2.2mm, anchor=west] (k1) at (0.55,\legY) {};
+  \node[anchor=west] (k1t) at ([xshift=1.2mm]k1.east) {\LLegCode};
+  \node[emo/llm, minimum width=4.2mm, minimum height=2.2mm, anchor=west] (k2) at ([xshift=7mm]k1t.east) {};
+  \node[anchor=west] (k2t) at ([xshift=1.2mm]k2.east) {\LLegModel};
+  \node[emo/store, rounded corners=1.5pt, minimum width=4.2mm, minimum height=2.2mm, anchor=west] (k3) at ([xshift=7mm]k2t.east) {};
+  \node[anchor=west] (k3t) at ([xshift=1.2mm]k3.east) {\LLegStore};
+  \coordinate (k4) at ([xshift=7mm]k3t.east);
+  \draw[emo/urgent] (k4) -- ++(0.6,0) coordinate (k4e);
+  \node[anchor=west] at ([xshift=1.2mm]k4e) {\LLegUrgent};
+\end{scope}
+\end{tikzpicture}
