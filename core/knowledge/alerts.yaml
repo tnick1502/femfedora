@@ -1,64 +1,190 @@
-# Красные флаги. trigger должен быть истинным; when (необязательно) подтверждает.
-# when неизвестно (нет свежего измерения) + if_unknown -> ядро просит измерить, а не молчит.
-# {fact: bp, field: sys, within_days: 1, gte: 140} — любое измерение за 1 календарный день.
-# Пороги и формулировки — ЧЕРНОВИК для проверки структуры, не клинический протокол.
+# Базовый слой маршрутизации для зарегистрированных наблюдений. Он работает и при отключённых
+# черновиках. status остаётся draft до медицинского выпуска всего профиля.
 alerts:
   - id: rf.bp_severe
-    version: 1
+    version: 2
     status: draft
+    baseline: true
     level: emergency
     trigger:
       any:
-        - {fact: bp, field: sys, within_days: 0, gte: 160}
-        - {fact: bp, field: dia, within_days: 0, gte: 110}
-    patient_text: "Очень высокое давление. Вызовите скорую помощь: 103 или 112."
-    source_refs: [{source: internal_draft}]
+        - {fact: bp, field: sys, within_hours: 24, gte: 160}
+        - {fact: bp, field: dia, within_hours: 24, gte: 110}
+    patient_text: "Показатели давления требуют неотложной оценки. Вызовите скорую помощь: 103 или 112."
+    source_refs: [{source: ru_preeclampsia_2024, section: "2.1, таблица 1"}]
 
   - id: rf.bp_high_after_20w
-    version: 1
+    version: 2
     status: draft
+    baseline: true
     level: urgent
     trigger:
-      all:
-        - {ga: {gte: 20w0d}}
-        - any:
-            - {fact: bp, field: sys, within_days: 1, gte: 140}
-            - {fact: bp, field: dia, within_days: 1, gte: 90}
-    patient_text: "Давление выше 140/90. Свяжитесь с врачом сегодня."
-    source_refs: [{source: internal_draft}]
+      any:
+        - {fact: bp, field: sys, within_hours: 24, gte: 140}
+        - {fact: bp, field: dia, within_hours: 24, gte: 90}
+    patient_text: "Зарегистрировано повышенное давление. Свяжитесь с врачом сегодня."
+    source_refs: [{source: ru_preeclampsia_2024, section: "1.5; 2.1"}]
 
   - id: rf.headache_after_20w
+    version: 2
+    status: draft
+    baseline: true
+    level: urgent
+    trigger: {symptom: headache, within_hours: 24}
+    when:
+      any:
+        - {fact: bp, field: sys, within_hours: 24, after_trigger: true, gte: 140}
+        - {fact: bp, field: dia, within_hours: 24, after_trigger: true, gte: 90}
+    if_unknown:
+      action: measure_bp
+      patient_text: "Измерьте давление после начала головной боли. При сильной боли или нарушении зрения обращайтесь за помощью сразу."
+    patient_text: "Головная боль и зарегистрированное повышение давления требуют срочной оценки. Свяжитесь с врачом сейчас."
+    source_refs: [{source: ru_preeclampsia_2024, section: "2.1"}]
+
+  - id: rf.neurological_warning
+    version: 2
+    status: draft
+    baseline: true
+    level: urgent
+    trigger:
+      any:
+        - {symptom: vision, within_hours: 24}
+        - {symptom: headache, within_hours: 24, min_severity: 3}
+    patient_text: "Сильная головная боль или нарушение зрения требуют срочной медицинской оценки. Не откладывайте обращение ради измерения давления."
+    source_refs: [{source: ru_preeclampsia_2024, section: "2.1, неврологические симптомы"}]
+
+  - id: rf.bp_neurological_emergency
     version: 1
     status: draft
+    baseline: true
+    level: emergency
+    trigger:
+      any:
+        - {symptom: vision, within_hours: 24}
+        - {symptom: headache, within_hours: 24, min_severity: 3}
+    when:
+      any:
+        - {fact: bp, field: sys, within_hours: 24, gte: 140}
+        - {fact: bp, field: dia, within_hours: 24, gte: 90}
+    patient_text: "Повышенное давление вместе с сильной головной болью или нарушением зрения требует неотложной оценки. Вызовите скорую помощь: 103 или 112."
+    source_refs: [{source: ru_preeclampsia_2024, section: "2.1, таблица 1"}]
+
+  - id: rf.reduced_fetal_movements
+    version: 2
+    status: draft
+    baseline: true
     level: urgent
     trigger:
       all:
-        - {ga: {gte: 20w0d}}
+        - {symptom: reduced_fetal_movements, within_hours: 24}
         - any:
-            - {symptom: headache, within_days: 1}
-            - {symptom: vision, within_days: 1}
-    when:
-      any:
-        - {fact: bp, field: sys, within_days: 0, gte: 140}
-        - {fact: bp, field: dia, within_days: 0, gte: 90}
-    if_unknown:
-      action: measure_bp
-      patient_text: "Головная боль после 20 недель: измерьте давление сейчас и внесите результат."
-    patient_text: "Головная боль и давление выше 140/90. Свяжитесь с врачом сегодня."
-    source_refs: [{source: internal_draft}]
+            - {fact: safety.movement_perception_established, eq: true}
+            - {symptom: reduced_fetal_movements, within_hours: 24, field: after_established, eq: true}
+            - {ga: {gte: 20w0d}}
+    patient_text: "Если привычные шевеления ослабли, стали реже или перестали ощущаться, незамедлительно обратитесь в акушерский стационар или женскую консультацию."
+    source_refs: [{source: mz_kr_normal_pregnancy, section: "2.2, оценка шевелений"}]
+
+  - id: rf.fetal_movements_context
+    version: 1
+    status: draft
+    baseline: true
+    level: contact_doctor
+    trigger: {symptom: reduced_fetal_movements, within_hours: 24}
+    when: {fact: safety.movement_context_unknown, eq: true}
+    patient_text: "Уточните срок и были ли раньше привычные шевеления. Если движения уже были привычными и стали слабее, не откладывайте обращение в акушерский стационар."
+    source_refs: [{source: mz_kr_normal_pregnancy, section: "2.2, оценка шевелений"}]
 
   - id: rf.bleeding
+    version: 2
+    status: draft
+    baseline: true
+    level: urgent
+    trigger: {symptom: bleeding, within_hours: 24}
+    patient_text: "Кровянистые выделения требуют срочной медицинской оценки. При обильном кровотечении вызовите скорую помощь."
+    source_refs: [{source: mz_kr_normal_pregnancy, section: "показания к госпитализации; приложение В"}]
+
+  - id: rf.heavy_bleeding
     version: 1
     status: draft
-    level: urgent
-    trigger: {symptom: bleeding, within_days: 1}
-    patient_text: "Кровянистые выделения. Свяжитесь с врачом; при обильном кровотечении вызовите скорую."
-    source_refs: [{source: internal_draft}]
+    baseline: true
+    level: emergency
+    trigger: {symptom: bleeding, within_hours: 24, min_severity: 3}
+    patient_text: "При обильном или сильном кровотечении немедленно вызовите скорую помощь: 103 или 112."
+    source_refs: [{source: mz_kr_normal_pregnancy, section: "показания к госпитализации; приложение В"}]
 
   - id: rf.nausea_severe
+    version: 2
+    status: draft
+    baseline: true
+    level: contact_doctor
+    trigger: {symptom: nausea, within_hours: 24, min_severity: 3}
+    patient_text: "Свяжитесь с врачом по поводу сильной тошноты или рвоты. Если не удаётся пить, обращайтесь за срочной помощью."
+    source_refs: [{source: mz_kr_normal_pregnancy, section: "2.1; приложение В"}]
+
+  - id: rf.vomiting_or_weight_loss
     version: 1
     status: draft
+    baseline: true
+    level: urgent
+    trigger:
+      any:
+        - {symptom: vomiting, within_hours: 24, field: episodes_last_24h, gt: 5}
+        - {symptom: vomiting, within_hours: 24, field: cannot_keep_fluids, eq: true}
+        - {symptom: recent_weight_loss, within_hours: 24, field: kg_lost_in_last_10_days, gt: 3}
+    patient_text: "Частая рвота, невозможность пить или заметная потеря массы требуют медицинской оценки сегодня."
+    source_refs: [{source: mz_kr_normal_pregnancy, section: "приложение В"}]
+
+  - id: rf.abdominal_pain_or_swelling
+    version: 1
+    status: draft
+    baseline: true
     level: contact_doctor
-    trigger: {symptom: nausea, within_days: 2, min_severity: 3}
-    patient_text: "Сильная тошнота или рвота. Если не удаётся пить, обратитесь к врачу."
-    source_refs: [{source: internal_draft}]
+    trigger:
+      any:
+        - {symptom: lower_abdominal_pain, within_hours: 24}
+        - {symptom: epigastric_pain, within_hours: 24}
+        - {symptom: face_or_hand_swelling, within_hours: 24}
+    patient_text: "Свяжитесь с врачом по поводу новых болей в животе или отёков. При сильной боли обращайтесь срочно."
+    source_refs: [{source: mz_kr_normal_pregnancy, section: "приложение В"}]
+
+  - id: rf.severe_abdominal_pain_or_fluid
+    version: 1
+    status: draft
+    baseline: true
+    level: urgent
+    trigger:
+      any:
+        - {symptom: lower_abdominal_pain, within_hours: 24, min_severity: 3}
+        - {symptom: epigastric_pain, within_hours: 24, min_severity: 3}
+        - {symptom: fluid_leak, within_hours: 24}
+    patient_text: "При сильной боли в животе или обильных водянистых выделениях обратитесь за срочной акушерской оценкой."
+    source_refs: [{source: mz_kr_normal_pregnancy, section: "показания к госпитализации; приложение В"}]
+
+  - id: rf.fever
+    version: 1
+    status: draft
+    baseline: true
+    level: contact_doctor
+    trigger: {symptom: fever, within_hours: 24, field: temperature_c, gt: 37.5}
+    patient_text: "Свяжитесь с врачом по поводу повышения температуры."
+    source_refs: [{source: mz_kr_normal_pregnancy, section: "приложение В"}]
+
+  - id: rf.epds_self_harm
+    signal_id: calc.epds
+    version: 2
+    status: draft
+    baseline: true
+    level: urgent
+    trigger: {fact: safety.epds_q10, within_hours: 168, gt: 0}
+    patient_text: "По вашему ответу нужна срочная оценка специалиста. Свяжитесь с ним сейчас. Если вы можете причинить себе вред прямо сейчас, вызовите экстренную помощь."
+    source_refs: [{source: cope_epds_2023, section: "оценка положительного ответа на пункт 10"}]
+
+  - id: rf.severe_hb
+    signal_id: calc.anaemia_who
+    version: 2
+    status: draft
+    baseline: true
+    level: urgent
+    trigger: {fact: lab.hb, within_hours: 168, lt: 70}
+    patient_text: "Зарегистрирован очень низкий гемоглобин. Свяжитесь с врачом сегодня для срочной оценки результата."
+    source_refs: [{source: who_haemoglobin_2024, section: "таблицы 3 и 4"}]

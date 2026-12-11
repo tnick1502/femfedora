@@ -4,6 +4,7 @@ import sys
 import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
@@ -26,11 +27,20 @@ def main():
     core = Core(arg("--db", f"sqlite:///{tempfile.mkdtemp()}/demo.db"), kb, default_components(kb))
     now = datetime.now(timezone.utc)
     t = lambda days=0, h=1: (now - timedelta(days=days, hours=h)).isoformat()
-    pid = core.create_pregnancy("woman-demo")
-    lmp = (now - timedelta(days=25 * 7 + 1)).date().isoformat()          # 25+1
+    subject = "woman-demo"
+    tz = ZoneInfo("Europe/Moscow")
+    pid = core.create_pregnancy(subject, tz.key)
+    episode = {"subject_id": subject, "episode_id": pid}
+    lmp = (now.astimezone(tz).date() - timedelta(days=25 * 7 + 1)).isoformat()  # 25+1
 
     core.ingest(pid, [
         {"concept": "dating.lmp", "value": {"date": lmp}, "observed_at": t(), "source_ref": "onb-lmp"},
+        {"concept": "timeline.fact", "value": {**episode, "code": "episode.profile", "value": "normal_singleton"},
+         "observed_at": t(), "source_ref": "onb-profile", "source": "doctor"},
+        {"concept": "timeline.fact", "value": {**episode, "code": "pathway.ogtt_eligible", "value": True},
+         "observed_at": t(), "source_ref": "onb-ogtt", "source": "doctor"},
+        {"concept": "timeline.visit", "value": {**episode, "visit_id": "first-visit", "booking": True},
+         "observed_at": t(days=106), "source_ref": "onb-first-visit", "source": "doctor"},
         {"concept": "person.birth_date", "value": "1991-04-02", "observed_at": t(), "source_ref": "onb-birth"},
         {"concept": "person.height_cm", "value": 1.68, "unit": "m", "observed_at": t(), "source_ref": "onb-h"},
         {"concept": "pregnancy.weight_pre_kg", "value": 64, "unit": "kg", "observed_at": t(), "source_ref": "onb-w"},
@@ -46,16 +56,23 @@ def main():
     print("нет:       ", [e.title for e in s.missing()])
     print("просрочено:", [f"{e.title} ({e.period})" for e in s.overdue()])
     print("скоро:     ", [f"{e.title} ({e.period})" for e in s.upcoming()])
-    print("гемоглобин по прикреплениям:", {e.id: e.status for e in s.timeline if e.check_id == "hb"})
+    print("общий анализ крови по окнам:", {e.period: e.status for e in s.timeline if e.check_id.startswith("kr288.cbc.")})
     print("риски недели:", {r.component_id: r.category or r.status for r in s.visible_risks()})
     print("что сделать:")
     for task in s.todo:
         print(f"  [{task.priority}] {task.title} — {'; '.join(task.why)}")
 
-    r = core.ingest(pid, [{"concept": "lab.ogtt", "value": {"g0": 92, "g60": 160, "g120": 130}, "unit": "mg/dL",
-                           "observed_at": t(h=3), "source_ref": "lab-202", "source": "lab"}])
+    r = core.ingest(pid, [{"concept": "timeline.result", "observed_at": t(h=3),
+                           "source_ref": "lab-202", "source": "lab", "value": {
+                               **episode, "result_id": "glucose-curve", "code": "lab.ogtt_75g",
+                               "value": {"g0": 5.2, "g60": 8.9, "g120": 7.2}, "unit": "mmol/L",
+                               "performed": True, "confirmation": "confirmed", "quality": "valid",
+                               "metadata": {"load_g": 75, "specimen_type": "venous_plasma", "preparation_valid": True,
+                                            "measurement_timepoints": [0, 60, 120]},
+                           }}])
     s = core.get_state(pid)
-    print("\nпришёл ОГТТ (в mg/dL):", s.value("lab.ogtt"), "ммоль/л")
+    print("\nпришёл ПГТТ:", s.value("lab.ogtt"), "ммоль/л")
+    print("статус окна ПГТТ:", next(e.status for e in s.timeline if e.check_id == "kr288.ogtt"))
     print("калькулятор ОГТТ (clinical_rules):", s.risk("calc.ogtt_who").category, s.risk("calc.ogtt_who").reasons)
     print("изменения для приложения:", [c["kind"] for c in r["changes"]])
     c = core.evaluate(pid, "ml.preterm_woman")

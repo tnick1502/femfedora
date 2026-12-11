@@ -4,7 +4,7 @@
 
 ## Как пользоваться этим файлом
 
-**Обновление v1.1 — приоритет временной шкалы.** Действующая целевая спецификация календаря находится в разделе 27 и в `core/knowledge/timeline.yaml` (формат `pregnancy-timeline/1.1`). Она содержит 89 подробно описанных позиций: 76 базовых и 13 новых; ещё 13 прежних риск-модулей сохранены отдельно как решения миграции. Прежняя сумма 76+13 в приложении C — другой, исторический набор. При расхождении сроков, применимости, методов или доказательств выполнения применяются раздел 27 и новый YAML. Описания фактически выполненных проверок в разделах 3 и 26 относятся к предыдущему срезу; новый протокол приведён в разделе 27.18. Существующий API v0.5 пока исполняет совместимую проекцию, а полному новому календарю требуется описанный адаптер.
+**Обновление v1.1 — приоритет временной шкалы.** Действующая целевая спецификация календаря находится в разделе 27 и в `core/knowledge/timeline.yaml` (формат `pregnancy-timeline/1.1`). Она содержит 89 подробно описанных позиций: 76 базовых и 13 новых; ещё 13 прежних риск-модулей сохранены отдельно как решения миграции. Прежняя сумма 76+13 в приложении C — другой, исторический набор. При расхождении сроков, применимости, методов или доказательств выполнения применяются раздел 27 и новый YAML. Описания фактически выполненных проверок в разделах 3 и 26 относятся к предыдущему срезу; исходный протокол проверки спецификации приведён в разделе 27.18. Адаптер рассчитывает недельное состояние по 89 позициям для приложения, зоны и консилиума. Внутренний API v2 возвращает полную врачебную проекцию в режиме preview.
 
 Этот файл определяет целевое поведение всего ядра. В нём собраны границы системы, данные, алгоритмы, клиническая применимость, reasoning, проверки ответа, ошибки, интеграция, миграция и приёмочные сценарии. Приложения содержат полный реестр 53 форм, все 89 исходных пунктов плана в историческом приложении C, 16 исходных тревожных правил и 12 ограничений. Они включены для трассировки полноты; запись в реестре сама по себе не активирует медицинское правило.
 
@@ -3670,7 +3670,7 @@ NICE NG25: диагностическая ветвь при симптомах �
 ## 27. Полная временная шкала v1.1 и договор внедрения
 
 
-Дата подготовки: 6 декабря 2026 года. Главный источник конфигурации: `core/knowledge/timeline.yaml`. Его формат — `pregnancy-timeline/1.1`, версия `1.1.0`. Документ дополняет полную логику ядра и задаёт конкретный договор для агента реализации.
+Главный источник конфигурации — `core/knowledge/timeline.yaml`, формат `pregnancy-timeline/1.1`, версия пакета `1.1.2`. Поправки и результаты проверки описаны в [протоколе повторного аудита](core_expert_followup_2026_12_07.md).
 
 ### 27.1. Что подготовлено
 
@@ -3690,6 +3690,7 @@ NICE NG25: диагностическая ветвь при симптомах �
 | `tools/validate_pregnancy_timeline.py` | Быстрая самостоятельная проверка спецификации с зависимостью только от PyYAML |
 | `tools/build_pregnancy_timeline_spec.py` | Воспроизводимая сборка из сохранённых данных и решений сверки |
 | `core/tests/test_timeline_spec.py` | Проверки границ, условий, полноты, качества и ошибочных конфигураций |
+| `core/tests/test_weekly_timeline.py` | Проверки рабочего журнала, недельной проекции, снапшота и API |
 | `docs/FemFedora_Core_Logic_v1.1.md` | Единый файл логики ядра с этим уточнением и полным YAML внутри |
 
 ### 27.3. Какие источники использованы
@@ -3705,7 +3706,9 @@ NICE NG25: диагностическая ветвь при симптомах �
 
 Название «рекомендации 2026» на пересказывающем сайте не меняет год первичного документа. В доступной проверке не доказано отсутствие более новой редакции. Поэтому YAML честно содержит `latest_revision_guaranteed=false`. Перед клинической активацией агент должен сверить действующую редакцию в рубрикаторе и зафиксировать результат. Дата планового пересмотра сама по себе не означает недействительность документа, а дата проверки ссылки не означает новое клиническое утверждение.
 
-Для RhD-ветви в этом календаре применён закреплённый профиль КР-288. Текст профильных КР резус-изоиммунизации 2024 найден по индексу издателя, но новая полная редакция не была получена этим инструментом для полного повторного сопоставления. Её пороги или интервалы не добавлялись в календарь под видом проверенных. При переходе на профиль 2024 необходимо отдельно проверить и разрешить отличия; смешивать их с КР-288 молча нельзя.
+Для RhD-ветви сверены КР-288 и профильные [КР-596 (2024), разделы 2.3 и 5.2](https://cr.minzdrav.gov.ru/view-cr/596_3).
+Для ПГТТ сверены [КР-841 (2024), раздел 2.3](https://cr.minzdrav.gov.ru/view-cr/841_1). Основное окно остаётся
+24+0–28+0. Позднее обследование по показаниям создаётся отдельным подписанным назначением до 32+0.
 
 ### 27.4. Исправления относительно картинок
 
@@ -3733,7 +3736,10 @@ NICE NG25: диагностическая ветвь при симптомах �
 
 Срок — целое число гестационных дней. Запись `33+6` означает 237 дней. Записи `33,6`, `33.6` и `20+7` недопустимы. Границы интервалов включительны, если схема не определяет иной смысл. Первый триместр — дни 0–97, второй — 98–195, третий в поддерживаемом антенатальном календаре — 196–293. Реальные 42+0 и далее не превращаются в 41 неделю: возвращается выход за область поддержки и врачебная оценка.
 
-Установленная датировка и её revision передаются из Temporal Engine. При передатировке пересчитываются текущие occurrences, а историческое решение сохраняет применённую тогда датировку. Календарь не устанавливает ПДР самостоятельно и не передатирует женщину по позднему УЗИ.
+Срок берётся из датировки журнала с revision. Поддерживаются ПМ с известной длиной цикла,
+датировка в окне скрининга I триместра, перенос эмбриона с указанным возрастом и подтверждённая врачом
+ПДР (`dating.established`). Поздняя биометрия сама по себе не передатирует беременность с известной ПМ.
+При передатировке текущие occurrences пересчитываются, а события предыдущих расчётов сохраняют их revision.
 
 `first_visit` — событие первого клинического визита, а не дата первого открытия приложения. Число `operational_due_after_days=14` задаёт организационный срок для обработки baseline-набора. Оно прямо помечено как не являющееся медицинским окном и не расширяет сроки скринингов.
 
@@ -3804,11 +3810,56 @@ NICE NG25: диагностическая ветвь при симптомах �
 
 Обязательный выход: item_id, occurrence_id, subject/episode, applicability, timing, fulfillment, точные границы, причина просрочки/пропуска, evidence_ids, source_refs, unresolved_inputs, required_action_ids, версия пакета, dating_revision и next_invalidation_at. Технический preview должен явно иметь `preview=true`.
 
-### 27.10. Совместимость с текущим v0.5
+### 27.10. Недельные проекции API
 
-Корневой `timeline.yaml` теперь содержит полный `items`-контракт и отдельные `weeks/trimesters/periods`, сохранённые для существующей реализации. `compatibility_projection.is_full_v1_1_schedule_execution=false` явно фиксирует границу. `load_kb` проверяет новую спецификацию при старте и включает весь документ в версию KB, но старый `timeline.py` продолжает рассчитывать именно совместимую проекцию.
+Встроенный адаптер `core/pregnancy_core/timeline_v11.py` рассчитывает все 89 позиций из `items` при сборке
+`PregnancyState`. В Python результат доступен как `state.timeline_v1_1`. Внутренний
+`GET /v2/episodes/{id}/state` возвращает его вместе с отдельно рассчитанными `alerts` и `pending_checks`.
+`GET /v2/episodes/{id}/timeline-events?after=…` отдаёт изменения предварительного расчёта по курсору.
+Доступ разрешён сервисным ключам с правом `doctor` или `*`; ключ может быть ограничен списком эпизодов.
+Авторизация отдельных пациенток остаётся у вызывающего сервиса. Блок `safety` указывает покрытие и полноту проверки зарегистрированных данных.
+Поля `safety_rules_loaded` и `safety_includes_draft` дополнительно показывают наличие правил и участие правил в статусе `draft`.
+API `/v1` использует те же результаты для приложения, состояния, зоны, контекста консилиума и пациентских событий.
+Полный набор врачебных позиций и его события доступны в API `/v2`. Историческая проекция сроков доступна для сравнения через
+`Core.get_state(id, legacy=True)`.
 
-Поэтому запуск старого API не доказывает, что в интерфейсе заработали все новые позиции. Агент должен реализовать адаптер раздела 9 и проверить его до переключения. Нельзя просто переименовать `items` в `periods`, включить `allow_draft` и назвать это клинически готовым календарём. Такая подстановка потеряет точные дни, события визитов, условия, составные результаты и индивидуальные назначения.
+В `week.windows` передаются пересечения точных окон с текущей акушерской неделей. Строка с ОГТТ на
+28-й неделе, например, имеет пересечение только в день 28+0. Поля `positions[].timing` и `fulfillment`
+показывают состояние на `as_of`. Переносимые вопросы за предыдущие недели указаны в `week.carryover_ids`.
+Позиция без необходимого визита или назначения имеет `occurrence_id: null`. Для планов с днями срока
+нужна текущая `dating_revision`. При передатировке относительный врачебный план ждёт подтверждения в
+новой датировке, а обследования пересчитываются по фактическому времени забора.
+
+Факты записываются через `POST /v1/pregnancies/{id}/observations`. Внешняя запись имеет привычные поля
+`concept`, `value`, `observed_at`, `source`, `source_ref` и `status`.
+`observed_at` передаётся с часовым поясом. Для результата это время обследования или забора,
+для назначения — время его подтверждения. Для результата, известного до клинической процедуры, отдельно
+передаётся время выдачи `reported_at`. Событие после текущего времени не участвует в расчёте. Внутри `value` обязательны `subject_id` и `episode_id`.
+Для исправления сохраняют `source` и `source_ref`. Отзыв записи использует `status: entered_in_error`. Для передачи намеренного
+возврата к прежнему значению указывается текущий `expected_facts_seq`. Повтор старой версии
+без этого поля не обращает более позднее исправление.
+
+| Концепт | Содержимое `value` дополнительно к идентификаторам |
+|---|---|
+| `timeline.fact` | `code`, `value`, опционально `valid_until`. Профиль `episode.profile` подтверждает врач значением `normal_singleton` или `specialist_required`. Без профиля позиции требуют уточнения. `pathway.ogtt_eligible` — решение профильного клинического маршрута. |
+| `timeline.visit` | `visit_id`, для первого фактического клинического визита `booking: true`. |
+| `timeline.result` | `result_id`, `code`, `value`, `performed`, `confirmation`, `quality`. В зависимости от обследования передаются `unit`, `specimen_id`, `study_id`, `visit_id`, `order_id`, `method`, `metadata`, `fetus_id`. Гестационный день вычисляет ядро. |
+| `timeline.order` | `order_id`, `item_id`, `issuer_id`, `indication`, `signature_verified: true` от доверенного медсервиса, `dating_revision`, `expected_method`, `schedule.start_day` и `schedule.end_day`. Для индивидуального повтора передаётся `schedule.interval_days`, для теста со сроком по методу — `schedule.assay_min_day`. |
+| `timeline.disposition` | `item_id`, `occurrence_id`, `action: declined/deferred`, для переноса дата `until`. |
+| `timeline.delivery` | `delivery_id`, `kind: delivery/pregnancy_loss`. Фиксирует время окончания антенатального этапа. Старые записи без `kind` означают роды. |
+
+В итоговом расчёте `result_id` уникален в эпизоде. Компоненты УЗИ связывает `study_id`, компоненты
+биохимической панели — `specimen_id`, показатели приёма — `visit_id`. Для регистрируемой профилактики
+подтверждённый результат антител связывается по `metadata.anti_rh_result_id`, а действующее назначение —
+по `metadata.clinician_order_id`. Ядро сравнивает время забора и выдачи отчёта со временем процедуры
+и проверяет дату и метод по назначению. Для валидированного исследования RhD плода передаётся
+`metadata.assay_validated: true`. Совместимые факты из старого журнала учитываются по карте алиасов
+и источнику. Полный состав и метод проверяются по фактически переданным метаданным. Заключение
+комбинированного скрининга связывается с измерениями через `metadata.component_result_ids`.
+Документированная группа крови и RhD до зачатия учитываются при `metadata.carried_forward_preconception: true`.
+Положительный результат СГБ сохраняет отдельное действие для передачи родовспомогательной команде.
+Для плановой профилактики требуется `metadata.prophylaxis_kind: scheduled_antenatal` и отчёт по
+антителам, выданный до процедуры. Отдельно передаются возможные сенсибилизирующие события для оценки врачом.
 
 13 прежних риск-модулей сохранены в `legacy_module_migration`: для каждого есть исходное определение и решение. Старые Fomin-пороги, лекарственные тактики и строки со ссылками `todo` не активируются автоматически. Серийная цервикометрия перенаправлена в проверенный пункт `ru.cervical_length.serial`.
 
@@ -3833,7 +3884,7 @@ python -m pytest core/tests tests/unit/clinical_rules -q
 
 В доступной среде Mac проектный venv не содержал Pydantic, поэтому фактические проверки выполнялись с уже установленными системными пакетами. Команда и реальные версии записаны в протоколе. Это не подменяет установку и проверку целевой pinned-сборки. Сетевой тест с локальным TCP bind исключён только из-за ограничения текущей среды; на целевом сервере он должен выполняться.
 
-Для разработки адаптера сначала реализовать: точные окна и target_day; first_visit/each_visit; repeat_interval; individual_repeat и orders; условия/RhD; полное распределение evidence; переход эпизода; проекции и уведомления. После каждого этапа запускать соответствующие golden-сценарии. Клиническую активацию выполнять после технической приёмки и документированного выпуска выбранной редакции пакета.
+Для технической приёмки запустить также `core/tests/test_weekly_timeline.py`. Клиническая активация следует за технической приёмкой и документированным выпуском выбранной редакции пакета.
 
 ### 27.12. Приёмочные сценарии, которые нельзя пропускать
 
@@ -3858,7 +3909,10 @@ python -m pytest core/tests tests/unit/clinical_rules -q
 
 ### 27.13. Граница готовности
 
-Готовы данные полного календаря, сверка изображений, схема, семантический валидатор, эталонные чистые функции и регрессии. Полный production-адаптер всех видов occurrences, глобальное распределение evidence, индивидуальная авторизация и клинически утверждённая активация не объявлены выполненными. Для агента это конкретные задачи с уже определёнными входами, выходами, алгоритмами и тестами.
+Рабочий предварительный расчёт использует обычный журнал, снапшот и ежедневную пересборку.
+Новый маршрут предназначен для технической приёмки. Клиническая активация в YAML выключена.
+Сервисные права, индивидуальная авторизация пациентки и медицинский выпуск пакета остаются отдельными
+уровнями целевой платформы.
 
 Далее в едином файле приведены все решения по фотографиям и весь YAML. Они являются самостоятельной спецификацией; искать недостающую бизнес-логику в старых разговорах не требуется.
 
@@ -4016,39 +4070,39 @@ python -m pytest core/tests tests/unit/clinical_rules -q
 
 | kr288.presentation | Положение и предлежащая часть плода | routine | {"kind":"each_visit","anchor_event":"antenatal.visit.completed","start_day":238,"start_range_days":[238,252],"selected_start_from":"clinician_plan","stop_event":"delivery.completed","occurrence_key":"visit_id","late_policy":"review_visit_gap"} | ["completion.kr288.presentation"] |
 
-| kr288.hcg_t1 | ХГ в крови (или моче) для диагностики беременности | indicated | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen"} | ["lab.hcg"] |
+| kr288.hcg_t1 | ХГ в крови (или моче) для диагностики беременности | indicated | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen","booking_latest_day":97} | ["lab.hcg"] |
 
-| kr288.hiv.1 | Антитела к ВИЧ-1/2 + антиген p24 (+ обследование партнёра) | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen"} | ["lab.hiv_ag_ab"] |
+| kr288.hiv.1 | Антитела к ВИЧ-1/2 + антиген p24 (+ обследование партнёра) | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen","booking_latest_day":195} | ["lab.hiv_ag_ab"] |
 
 | kr288.hiv.3 | Антитела к ВИЧ-1/2 + антиген p24 | routine | {"kind":"trimester","trimester":3,"start_day":196,"end_day":293,"stop_event":"delivery.completed","late_policy":"overdue_review"} | ["lab.hiv_ag_ab"] |
 
-| kr288.hbsag.1 | HBsAg (+ обследование партнёра) | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen"} | ["lab.hbsag"] |
+| kr288.hbsag.1 | HBsAg (+ обследование партнёра) | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen","booking_latest_day":195} | ["lab.hbsag"] |
 
 | kr288.hbsag.3 | HBsAg | routine | {"kind":"trimester","trimester":3,"start_day":196,"end_day":293,"stop_event":"delivery.completed","late_policy":"overdue_review"} | ["lab.hbsag"] |
 
-| kr288.hcv.1 | anti-HCV IgM+IgG (+ обследование партнёра) | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen"} | ["lab.anti_hcv"] |
+| kr288.hcv.1 | anti-HCV IgM+IgG (+ обследование партнёра) | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen","booking_latest_day":195} | ["lab.anti_hcv"] |
 
 | kr288.hcv.3 | anti-HCV IgM+IgG | routine | {"kind":"trimester","trimester":3,"start_day":196,"end_day":293,"stop_event":"delivery.completed","late_policy":"overdue_review"} | ["lab.anti_hcv"] |
 
-| kr288.syphilis.1 | Антитела к T. pallidum (+ обследование партнёра) | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen"} | ["lab.treponema_ab"] |
+| kr288.syphilis.1 | Антитела к T. pallidum (+ обследование партнёра) | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen","booking_latest_day":195} | ["lab.treponema_ab"] |
 
 | kr288.syphilis.3 | Антитела к T. pallidum | routine | {"kind":"trimester","trimester":3,"start_day":196,"end_day":293,"stop_event":"delivery.completed","late_policy":"overdue_review"} | ["lab.treponema_ab"] |
 
-| kr288.rubella | IgG/IgM к вирусу краснухи | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen"} | ["lab.rubella_igg","lab.rubella_igm"] |
+| kr288.rubella | IgG/IgM к вирусу краснухи | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen","booking_latest_day":195} | ["lab.rubella_igg","lab.rubella_igm"] |
 
-| kr288.smear.1 | Микроскопия влагалищного мазка (гонококк, трихомонады, грибы) | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen"} | ["lab.vaginal_smear_microscopy"] |
+| kr288.smear.1 | Микроскопия влагалищного мазка (гонококк, трихомонады, грибы) | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen","booking_latest_day":195} | ["lab.vaginal_smear_microscopy"] |
 
 | kr288.smear.3 | Микроскопия влагалищного мазка | routine | {"kind":"trimester","trimester":3,"start_day":196,"end_day":293,"stop_event":"delivery.completed","late_policy":"overdue_review"} | ["lab.vaginal_smear_microscopy"] |
 
 | kr288.abo_rh | Группа крови AB0 и резус (+ резус партнёра при Rh−) | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen"} | ["lab.abo_group","lab.rh_d"] |
 
-| kr288.anti_rh.1 | Антирезусные антитела | indicated | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen"} | ["lab.anti_rh_antibodies"] |
+| kr288.anti_rh.1 | Антирезусные антитела | indicated | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen","booking_latest_day":139,"late_booking_rhd_profile":true} | ["lab.anti_rh_antibodies"] |
 
 | kr288.anti_rh.2 | Антирезусные антитела | indicated | {"kind":"ga_window","start":"18+0","end":"20+0","start_day":126,"end_day":140,"bounds":"inclusive","early_tolerance_days":0,"late_tolerance_days":0,"late_policy":"missed_window_review"} | ["lab.anti_rh_antibodies"] |
 
 | kr288.anti_rh.3 | Антирезусные антитела | indicated | {"kind":"target_day","target_day":196,"label":"28+0","late_policy":"review_before_anti_d","has_automatic_clinical_expiry":false} | ["lab.anti_rh_antibodies"] |
 
-| kr288.cbc.1 | Общий анализ крови | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen"} | ["lab.cbc"] |
+| kr288.cbc.1 | Общий анализ крови | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen","booking_latest_day":97} | ["lab.cbc"] |
 
 | kr288.cbc.2 | Общий анализ крови | routine | {"kind":"trimester","trimester":2,"start_day":98,"end_day":195,"stop_event":"delivery.completed","late_policy":"overdue_review"} | ["lab.cbc"] |
 
@@ -4058,11 +4112,11 @@ python -m pytest core/tests tests/unit/clinical_rules -q
 
 | kr288.glucose_repeat | Повторное исследование глюкозы (исключить манифестный СД) | indicated | {"kind":"on_indication","anchor_event":"indication.confirmed","deadline_from":"clinician_order","late_policy":"overdue_review"} | ["lab.glucose_fasting_venous"] |
 
-| kr288.ogtt | ПГТТ с 75 г глюкозы | indicated | {"kind":"ga_window","start":"24+0","end":"28+0","start_day":168,"end_day":196,"bounds":"inclusive","early_tolerance_days":0,"late_tolerance_days":0,"late_policy":"missed_window_review"} | ["lab.ogtt_75g"] |
+| kr288.ogtt | ПГТТ с 75 г глюкозы | indicated | {"kind":"ga_window","start":"24+0","end":"28+0","start_day":168,"end_day":196,"bounds":"inclusive","early_tolerance_days":0,"late_tolerance_days":0,"late_policy":"missed_window_review","clinician_late_order_days":[197,223]} | ["lab.ogtt_75g"] |
 
 | kr288.tsh_tpo | ТТГ и АТ-ТПО | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen"} | ["lab.tsh","lab.tpo_antibodies"] |
 
-| kr288.ua.1 | Общий анализ мочи | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen"} | ["lab.urinalysis"] |
+| kr288.ua.1 | Общий анализ мочи | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen","booking_latest_day":97} | ["lab.urinalysis"] |
 
 | kr288.ua.2 | Общий анализ мочи | routine | {"kind":"trimester","trimester":2,"start_day":98,"end_day":195,"stop_event":"delivery.completed","late_policy":"overdue_review"} | ["lab.urinalysis"] |
 
@@ -4078,7 +4132,7 @@ python -m pytest core/tests tests/unit/clinical_rules -q
 
 | kr288.screen_t1_bio | Скрининг I триместра: св. β-ХГ + PAPP-A | routine | {"kind":"ga_window","start":"11+0","end":"13+6","start_day":77,"end_day":97,"bounds":"inclusive","early_tolerance_days":0,"late_tolerance_days":0,"late_policy":"missed_window_review"} | ["lab.papp_a_mom","lab.free_bhcg_mom"] |
 
-| kr288.us_early | УЗИ матки и придатков (до 9+6) / УЗИ плода (с 10+0) — диагностика беременности | indicated | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen"} | ["proc.us_early"] |
+| kr288.us_early | УЗИ матки и придатков (до 9+6) / УЗИ плода (с 10+0) — диагностика беременности | indicated | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen","booking_latest_day":97} | ["proc.us_early"] |
 
 | kr288.us_t1 | УЗИ плода в составе скрининга I триместра + PI маточных артерий | routine | {"kind":"ga_window","start":"11+0","end":"13+6","start_day":77,"end_day":97,"bounds":"inclusive","early_tolerance_days":0,"late_tolerance_days":0,"late_policy":"missed_window_review"} | ["proc.us_screening_t1","us.uterine_artery_pi"] |
 
@@ -4102,11 +4156,11 @@ python -m pytest core/tests tests/unit/clinical_rules -q
 
 | kr288.pelvimetry | Пельвиометрия | routine | {"kind":"trimester","trimester":3,"start_day":196,"end_day":293,"stop_event":"delivery.completed","late_policy":"overdue_review"} | ["proc.pelvimetry"] |
 
-| kr288.therapist.1 | Терапевт | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen"} | ["proc.consult/therapist"] |
+| kr288.therapist.1 | Терапевт | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen","booking_latest_day":195} | ["proc.consult/therapist"] |
 
 | kr288.therapist.3 | Терапевт | routine | {"kind":"trimester","trimester":3,"start_day":196,"end_day":293,"stop_event":"delivery.completed","late_policy":"overdue_review"} | ["proc.consult/therapist"] |
 
-| kr288.dentist.1 | Стоматолог | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen"} | ["proc.consult/dentist"] |
+| kr288.dentist.1 | Стоматолог | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen","booking_latest_day":195} | ["proc.consult/dentist"] |
 
 | kr288.dentist.3 | Стоматолог | routine | {"kind":"trimester","trimester":3,"start_day":196,"end_day":293,"stop_event":"delivery.completed","late_policy":"overdue_review"} | ["proc.consult/dentist"] |
 
@@ -4116,7 +4170,7 @@ python -m pytest core/tests tests/unit/clinical_rules -q
 
 | kr288.cardiologist | Кардиолог | indicated | {"kind":"on_indication","anchor_event":"indication.confirmed","deadline_from":"clinician_order","late_policy":"overdue_review"} | ["proc.consult/cardiologist"] |
 
-| kr288.psychologist.1 | Медицинский психолог | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen"} | ["proc.consult/psychologist"] |
+| kr288.psychologist.1 | Медицинский психолог | routine | {"kind":"first_visit","anchor_event":"antenatal.booking.completed","operational_due_after_days":14,"due_offset_is_clinical_window":false,"late_policy":"overdue_review","late_booking":"perform_applicable_baseline_without_recreating_t1_screen","booking_latest_day":195} | ["proc.consult/psychologist"] |
 
 | kr288.psychologist.3 | Медицинский психолог | routine | {"kind":"trimester","trimester":3,"start_day":196,"end_day":293,"stop_event":"delivery.completed","late_policy":"overdue_review"} | ["proc.consult/psychologist"] |
 
@@ -4126,7 +4180,7 @@ python -m pytest core/tests tests/unit/clinical_rules -q
 
 | kr288.vitd | Колекальциферол 500–1000 МЕ/сут (группа высокого риска гиповитаминоза D) | clinician_review | {"kind":"ongoing","start_day":0,"end_day":293,"stop_event":"delivery.completed"} | ["completion.kr288.vitd"] |
 
-| kr288.anti_d | Иммуноглобулин антирезус Rho(D) в/м по инструкции | clinician_review | {"kind":"ga_window","start":"28+0","end":"30+0","start_day":196,"end_day":210,"bounds":"inclusive","early_tolerance_days":0,"late_tolerance_days":0,"late_policy":"missed_window_review"} | ["proc.anti_d_given"] |
+| kr288.anti_d | Иммуноглобулин антирезус Rho(D) в/м по инструкции | clinician_review | {"kind":"ga_window","start":"28+0","end":"30+0","start_day":196,"end_day":210,"bounds":"inclusive","early_tolerance_days":0,"late_tolerance_days":0,"late_policy":"review_before_anti_d"} | ["proc.anti_d_given"] |
 
 | kr288.flu | Вакцинация против гриппа в сезон (II–III триместр; в группе риска — с I) | indicated | {"kind":"ongoing","start_day":98,"stop_event":"delivery.completed"} | ["proc.flu_vaccination"] |
 
@@ -4152,7 +4206,7 @@ python -m pytest core/tests tests/unit/clinical_rules -q
 
 | ru.nipt.offer | Обсуждение дополнительного НИПТ | optional | {"kind":"ongoing","start_day":70,"end_day":293,"stop_event":"delivery.completed"} | ["counseling.nipt"] |
 
-| ru.nipt.test | НИПТ по информированному выбору | optional | {"kind":"by_order","minimum_ga_from":"laboratory_assay_profile","stop_event":"delivery.completed"} | ["lab.nipt.report"] |
+| ru.nipt.test | НИПТ по информированному выбору | optional | {"kind":"by_order","minimum_ga_from":"laboratory_assay_profile","stop_event":"delivery.completed","absolute_min_day":70} | ["lab.nipt.report"] |
 
 | ru.fetal_rhd | Неинвазивное определение RhD плода | optional | {"kind":"by_order","minimum_ga_from":"laboratory_assay_profile","stop_event":"delivery.completed"} | ["lab.fetal_rhd"] |
 
@@ -4180,8 +4234,8 @@ python -m pytest core/tests tests/unit/clinical_rules -q
 ```yaml
 schema_version: pregnancy-timeline/1.1
 id: femfedora-pregnancy-timeline-ru
-version: 1.1.0
-prepared_on: '2026-12-06'
+version: 1.1.2
+prepared_on: '2026-12-07'
 language: ru
 jurisdiction: RU
 status: complete_implementation_specification
@@ -4217,6 +4271,25 @@ sources:
     sha256: f7b1fcbd87f4205bc04dae378ebb340143696bf83ac18fbdd702679d96f62a7c
     verified_on: '2026-12-06'
     verification_scope: publisher_link_and_archived_primary_full_text
+    latest_revision_guaranteed: false
+    clinical_activation_approved: false
+  ru_rhd_2024:
+    title: 'КР РФ: Резус-изоиммунизация. Гемолитическая болезнь плода'
+    year: 2024
+    publisher: Российское общество акушеров-гинекологов
+    official_registry_url: https://cr.minzdrav.gov.ru/view-cr/596_3
+    publisher_document_url: https://drive.google.com/file/d/1PQhB5yRhNCVoG2wGmRq8B7owVZf7nhhC/view
+    verified_on: '2026-12-07'
+    verification_scope: publisher_index_and_primary_document_sections_2_3_5_2
+    latest_revision_guaranteed: false
+    clinical_activation_approved: false
+  ru_gdm_2024:
+    title: 'КР РФ: Гестационный сахарный диабет'
+    year: 2024
+    publisher: Российская ассоциация эндокринологов и РОАГ
+    official_registry_url: https://cr.minzdrav.gov.ru/view-cr/841_1
+    verified_on: '2026-12-07'
+    verification_scope: official_registry_diagnostic_section
     latest_revision_guaranteed: false
     clinical_activation_approved: false
   submitted_images:
@@ -5232,6 +5305,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 97
   applies_if:
     fact: indication.kr288.hcg_t1
     eq: true
@@ -5269,6 +5343,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 195
   applies_if:
     const: true
   source_refs:
@@ -5341,6 +5416,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 195
   applies_if:
     const: true
   source_refs:
@@ -5413,6 +5489,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 195
   applies_if:
     const: true
   source_refs:
@@ -5485,6 +5562,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 195
   applies_if:
     const: true
   source_refs:
@@ -5557,6 +5635,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 195
   applies_if:
     const: true
   source_refs:
@@ -5593,6 +5672,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 195
   applies_if:
     const: true
   source_refs:
@@ -5679,6 +5759,7 @@ items:
     positive_or_negative_report_both_count_as_performed: true
     empty_payload_counts_as_completed: false
     unit_requirements: {}
+    allow_confirmed_preconception_report: true
   completion:
     result_is_not_clinical_normality: true
     one_result_per_occurrence: true
@@ -5701,12 +5782,16 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 139
+    late_booking_rhd_profile: true
   applies_if:
     fact: derived.rh_control_required
     eq: true
   source_refs:
   - source: ru_normal_2023
     section: Прил. Б; 2.3
+  - source: ru_rhd_2024
+    section: '2.3'
   evidence:
     codes: [lab.anti_rh_antibodies]
     require: all
@@ -5722,7 +5807,9 @@ items:
     automatic_reuse_across_repeat_occurrences: false
   status: source_checked_pending_clinical_activation
   patient_title: Анализ на антирезусные антитела
-  notes: ['Положительные антитела переводят в специализированный маршрут, а не в обычное повторение по календарю.']
+  notes: ['Положительные антитела переводят в специализированный маршрут, а не в обычное повторение по календарю.',
+    По КР-596 при позднем первом визите без предыдущего подтверждённого анализа создаётся отдельное исходное вхождение
+      в том же пункте.]
 - id: kr288.anti_rh.2
   concept: lab.anti_rh
   title: Антирезусные антитела
@@ -5750,6 +5837,8 @@ items:
   source_refs:
   - source: ru_normal_2023
     section: Прил. Б; 2.3 («в 18⁰–20⁰»)
+  - source: ru_rhd_2024
+    section: '2.3'
   evidence:
     codes: [lab.anti_rh_antibodies]
     require: all
@@ -5789,6 +5878,8 @@ items:
   source_refs:
   - source: ru_normal_2023
     section: Прил. Б; 2.3 («в 28⁰»)
+  - source: ru_rhd_2024
+    section: '2.3'
   evidence:
     codes: [lab.anti_rh_antibodies]
     require: all
@@ -5804,7 +5895,8 @@ items:
     automatic_reuse_across_repeat_occurrences: false
   status: source_checked_pending_clinical_activation
   patient_title: Анализ на антирезусные антитела
-  notes: ['Положительные антитела переводят в специализированный маршрут, а не в обычное повторение по календарю.']
+  notes: ['Положительные антитела переводят в специализированный маршрут, а не в обычное повторение по календарю.',
+    Поздний образец оценивается по связи с действующим назначением профилактики; исходная целевая дата не сдвигается.]
 - id: kr288.cbc.1
   concept: lab.cbc
   title: Общий анализ крови
@@ -5820,6 +5912,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 97
   applies_if:
     const: true
   source_refs:
@@ -5980,6 +6073,8 @@ items:
   source_refs:
   - source: ru_normal_2023
     section: Прил. Б; 2.3
+  - source: ru_gdm_2024
+    section: '2.3'
   evidence:
     codes: [lab.glucose_fasting_venous]
     require: all
@@ -6015,12 +6110,15 @@ items:
     early_tolerance_days: 0
     late_tolerance_days: 0
     late_policy: missed_window_review
+    clinician_late_order_days: [197, 223]
   applies_if:
     fact: derived.ogtt_eligible
     eq: true
   source_refs:
   - source: ru_normal_2023
     section: Прил. Б; 2.3 («в 24⁰–28⁰»)
+  - source: ru_gdm_2024
+    section: '2.3'
   evidence:
     codes: [lab.ogtt_75g]
     require: all
@@ -6038,7 +6136,8 @@ items:
   status: source_checked_pending_clinical_activation
   patient_title: Глюкозотолерантный тест
   notes: ['75 г; венозная плазма; точки 0/60/120 мин. Ветка завершения по диагностическому критерию определяется
-      профилем ГСД, пропуски не заполняются нормой.']
+      профилем ГСД, пропуски не заполняются нормой.', В отдельном маршруте ГСД по показаниям возможен подписанный
+      поздний план строго до 32+0; основное окно КР-288 сохраняется.]
 - id: kr288.tsh_tpo
   concept: lab.thyroid
   title: ТТГ и АТ-ТПО
@@ -6092,6 +6191,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 97
   applies_if:
     const: true
   source_refs:
@@ -6390,6 +6490,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 97
   applies_if:
     fact: indication.kr288.us_early
     eq: true
@@ -6842,6 +6943,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 195
   applies_if:
     const: true
   source_refs:
@@ -6914,6 +7016,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 195
   applies_if:
     const: true
   source_refs:
@@ -7092,6 +7195,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 195
   applies_if:
     const: true
   source_refs:
@@ -7269,7 +7373,7 @@ items:
     bounds: inclusive
     early_tolerance_days: 0
     late_tolerance_days: 0
-    late_policy: missed_window_review
+    late_policy: review_before_anti_d
   applies_if:
     all:
     - fact: derived.rh_control_required
@@ -7279,6 +7383,8 @@ items:
   source_refs:
   - source: ru_normal_2023
     section: Прил. Б; 5.2
+  - source: ru_rhd_2024
+    section: 2.3; 5.2
   evidence:
     codes: [proc.anti_d_given]
     require: all
@@ -7288,7 +7394,7 @@ items:
     positive_or_negative_report_both_count_as_performed: true
     empty_payload_counts_as_completed: false
     unit_requirements: {}
-    required_metadata: [anti_rh_sample_before_prophylaxis, clinician_order_id]
+    required_metadata: [anti_rh_sample_before_prophylaxis, clinician_order_id, anti_rh_result_id]
   completion:
     result_is_not_clinical_normality: true
     one_result_per_occurrence: true
@@ -7749,6 +7855,7 @@ items:
     kind: by_order
     minimum_ga_from: laboratory_assay_profile
     stop_event: delivery.completed
+    absolute_min_day: 70
   applies_if:
     fact: consent.nipt
     eq: true
@@ -7785,10 +7892,15 @@ items:
     minimum_ga_from: laboratory_assay_profile
     stop_event: delivery.completed
   applies_if:
-    fact: indication.fetal_rhd_test
-    eq: true
+    all:
+    - fact: indication.fetal_rhd_test
+      eq: true
+    - fact: derived.rh_control_required
+      eq: true
   source_refs:
   - source: ru_normal_2023
+    section: '2.3'
+  - source: ru_rhd_2024
     section: '2.3'
   evidence:
     codes: [lab.fetal_rhd]
@@ -8071,7 +8183,8 @@ items:
   status: source_checked_pending_clinical_activation
   patient_title: Завершённый комбинированный скрининг I триместра
   notes: [Родительское составное требование; общий occurrence/reuse_group=t1_combined разрешает использовать компоненты
-      для его дочерних пунктов без повторного исследования.]
+      для его дочерних пунктов без повторного исследования., Итоговый отчёт содержит ссылки на фактические результаты
+      компонентов этого скрининга.]
 constraints:
 - id: kr288.no.bio_screen_t2
   kind: not_routine
@@ -8909,7 +9022,7 @@ compatibility_projection:
   fields: [weeks, trimesters, periods]
   consumer: pregnancy_core_v0.5
   is_full_v1_1_schedule_execution: false
-  reason: Старое ядро понимает недельные periods; полный новый календарь определяется items и требует нового адаптера.
+  reason: Историческое сравнение через legacy=True; маршруты v1 и v2 рассчитывают сроки по items.
 ```
 
 
@@ -8940,7 +9053,7 @@ compatibility_projection:
       "const": "pregnancy-timeline/1.1"
     },
     "version": {
-      "const": "1.1.0"
+      "pattern": "^1\\.1\\.[0-9]+$"
     },
     "clinical_activation_approved": {
       "const": false
@@ -9423,7 +9536,7 @@ compatibility_projection:
 ### 27.19. Передача агенту
 
 
-Архив `output/FemFedora_Core_v1.1_agent_package.zip` содержит этот полный документ, YAML, JSON Schema, текущий код ядра, библиотеку форм, регрессии, первичные материалы и инструменты сборки. Начальная инструкция — `AGENT_START_HERE.md`; `PACKAGE_MANIFEST.json` связывает каждый включённый файл с SHA-256. В архиве сохранены относительные пути проекта.
+Архив `output/FemFedora_Core_v1.1_agent_package.zip` фиксирует срез на дату его сборки. В пакет входят полный документ, YAML, JSON Schema, код ядра, библиотека форм, регрессии, первичные материалы и инструменты сборки. Начальная инструкция — `AGENT_START_HERE.md`; `PACKAGE_MANIFEST.json` связывает каждый включённый файл с SHA-256. В архиве сохранены относительные пути проекта.
 
 
-После распаковки агент сначала запускает проверку YAML и контрольных сумм PDF, затем тесты, после этого реализует адаптер по разделу 27.9. Проверка preview-функций не считается проверкой полного API-календаря. Переключение на новый движок производится только после прохождения его приёмочных сценариев.
+При технической приёмке запустите проверку YAML и контрольных сумм PDF, затем тесты расчёта через журнал и API v2. Клиническое переключение требует медицинского выпуска пакета.

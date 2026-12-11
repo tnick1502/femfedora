@@ -54,18 +54,18 @@ def _merge(parts, attr):
     return list(dict.fromkeys(x for p in parts for x in getattr(p, attr)))
 
 
-def evaluate(cond: dict | None, ctx) -> Result:
+def evaluate(cond: dict | None, ctx, *, trigger_at=None) -> Result:
     if cond is None:
         return Result(True)
     if "all" in cond:
-        parts = [evaluate(c, ctx) for c in cond["all"]]
+        parts = [evaluate(c, ctx, trigger_at=trigger_at) for c in cond["all"]]
         if any(p.value is False for p in parts):
             return Result(False)
         if any(p.value is None for p in parts):
             return Result(None, unknown=_merge(parts, "unknown"))
         return Result(True, _merge(parts, "because"), evidence=_merge(parts, "evidence"))
     if "any" in cond:
-        parts = [evaluate(c, ctx) for c in cond["any"]]
+        parts = [evaluate(c, ctx, trigger_at=trigger_at) for c in cond["any"]]
         true = [p for p in parts if p.value is True]
         if true:
             return Result(True, _merge(true, "because"), evidence=_merge(true, "evidence"))
@@ -73,32 +73,45 @@ def evaluate(cond: dict | None, ctx) -> Result:
             return Result(None, unknown=_merge(parts, "unknown"))
         return Result(False)
     if "not" in cond:
-        inner = evaluate(cond["not"], ctx)
+        inner = evaluate(cond["not"], ctx, trigger_at=trigger_at)
         if inner.value is None:
             return inner
         return Result(not inner.value, [] if inner.value else [f"not({_desc(cond['not'])})"],
                       evidence=inner.evidence)
-    return _leaf(cond, ctx)
+    return _leaf(cond, ctx, trigger_at)
 
 
-def _leaf(leaf: dict, ctx) -> Result:
+def _row_ids(rows):
+    return list(dict.fromkeys(i for row in rows for i in row.get("evidence_ids", [row["id"]])))
+
+
+def _leaf(leaf: dict, ctx, trigger_at=None) -> Result:
     d = _desc(leaf)
     if "fact" in leaf:
         name, fld = leaf["fact"], leaf.get("field")
-        if "within_days" in leaf:
-            n = leaf["within_days"]
-            obs = ctx.recent(name, n)
+        if "within_days" in leaf or "within_hours" in leaf:
+            if "within_hours" in leaf:
+                n = leaf["within_hours"]
+                obs, label = ctx.recent_hours(name, n), f"за {n} ч."
+            else:
+                n = leaf["within_days"]
+                obs, label = ctx.recent(name, n), "сегодня" if n == 0 else f"за {n} дн."
+            if leaf.get("after_trigger") and trigger_at is not None:
+                obs = [o for o in obs if o["observed_at"] >= trigger_at]
+                label = "после начала симптома"
             if not obs:
-                return Result(None, unknown=[f"{name}: {'сегодня' if n == 0 else f'за {n} дн.'}"])
+                return Result(None, unknown=[f"{name}: {label}"])
             evaluated = []
             for o in obs:
                 value = o["value"].get(fld, MISSING) if fld and isinstance(o["value"], dict) else o["value"]
                 evaluated.append((o, _cmp(value, leaf) if usable(value) else None))
             hits = [o for o, ok in evaluated if ok is True]
-            if not hits and any(ok is None for _, ok in evaluated):
+            checked_pair = leaf.get("after_trigger") and name == "bp" and any(
+                isinstance(o["value"], dict) and {"sys", "dia"} <= o["value"].keys() for o in obs)
+            if not hits and not checked_pair and any(ok is None for _, ok in evaluated):
                 return Result(None, unknown=[name])
             return Result(bool(hits), [d] if hits else [],
-                          evidence=[o["id"] for o in hits or obs])
+                          evidence=_row_ids(hits or obs))
         value = ctx.value(name)
         if fld and isinstance(value, dict):
             value = value.get(fld, MISSING)
@@ -116,10 +129,14 @@ def _leaf(leaf: dict, ctx) -> Result:
         ok = _cmp(ctx.ga_days, {k: parse_ga(v) for k, v in leaf["ga"].items()})
         return Result(ok, [d] if ok else [])
     if "symptom" in leaf:
-        reports = ctx.recent(f"symptom.{leaf['symptom']}", leaf.get("within_days", 3))
+        concept = f"symptom.{leaf['symptom']}"
+        reports = (ctx.recent_hours(concept, leaf["within_hours"]) if "within_hours" in leaf
+                   else ctx.recent(concept, leaf.get("within_days", 3)))
         if "min_severity" in leaf:
             reports = [r for r in reports if (r["value"] or {}).get("severity", 0) >= leaf["min_severity"]]
-        return Result(bool(reports), [d] if reports else [], evidence=[r["id"] for r in reports])
+        if "field" in leaf:
+            reports = [r for r in reports if _cmp(r["value"].get(leaf["field"], MISSING), leaf) is True]
+        return Result(bool(reports), [d] if reports else [], evidence=_row_ids(reports))
     if "risk" in leaf:
         r = ctx.risk(leaf["risk"])
         if r is None or r.get("category") is None:

@@ -298,7 +298,7 @@ def test_urgent_api_does_not_require_configured_llm(env: tuple) -> None:
     core, clock, _ = env
     pid = new_pregnancy(core, clock)
     client = TestClient(create_app(core))
-    assert client.post(f"/v1/pregnancies/{pid}/consilium", json={}).status_code == 501
+    assert client.post(f"/v1/pregnancies/{pid}/consilium", json={}).json()["generation"] == "deterministic_fallback"
     core.ingest(pid, [obs("bp", {"sys": 165, "dia": 110}, clock, "bp-urgent", hours_ago=0)])
     response = client.post(f"/v1/pregnancies/{pid}/consilium", json={})
     assert response.status_code == 200 and response.json()["generation"] == "clinical_template"

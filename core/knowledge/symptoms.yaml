@@ -39,3 +39,14 @@ symptoms:
     related_alerts: [rf.headache_after_20w, rf.bp_high_after_20w, rf.bp_severe]
     patient_text: "Нарушение зрения во второй половине беременности требует срочной проверки давления."
     source_refs: [{source: internal_draft}]
+
+
+  - id: sym.reduced_fetal_movements
+    version: 1
+    status: draft
+    code: reduced_fetal_movements
+    label: "Изменение привычных шевелений"
+    related_alerts: [rf.reduced_fetal_movements, rf.fetal_movements_context]
+    clinician_text: "Уточнить срок, ощущались ли раньше привычные движения и когда они изменились."
+    patient_text: "Если движения, которые вы раньше ощущали, стали слабее или реже, требуется акушерская оценка."
+    source_refs: [{source: mz_kr_normal_pregnancy, section: "2.2, оценка шевелений"}]

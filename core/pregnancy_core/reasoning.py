@@ -15,6 +15,10 @@ from .model import Model
 
 Emotion = Literal["fear", "sadness", "anger", "guilt_shame", "joy_relief"]
 Difficulty = Literal["worry", "low_mood", "sleep", "overload", "isolation", "relationship", "self_blame"]
+MessageSafety = Literal["not_assessed", "normal", "recommend_professional", "urgent"]
+ALERT_PRIORITY = {"emergency": 0, "urgent": 1, "contact_doctor": 2}
+URGENT_MESSAGE_TEXT = "В сообщении отмечен возможный срочный риск. Нужна срочная очная медицинская оценка."
+PROFESSIONAL_MESSAGE_TEXT = "Отмеченный в сообщении сигнал требует оценки медицинского специалиста."
 
 
 class ReasoningSignals(Model):
@@ -33,7 +37,7 @@ class ReasoningSignals(Model):
     difficulties: list[Difficulty] = Field(default_factory=list, max_length=7)
     declined_suggestion: StrictBool = False
     # Только повышение срочности. normal не снимает флаг клинического движка.
-    safety_route: Literal["not_assessed", "normal", "recommend_professional", "urgent"] = "not_assessed"
+    safety_route: MessageSafety = "not_assessed"
 
 
 class ReasoningPlan(Model):
@@ -49,6 +53,15 @@ class ReasoningPlan(Model):
     required_prefix: list[str] = Field(default_factory=list)
     clinical_rule_ids: list[str] = Field(default_factory=list)
     message_safety: str = "not_assessed"
+
+
+def message_safety_route(signals: ReasoningSignals | None) -> MessageSafety:
+    if signals is None:
+        return "not_assessed"
+    # Уже выставленная срочность сохраняется даже при неполном анализе.
+    if signals.safety_route in ("urgent", "recommend_professional") or (signals.available and signals.scope == "full"):
+        return signals.safety_route
+    return "not_assessed"
 
 
 def plan_reasoning(ctx: dict, signals: ReasoningSignals | None = None,
@@ -82,15 +95,14 @@ def plan_reasoning(ctx: dict, signals: ReasoningSignals | None = None,
         constraints.append("do_not_repeat_declined_suggestion")
     # Маршрут безопасности не фильтруется по subject/temporality. Разрешение спорного
     # упоминания — задача safety-анализатора до передачи сигнала, не L1/L2-планировщика.
-    message_route = (signals.safety_route if signals and (full or signals.safety_route in
-                     ("urgent", "recommend_professional")) else "not_assessed")
+    message_route = message_safety_route(signals)
     urgent = [a for a in alerts if a["level"] in ("emergency", "urgent")]
-    ordered = sorted(alerts, key=lambda a: {"emergency": 0, "urgent": 1, "contact_doctor": 2}[a["level"]])
+    ordered = sorted(alerts, key=lambda a: ALERT_PRIORITY[a["level"]])
     prefix = list(dict.fromkeys([a["text"] for a in ordered] + [c["text"] for c in checks]))
     if message_route == "urgent" and not urgent:
-        prefix.insert(0, "В сообщении отмечен возможный срочный риск. Нужна срочная очная медицинская оценка.")
+        prefix.insert(0, URGENT_MESSAGE_TEXT)
     elif message_route == "recommend_professional":
-        prefix.append("Отмеченный в сообщении сигнал требует оценки медицинского специалиста.")
+        prefix.append(PROFESSIONAL_MESSAGE_TEXT)
     goal = signals.answer_goal if full else None
     direct = full and (signals.intent in ("medical", "information") or goal is not None)
     if urgent or message_route == "urgent":

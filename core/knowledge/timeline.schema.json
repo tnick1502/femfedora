@@ -21,7 +21,7 @@
       "const": "pregnancy-timeline/1.1"
     },
     "version": {
-      "const": "1.1.0"
+      "pattern": "^1\\.1\\.[0-9]+$"
     },
     "clinical_activation_approved": {
       "const": false

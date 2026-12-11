@@ -6,9 +6,12 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict
+
+from .timeline_models import WeeklyTimeline
 
 
 class Model(BaseModel):
@@ -21,6 +24,8 @@ class Meta(Model):
     engine_version: str = ""
     kb_version: str
     as_of_date: str
+    next_safety_check_at: datetime | None = None
+    timeline_retry_at: datetime | None = None
 
 
 class Dating(Model):
@@ -31,13 +36,14 @@ class Dating(Model):
     confidence: Literal["high", "low"] | None
     conflicts: list[dict]
     obs_id: int | None
+    unresolved: list[str] = []
 
 
 class Week(Model):
     ga_days: int
     label: str                    # "23+4"
     week: int                     # полные недели
-    trimester: Literal[1, 2, 3]
+    trimester: Literal[1, 2, 3] | None
     periods: list[str]            # активные периоды таймлайна
 
 
@@ -49,7 +55,8 @@ class Fact(Model):
     source: str
 
 
-Status = Literal["present", "missing", "overdue", "planned", "not_applicable", "needs_info", "declined", "deferred"]
+Status = Literal["present", "missing", "overdue", "missed_window", "planned", "not_applicable",
+                 "needs_info", "declined", "deferred", "unscheduled"]
 
 
 class Expectation(Model):
@@ -68,6 +75,10 @@ class Expectation(Model):
     late: bool = False            # закрыто фактом позже окна
     weeks_left: int | None = None
     starts_in_weeks: int | None = None
+    preview: bool | None = None
+    start_day: int | None = None
+    end_day: int | None = None
+    clinician_actions: list[str] = []
 
 
 class RiskCard(Model):
@@ -96,6 +107,9 @@ class Alert(Model):
     because: list[str]
     evidence: list[int]
     source_refs: list[dict]
+    incident_id: str | None = None
+    evidence_revisions: dict[int, str] = {}
+    life_status: Literal["current", "needs_followup"] = "current"
 
 
 class PendingCheck(Model):
@@ -150,8 +164,12 @@ class PregnancyState(Model):
     series: dict[str, list[dict]]
     conflicts: list[Conflict]
     timeline: list[Expectation]
+    timeline_v1_1: WeeklyTimeline | None = None
+    antenatal_closed: bool = False
     risks: list[RiskCard]
     alerts: list[Alert]
+    safety_followups: list[Alert] = []
+    safety_coverage: Literal["available", "baseline_only", "unavailable"] = "unavailable"
     pending_checks: list[PendingCheck]
     symptoms: list[Symptom]
     knowledge: list[KnowledgeRef]
@@ -168,7 +186,7 @@ class PregnancyState(Model):
         return [e for e in self.now() if e.status in ("missing", "needs_info")]
 
     def overdue(self) -> list[Expectation]:
-        return [e for e in self.timeline if e.status == "overdue"]
+        return [e for e in self.timeline if e.status in ("overdue", "missed_window")]
 
     def upcoming(self) -> list[Expectation]:
         return [e for e in self.timeline if e.when == "future" and e.starts_in_weeks is not None]

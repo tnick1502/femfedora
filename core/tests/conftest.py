@@ -66,7 +66,7 @@ def obs(concept, value, clock, ref, hours_ago=1, **kw):
 
 
 ANAMNESIS_NONE = {f"anamnesis.{k}": False for k in (
-    "prev_preterm_birth", "prev_preeclampsia", "chronic_hypertension", "pregestational_diabetes",
+    "prev_preterm_birth", "prev_preeclampsia", "nulliparous", "chronic_hypertension", "pregestational_diabetes",
     "kidney_disease", "autoimmune_disease", "family_history_pe", "previous_cesarean",
     "prev_gestational_hypertension", "pregnancy_interval_over_10y")}
 

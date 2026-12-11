@@ -58,7 +58,12 @@ def check_answers(form_id: str, answers: dict) -> None:
 
 def calculate(form_id: str, answers: dict):
     require_pregnancy_form(form_id)
-    return lib()[0].calculate_from_form(form_id, answers)
+    runtime, _ = lib()
+    if form_id == "calculate_epds":
+        from src.clinical_rules.clinical.questionnaires.calculate_epds.function import calculate_epds
+        arguments = runtime.prepare_arguments(form_id, answers)
+        return calculate_epds(**(arguments | {"protocol": "cope_2023"}))
+    return runtime.calculate_from_form(form_id, answers)
 
 
 def input_error():

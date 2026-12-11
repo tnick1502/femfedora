@@ -15,6 +15,7 @@ import urllib.request
 from typing import Protocol
 
 from .reasoning import ReasoningPlan, ReasoningSignals, plan_reasoning, reasoning_instructions
+from .zone import assess_zone
 
 PROMPT_VERSION = "consilium-v2"
 SYSTEM_RULES = """Ты участник консилиума по ведению беременности. Опирайся только на контекст ниже.
@@ -63,13 +64,16 @@ def run(ctx: dict, llm: LLM | None, *, task: str = "обзор недели", ro
     signals = ReasoningSignals.model_validate(signals) if signals is not None else None
     plan = plan_reasoning(ctx, signals, question)
     result = {"context_hash": ctx["context_hash"], "section_hashes": ctx["section_hashes"],
-              "reasoning_plan": plan.model_dump()}
+              "reasoning_plan": plan.model_dump(), "zone": assess_zone(ctx, signals, has_message=bool(question)).model_dump()}
     # Уже известный срочный сигнал возвращается без задержки и риска перефразирования LLM.
     if plan.action == "urgent_template":
         return {**result, "outputs": {"summarizer": "\n\n".join(plan.required_prefix)}, "reused": [],
-                "generation": "clinical_template"}
+                "generation": "clinical_template", "question_deferred_for_safety": bool(question)}
     if llm is None:
-        raise ValueError("Для несрочного консилиума нужен настроенный LLM")
+        message = ("Клинический вопрос требует оценки специалистом." if question
+                   else "Проверьте записи календаря и указанные действия.")
+        return {**result, "outputs": {"summarizer": "\n\n".join([*plan.required_prefix, message])},
+                "reused": [], "generation": "deterministic_fallback"}
     cache = {} if cache is None else cache
     outputs, reused = {}, []
     for role in roles:

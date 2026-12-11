@@ -16,7 +16,7 @@ import yaml
 from .conditions import leaves
 
 # Производные и «движковые» значения: что из них считается и какие концепты для этого нужно собрать.
-DATING = ["dating.lmp", "dating.us", "dating.ivf"]
+DATING = ["dating.lmp", "dating.us", "dating.ivf", "dating.established"]
 DERIVED_DEPS = {
     "derived.age_at_edd": ["person.birth_date", *DATING], "derived.bmi_pre": ["person.height_cm", "pregnancy.weight_pre_kg"],
     "derived.dating_confidence": DATING, "ga.days": DATING, "ga.week": DATING, "ga.trimester": DATING,
@@ -24,6 +24,8 @@ DERIVED_DEPS = {
 DERIVED = tuple(DERIVED_DEPS)
 STATUSES = {"draft", "reviewed", "retired"}
 FRESH = re.compile(r"^(window|once|\d+d)$")
+
+DRAFT_BUILTINS = {"calc.weight_gain", "ml.preterm_woman"}
 
 
 class KBError(ValueError):
@@ -44,6 +46,7 @@ class KB:
     calculators: dict       # id -> калькулятор из clinical_rules
     weeks: dict             # id -> текст недели
     items: dict = field(default_factory=dict)
+    allow_draft: bool = False
     providers: dict = field(default_factory=dict)   # концепт -> проверки (checks.yaml), которые его собирают
 
     def known(self, name: str) -> bool:
@@ -77,9 +80,9 @@ def load_kb(root, *, allow_draft: bool = False) -> KB:
 
     timeline = _yaml(root / "timeline.yaml")
     if timeline.get("schema_version") == "pregnancy-timeline/1.1":
-        from .timeline_spec import validate_timeline_spec
+        from .timeline_spec import load_timeline_spec
         try:
-            validate_timeline_spec(timeline)
+            timeline = load_timeline_spec(root / "timeline.yaml")
         except ValueError as error:
             raise KBError(f"полная спецификация таймлайна: {error}") from error
     for p in timeline["periods"]:
@@ -87,20 +90,38 @@ def load_kb(root, *, allow_draft: bool = False) -> KB:
         for k in ("expect", "risks", "know"):
             p.setdefault(k, [])
         p.setdefault("typical", {})
+    raw_items = {key: _yaml(root / f"{key}.yaml").get(field, []) for key, field in (
+        ("checks", "checks"), ("symptoms", "symptoms"), ("alerts", "alerts"),
+        ("consistency", "rules"), ("calculators", "calculators"))}
+    raw_items["weeks"] = [_md(p) for p in sorted((root / "weeks").glob("*.md"))]
+    admitted = {key: keep(rows) for key, rows in raw_items.items()}
+    if not allow_draft:
+        admitted["alerts"].extend(row for row in raw_items["alerts"]
+                                  if row["status"] == "draft" and row.get("baseline") is True)
+    keys = {"expect": ("checks", "id"), "typical": ("symptoms", "code"),
+            "know": ("weeks", "id"), "risks": ("calculators", "id")}
+    for field_name, (catalog, id_field) in keys.items():
+        excluded = {i[id_field] for i in raw_items[catalog]} - {i[id_field] for i in admitted[catalog]}
+        if field_name == "risks" and not allow_draft:
+            excluded |= DRAFT_BUILTINS
+        for period in timeline["periods"]:
+            value = period[field_name]
+            period[field_name] = ({k: v for k, v in value.items() if k not in excluded} if isinstance(value, dict)
+                                  else [k for k in value if k not in excluded])
+    excluded_alerts = {i["id"] for i in raw_items["alerts"]} - {i["id"] for i in admitted["alerts"]}
+    for symptom in admitted["symptoms"]:
+        if "related_alerts" in symptom:
+            symptom["related_alerts"] = [ref for ref in symptom["related_alerts"] if ref not in excluded_alerts]
     body = {
         "policy": _yaml(root / "kb.yaml")["policy"],
         "sources": _yaml(root / "sources.yaml")["sources"],
         "concepts": _yaml(root / "concepts.yaml")["concepts"],
         "timeline": timeline,
-        "checks": keep(_yaml(root / "checks.yaml").get("checks", [])),
-        "symptoms": keep(_yaml(root / "symptoms.yaml").get("symptoms", [])),
-        "alerts": keep(_yaml(root / "alerts.yaml").get("alerts", [])),
-        "consistency": keep(_yaml(root / "consistency.yaml").get("rules", [])),
-        "calculators": keep(_yaml(root / "calculators.yaml").get("calculators", [])),
-        "weeks": keep([_md(p) for p in sorted((root / "weeks").glob("*.md"))]),
+        **admitted,
+
     }
     version = hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()[:12]
-    kb = KB(version=version, **{**body, "checks": {c["id"]: c for c in body["checks"]},
+    kb = KB(version=version, allow_draft=allow_draft, **{**body, "checks": {c["id"]: c for c in body["checks"]},
                                 "symptoms": {s["code"]: s for s in body["symptoms"]},
                                 "calculators": {c["id"]: c for c in body["calculators"]},
                                 "weeks": {w["id"]: w for w in body["weeks"]}})

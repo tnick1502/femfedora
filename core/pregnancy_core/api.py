@@ -16,13 +16,18 @@ import json
 import logging
 import os
 from typing import Any
+from zoneinfo import ZoneInfoNotFoundError
 
-from fastapi import Depends, FastAPI, Header, HTTPException
-from pydantic import BaseModel
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt
 
+from .calendar_view import displayed_positions, public_tasks, safety_summary
 from . import consilium as cons
 from .clinical import pregnancy_forms
+from .model import Alert, PendingCheck
 from .reasoning import ReasoningSignals, plan_reasoning
+from .zone import ZoneAssessment
+from .timeline_models import WeeklyTimeline
 
 
 class Observation(BaseModel):
@@ -33,6 +38,14 @@ class Observation(BaseModel):
     source: str = "app"
     source_ref: str
     status: str = "final"
+    metadata: dict[str, StrictBool] | None = None
+    expected_facts_seq: StrictInt | None = Field(default=None, ge=0)
+
+
+class EpisodeKey(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    sources: list[str]
+    episodes: list[str] | None = None
 
 
 class NewPregnancy(BaseModel):
@@ -46,25 +59,52 @@ class ConsiliumRequest(BaseModel):
     signals: ReasoningSignals | None = None
 
 
+class ZoneRequest(BaseModel):
+    signals: ReasoningSignals | None = None
+    has_message: bool = False
+
+
+class WeeklyState(WeeklyTimeline):
+    facts_seq: int
+    kb_version: str
+    engine_version: str
+    alerts: list[Alert]
+    pending_checks: list[PendingCheck]
+    safety_rules_loaded: bool
+    safety_includes_draft: bool
+    safety: dict
+    safety_followups: list[Alert]
+
+
 log = logging.getLogger("pregnancy_core.api")
 
 
-def create_app(core, llm=None, api_keys: dict[str, list[str]] | None = None) -> FastAPI:
+def create_app(core, llm=None, api_keys: dict[str, list[str] | dict] | None = None) -> FastAPI:
     app = FastAPI(title="femfedora core", version=core.engine_version)
     if api_keys is None:
         log.warning("FEMCORE_API_KEYS не задан: API без авторизации, только для разработки")
 
-    def rights(x_api_key: str | None = Header(default=None)) -> set[str]:
+    scopes = {key: EpisodeKey(sources=value) if isinstance(value, list) else EpisodeKey.model_validate(value)
+              for key, value in (api_keys or {}).items()}
+
+    def rights(request: Request, x_api_key: str | None = Header(default=None)) -> set[str]:
         if api_keys is None:
             return {"*"}
-        if x_api_key not in api_keys:
+        scope = scopes.get(x_api_key)
+        if scope is None:
             raise HTTPException(401, "нужен действующий X-Api-Key")
-        return set(api_keys[x_api_key])
+        if scope.episodes is not None and request.path_params.get("pid") not in scope.episodes:
+            raise HTTPException(403, "сервисный ключ не имеет доступа к этому эпизоду")
+        return set(scope.sources)
 
     def admin(r: set[str] = Depends(rights)) -> set[str]:
         if "*" not in r:
             raise HTTPException(403, "нужен административный ключ")
         return r
+    def timeline_reader(r: set[str] = Depends(rights)) -> None:
+        if not {"*", "doctor"} & r:
+            raise HTTPException(403, "нужен клинический сервисный ключ")
+
     answers: dict = {}          # кэш ответов консилиума в памяти процесса; для нескольких воркеров — Redis/таблица
     last_hashes: dict = {}
 
@@ -77,7 +117,9 @@ def create_app(core, llm=None, api_keys: dict[str, list[str]] | None = None) -> 
     @app.get("/healthz")
     def health():
         core.db.q("SELECT 1")
-        return {"ok": True, "engine": core.engine_version, "kb": core.kb.version}
+        return {"ok": True, "engine": core.engine_version, "kb": core.kb.version,
+                "calendar_clinical_activation": core.kb.timeline.get("clinical_activation_approved", False),
+                "safety_rules_loaded": bool(core.kb.alerts)}
 
     @app.get("/v1/forms", dependencies=[Depends(rights)])
     def forms():
@@ -85,7 +127,10 @@ def create_app(core, llm=None, api_keys: dict[str, list[str]] | None = None) -> 
 
     @app.post("/v1/pregnancies", status_code=201, dependencies=[Depends(rights)])
     def create(body: NewPregnancy):
-        return {"id": core.create_pregnancy(body.person_id, body.tz)}
+        try:
+            return {"id": core.create_pregnancy(body.person_id, body.tz)}
+        except (ValueError, ZoneInfoNotFoundError):
+            raise HTTPException(422, "tz: нужен часовой пояс IANA") from None
 
     @app.post("/v1/pregnancies/{pid}/observations")
     def ingest(pid: str, body: list[Observation], r: set[str] = Depends(rights)):
@@ -96,7 +141,40 @@ def create_app(core, llm=None, api_keys: dict[str, list[str]] | None = None) -> 
 
     @app.get("/v1/pregnancies/{pid}/state", dependencies=[Depends(rights)])
     def state(pid: str):
-        return call(core.get_state, pid).model_dump()
+        recorded = call(core.get_state, pid)
+        public = recorded.model_dump(exclude={"timeline_v1_1": True, "meta": {"timeline_retry_at", "next_safety_check_at"}})
+        public["risks"] = [r.model_dump() for r in recorded.visible_risks()]
+        public["latest"] = {name: value for name, value in public["latest"].items() if not name.startswith("form.")}
+        public["timeline"] = displayed_positions(recorded, core.kb)
+        public["todo"] = [t.model_dump() for t in public_tasks(recorded, core.kb)]
+        public["safety"] = safety_summary(recorded)
+        for group in ("alerts", "safety_followups"):
+            for alert in public[group]:
+                alert.pop("evidence_revisions", None)
+        return public
+
+    @app.get("/v2/episodes/{pid}/state", dependencies=[Depends(timeline_reader)])
+    def weekly_state(pid: str) -> WeeklyState:
+        state = call(core.get_state, pid)
+        calendar = state.timeline_v1_1
+        if calendar is None:
+            if state.meta.timeline_retry_at:
+                raise HTTPException(503, {"code": "timeline_unavailable", "preview": True,
+                                          "alerts": [a.model_dump() for a in state.alerts],
+                                          "pending_checks": [p.model_dump() for p in state.pending_checks],
+                                          "safety": safety_summary(state),
+                                          "safety_followups": [a.model_dump() for a in state.safety_followups]})
+            raise HTTPException(404, "спецификация таймлайна v1.1 отсутствует")
+        return WeeklyState(**calendar.model_dump(), facts_seq=state.meta.facts_seq, kb_version=state.meta.kb_version,
+                           engine_version=state.meta.engine_version, alerts=state.alerts, pending_checks=state.pending_checks,
+                           safety_rules_loaded=bool(core.kb.alerts),
+                           safety_includes_draft=any(r["status"] == "draft" for r in core.kb.alerts),
+                           safety=safety_summary(state), safety_followups=state.safety_followups)
+
+    @app.get("/v2/episodes/{pid}/timeline-events", dependencies=[Depends(timeline_reader)])
+    def timeline_events(pid: str, after: int = 0):
+        call(core.get_state, pid)
+        return core.outbox(pid, after, preview=True)
 
     @app.get("/v1/pregnancies/{pid}/patient", dependencies=[Depends(rights)])
     def patient(pid: str):
@@ -108,18 +186,35 @@ def create_app(core, llm=None, api_keys: dict[str, list[str]] | None = None) -> 
             raise HTTPException(422, "view: consilium или clinician")
         return call(core.get_context, pid, view)
 
+    @app.get("/v1/pregnancies/{pid}/zone", dependencies=[Depends(rights)])
+    def recorded_zone(pid: str) -> ZoneAssessment:
+        return call(core.get_zone, pid)
+
+    @app.post("/v1/pregnancies/{pid}/zone", dependencies=[Depends(rights)])
+    def message_zone(pid: str, body: ZoneRequest) -> ZoneAssessment:
+        return call(core.get_zone, pid, body.signals, body.has_message)
+
     @app.post("/v1/pregnancies/{pid}/evaluate/{component_id}", dependencies=[Depends(rights)])
     def evaluate(pid: str, component_id: str):
-        return call(core.evaluate, pid, component_id).model_dump()
+        component = call(core.evaluate, pid, component_id)
+        if component.mode == "SHADOW":
+            raise HTTPException(404, "компонент недоступен через API")
+        return component.model_dump()
 
     @app.post("/v1/pregnancies/{pid}/consilium", dependencies=[Depends(rights)])
     def consilium(pid: str, body: ConsiliumRequest):
         ctx = call(core.get_context, pid, "consilium")
-        if llm is None and plan_reasoning(ctx, body.signals, body.question).action != "urgent_template":
-            raise HTTPException(501, "LLM не настроен: задайте FEMCORE_LLM_URL и FEMCORE_LLM_MODEL")
-        out = cons.run(ctx, llm, task=body.task, question=body.question, last_hashes=last_hashes.get(pid),
-                       cache=answers, signals=body.signals)
-        last_hashes[pid] = out["section_hashes"]
+        experimental = core.kb.allow_draft and api_keys is None and llm is not None
+        out = cons.run(ctx, llm if experimental else None, task=body.task, question=body.question,
+                       last_hashes=last_hashes.get(pid) if experimental else None,
+                       cache=answers if experimental else None, signals=body.signals)
+        latest = call(core.get_context, pid, "consilium")
+        if (latest["meta"]["facts_seq"], latest["context_hash"]) != (ctx["meta"]["facts_seq"], ctx["context_hash"]):
+            if plan_reasoning(latest, body.signals, body.question).action == "urgent_template":
+                return cons.run(latest, None, question=body.question, signals=body.signals)
+            raise HTTPException(409, {"code": "clinical_state_changed", "facts_seq": latest["meta"]["facts_seq"]})
+        if experimental:
+            last_hashes[pid] = out["section_hashes"]
         return out
 
     @app.get("/v1/pregnancies/{pid}/outbox", dependencies=[Depends(rights)])

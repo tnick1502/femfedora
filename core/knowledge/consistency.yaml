@@ -7,6 +7,6 @@ rules:
     when:
       all:
         - {fact: anamnesis.prev_preterm_birth, eq: true}
-        - {fact: anamnesis.previous_live_births, eq: 0}
-    names: [anamnesis.prev_preterm_birth, anamnesis.previous_live_births]
-    text: "указаны преждевременные роды в анамнезе, но 0 предыдущих живорождений"
+        - {fact: anamnesis.nulliparous, eq: true}
+    names: [anamnesis.prev_preterm_birth, anamnesis.nulliparous]
+    text: "указаны преждевременные роды в анамнезе, и одновременно указано отсутствие любых родов"

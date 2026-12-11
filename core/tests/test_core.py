@@ -13,7 +13,7 @@ from pregnancy_core.core import MIGRATIONS
 
 
 def tl(core, pid):
-    return {e.id: e for e in core.get_state(pid).timeline}
+    return {e.id: e for e in core.get_state(pid, legacy=True).timeline}
 
 
 # ---------------------------------------------------------------- кэш и тип состояния
@@ -82,16 +82,16 @@ def test_broken_component_breaks_only_its_card(env):
 def test_week_shows_what_is_present_and_missing(env):
     core, clock, _ = env
     pid = new_pregnancy(core, clock)                                     # 23+6, анкета заполнена
-    s = core.get_state(pid)
+    s = core.get_state(pid, legacy=True)
     assert (s.week.week, s.week.trimester) == (23, 2) and "w20-36" in s.week.periods
     assert {e.check_id for e in s.have()} == {"dating", "anamnesis", "body"}
     assert {e.check_id for e in s.missing()} == {"blood_group", "bp_week", "weight_2weeks", "wellbeing_week"}
     assert {e.check_id for e in s.overdue()} == {"first_visit_labs", "hb", "t1_screening", "t2_ultrasound"}
     assert [e.id for e in s.upcoming()] == ["ogtt@w24-28"]
     core.ingest(pid, [obs("bp", {"sys": 118, "dia": 76}, clock, "bp-1"), obs("wellbeing.checkin", {"mood": 4}, clock, "wb-1")])
-    assert {e.check_id for e in core.get_state(pid).missing()} == {"blood_group", "weight_2weeks"}
+    assert {e.check_id for e in core.get_state(pid, legacy=True).missing()} == {"blood_group", "weight_2weeks"}
     clock.advance(days=8)                                               # «за неделю» устарело
-    assert {"bp_week", "wellbeing_week"} <= {e.check_id for e in core.get_state(pid).missing()}
+    assert {"bp_week", "wellbeing_week"} <= {e.check_id for e in core.get_state(pid, legacy=True).missing()}
 
 
 def test_same_check_attached_several_times(env):
@@ -125,20 +125,22 @@ def test_deferred_until_date(env):
 def test_conditions_and_needs_info_and_decline(env):
     core, clock, _ = env
     pid = new_pregnancy(core, clock)
-    assert tl(core, pid)["rh_antibodies@w27-28"].status == "needs_info"           # резус неизвестен -> спросить
-    task = next(t for t in core.get_state(pid).todo if t.id == "blood_group")    # один пункт, две причины
-    assert "условие: Антирезусные антитела" in task.why and task.concepts == ["Резус-фактор"]
+    assert tl(core, pid)["rh_antibodies@w27-28"].status == "needs_info"
+    task = next(t for t in core.get_state(pid, legacy=True).todo if t.id == "blood_group")
+    assert "условие: Антирезусные антитела" in task.why
     core.ingest(pid, [obs("person.rh", "positive", clock, "q-rh")])
     assert tl(core, pid)["rh_antibodies@w27-28"].status == "not_applicable"
+    for code, value in (("episode.profile", "normal_singleton"), ("pathway.ogtt_eligible", True)):
+        core.ingest(pid, [obs("timeline.fact", {"subject_id": "woman-1", "episode_id": pid, "code": code,
+                                               "value": value}, clock, code, source="doctor")])
     cursor = core.outbox(pid)[-1]["id"]
-    clock.advance(days=2)                                                          # 24+1: начался период ОГТТ
+    clock.advance(days=2)
     assert core.tick() == 1
-    events = core.outbox(pid, cursor)
-    ogtt = next(e for e in events if e.get("item_id") == "ogtt@w24-28")
+    ogtt = next(e for e in core.outbox(pid, cursor) if ":kr288.ogtt:" in e.get("item_id", ""))
     assert (ogtt["kind"], ogtt["from"], ogtt["to"]) == ("timeline.status", "planned", "missing")
     core.ingest(pid, [obs("careplan.action", {"item": "ogtt@w24-28", "action": "declined", "reason": "отказ"}, clock, "a-1",
                           source="doctor")])
-    assert tl(core, pid)["ogtt@w24-28"].status == "declined"
+    assert next(e for e in core.get_state(pid).timeline if e.check_id == "kr288.ogtt").status == "declined"
 
 
 def test_clinician_custom_item(env):
@@ -169,8 +171,9 @@ def test_lab_result_is_evaluated_by_calculator(env):
     core, clock, _ = env
     pid = new_pregnancy(core, clock)
     clock.advance(days=8)                                                          # 25 нед.
-    r = core.ingest(pid, [obs("lab.ogtt", {"g0": 5.3, "g60": 9.0, "g120": 7.1}, clock, "ogtt-1", unit="mmol/L"),
-                          obs("lab.hb", 101, clock, "hb-25w")])
+    r = core.ingest(pid, [obs("lab.ogtt", {"g0": 5.3, "g60": 9.0, "g120": 7.1}, clock, "ogtt-1", unit="mmol/L", source="lab",
+                              metadata={"venous_plasma": True, "preparation_valid": True}),
+                          obs("lab.hb", 101, clock, "hb-25w", source="lab", metadata={"altitude_adjusted": True})])
     s = core.get_state(pid)
     assert (s.risk("calc.ogtt_who").category, s.risk("calc.ogtt_who").reasons) == ("gdm_criteria", ["gdm:fasting"])
     assert s.risk("calc.anaemia_who").category == "mild"                         # 101 г/л во II триместре
@@ -181,7 +184,7 @@ def test_lab_result_is_evaluated_by_calculator(env):
 def test_units_are_converted_before_the_calculator(env):
     core, clock, _ = env
     pid = new_pregnancy(core, clock)
-    core.ingest(pid, [obs("lab.hb", 6.5, clock, "hb-gdl", unit="g/dL", source="lab")])   # 65 г/л
+    core.ingest(pid, [obs("lab.hb", 6.5, clock, "hb-gdl", unit="g/dL", source="lab", metadata={"altitude_adjusted": True})])   # 65 г/л
     c = card(core, pid, "calc.anaemia_who")
     assert (c.category, c.urgent) == ("severe", True)
     assert "calc.anaemia_who" in {a.rule_id for a in core.get_state(pid).urgent()}
@@ -219,7 +222,7 @@ def test_unknown_anamnesis_is_insufficient_data_not_low(env):
 def test_contradiction_blocks_model(env):
     core, clock, _ = env
     pid = new_pregnancy(core, clock)
-    core.ingest(pid, [obs("anamnesis.previous_live_births", 0, clock, "q-births", hours_ago=0),
+    core.ingest(pid, [obs("anamnesis.nulliparous", True, clock, "q-anamnesis.nulliparous", hours_ago=0),
                       obs("anamnesis.prev_preterm_birth", True, clock, "q-anamnesis.prev_preterm_birth", hours_ago=0)])
     assert card(core, pid, "ml.preterm_woman").status == "MANUAL_REVIEW"
 
@@ -247,7 +250,8 @@ def test_headache_after_20w_asks_for_bp_then_alerts(env):
 def test_typical_symptom_comes_from_the_timeline(env):
     core, clock, _ = env
     pid = new_pregnancy(core, clock, lmp="2026-09-08")                             # 8+0
-    core.ingest(pid, [obs("symptom.headache", {"severity": 1}, clock, "s-1")])
+    core.ingest(pid, [obs("symptom.headache", {"severity": 1}, clock, "s-1"),
+                      obs("bp", {"sys": 115, "dia": 75}, clock, "bp-after", hours_ago=0)])
     sym = core.get_state(pid).symptoms[0]
     assert sym.assessment == "typical_for_term" and "первой половине" in sym.note
     view = core.get_patient_view(pid)
@@ -362,12 +366,18 @@ def test_workers_starting_together_migrate_once(tmp_path):
     assert not errors, errors
 
 
-def test_production_kb_refuses_to_reference_drafts():
-    with pytest.raises(KBError, match="не прошла фильтр draft"):   # в prod таймлайн может ссылаться только на reviewed
-        load_kb(ROOT / "knowledge")
+def test_reviewed_only_kb_starts_without_enabling_draft_attachments(tmp_path):
+    kb = load_kb(ROOT / "knowledge", allow_draft=False)
+    assert kb.alerts and all(r.get("baseline") for r in kb.alerts) and default_components(kb) == []
+    assert all(not p["expect"] and not p["risks"] for p in kb.timeline["periods"])
+    core = Core(f"sqlite:///{tmp_path / 'reviewed-only.db'}", kb, default_components(kb))
+    try:
+        pid = core.create_pregnancy("reviewed-only")
+        assert core.get_state(pid).timeline_v1_1.preview
+        assert core.get_zone(pid).clinical_coverage == "limited"
+    finally:
+        core.db.close()
 
-
-# ---------------------------------------------------------------- HTTP
 
 def test_http_flow(env):
     core, clock, _ = env
@@ -377,7 +387,7 @@ def test_http_flow(env):
     r = api.post(f"/v1/pregnancies/{pid}/observations", json=[
         {"concept": "dating.lmp", "value": {"date": "2026-05-20"}, "observed_at": t, "source_ref": "d1"},
         {"concept": "bp", "value": {"sys": 150, "dia": 95}, "unit": "mmHg", "observed_at": t, "source_ref": "b1"}]).json()
-    assert r["accepted"] == 2 and r["alerts"] and "Анамнез" in r["missing_now"]
+    assert r["accepted"] == 2 and r["alerts"] and r["safety"]["assessment_status"] == "incomplete"
     assert api.get(f"/v1/pregnancies/{pid}/patient").json()["week"]["label"] == "23+6"
     assert api.get(f"/v1/pregnancies/{pid}/state").json()["week"]["trimester"] == 2
     assert api.post(f"/v1/pregnancies/{pid}/evaluate/calc.ogtt_who").json()["attached"] == "по запросу"

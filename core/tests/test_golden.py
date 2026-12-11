@@ -29,7 +29,7 @@ def resolve(state, path: str):
 @pytest.mark.parametrize("case", CASES, ids=[c["id"] for c in CASES])
 def test_golden(case):
     facts = [{"id": i, "concept": f["concept"], "value": f["value"], "source": "golden", "status": "final",
-              "observed_at": datetime.fromisoformat(f["observed_at"])} for i, f in enumerate(case["facts"], 1)]
+              "observed_at": datetime.fromisoformat(f["observed_at"]), "metadata": f.get("metadata", {})} for i, f in enumerate(case["facts"], 1)]
     state = build_state(facts, KB, default_components(KB, preterm_predict=fake_predict([])),
                         today=date.fromisoformat(case["today"]), tz=case.get("tz", "Europe/Moscow"))
     doc = state.model_dump()

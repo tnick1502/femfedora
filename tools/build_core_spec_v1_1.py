@@ -51,8 +51,9 @@ def build_document() -> dict:
         "сохранены отдельно как решения миграции. Прежняя сумма 76+13 в приложении C — другой, исторический набор. "
         "При расхождении сроков, применимости, методов или доказательств выполнения применяются раздел 27 и новый YAML. "
         "Описания фактически выполненных проверок в разделах 3 и 26 относятся к предыдущему срезу; "
-        "новый протокол приведён в разделе 27.18. Существующий API v0.5 пока исполняет совместимую проекцию, "
-        "а полному новому календарю требуется описанный адаптер.\n\n"
+        "исходный протокол проверки спецификации приведён в разделе 27.18. "
+        "Адаптер рассчитывает недельное состояние по 89 позициям для приложения, зоны и консилиума. "
+        "Внутренний API v2 возвращает полную врачебную проекцию в режиме preview.\n\n"
     )
     base = base.replace("## Как пользоваться этим файлом\n\n", "## Как пользоваться этим файлом\n\n" + notice, 1)
     base = base.replace("26. Источники и протокол выполненной проверки\n", "26. Источники и протокол выполненной проверки\n27. Полная временная шкала v1.1 и договор внедрения\n", 1)
@@ -80,8 +81,8 @@ def build_document() -> dict:
                   "Протокол описывает выполненные проверки. Он не подтверждает клиническое качество на пациентках, работу живой LLM или приёмку целевой PostgreSQL/pinned-сборки.\n",
                   "```json\n" + RECEIPT.read_text().rstrip() + "\n```",
                   "\n### 27.19. Передача агенту\n",
-                  "Архив `output/FemFedora_Core_v1.1_agent_package.zip` содержит этот полный документ, YAML, JSON Schema, текущий код ядра, библиотеку форм, регрессии, первичные материалы и инструменты сборки. Начальная инструкция — `AGENT_START_HERE.md`; `PACKAGE_MANIFEST.json` связывает каждый включённый файл с SHA-256. В архиве сохранены относительные пути проекта.\n",
-                  "После распаковки агент сначала запускает проверку YAML и контрольных сумм PDF, затем тесты, после этого реализует адаптер по разделу 27.9. Проверка preview-функций не считается проверкой полного API-календаря. Переключение на новый движок производится только после прохождения его приёмочных сценариев.\n"])
+                  "Архив `output/FemFedora_Core_v1.1_agent_package.zip` фиксирует срез на дату его сборки. В пакет входят полный документ, YAML, JSON Schema, код ядра, библиотека форм, регрессии, первичные материалы и инструменты сборки. Начальная инструкция — `AGENT_START_HERE.md`; `PACKAGE_MANIFEST.json` связывает каждый включённый файл с SHA-256. В архиве сохранены относительные пути проекта.\n",
+                  "При технической приёмке запустите проверку YAML и контрольных сумм PDF, затем тесты расчёта через журнал и API v2. Клиническое переключение требует медицинского выпуска пакета.\n"])
     body = "\n\n".join(parts).rstrip() + "\n"
     json_blocks = re.findall(r"^```json\n(.*?)^```", body, re.DOTALL | re.MULTILINE)
     yaml_blocks = re.findall(r"^```yaml\n(.*?)^```", body, re.DOTALL | re.MULTILINE)
@@ -109,6 +110,7 @@ def build_bundle() -> dict:
     for name in (
         "src/__init__.py", "docs/FemFedora_Core_Logic_v1.0.md", "docs/FemFedora_Core_Logic_v1.1.md",
         "docs/Pregnancy_Timeline_Implementation_v1.1.md", "docs/core_reasoning_audit_2026_12_06.md",
+        "docs/core_weekly_audit_2026_12_07.md", "docs/core_expert_followup_2026_12_07.md",
         "docs/Pregnancy_Reasoning_Engine_RU.md", "tools/build_core_spec_v1_1.py",
         "tools/build_pregnancy_timeline_spec.py", "tools/validate_pregnancy_timeline.py",
         "tools/deep_audit_clinical_rules.py", "tools/mutation_check_clinical_thresholds.py",
@@ -127,7 +129,7 @@ def build_bundle() -> dict:
 Полная логика: `docs/FemFedora_Core_Logic_v1.1.md`. Новая временная шкала: `core/knowledge/timeline.yaml`.
 Сначала прочитать раздел 27 полного документа и `docs/Pregnancy_Timeline_Implementation_v1.1.md`.
 Архив — комплект для реализации и технического развёртывания в среде разработки.
-Полное расписание v1.1 ещё не исполняется старым API v0.5: требуется адаптер из раздела 27.9.
+Адаптер рассчитывает одно недельное состояние для приложения и врача. Полный врачебный расчёт доступен через `GET /v2/episodes/{id}/state`.
 
 Из корня распакованного архива:
 
@@ -163,7 +165,7 @@ Preview не является готовым клиническим планом
 Все payload-файлы связаны с SHA-256 в `PACKAGE_MANIFEST.json`; сам manifest не хеширует себя.
 """
     manifest = {"package": "FemFedora_Core_v1.1_agent_package", "prepared_on": "2026-12-06",
-                "clinical_activation_approved": False, "full_new_calendar_runtime_implemented": False,
+                "clinical_activation_approved": False, "weekly_calendar_preview_runtime_implemented": True,
                 "files": {str(path.relative_to(ROOT)): sha256(path) for path in sorted(paths)},
                 "generated_files": {"AGENT_START_HERE.md": hashlib.sha256(start.encode()).hexdigest()}}
     BUNDLE.parent.mkdir(parents=True, exist_ok=True)

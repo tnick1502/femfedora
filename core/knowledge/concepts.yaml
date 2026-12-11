@@ -6,10 +6,21 @@
 # unit — каноничная единица. Если она задана, клиент ОБЯЗАН прислать unit; допустимы unit или ключи convert
 # (множитель к каноничной). Каноничную единицу нельзя менять в новой версии базы: публикация это проверяет.
 concepts:
+  # --- входы предварительного календаря v1.1; payload проверяется по спецификации
+  timeline.result: {type: any, sources: [doctor, lab], label: "Подтверждённый или предварительный результат календаря"}
+  timeline.fact: {type: any, sources: [doctor, app], label: "Факт применимости календаря"}
+  timeline.visit: {type: any, sources: [doctor], label: "Состоявшийся антенатальный визит"}
+  timeline.order: {type: any, sources: [doctor], label: "Верифицированное назначение календаря"}
+  timeline.disposition: {type: any, sources: [doctor], label: "Перенос или отказ по позиции календаря"}
+  timeline.delivery: {type: any, sources: [doctor], label: "Подтверждённое завершение антенатального этапа"}
   # --- датировка
-  dating.lmp: {type: object, label: "Датировка по ПМ", fields: {date: {type: date}}}
-  dating.us: {type: object, label: "Датировка по УЗИ", fields: {exam_date: {type: date}, ga_days: {min: 35, max: 300}}}
-  dating.ivf: {type: object, label: "Датировка по ЭКО", fields: {transfer_date: {type: date}, embryo_age_days: {min: 2, max: 7}}}
+  dating.lmp: {type: object, label: "Датировка по ПМ", fields: {date: {type: date}, cycle_days: {type: integer, min: 24, max: 38, required: false}}}
+  dating.us: {type: object, label: "Датировка по УЗИ", fields: {exam_date: {type: date}, ga_days: {type: integer, min: 35, max: 300},
+              dating_method: {type: enum, values: [crown_rump_length, other], required: false}}}
+  dating.ivf: {type: object, label: "Датировка по ЭКО", fields: {transfer_date: {type: date}, embryo_age_days: {type: integer, min: 2, max: 7}}}
+  dating.established: {type: object, sources: [doctor], label: "ПДР, установленная врачом",
+                       fields: {edd: {type: date}, established_on: {type: date}}}
+
 
   # --- женщина
   person.birth_date: {type: date, label: "Дата рождения"}
@@ -17,6 +28,7 @@ concepts:
   person.rh: {type: enum, values: [positive, negative, unknown], label: "Резус-фактор"}
 
   # --- анамнез. Незаполненное поле ≠ «нет».
+  anamnesis.nulliparous: {type: tri, label: "Отсутствие родов в анамнезе по клиническому определению"}
   anamnesis.previous_live_births: {type: number, min: 0, max: 25, label: "Предыдущих живорождений"}
   anamnesis.previous_terminations: {type: number, min: 0, max: 30, label: "Прерываний беременности"}
   anamnesis.prev_preterm_birth: {type: tri, label: "Преждевременные роды в анамнезе"}
@@ -64,6 +76,22 @@ concepts:
 
   # --- дневник симптомов (severity 1–3)
   symptom.headache: {type: object, label: "Головная боль", fields: {severity: {min: 1, max: 3}}}
+  careplan.safety_resolution: {type: object, sources: [doctor], label: "Клиническое закрытие сигнала",
+                               fields: {incident_id: {type: str}, action: {type: enum, values: [assessed, documented_outcome]}}}
+  safety.epds_q10: {type: number, sources: [core], internal: true, label: "Пункт безопасности EPDS"}
+  safety.movement_perception_established: {type: tri, sources: [core], internal: true, label: "Шевеления уже ощущались"}
+  safety.movement_context_unknown: {type: tri, sources: [core], internal: true, label: "Контекст шевелений неизвестен"}
+  symptom.reduced_fetal_movements: {type: object, label: "Снижение или исчезновение привычных шевелений плода",
+                                   fields: {severity: {min: 1, max: 3, required: false}, after_established: {type: bool, required: false}}}
+  symptom.vomiting: {type: object, label: "Рвота", fields: {episodes_last_24h: {type: integer, min: 0, max: 200, required: false},
+                    cannot_keep_fluids: {type: bool, required: false}}}
+  symptom.recent_weight_loss: {type: object, label: "Недавняя потеря массы",
+                               fields: {kg_lost_in_last_10_days: {min: 0, max: 40}}}
+  symptom.lower_abdominal_pain: {type: object, label: "Боль внизу живота", fields: {severity: {min: 1, max: 3, required: false}}}
+  symptom.epigastric_pain: {type: object, label: "Боль в эпигастрии", fields: {severity: {min: 1, max: 3, required: false}}}
+  symptom.face_or_hand_swelling: {type: object, label: "Отёк лица или рук"}
+  symptom.fluid_leak: {type: object, label: "Водянистые выделения"}
+  symptom.fever: {type: object, label: "Повышенная температура", fields: {temperature_c: {min: 30, max: 46}}}
   symptom.nausea: {type: object, label: "Тошнота", fields: {severity: {min: 1, max: 3}}}
   symptom.bleeding: {type: object, label: "Кровянистые выделения", fields: {severity: {min: 1, max: 3}}}
   symptom.vision: {type: object, label: "Мушки/пелена перед глазами", fields: {severity: {min: 1, max: 3}}}

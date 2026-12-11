@@ -117,6 +117,21 @@ def build() -> None:
                         "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                         "verified_on": "2026-12-06", "verification_scope": "publisher_link_and_archived_primary_full_text",
                         "latest_revision_guaranteed": False, "clinical_activation_approved": False}
+    sources["ru_rhd_2024"] = {
+        "title": "КР РФ: Резус-изоиммунизация. Гемолитическая болезнь плода", "year": 2024,
+        "publisher": "Российское общество акушеров-гинекологов",
+        "official_registry_url": "https://cr.minzdrav.gov.ru/view-cr/596_3",
+        "publisher_document_url": "https://drive.google.com/file/d/1PQhB5yRhNCVoG2wGmRq8B7owVZf7nhhC/view",
+        "verified_on": "2026-12-07", "verification_scope": "publisher_index_and_primary_document_sections_2_3_5_2",
+        "latest_revision_guaranteed": False, "clinical_activation_approved": False,
+    }
+    sources["ru_gdm_2024"] = {
+        "title": "КР РФ: Гестационный сахарный диабет", "year": 2024,
+        "publisher": "Российская ассоциация эндокринологов и РОАГ",
+        "official_registry_url": "https://cr.minzdrav.gov.ru/view-cr/841_1",
+        "verified_on": "2026-12-07", "verification_scope": "official_registry_diagnostic_section",
+        "latest_revision_guaranteed": False, "clinical_activation_approved": False,
+    }
     sources["submitted_images"] = {"title": "Два изображения пользователя: обследования по триместрам",
                                     "year": None, "publisher": "not_identified",
                                     "verification_scope": "request_material_cross_checked_against_primary_guidelines",
@@ -402,7 +417,7 @@ def build() -> None:
                 register(node["fact"], "typed_fact")
     spec = {
         "schema_version": "pregnancy-timeline/1.1", "id": "femfedora-pregnancy-timeline-ru",
-        "version": "1.1.0", "prepared_on": "2026-12-06", "language": "ru", "jurisdiction": "RU",
+        "version": "1.1.2", "prepared_on": "2026-12-07", "language": "ru", "jurisdiction": "RU",
         "status": "complete_implementation_specification",
         "clinical_activation_approved": False,
         "default_population": "normal_singleton_pregnancy_with_explicit_risk_branches",
@@ -488,15 +503,33 @@ def build() -> None:
         "selected_start_from": "clinician_plan", "stop_event": "delivery.completed",
         "occurrence_key": "visit_id", "late_policy": "review_visit_gap"}
     by_id["kr288.presentation"]["notes"].append("КР содержит диапазон начала после 34–36 недель; конкретизация начала относится к клиническому профилю, не к универсальному порогу 34+0.")
-    # The repeat screening result must predate prophylaxis; a later negative test is
-    # not proof that the pre-injection assessment was performed.
-    by_id["kr288.anti_d"]["evidence"]["required_metadata"] = ["anti_rh_sample_before_prophylaxis", "clinician_order_id"]
+    booking_latest = {"kr288.hcg_t1": 97, "kr288.us_early": 97, "kr288.cbc.1": 97, "kr288.ua.1": 97,
+                      "kr288.anti_rh.1": 139, "kr288.rubella": 195, **{f"kr288.{name}.1": 195 for name in
+                      ("hiv", "hbsag", "hcv", "syphilis", "smear", "dentist", "therapist", "psychologist")}}
+    for identifier, last_day in booking_latest.items():
+        by_id[identifier]["schedule"]["booking_latest_day"] = last_day
+    by_id["kr288.anti_rh.1"]["schedule"]["late_booking_rhd_profile"] = True
+    by_id["kr288.anti_rh.1"]["notes"].append("По КР-596 при позднем первом визите без предыдущего подтверждённого анализа создаётся отдельное исходное вхождение в том же пункте.")
+    by_id["kr288.anti_rh.3"]["notes"].append("Поздний образец оценивается по связи с действующим назначением профилактики; исходная целевая дата не сдвигается.")
+    by_id["kr288.abo_rh"]["evidence"]["allow_confirmed_preconception_report"] = True
+    by_id["kr288.ogtt"]["source_refs"].append({"source": "ru_gdm_2024", "section": "2.3"})
+    by_id["kr288.ogtt"]["schedule"]["clinician_late_order_days"] = [197, 223]
+    by_id["kr288.ogtt"]["notes"].append("В отдельном маршруте ГСД по показаниям возможен подписанный поздний план строго до 32+0; основное окно КР-288 сохраняется.")
+    by_id["kr288.glucose_repeat"]["source_refs"].append({"source": "ru_gdm_2024", "section": "2.3"})
+    for identifier in ("kr288.anti_rh.1", "kr288.anti_rh.2", "kr288.anti_rh.3", "ru.fetal_rhd"):
+        by_id[identifier]["source_refs"].append({"source": "ru_rhd_2024", "section": "2.3"})
+    by_id["kr288.anti_d"]["source_refs"].append({"source": "ru_rhd_2024", "section": "2.3; 5.2"})
+    by_id["kr288.anti_d"]["evidence"]["required_metadata"] = ["anti_rh_sample_before_prophylaxis", "clinician_order_id", "anti_rh_result_id"]
+    by_id["kr288.anti_d"]["schedule"]["late_policy"] = "review_before_anti_d"
+    by_id["ru.nipt.test"]["schedule"]["absolute_min_day"] = 70
+    by_id["ru.fetal_rhd"]["applies_if"] = {"all": [fact("indication.fetal_rhd_test"), fact("derived.rh_control_required")]}
+    by_id["ru.t1_combined.completed"]["notes"].append("Итоговый отчёт содержит ссылки на фактические результаты компонентов этого скрининга.")
     spec["derived_rules"]["derived.rh_control_required"]["conflict_policy"] = "contradictory_confirmed_partner_or_fetal_results -> unknown_and_manual_review"
     spec.update(legacy_projection)
     spec["compatibility_projection"] = {
         "fields": ["weeks", "trimesters", "periods"], "consumer": "pregnancy_core_v0.5",
         "is_full_v1_1_schedule_execution": False,
-        "reason": "Старое ядро понимает недельные periods; полный новый календарь определяется items и требует нового адаптера."
+        "reason": "Историческое сравнение через legacy=True; маршруты v1 и v2 рассчитывают сроки по items."
     }
 
     class TimelineDumper(yaml.SafeDumper):

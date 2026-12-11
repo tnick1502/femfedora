@@ -14,6 +14,9 @@ from __future__ import annotations
 from datetime import date, datetime, timedelta
 import math
 
+from .ga import _edd_from
+from .timeline_inputs import PAYLOADS, normalize_payload
+
 CLOCK_SKEW = timedelta(minutes=5)
 
 
@@ -26,7 +29,7 @@ def normalize(o: dict, kb, now: datetime) -> dict:
         if not o.get(key):
             raise IngestError(f"нет поля {key}")
     spec = kb.concepts.get(o["concept"])
-    if spec is None:
+    if spec is None or spec.get("internal"):
         raise IngestError(f"неизвестный концепт {o['concept']}")
     source = o.get("source", "app")
     if spec.get("sources") and source not in spec["sources"]:
@@ -44,12 +47,42 @@ def normalize(o: dict, kb, now: datetime) -> dict:
     status = o.get("status", "final")
     if status not in ("final", "entered_in_error"):
         raise IngestError("status: final или entered_in_error")
+    expected = o.get("expected_facts_seq")
+    if expected is not None and (type(expected) is not int or expected < 0):
+        raise IngestError("expected_facts_seq: ожидается неотрицательное целое число")
     value, raw = o.get("value"), None
+    metadata = o.get("metadata") or {}
+    allowed_metadata = {"lab.hb": {"altitude_adjusted"}, "lab.ogtt": {"venous_plasma", "preparation_valid"}}
+    if metadata and (source not in ("doctor", "lab") or not isinstance(metadata, dict)
+                     or set(metadata) - allowed_metadata.get(o["concept"], set())
+                     or any(type(v) is not bool for v in metadata.values())):
+        raise IngestError("недопустимые метаданные лабораторного результата")
     if status == "final":
         value, raw = _convert(value, o.get("unit"), spec)
+        if o["concept"] == "form.calculate_epds" and isinstance(value, dict) and "item_scores_10" in value:
+            value = {f"item_scores_{i:02}": None for i in range(1, 11)} | value
         check_value(value, spec)
+        if o["concept"].startswith("dating."):
+            if o["concept"] == "dating.us" and value.get("dating_method") and source not in ("doctor", "lab"):
+                raise IngestError("метод клинической датировки подтверждает врач или мединтеграция")
+            try:
+                _edd_from(o["concept"].split(".", 1)[1], value)
+            except (OverflowError, ValueError):
+                raise IngestError("недопустимая дата или срок датировки") from None
+        if o["concept"] in PAYLOADS:
+            if observed > now:
+                raise IngestError("событие календаря не может быть зарегистрировано до наступления")
+            try:
+                value = normalize_payload(o["concept"], value, kb.timeline, source)
+                if o["concept"] == "timeline.result" and value["reported_at"]:
+                    reported = datetime.fromisoformat(value["reported_at"])
+                    if not observed <= reported <= now:
+                        raise ValueError("reported_at должен быть между забором и текущим временем")
+            except ValueError as error:
+                raise IngestError(str(error)) from None
     return {"concept": o["concept"], "value": value, "raw": raw, "observed_at": observed.isoformat(),
-            "source": source, "source_ref": str(o["source_ref"]), "status": status}
+            "source": source, "source_ref": str(o["source_ref"]), "status": status, "metadata": metadata,
+            "expected_facts_seq": expected}
 
 
 def _convert(value, unit: str | None, spec: dict):
@@ -104,8 +137,12 @@ def check_value(value, spec: dict) -> None:
                     raise IngestError(f"missing field {name}")
                 continue
             ftype = fs.get("type", "number")
-            if ftype == "number":
+            if ftype in ("number", "integer"):
                 _number(value[name], fs, name)
+                if ftype == "integer" and type(value[name]) is not int:
+                    raise IngestError(f"{name}: ожидается целое число")
+            elif ftype == "bool" and type(value[name]) is not bool:
+                raise IngestError(f"{name}: ожидается true или false")
             elif ftype == "date":
                 check_value(value[name], {"type": "date"})
             elif ftype == "str" and not isinstance(value[name], str):

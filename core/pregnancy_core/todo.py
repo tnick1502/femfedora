@@ -50,8 +50,17 @@ def build(kb, s: dict, risk_titles: dict[str, str]) -> list[dict]:
                 if checks and concept not in latest:
                     add_check(checks[0], priority, why, [kb.concepts[concept]["label"]])
 
-    if s["week"] is None:                                    # без датировки нет недели — это первое, что нужно
-        add_check("dating", 0, ["без срока не считается неделя"])
+    if s["week"] is None and not s["antenatal_closed"]:
+        if s["dating"]["unresolved"]:
+            add("dating.review", "Уточнить датировку у врача", "review", 0, ["нужно согласовать имеющиеся данные"])
+        elif "dating" in kb.checks:
+            add_check("dating", 0, ["без срока не считается неделя"])
+    hb = latest.get("lab.hb")
+    needs_hb_context = any(r["component_id"] == "calc.anaemia_who" and r["status"] == "INSUFFICIENT_DATA"
+                           and "lab.hb" in r["missing"] for r in s["risks"])
+    if hb and needs_hb_context:
+        add("review.hb_metadata", "Уточнить методику результата гемоглобина", "review", 3,
+            ["для оценки диапазона нужна информация о лабораторной поправке"])
     for p in s["pending_checks"]:
         add(f"alert:{p['rule_id']}", p["text"], "measurement", 0, ["красный флаг ждёт измерения"])
     for e in s["timeline"]:

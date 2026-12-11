@@ -15,6 +15,13 @@ sources:
     publisher_document_url: https://drive.google.com/file/d/1kvUL0_ETu7eXtZJUN22xAUXy2XY9RvEW/view
     source_text_verified_on: "2026-12-06"
     source_verification_is_clinical_activation: false
+  ru_preeclampsia_2024:
+    title: "КР «Преэклампсия. Эклампсия. Отеки, протеинурия и гипертензивные расстройства», ID 637"
+    version: "2024"
+    official_url: https://cr.minzdrav.gov.ru/view-cr/637_2
+    publisher_document_url: https://drive.google.com/file/d/1_XxcivLg5KpPTrNNBtExJYa83Yg29suj/view
+    source_text_verified_on: "2026-12-07"
+    source_verification_is_clinical_activation: false
   uspstf_aspirin_pe_2021:
     title: "USPSTF 2021, аспирин для профилактики преэклампсии"
     version: "2021"
@@ -27,3 +34,9 @@ sources:
   internal_draft:
     title: "Черновик команды femfedora (требует клинического ревью)"
     version: "draft"
+  cope_epds_2023:
+    title: "COPE, Australian Perinatal Mental Health Guideline, 2023"
+    official_url: https://www.cope.org.au/health-professionals/health-professional-information-hubs/for-obstetricians/guideline-summary
+  who_haemoglobin_2024:
+    title: "WHO, Guideline on haemoglobin cutoffs to define anaemia, 2024"
+    official_url: https://iris.who.int/handle/10665/376196

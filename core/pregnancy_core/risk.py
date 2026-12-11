@@ -12,9 +12,10 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Callable
 
+from .timeline_spec import trimester_at
 from . import clinical
 from .conditions import MISSING, OPS, evaluate, leaves, usable
-from .ga import parse_ga
+from .ga import fmt_ga, parse_ga
 
 MODES = ("RULE_ONLY", "SHADOW", "ASSIST")  # SHADOW: считается и хранится, но нигде не показывается
 CONDITION_KEYS = set(OPS) | {"all", "any", "not", "known", "symptom", "ga"}
@@ -63,7 +64,11 @@ def resolve(src, ctx):
         return src["value"]
     if "ga_at" in src:
         facts = ctx.facts(src["ga_at"])
-        return facts[-1]["ga_days"] if facts else None
+        day = facts[-1]["ga_days"] if facts else None
+        return trimester_at(day) if src.get("as") == "trimester" else day
+    if "metadata" in src:
+        facts = ctx.facts(src["fact"])
+        return facts[-1].get("metadata", {}).get(src["metadata"]) if facts else None
     if CONDITION_KEYS & set(src):
         return evaluate(src, ctx).value          # True / False / None
     v = ctx.value(src["fact"])
@@ -75,8 +80,9 @@ def resolve(src, ctx):
 class FormCalculator(Component):
     """Калькулятор = форма + функция из src/clinical_rules. Ядро только собирает ответы формы из состояния."""
 
-    def __init__(self, item: dict, concepts: dict):
+    def __init__(self, item: dict, concepts: dict, *, screening_schedule: dict | None = None):
         self.item, self.form_id = item, item["form"]
+        self.screening_schedule = screening_schedule
         self.form = clinical.get_form(self.form_id)
         self.answers = item.get("answers", {})
         self.form_concept = f"form.{self.form_id}" if f"form.{self.form_id}" in concepts else None
@@ -111,20 +117,42 @@ class FormCalculator(Component):
 
     def compute(self, v, ctx):
         answers, required, unknown = self.build_answers(ctx)
-        if required:
+        hb_floor_only = (self.id == "calc.anaemia_who" and answers["altitude_adjusted"] is not True
+                         and answers["haemoglobin_g_l"] is not None and answers["trimester"] is not None)
+        if required and not hb_floor_only:
             return result("INSUFFICIENT_DATA", missing=required)
         try:
-            out = clinical.calculate(self.form_id, answers)
+            out = clinical.calculate(self.form_id, answers | {"altitude_adjusted": True} if hb_floor_only else answers)
         except clinical.input_error() as e:                       # противоречивые или недопустимые данные
             return result("MANUAL_REVIEW", reasons=[str(e)])
+        if hb_floor_only:
+            floor = out.category if out.category in ("mild", "moderate", "severe") else None
+            return result("INSUFFICIENT_DATA", missing=["lab.hb"], category_floor=floor,
+                          reasons=["Поправка на высоту может только уменьшить измеренный гемоглобин."],
+                          details={"source_ids": list(out.source_ids)})
         if isinstance(out, (int, float)):
             return result("OK", "VALUE", round(out, 2))
         status = {"insufficient_data": "INSUFFICIENT_DATA", "not_applicable": "NOT_APPLICABLE"}.get(out.category, "OK")
+        details = {"rule_id": out.rule_id, "source_ids": list(out.source_ids),
+                   "library_category": out.category, "library_missing": list(out.missing)}
+        reasons = out.reasons
+        if self.screening_schedule and ctx.facts("lab.ogtt"):
+            evidence = ctx.facts("lab.ogtt")[-1].get("metadata", {})
+            start = self.screening_schedule["start_day"]
+            end = self.screening_schedule["end_day"]
+            age = answers["gestational_age_days"]
+            reasons = tuple(r for r in reasons if not r.startswith("Вне обычного скринингового окна"))
+            if evidence.get("late_order_id"):
+                details["schedule_basis"] = "ru_gdm_2024_late_order"
+                reasons += ("Результат по отдельному позднему назначению КР-841.",)
+            elif status == "OK" and not start <= age <= end:
+                details["schedule_basis"] = "outside_routine_window"
+                reasons += (f"Проба вне планового окна {fmt_ga(start)}–{fmt_ga(end)}. Нужна оценка врача.",)
+                if out.category == "thresholds_not_met":
+                    status = "MANUAL_REVIEW"
         return result(status, out.category if status == "OK" else None, out.value,
-                      missing=unknown if status == "INSUFFICIENT_DATA" else [], reasons=out.reasons,
-                      urgent=bool(out.urgent),
-                      details={"rule_id": out.rule_id, "source_ids": list(out.source_ids),
-                               "library_category": out.category, "library_missing": list(out.missing)})
+                      missing=unknown if status == "INSUFFICIENT_DATA" else [], reasons=reasons,
+                      urgent=bool(out.urgent), details=details)
 
 
 # ---------------------------------------------------------------- калькулятор в коде (пример)

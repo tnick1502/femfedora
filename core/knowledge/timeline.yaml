@@ -1,7 +1,7 @@
 schema_version: pregnancy-timeline/1.1
 id: femfedora-pregnancy-timeline-ru
-version: 1.1.0
-prepared_on: '2026-12-06'
+version: 1.1.2
+prepared_on: '2026-12-07'
 language: ru
 jurisdiction: RU
 status: complete_implementation_specification
@@ -37,6 +37,25 @@ sources:
     sha256: f7b1fcbd87f4205bc04dae378ebb340143696bf83ac18fbdd702679d96f62a7c
     verified_on: '2026-12-06'
     verification_scope: publisher_link_and_archived_primary_full_text
+    latest_revision_guaranteed: false
+    clinical_activation_approved: false
+  ru_rhd_2024:
+    title: 'КР РФ: Резус-изоиммунизация. Гемолитическая болезнь плода'
+    year: 2024
+    publisher: Российское общество акушеров-гинекологов
+    official_registry_url: https://cr.minzdrav.gov.ru/view-cr/596_3
+    publisher_document_url: https://drive.google.com/file/d/1PQhB5yRhNCVoG2wGmRq8B7owVZf7nhhC/view
+    verified_on: '2026-12-07'
+    verification_scope: publisher_index_and_primary_document_sections_2_3_5_2
+    latest_revision_guaranteed: false
+    clinical_activation_approved: false
+  ru_gdm_2024:
+    title: 'КР РФ: Гестационный сахарный диабет'
+    year: 2024
+    publisher: Российская ассоциация эндокринологов и РОАГ
+    official_registry_url: https://cr.minzdrav.gov.ru/view-cr/841_1
+    verified_on: '2026-12-07'
+    verification_scope: official_registry_diagnostic_section
     latest_revision_guaranteed: false
     clinical_activation_approved: false
   submitted_images:
@@ -1052,6 +1071,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 97
   applies_if:
     fact: indication.kr288.hcg_t1
     eq: true
@@ -1089,6 +1109,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 195
   applies_if:
     const: true
   source_refs:
@@ -1161,6 +1182,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 195
   applies_if:
     const: true
   source_refs:
@@ -1233,6 +1255,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 195
   applies_if:
     const: true
   source_refs:
@@ -1305,6 +1328,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 195
   applies_if:
     const: true
   source_refs:
@@ -1377,6 +1401,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 195
   applies_if:
     const: true
   source_refs:
@@ -1413,6 +1438,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 195
   applies_if:
     const: true
   source_refs:
@@ -1499,6 +1525,7 @@ items:
     positive_or_negative_report_both_count_as_performed: true
     empty_payload_counts_as_completed: false
     unit_requirements: {}
+    allow_confirmed_preconception_report: true
   completion:
     result_is_not_clinical_normality: true
     one_result_per_occurrence: true
@@ -1521,12 +1548,16 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 139
+    late_booking_rhd_profile: true
   applies_if:
     fact: derived.rh_control_required
     eq: true
   source_refs:
   - source: ru_normal_2023
     section: Прил. Б; 2.3
+  - source: ru_rhd_2024
+    section: '2.3'
   evidence:
     codes: [lab.anti_rh_antibodies]
     require: all
@@ -1542,7 +1573,9 @@ items:
     automatic_reuse_across_repeat_occurrences: false
   status: source_checked_pending_clinical_activation
   patient_title: Анализ на антирезусные антитела
-  notes: ['Положительные антитела переводят в специализированный маршрут, а не в обычное повторение по календарю.']
+  notes: ['Положительные антитела переводят в специализированный маршрут, а не в обычное повторение по календарю.',
+    По КР-596 при позднем первом визите без предыдущего подтверждённого анализа создаётся отдельное исходное вхождение
+      в том же пункте.]
 - id: kr288.anti_rh.2
   concept: lab.anti_rh
   title: Антирезусные антитела
@@ -1570,6 +1603,8 @@ items:
   source_refs:
   - source: ru_normal_2023
     section: Прил. Б; 2.3 («в 18⁰–20⁰»)
+  - source: ru_rhd_2024
+    section: '2.3'
   evidence:
     codes: [lab.anti_rh_antibodies]
     require: all
@@ -1609,6 +1644,8 @@ items:
   source_refs:
   - source: ru_normal_2023
     section: Прил. Б; 2.3 («в 28⁰»)
+  - source: ru_rhd_2024
+    section: '2.3'
   evidence:
     codes: [lab.anti_rh_antibodies]
     require: all
@@ -1624,7 +1661,8 @@ items:
     automatic_reuse_across_repeat_occurrences: false
   status: source_checked_pending_clinical_activation
   patient_title: Анализ на антирезусные антитела
-  notes: ['Положительные антитела переводят в специализированный маршрут, а не в обычное повторение по календарю.']
+  notes: ['Положительные антитела переводят в специализированный маршрут, а не в обычное повторение по календарю.',
+    Поздний образец оценивается по связи с действующим назначением профилактики; исходная целевая дата не сдвигается.]
 - id: kr288.cbc.1
   concept: lab.cbc
   title: Общий анализ крови
@@ -1640,6 +1678,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 97
   applies_if:
     const: true
   source_refs:
@@ -1800,6 +1839,8 @@ items:
   source_refs:
   - source: ru_normal_2023
     section: Прил. Б; 2.3
+  - source: ru_gdm_2024
+    section: '2.3'
   evidence:
     codes: [lab.glucose_fasting_venous]
     require: all
@@ -1835,12 +1876,15 @@ items:
     early_tolerance_days: 0
     late_tolerance_days: 0
     late_policy: missed_window_review
+    clinician_late_order_days: [197, 223]
   applies_if:
     fact: derived.ogtt_eligible
     eq: true
   source_refs:
   - source: ru_normal_2023
     section: Прил. Б; 2.3 («в 24⁰–28⁰»)
+  - source: ru_gdm_2024
+    section: '2.3'
   evidence:
     codes: [lab.ogtt_75g]
     require: all
@@ -1858,7 +1902,8 @@ items:
   status: source_checked_pending_clinical_activation
   patient_title: Глюкозотолерантный тест
   notes: ['75 г; венозная плазма; точки 0/60/120 мин. Ветка завершения по диагностическому критерию определяется
-      профилем ГСД, пропуски не заполняются нормой.']
+      профилем ГСД, пропуски не заполняются нормой.', В отдельном маршруте ГСД по показаниям возможен подписанный
+      поздний план строго до 32+0; основное окно КР-288 сохраняется.]
 - id: kr288.tsh_tpo
   concept: lab.thyroid
   title: ТТГ и АТ-ТПО
@@ -1912,6 +1957,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 97
   applies_if:
     const: true
   source_refs:
@@ -2210,6 +2256,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 97
   applies_if:
     fact: indication.kr288.us_early
     eq: true
@@ -2662,6 +2709,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 195
   applies_if:
     const: true
   source_refs:
@@ -2734,6 +2782,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 195
   applies_if:
     const: true
   source_refs:
@@ -2912,6 +2961,7 @@ items:
     due_offset_is_clinical_window: false
     late_policy: overdue_review
     late_booking: perform_applicable_baseline_without_recreating_t1_screen
+    booking_latest_day: 195
   applies_if:
     const: true
   source_refs:
@@ -3089,7 +3139,7 @@ items:
     bounds: inclusive
     early_tolerance_days: 0
     late_tolerance_days: 0
-    late_policy: missed_window_review
+    late_policy: review_before_anti_d
   applies_if:
     all:
     - fact: derived.rh_control_required
@@ -3099,6 +3149,8 @@ items:
   source_refs:
   - source: ru_normal_2023
     section: Прил. Б; 5.2
+  - source: ru_rhd_2024
+    section: 2.3; 5.2
   evidence:
     codes: [proc.anti_d_given]
     require: all
@@ -3108,7 +3160,7 @@ items:
     positive_or_negative_report_both_count_as_performed: true
     empty_payload_counts_as_completed: false
     unit_requirements: {}
-    required_metadata: [anti_rh_sample_before_prophylaxis, clinician_order_id]
+    required_metadata: [anti_rh_sample_before_prophylaxis, clinician_order_id, anti_rh_result_id]
   completion:
     result_is_not_clinical_normality: true
     one_result_per_occurrence: true
@@ -3569,6 +3621,7 @@ items:
     kind: by_order
     minimum_ga_from: laboratory_assay_profile
     stop_event: delivery.completed
+    absolute_min_day: 70
   applies_if:
     fact: consent.nipt
     eq: true
@@ -3605,10 +3658,15 @@ items:
     minimum_ga_from: laboratory_assay_profile
     stop_event: delivery.completed
   applies_if:
-    fact: indication.fetal_rhd_test
-    eq: true
+    all:
+    - fact: indication.fetal_rhd_test
+      eq: true
+    - fact: derived.rh_control_required
+      eq: true
   source_refs:
   - source: ru_normal_2023
+    section: '2.3'
+  - source: ru_rhd_2024
     section: '2.3'
   evidence:
     codes: [lab.fetal_rhd]
@@ -3891,7 +3949,8 @@ items:
   status: source_checked_pending_clinical_activation
   patient_title: Завершённый комбинированный скрининг I триместра
   notes: [Родительское составное требование; общий occurrence/reuse_group=t1_combined разрешает использовать компоненты
-      для его дочерних пунктов без повторного исследования.]
+      для его дочерних пунктов без повторного исследования., Итоговый отчёт содержит ссылки на фактические результаты
+      компонентов этого скрининга.]
 constraints:
 - id: kr288.no.bio_screen_t2
   kind: not_routine
@@ -4729,4 +4788,4 @@ compatibility_projection:
   fields: [weeks, trimesters, periods]
   consumer: pregnancy_core_v0.5
   is_full_v1_1_schedule_execution: false
-  reason: Старое ядро понимает недельные periods; полный новый календарь определяется items и требует нового адаптера.
+  reason: Историческое сравнение через legacy=True; маршруты v1 и v2 рассчитывают сроки по items.

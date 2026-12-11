@@ -16,6 +16,15 @@ KINDS = {"first_visit", "ga_window", "trimester", "each_visit", "repeat_interval
 COMPARISONS = {"eq", "gte", "gt", "lte", "lt", "in"}
 
 
+TRIMESTER_RANGES = {1: [0, 97], 2: [98, 195], 3: [196, 293]}
+
+
+def trimester_at(day: int | None) -> int | None:
+    if day is None:
+        return None
+    return next((tri for tri, (start, end) in TRIMESTER_RANGES.items() if start <= day <= end), None)
+
+
 def gestational_day(value: str) -> int:
     """Convert a complete gestational literal to days.
 
@@ -46,9 +55,11 @@ def validate_timeline_spec(spec: dict) -> None:
 
     require(spec.get("schema_version") == "pregnancy-timeline/1.1", "Unsupported schema_version")
     require(spec.get("clinical_activation_approved") is False, "This development specification has no clinical activation manifest")
-    require(spec["time"]["trimester_ranges"] == {1: [0, 97], 2: [98, 195], 3: [196, 293]}, "Invalid trimester coverage")
+    require(spec["time"]["supported_days"] == [0, 293], "Invalid supported gestational days")
+    require(spec["time"]["trimester_ranges"] == TRIMESTER_RANGES, "Invalid trimester coverage")
     ids = [row["id"] for row in spec["items"]]
     require(len(ids) == len(set(ids)), "Duplicate item id")
+    require(len(ids) == 89, "The v1.1 calendar has 89 positions")
     catalog = spec["fact_catalog"]
 
     def condition(node: dict) -> None:
@@ -87,10 +98,43 @@ def validate_timeline_spec(spec: dict) -> None:
             a, b = gestational_day(timing["start"]), gestational_day(timing["end"])
             require((a, b) == (timing["start_day"], timing["end_day"]) and a <= b, "Inconsistent exact window")
             require(timing["early_tolerance_days"] == timing["late_tolerance_days"] == 0, "Unverified tolerance")
-        if timing["kind"] == "repeat_interval":
+        kind = timing["kind"]
+        for key in ("start_day", "end_day", "target_day", "booking_latest_day", "absolute_min_day"):
+            if key in timing:
+                require(type(timing[key]) is int and 0 <= timing[key] <= 293, f"Invalid {key}: {item['id']}")
+        if "start_day" in timing and "end_day" in timing:
+            require(timing["start_day"] <= timing["end_day"], f"Reversed schedule: {item['id']}")
+        if "clinician_late_order_days" in timing:
+            late_start, late_end = timing["clinician_late_order_days"]
+            require(item["id"] == "kr288.ogtt" and type(late_start) is int and type(late_end) is int
+                    and timing["end_day"] < late_start <= late_end < 224, "Invalid specialist OGTT window")
+        if kind == "first_visit":
+            offset = timing["operational_due_after_days"]
+            require(type(offset) is int and offset >= 0 and timing["due_offset_is_clinical_window"] is False,
+                    "Invalid booking deadline")
+        if kind == "trimester":
+            require(spec["time"]["trimester_ranges"].get(timing["trimester"]) == [timing["start_day"], timing["end_day"]],
+                    "Trimester schedule disagrees with trimester bounds")
+        if kind == "target_day":
+            require(timing["target_day"] == gestational_day(timing["label"]), "Inconsistent target day")
+        if kind == "repeat_interval":
             require(type(timing["interval_days"]) is int and timing["interval_days"] > 0, "Invalid cadence")
+        if kind == "individual_repeat":
+            first, last = timing["start_between_days"]
+            require(type(first) is int and type(last) is int and 0 <= first <= last <= timing["end_day"],
+                    "Invalid bounds for individual cadence")
+            require(bool(timing["permitted_interval_days"]) and
+                    all(type(day) is int and day > 0 for day in timing["permitted_interval_days"]),
+                    "Invalid individual cadence")
+        if "start_range_days" in timing:
+            first, last = timing["start_range_days"]
+            require(type(first) is int and type(last) is int and timing["start_day"] == first <= last <= 293,
+                    "Invalid selectable start range")
         if item["category"] == "local_order":
             require(timing["kind"] == "by_order", "A local image-only item cannot become routine")
+    reuse = spec["completion_contract"]["composite_reuse_group"]
+    require(reuse == {"t1_combined": ["ru.t1_combined.completed", "kr288.us_t1", "kr288.screen_t1_bio"]}
+            and set(reuse["t1_combined"]) <= set(ids), "Invalid completion reuse group")
     photos = spec["photo_reconciliation"]
     require(len(photos) == 58 and len({row["id"] for row in photos}) == 58, "Photograph coverage must be exactly 58 rows")
     for tri, count in [(1, 29), (2, 9), (3, 20)]:
@@ -192,7 +236,9 @@ def preview_windows(item: dict, *, episode_id: str, booking_day: int | None = No
     elif kind == "target_day":
         spans = [("target", timing["target_day"], timing["target_day"])]
     elif kind == "first_visit" and booking_day is not None:
-        spans = [("booking", booking_day, booking_day + timing["operational_due_after_days"])]
+        limit = timing.get("booking_latest_day", 293)
+        if booking_day <= limit:
+            spans = [("booking", booking_day, min(booking_day + timing["operational_due_after_days"], limit))]
     elif kind == "each_visit":
         start = timing["start_day"]
         if "start_range_days" in timing:
@@ -237,56 +283,67 @@ def evidence_satisfies(item: dict, results: list[dict], *, episode_id: str, subj
     """
     if as_of.tzinfo is None:
         raise ValueError("as_of must be timezone aware")
-    valid = []
-    for row in results:
-        if (row.get("episode_id") != episode_id or row.get("subject_id") != subject_id
-                or row.get("confirmation") != "confirmed" or row.get("quality") != "valid"
-                or row.get("performed") is not True or not row.get("result_id")
-                or row.get("status") != "active"):
-            continue
-        if "value" not in row or row["value"] is None or row["value"] == "" or row["value"] == {} or row["value"] == []:
-            continue
-        try:
-            at = datetime.fromisoformat(row["observed_at"])
-        except (KeyError, TypeError, ValueError):
-            continue
-        if at.tzinfo is None or at > as_of:
-            continue
-        day = row.get("ga_days_at_observation")
-        if isinstance(day, bool) or not isinstance(day, int) or not start_day <= day <= end_day:
-            continue
-        if not all(row.get("metadata", {}).get(name) for name in item["evidence"].get("required_metadata", [])):
-            continue
-        metadata = row.get("metadata", {})
-        boolean_metadata = {"validated_complete_cbc_report", "vaginal_and_rectal_sampling",
-                            "method_culture_or_validated_pcr", "anti_rh_sample_before_prophylaxis",
-                            "preparation_valid"}
-        if any(metadata.get(name) is not True for name in item["evidence"].get("required_metadata", [])
-               if name in boolean_metadata):
-            continue
-        canonical_unit = item["evidence"].get("unit_requirements", {}).get(row.get("code"))
-        if canonical_unit:
-            if (row.get("unit") != canonical_unit or type(row["value"]) not in (int, float)):
-                continue
-            try:
-                if not math.isfinite(row["value"]):
-                    continue
-            except OverflowError:
-                continue
-        if item["id"] == "kr288.ogtt" and not (
-            type(metadata.get("load_g")) in (int, float) and metadata["load_g"] == 75
-            and metadata.get("specimen_type") == "venous_plasma"
-            and metadata.get("preparation_valid") is True
-            and metadata.get("measurement_timepoints") == [0, 60, 120]
-        ):
-            continue
-        valid.append(row)
+    valid = [row for row in results if evidence_matches(item, row, episode_id=episode_id, subject_id=subject_id,
+                                                        start_day=start_day, end_day=end_day, as_of=as_of)]
     required = set(item["evidence"]["codes"])
     if item["id"] in {"kr288.biochem", "local.biochemistry.t3"}:
         samples = {row.get("specimen_id") for row in valid if row.get("specimen_id")}
         return any(required <= {row["code"] for row in valid if row.get("specimen_id") == specimen}
                    for specimen in samples)
     return required <= {row["code"] for row in valid}
+
+
+def evidence_matches(item: dict, row: dict, *, episode_id: str, subject_id: str,
+                     start_day: int, end_day: int, as_of: datetime) -> bool:
+    """Check one component before allocation to a specific occurrence."""
+    evidence = item["evidence"]
+    if (row.get("code") not in evidence["codes"]
+            or row.get("episode_id") != episode_id or row.get("subject_id") != subject_id
+            or row.get("confirmation") != "confirmed" or row.get("quality") != "valid"
+            or row.get("performed") is not True or not row.get("result_id") or row.get("status") != "active"
+            or row.get("value") in (None, "", "unknown", "pending", "not_performed", "cancelled", {}, [])):
+        return False
+    try:
+        at = datetime.fromisoformat(row["observed_at"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    day = row.get("ga_days_at_observation")
+    if at.utcoffset() is None or at > as_of or type(day) is not int or not start_day <= day <= end_day:
+        return False
+    code = row["code"]
+    if row["value"] is False and code.startswith(("proc.", "completion.", "assessment.", "counseling.")):
+        return False
+    metadata = row.get("metadata") or {}
+    if code == "lab.gbs" and row["value"] not in ("positive", "negative"):
+        return False
+    if code == "lab.nipt.report" and (row["value"] == "no_call" or metadata.get("outcome") == "no_call"):
+        return False
+    boolean_metadata = {"validated_complete_cbc_report", "vaginal_and_rectal_sampling",
+                        "method_culture_or_validated_pcr", "anti_rh_sample_before_prophylaxis",
+                        "preparation_valid"}
+    for name in evidence.get("required_metadata", []):
+        if not metadata.get(name) or (name in boolean_metadata and metadata[name] is not True):
+            return False
+    canonical_unit = evidence.get("unit_requirements", {}).get(row["code"])
+    if canonical_unit and (row.get("unit") != canonical_unit or not finite_number(row["value"])):
+        return False
+    if item["id"] == "kr288.ogtt":
+        value = row["value"]
+        return (finite_number(metadata.get("load_g")) and metadata["load_g"] == 75
+                and metadata.get("specimen_type") == "venous_plasma"
+                and metadata.get("preparation_valid") is True
+                and metadata.get("measurement_timepoints") == [0, 60, 120]
+                and all(type(n) is int for n in metadata["measurement_timepoints"])
+                and isinstance(value, dict) and all(finite_number(value.get(key)) and 0 < value[key] <= 60
+                                                      for key in ("g0", "g60", "g120")))
+    return True
+
+
+def finite_number(value: Any) -> bool:
+    try:
+        return type(value) in (int, float) and math.isfinite(value)
+    except OverflowError:
+        return False
 
 
 def derive_rhd_control(values: dict) -> bool | None:

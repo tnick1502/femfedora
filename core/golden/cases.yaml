@@ -35,23 +35,24 @@ cases:
       todo[id=anamnesis].priority: 2
 
   - id: G-004
-    title: "Расхождение УЗИ и ПМ больше 7 дней: срок по УЗИ, конфликт виден, ML заблокирован"
+    title: "Расхождение раннего УЗИ вне окна скрининга и ПМ: требуется подтверждение датировки"
     today: "2026-11-03"
     facts:
       - {concept: dating.lmp, value: {date: "2026-05-20"}, observed_at: "2026-06-20T09:00:00+03:00"}
       - {concept: dating.us, value: {exam_date: "2026-08-01", ga_days: 60}, observed_at: "2026-08-01T12:00:00+03:00"}
     expect:
       dating.method: us
-      week.label: "22+0"
+      week: null
+      dating.unresolved: [dating_review]
       conflicts[].rule_id: [dq.dating_conflict]
-      risks[component_id=ml.preterm_woman].status: MANUAL_REVIEW
+      risks: []
 
   - id: G-005
     title: "Гемоглобин прикреплён трижды: сдан в 19 нед. — закрыт только период 18–20"
     today: "2026-11-03"
     facts:
       - {concept: dating.lmp, value: {date: "2026-05-20"}, observed_at: "2026-06-20T09:00:00+03:00"}
-      - {concept: lab.hb, value: 118, observed_at: "2026-09-30T09:00:00+03:00"}
+      - {concept: lab.hb, value: 118, metadata: {altitude_adjusted: true}, observed_at: "2026-09-30T09:00:00+03:00"}
     expect:
       timeline[id=hb@booking].status: overdue
       timeline[id=hb@w18-20].status: present
@@ -64,7 +65,7 @@ cases:
     facts:
       - {concept: dating.lmp, value: {date: "2026-05-20"}, observed_at: "2026-06-20T09:00:00+03:00"}
       - {concept: anamnesis.pregestational_diabetes, value: false, observed_at: "2026-06-20T09:00:00+03:00"}
-      - {concept: lab.ogtt, value: {g0: 5.3, g60: 9.1, g120: 7.0}, observed_at: "2026-11-14T09:00:00+03:00"}
+      - {concept: lab.ogtt, value: {g0: 5.3, g60: 9.1, g120: 7.0}, metadata: {venous_plasma: true, preparation_valid: true}, observed_at: "2026-11-14T09:00:00+03:00"}
     expect:
       week.week: 25
       timeline[id=ogtt@w24-28].status: present

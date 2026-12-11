@@ -22,7 +22,7 @@ checks:
     status: draft
     kind: questionnaire
     title: "Анамнез"
-    facts: [anamnesis.previous_live_births, anamnesis.previous_terminations, anamnesis.prev_preterm_birth,
+    facts: [anamnesis.nulliparous, anamnesis.previous_live_births, anamnesis.previous_terminations, anamnesis.prev_preterm_birth,
             anamnesis.prev_preeclampsia, anamnesis.chronic_hypertension, anamnesis.pregestational_diabetes,
             anamnesis.kidney_disease, anamnesis.autoimmune_disease, anamnesis.family_history_pe, anamnesis.previous_cesarean,
             anamnesis.prev_gestational_hypertension, anamnesis.pregnancy_interval_over_10y]

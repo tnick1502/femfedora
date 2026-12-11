@@ -24,8 +24,8 @@ calculators:
     urgent_text: "Очень низкий гемоглобин. Свяжитесь с врачом сегодня."
     answers:
       haemoglobin_g_l: lab.hb
-      trimester: ga.trimester
-      altitude_adjusted: {value: true}     # высота < 1000 м: поправка не нужна. Для горных регионов брать из профиля
+      trimester: {ga_at: lab.hb, as: trimester}
+      altitude_adjusted: {fact: lab.hb, metadata: altitude_adjusted}
 
   - id: calc.ogtt_who
     version: 1
@@ -38,8 +38,8 @@ calculators:
       one_hour_mmol_l: {fact: lab.ogtt, field: g60}
       two_hour_mmol_l: {fact: lab.ogtt, field: g120}
       gestational_age_days: {ga_at: lab.ogtt}
-      venous_plasma: {value: true}         # ПГТТ приходит из лаборатории: венозная плазма по протоколу
-      preparation_valid: {value: true}     # подготовку подтверждает лаборатория
+      venous_plasma: {fact: lab.ogtt, metadata: venous_plasma}
+      preparation_valid: {fact: lab.ogtt, metadata: preparation_valid}
       protocol: {value: who_2013}
 
   - id: calc.preeclampsia_history
@@ -56,7 +56,7 @@ calculators:
       factors_autoimmune_disease: anamnesis.autoimmune_disease
       factors_multiple_pregnancy: {fact: pregnancy.plurality, gt: 1}
       factors_previous_other_hypertensive_pregnancy: anamnesis.prev_gestational_hypertension
-      factors_nulliparity: {fact: anamnesis.previous_live_births, eq: 0}
+      factors_nulliparity: anamnesis.nulliparous
       factors_family_history_preeclampsia: anamnesis.family_history_pe
       factors_pregnancy_interval_over_10_years: anamnesis.pregnancy_interval_over_10y
       age_years: derived.age_at_edd
@@ -68,9 +68,11 @@ calculators:
     status: draft
     form: calculate_epds
     title: "EPDS: скрининг депрессии"
+    clinician_text: "Баллы описывают результат перинатального скрининга. Положительный пункт безопасности требует отдельной оценки независимо от суммы."
+    source_refs: [{source: cope_epds_2023, section: "Screening for depression"}]
     mode: RULE_ONLY
     urgent_text: "Ваши ответы требуют срочного разговора со специалистом. Свяжитесь с врачом сегодня. Если тяжело прямо сейчас — звоните 112."
-    # все ответы — из анкеты form.calculate_epds
+    # Баллы берутся из анкеты form.calculate_epds; пункт 10 проверяется независимо.
 
   - id: calc.mean_arterial_pressure
     version: 1

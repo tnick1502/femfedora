@@ -25,7 +25,7 @@ def parse_ga(text: str | int) -> int:
 
 
 def fmt_ga(days: int | None) -> str | None:
-    return None if days is None else f"{days // 7}+{days % 7}"
+    return None if days is None else f"{days} дн." if days < 0 else f"{days // 7}+{days % 7}"
 
 
 def local_date(ts: datetime, tz: str) -> date:
@@ -40,40 +40,74 @@ def _edd_from(method: str, v: dict) -> tuple[date, date]:
     """Return (edd, anchor_date) for one dating observation value."""
     if method == "lmp":
         anchor = date.fromisoformat(v["date"])
-        return anchor + timedelta(days=TERM_DAYS), anchor
+        cycle = v.get("cycle_days", 28)
+        if type(cycle) is not int or not 24 <= cycle <= 38:
+            raise ValueError("Cycle length requires clinical dating outside the routine range")
+        return anchor + timedelta(days=TERM_DAYS + cycle - 28), anchor
     if method == "us":
         anchor = date.fromisoformat(v["exam_date"])
+        if isinstance(v["ga_days"], bool) or int(v["ga_days"]) != v["ga_days"]:
+            raise ValueError("Ultrasound dating requires complete gestational days")
         return anchor + timedelta(days=TERM_DAYS - int(v["ga_days"])), anchor
     if method == "ivf":
         anchor = date.fromisoformat(v["transfer_date"])
-        return anchor + timedelta(days=266 - int(v.get("embryo_age_days", 5))), anchor
+        return anchor + timedelta(days=266 - v["embryo_age_days"]), anchor
+    if method == "established":
+        anchor = date.fromisoformat(v["established_on"])
+        return date.fromisoformat(v["edd"]), anchor
     raise ValueError(f"unknown dating method {method}")
 
 
 def resolve_dating(dating_obs: list[dict], policy: dict) -> dict:
-    """Pick the reference dating by policy precedence and report conflicts.
-
-    dating_obs: observations with concept 'dating.<method>'. For ultrasound the
-    earliest exam wins; for other methods the latest entry wins (corrections).
-    """
-    by_method: dict[str, dict] = {}
-    for o in sorted(dating_obs, key=lambda o: o["observed_at"]):
-        method = o["concept"].split(".", 1)[1]
-        if method == "us" and method in by_method:
-            continue
-        by_method[method] = o
-    if not by_method:
+    """Resolve the dating anchor, keeping late biometry out of routine redating."""
+    by_method = {}
+    ultrasound = []
+    unresolved = []
+    for obs in sorted(dating_obs, key=lambda o: (o["observed_at"], o["id"])):
+        method = obs["concept"].split(".", 1)[1]
+        if method == "us":
+            ultrasound.append(obs)
+        elif method == "ivf" and type(obs["value"].get("embryo_age_days")) is not int:
+            # Historical imports may omit age. An older valid transfer must not
+            # silently stand in for the newer, incomplete transfer.
+            by_method.pop("ivf", None)
+            unresolved.append(method)
+        else:
+            by_method[method] = obs
+            if method == "ivf":
+                unresolved = [m for m in unresolved if m != method]
+    ultrasound.sort(key=lambda o: (o["value"]["exam_date"], o["id"]))
+    early = [o for o in ultrasound if o["value"]["ga_days"] <= 97]
+    verified_early = [o for o in early if o.get("source") in {"doctor", "lab"}
+                      or o["value"].get("dating_method") == "crown_rump_length"]
+    if early:
+        by_method["us"] = (verified_early or early)[0]
+    elif ultrasound and "lmp" not in by_method:
+        by_method["us"] = ultrasound[0]
+    if not by_method or (unresolved and "established" not in by_method):
         return {"status": "MISSING", "method": None, "edd": None, "confidence": None,
-                "conflicts": [], "obs_id": None}
-    candidates = {m: _edd_from(m, o["value"]) for m, o in by_method.items()}
-    method = next(m for m in policy["precedence"] if m in candidates)
+                "conflicts": [], "obs_id": None, "unresolved": unresolved}
+    candidates = {}
+    for method, obs in by_method.items():
+        try:
+            candidates[method] = _edd_from(method, obs["value"])
+        except (OverflowError, ValueError):
+            unresolved.append(method)
+    if not candidates or ("ivf" in unresolved and "established" not in candidates):
+        return {"status": "MISSING", "method": None, "edd": None, "confidence": None,
+                "conflicts": [], "obs_id": None, "unresolved": unresolved}
+    precedence = ["established", *(m for m in policy["precedence"] if m != "established")]
+    method = next(m for m in precedence if m in candidates)
     edd, anchor = candidates[method]
+    reviewed = method in ("established", "ivf") or (method == "us" and by_method["us"] in verified_early)
     conflicts = []
     for other, (other_edd, _) in candidates.items():
         diff = abs((other_edd - edd).days)
         if other != method and diff > policy["max_discrepancy_days"]:
             conflicts.append({"method": other, "edd": other_edd.isoformat(), "diff_days": diff,
                               "obs_id": by_method[other]["id"]})
+    decision_review = bool(conflicts and not reviewed)
     return {"status": "OK", "method": method, "edd": edd.isoformat(), "anchor": anchor.isoformat(),
-            "confidence": "high" if method in ("us", "ivf") else "low",
-            "conflicts": conflicts, "obs_id": by_method[method]["id"]}
+            "confidence": "high" if reviewed or (method == "us" and bool(early)) else "low",
+            "conflicts": conflicts, "obs_id": by_method[method]["id"],
+            "unresolved": ["dating_review"] if decision_review else []}
