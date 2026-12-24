@@ -5,6 +5,7 @@ APP_LOGIN и APP_PASSWORD передаются через окружение. З
 Для нового прогона выберите другую пару (1–32). По умолчанию тест отмечает
 исход. --no-outcome оставляет возможность подтвердить дату повторно.
 --deepseek отдельно проверяет объяснение срока, передавая только поколение.
+Тест проверяет права доступа к настройкам без выдачи пароля или отзыва логина leo.
 В ответах, включая ошибки, ничего не печатаем из содержимого HTTP.
 """
 
@@ -22,6 +23,7 @@ from uuid import uuid4
 REASONING = "/api/ml/reasoning"
 CONSENT = "/api/ml/consent"
 SCALES = "/api/emo/scales"
+COLLEAGUE = "/api/colleague"
 SCOPES = {"anya": "reasoning", "katya": "emo"}
 
 
@@ -76,6 +78,8 @@ class Gateway:
             self.session = self.call("/api/switch", body)
             self.call(CONSENT, status=401, session=previous)
             self.call(CONSENT, status=409, owner=previous["userId"])
+            check(all(self.session[k] == previous[k] for k in ("owner", "operator", "expires")),
+                  "Смена профиля изменила права или время сессии")
         else:
             check(os.getenv("APP_LOGIN") and os.getenv("APP_PASSWORD"), "Не заданы APP_LOGIN и APP_PASSWORD")
             self.session = self.call("/api/session", {**body, "login": os.environ["APP_LOGIN"],
@@ -206,20 +210,35 @@ def exercise(api, args):
     health = api.call("/health")
     check(health.get("stage") == "G1" and health.get("clinical") is False, "Это не закрытый G1")
     api.call(REASONING, status=401)
+    api.call(COLLEAGUE, status=401)
     api.switch("anya")
-    if api.session["operator"]:
+    if api.session["owner"]:
+        check(api.session["operator"] is True, "У владельца нет полных прав")
+        status = api.call(COLLEAGUE)
+        check(set(status) == {"login", "active"} and status["login"] == "leo"
+              and isinstance(status["active"], bool), "Неверный статус доступа коллеги")
         invitation = api.call("/api/invite", {})
         other = 1 if api.scenario != 1 else 2
         data = {"login": "g1", "password": invitation["code"], "profile": "anya", "scenario": api.scenario}
         api.call("/api/session", {**data, "scenario": other}, 401, session={})
         guest = api.call("/api/session", data, session={})
-        check(guest["userId"] == api.session["userId"] and not guest["operator"], "Ошибка изоляции приглашения")
+        check(guest["userId"] == api.session["userId"] and not guest["operator"] and not guest["owner"],
+              "Ошибка изоляции приглашения")
         api.call("/api/session", data, 401, session={})
         api.call("/api/switch", {"profile": "katya", "scenario": other}, 403, session=guest)
-        for path in ("/api/invite", "/api/explain", "/api/ring/import", "/api/internal/emo/jwks"):
+        api.call(COLLEAGUE, status=404, session=guest)
+        for path in (COLLEAGUE, "/api/invite", "/api/explain", "/api/ring/import", "/api/internal/emo/jwks"):
             api.call(path, {}, 404, session=guest)
         api.call("/api/logout", {}, session=guest)
+        api.call(CONSENT, status=401, session=guest)
         print("PASS  Одноразовый вход только в одну пару, ограничение прав гостя")
+    else:
+        api.call(COLLEAGUE, status=404)
+        api.call(COLLEAGUE, {}, 404)
+        api.call("/api/invite", {}, 404)
+        if os.environ.get("APP_LOGIN") == "leo":
+            check(api.session["operator"] is True, "Нет доступа коллеги ко всем сценариям")
+            print("PASS  Доступ коллеги без управления входом других участников")
     api.call(CONSENT, status=409, owner=str(uuid4()))
     api.call(CONSENT, {"scope": "emo", "granted": True, "expectedRevision": None}, 403)
     api.call(REASONING, status=403)

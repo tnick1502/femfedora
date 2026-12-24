@@ -25,6 +25,7 @@ if (env.ML_LOCAL_STAGE !== 'true' || db.hostname !== 'pg' || db.pathname !== '/i
 async function fixtures() {
     await tx(async client=>{
         await client.query('select pg_advisory_xact_lock(61782)');
+        await client.query('select login, salt, password_hash, revision, issued_at from public.g1_colleague where false');
         const existing = (await client.query('select slot,owner_id from public.g1_fixtures')).rows;
         if (existing.some(row=>owners[row.slot]!==row.owner_id)) throw Error('G1 identity rotation rejected');
         // One independent pair per scenario. An outcome never resurrects the same pregnancy.
@@ -46,7 +47,8 @@ async function fixtures() {
 }
 
 const sessionInput = z.strictObject({profile:z.enum(['anya','katya']),scenario:z.int().min(1).max(32).default(1)});
-const login = sessionInput.extend({login:z.string().min(1).max(128),password:z.string().min(1).max(512)});
+const login = sessionInput.extend({login:z.string().min(1).max(128).refine(s=>!s.includes('\0')),password:z.string().min(1).max(512)});
+const manageColleague = z.strictObject({action:z.enum(['issue','revoke'])});
 const consent = z.strictObject({scope:z.enum(['reasoning','emo']),granted:z.boolean(),expectedRevision:z.uuid().nullable()});
 const token = z.string().regex(/^[0-9a-f]{64}$/);
 const command = z.discriminatedUnion('action',[
@@ -79,7 +81,8 @@ async function calendar(user:string) {
     });
 }
 
-type Session = z.infer<typeof sessionInput> & {userId:string;expires:number;operator:boolean};
+type Access = {role:'owner'} | {role:'guest'} | {role:'colleague';revision:string};
+type Session = z.infer<typeof sessionInput> & {userId:string;expires:number;access:Access};
 const sessions=new Map<string,Session>();
 const invites=new Map<string,{expires:number;scenario:number}>();
 const rates=new Map<string,number>();
@@ -92,16 +95,66 @@ function limited(k:string,max:number){
     const n=(rates.get(k)??0)+1; rates.set(k,n); return n>max;
 }
 const secret=()=>randomBytes(32).toString('base64url');
-function start(input:z.infer<typeof sessionInput>,operator:boolean,expires=Date.now()+3600_000) {
+const scryptAsync=promisify(scrypt);
+const digestPassword=async(name:string,password:string,salt:string)=>
+    await scryptAsync(name+'\0'+password,salt,32) as Buffer;
+
+async function colleagueRevision():Promise<string|undefined> {
+    return tx(async client=>(await client.query<{revision:string}>(
+        "select revision from public.g1_colleague where login='leo'"
+    )).rows[0]?.revision);
+}
+
+async function authenticate(name:string,password:string):Promise<Access|null> {
+    const owner=await digestPassword(name,password,env.G1_SALT!);
+    if(timingSafeEqual(owner,Buffer.from(env.G1_HASH!,'hex'))) return {role:'owner'};
+    if(name!=='leo') return null;
+    const row=await tx(async client=>(await client.query<{salt:string;password_hash:Buffer;revision:string}>(
+        "select salt, password_hash, revision from public.g1_colleague where login='leo'"
+    )).rows[0]);
+    if(!row) return null;
+    const candidate=await digestPassword(name,password,row.salt);
+    // A slow password check must not recreate a session after a concurrent revoke.
+    if(!timingSafeEqual(candidate,row.password_hash) || await colleagueRevision()!==row.revision) return null;
+    return {role:'colleague',revision:row.revision};
+}
+
+let changingColleague=false;
+async function updateColleague(action:'issue'|'revoke',valid:()=>boolean) {
+    if(changingColleague) throw new ConsentConflict();
+    changingColleague=true;
+    try {
+        const password=action==='issue'?secret():undefined;
+        const salt=randomBytes(16).toString('hex');
+        const hash=password && await digestPassword('leo',password,salt);
+        await tx(async client=>{
+            if(!valid()) throw new ConsentConflict();
+            if(hash){
+                await client.query(`insert into public.g1_colleague(login,salt,password_hash)
+                    values ('leo',$1,$2) on conflict (login) do update set
+                    salt=excluded.salt, password_hash=excluded.password_hash,
+                    revision=excluded.revision, issued_at=excluded.issued_at`,[salt,hash]);
+            }else{
+                await client.query("delete from public.g1_colleague where login='leo'");
+            }
+            if(!valid()) throw new ConsentConflict();
+        });
+        for(const [key,item] of sessions) if(item.access.role==='colleague') sessions.delete(key);
+        return {login:'leo',active:!!password,password};
+    } finally { changingColleague=false; }
+}
+
+function start(input:z.infer<typeof sessionInput>,access:Access,expires=Date.now()+3600_000) {
     const {profile,scenario}=input;
     const userId=owners[(scenario-1)*2+Number(profile==='katya')];
     const accessToken=secret();
-    const item={profile,scenario,userId,operator,expires};
-    sessions.set(accessToken,item);
-    return {...item,accessToken};
+    const item={profile,scenario,userId,expires};
+    sessions.set(accessToken,{...item,access});
+    return {...item,accessToken,operator:access.role!=='guest',owner:access.role==='owner'};
 }
 const assets = new Map([
     ['/', ['index.html','text/html; charset=utf-8']],['/app.js',['app.js','text/javascript; charset=utf-8']],
+    ['/plan.js',['plan.js','text/javascript; charset=utf-8']],['/timeline.js',['timeline.js','text/javascript; charset=utf-8']],
     ['/g1.css',['g1.css','text/css; charset=utf-8']],['/emo.css',['emo.css','text/css; charset=utf-8']],
     ...['geologica','literata'].flatMap(f=>['latin','cyrillic'].map(l=>{
         const name='fonts/'+f+'-'+l+'-wght-normal.woff2';
@@ -115,7 +168,7 @@ const app=createServer(async(req,res)=>{
     const ip=String(req.headers['x-real-ip']??req.socket.remoteAddress);
     const auth=req.headers.authorization?.match(/^Bearer ([\w-]{43})$/)?.[1]??'';
     const current=sessions.get(auth);
-    const valid=()=>current && current.expires>Date.now() && sessions.get(auth)===current;
+    const valid=()=>!!current && current.expires>Date.now() && sessions.get(auth)===current;
     res.setHeader('Cache-Control','private, no-store');
     res.setHeader('X-Content-Type-Options','nosniff');
     res.setHeader('Referrer-Policy','no-referrer');
@@ -148,26 +201,38 @@ const app=createServer(async(req,res)=>{
             const ticket=invites.get(input.password);
             if(input.login==='g1' && ticket && ticket.expires>Date.now() && ticket.scenario===input.scenario){
                 invites.delete(input.password);
-                return send(200,start(input,false));
+                return send(200,start(input,{role:'guest'}));
             }
-            const hash=await promisify(scrypt)(input.login+'\0'+input.password,env.G1_SALT!,32) as Buffer;
-            if(!timingSafeEqual(hash,Buffer.from(env.G1_HASH!,'hex'))) return send(401);
-            return send(200,start(input,true));
+            const access=await authenticate(input.login,input.password);
+            if(!access) return send(401);
+            return send(200,start(input,access));
         }
         if(!current || !valid()) return send(401,{error:'unauthorized'});
-        const {userId,profile}=current;
+        const {userId,profile,access}=current;
         assertConsentSession(userId,new Headers({'X-ML-Expected-User':String(req.headers['x-ml-expected-user']??userId)}));
-        if(path==='/api/invite' && current.operator && method==='POST'){
+        if(path==='/api/logout' && method==='POST'){ sessions.delete(auth);return send(200,{ok:true}); }
+        if(access.role==='colleague' && (await colleagueRevision()!==access.revision || !valid())){
+            sessions.delete(auth);
+            return send(401,{error:'session_changed'});
+        }
+        if(path==='/api/colleague' && access.role==='owner'){
+            if(method==='GET') return send(200,{login:'leo',active:!!await colleagueRevision()});
+            if(method==='POST'){
+                const {action}=manageColleague.parse(body);
+                if(action==='issue' && limited('issue',6)) return send(429);
+                return send(200,await updateColleague(action,valid));
+            }
+        }
+        if(path==='/api/invite' && access.role==='owner' && method==='POST'){
             if(limited('invite',6)) return send(429);
             const code=secret(); invites.set(code,{expires:Date.now()+600000,scenario:current.scenario}); return send(200,{code,scenario:current.scenario});
         }
         if(path==='/api/switch' && method==='POST'){
             const next=sessionInput.parse(body);
-            if(!current.operator && current.scenario!==next.scenario) return send(403);
+            if(access.role==='guest' && current.scenario!==next.scenario) return send(403);
             sessions.delete(auth);
-            return send(200,start(next,current.operator,current.expires));
+            return send(200,start(next,access,current.expires));
         }
-        if(path==='/api/logout' && method==='POST'){ sessions.delete(auth);return send(200,{ok:true}); }
         const scope=profile==='anya'?'reasoning':'emo';
         if(path==='/api/ml/consent' && (method==='GET'||method==='PUT')){
             if(method==='PUT'){
@@ -197,7 +262,7 @@ const app=createServer(async(req,res)=>{
                     calendar:{status:action.action==='activate'?'pending':'suppressed'}});
             }
         }
-        if(path==='/api/explain' && current.operator && profile==='anya' && method==='POST'){
+        if(path==='/api/explain' && access.role!=='guest' && profile==='anya' && method==='POST'){
             const {generation:id}=z.strictObject({generation:token,confirm:z.literal(true)}).parse(body);
             const before=await calendar(userId);
             if(!('week' in before)||before.generation!==id || !valid()) return send(409);

@@ -20,4 +20,12 @@ create table if not exists public.report_values(id uuid primary key default gen_
 create table if not exists public.g1_fixtures(
   slot smallint primary key check (slot between 0 and 63), owner_id uuid unique not null,
   created_at timestamptz not null default now());
+-- Единственная дополнительная учётная запись стенда. Повторный запуск сохраняет доступ.
+create table if not exists public.g1_colleague(
+  login text primary key check (login = 'leo'),
+  salt text not null check (length(salt) = 32),
+  password_hash bytea not null check (octet_length(password_hash) = 32),
+  revision uuid not null default gen_random_uuid(),
+  issued_at timestamptz not null default now());
+revoke all on public.g1_colleague from public;
 commit;
