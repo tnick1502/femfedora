@@ -110,3 +110,23 @@ export interface AnalyzeResponse {
   fertility?: Fertility;
   menopause?: Menopause;
 }
+
+// Explicit v3.1 contract. Omitting hormonal_contraception requests a question, never a forecast.
+export interface AnalyzeRequest31 extends Omit<AnalyzeRequest, "profile" | "cycle"> {
+  profile: Omit<Profile, "hormonal_contraception"> & { hormonal_contraception?: boolean | null };
+  cycle?: NonNullable<AnalyzeRequest["cycle"]> & {
+    infer_unlogged?: boolean;                       // defaults to true
+    denied_starts?: ISODate[];                      // unique, past or today, disjoint from confirmed starts
+  };
+}
+export type ProfileRequired = { status: "profile_required"; needed: ["profile.hormonal_contraception"] };
+export type MeasurementName = Exclude<keyof Night, "date">;
+export interface AnalyzeResponse31 extends Omit<AnalyzeResponse, "fertility" | "menopause"> {
+  model_version: "ring-health-v3.1.0";
+  data_quality: AnalyzeResponse["data_quality"] & {
+    dropped: Array<{ date: ISODate; field: MeasurementName; value: number }>;
+    unit_errors: MeasurementName[];
+  };
+  fertility?: Fertility | ProfileRequired;
+  menopause?: Menopause | ProfileRequired;
+}

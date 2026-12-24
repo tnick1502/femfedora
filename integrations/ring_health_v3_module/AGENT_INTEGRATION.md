@@ -2,9 +2,11 @@
 
 Этот файл написан для агента-разработчика. Задача «добавь модуль ring health» решается по шагам ниже. Справочник полей — `API_REFERENCE.md`; машинные схемы — `schemas/`; типы для фронтенда — `types/ring_health_v3.ts`; примеры вход/выход — `examples/`; тестовые пользователи — `demo_users/`.
 
+В инструкции ниже используется версия 3.1. Для сохранения поведения 3.0 см. [таблицу версий и ограничений](V3_1.md).
+
 ## 0. Что это и чего это НЕ делает
 
-Один вызов `RingHealthV3().analyze(request) -> response` возвращает два независимых блока:
+Один вызов `RingHealthV31().analyze(request) -> response` возвращает два независимых блока:
 - `fertility` — цикл и фертильность. День и фаза цикла; вероятность фертильного дня сегодня и прогноз на 7 дней; даты окна; овуляция (прогноз или подтверждение) с датой; следующие месячные; история прошлых циклов; качество данных; подсказка подтвердить незалогированные месячные.
 - `menopause` — менопаузальный переход. Стадия STRAW+10; вероятность последней менструации (FMP) в течение 6–60 мес и медианное время; ночные приливы.
 
@@ -15,9 +17,10 @@
 ```bash
 # из корня модуля (папка, где лежит этот файл)
 python3.12 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt          # scikit-learn строго 1.9.1 — иначе движок откажется стартовать
-python -m pytest tests -q                # 24 теста должны пройти
-python scripts/run_demo.py               # прогон 10 тестовых женщин, сверка с сохранёнными ответами
+python -m pip install -r requirements.txt pytest httpx  # scikit-learn строго 1.9.1
+python -m pytest tests -q                # 44 теста
+python scripts/run_demo.py               # версия 3.0, 10 демо-профилей и 16 примеров
+python scripts/run_demo.py --v31         # версия 3.1, профили, статусы и менопауза
 ```
 
 Если модуль положен внутрь другого репозитория, импортируй пакет как `src.ring_health_v3`, запуская из корня модуля. Либо добавь корень модуля в `PYTHONPATH`. Если артефакты лежат отдельно, задай `RING_HEALTH_V3_ROOT=/путь/к/корню_модуля` — там должны быть `models/exported/ring_health/v3/` и `models/registry/ring_health_v3.json`.
@@ -27,12 +30,12 @@ python scripts/run_demo.py               # прогон 10 тестовых же
 ### 2.1 Python (рекомендуется для бэкенда)
 
 ```python
-from src.ring_health_v3.engine import RingHealthV3
+from src.ring_health_v3.engine import RingHealthV31
 
-ENGINE = RingHealthV3()          # создать ОДИН раз при старте: проверяет SHA256 артефактов и грузит модели (~1 с)
+ENGINE = RingHealthV31()          # создать ОДИН раз при старте: проверяет SHA256 артефактов и грузит модели (~1 с)
 
 def analyze_user(request: dict) -> dict:
-    """request — dict по схеме schemas/request.schema.json. Потокобезопасно, без состояния между вызовами."""
+    """request — dict по схеме schemas/request-v3.1.schema.json. Потокобезопасно, без состояния между вызовами."""
     try:
         return ENGINE.analyze(request)
     except ValueError as e:        # pydantic ValidationError тоже наследует ValueError
@@ -47,7 +50,7 @@ uvicorn src.ring_health_v3.api:app --host 127.0.0.1 --port 8790 --no-access-log
 # или Docker: docker build -f deployment/Dockerfile -t ring-health-v3 . && docker compose -f deployment/compose.yaml up -d
 ```
 
-- `POST /v3/analyze`, заголовок `Authorization: Bearer <ключ>`, тело — request JSON → 200 с response JSON.
+- `POST /v3.1/analyze`, заголовок `Authorization: Bearer <ключ>`, тело — request JSON → 200 с response JSON.
 - Ошибки: 401 — неверный ключ; 413 — тело больше 3 МБ; 422 — вход не прошёл проверку (`{"error":"invalid_input","details":[...]}`).
 - `GET /health/ready` возвращает версию и SHA реестра. OpenAPI — `schemas/openapi.json`.
 - Тело запроса не логируется. Ключ хранится только на бэкенде, в мобильный клиент его не класть.
@@ -55,12 +58,12 @@ uvicorn src.ring_health_v3.api:app --host 127.0.0.1 --port 8790 --no-access-log
 ### 2.3 Ядро femfedora (карточка, режим SHADOW)
 
 ```python
-from src.ring_health_v3.adapter_core import RingFertilityComponent, RingMenopauseComponent
+from src.ring_health_v3.adapter_core import RingFertilityComponent31, RingMenopauseComponent31
 values = {"nights": [...], "period_starts": ["2026-10-22", ...], "last_period_date": None, "lh_tests": [], "symptoms": {}, "labs": {}}
 # вместо "nights" можно передать "oura": {"sleep": [...], "daily_readiness": [...]}
 ctx = {"as_of": "2026-11-09", "profile": {"age": 24, ...}}   # лишние ключи профиля игнорируются
-card = RingFertilityComponent().compute(values, ctx)
-# card = {"component": "ring.fertility.v3", "mode": "SHADOW", "status": "ok|insufficient_data|not_applicable|MANUAL_REVIEW|COMPONENT_ERROR", "result": {...}}
+card = RingFertilityComponent31().compute(values, ctx)
+# card = {"component": "ring.fertility.v3.1", "mode": "SHADOW", "status": "ok|insufficient_data|not_applicable|MANUAL_REVIEW|COMPONENT_ERROR", "result": {...}}
 ```
 
 ## 3. Как собрать request из данных приложения
@@ -69,8 +72,9 @@ card = RingFertilityComponent().compute(values, ctx)
 |---|---|---|
 | сегодняшняя локальная дата пользовательницы | `as_of` | YYYY-MM-DD в её часовом поясе. Ничего после `as_of` передавать нельзя (422) |
 | какие экраны нужны | `modules` | `["fertility"]`, `["menopause"]` или оба. Цикл — 18–50 лет, менопауза — 35+ |
-| профиль | `profile` | Обязателен только `age`. Флаги `pregnant`, `breastfeeding`, `hormonal_contraception`, `menopausal_hormone_therapy`, `hysterectomy`, `bilateral_oophorectomy` по умолчанию false. Если любой true — модуль вернёт `out_of_scope`. `smoker`, `bmi`, `parous`, `college_education` необязательны (null = неизвестно) |
+| профиль | `profile` | Обязателен `age`. До расчёта нужен явный ответ `hormonal_contraception`. Остальные флаги `pregnant`, `breastfeeding`, `menopausal_hormone_therapy`, `hysterectomy`, `bilateral_oophorectomy` по умолчанию false. Если любой true — модуль вернёт `out_of_scope`. `smoker`, `bmi`, `parous`, `college_education` необязательны (null = неизвестно) |
 | отметки начала месячных в календаре | `cycle.period_starts` | Все известные даты, без дублей. Можно старше истории кольца |
+| подтверждение начала | `cycle.infer_unlogged`, `cycle.denied_starts` | Пока ждёте ответа, передавайте `false`. Даты отклонённых предложений сохраняйте в списке. Подробности в [описании перехода](V3_1.md). |
 | вопрос онбординга «когда начались последние месячные?» | `cycle.last_period_date` | Особенно важно для 40+ и для тех, кто не ведёт календарь |
 | пользовательница подтвердила, что отмечает все месячные | `cycle.period_logs_complete` | true только при явном подтверждении |
 | с какой даты ведёт календарь в приложении | `cycle.logging_since` | Помогает модели менопаузы отличить «не было месячных» от «не отмечала» |
@@ -91,7 +95,8 @@ def build_request(user, today, ring_nights, period_starts, lh, symptoms, labs, m
                     "hormonal_contraception": user.on_pill, "menopausal_hormone_therapy": user.on_hrt,
                     "hysterectomy": user.hysterectomy, "bilateral_oophorectomy": user.ovaries_removed,
                     "smoker": user.smoker, "bmi": user.bmi, "parous": user.has_children, "college_education": user.higher_education},
-        "cycle": {"period_starts": [d.isoformat() for d in period_starts], "last_period_date": iso_or_none(user.onboarding_last_period),
+        "cycle": {"infer_unlogged": False, "denied_starts": [d.isoformat() for d in user.denied_starts],
+                  "period_starts": [d.isoformat() for d in period_starts], "last_period_date": iso_or_none(user.onboarding_last_period),
                   "period_logs_complete": user.confirms_all_periods_logged, "logging_since": iso_or_none(user.calendar_started)},
         "lh_tests": [{"date": t.date.isoformat(), "result": "positive" if t.positive else "negative"} for t in lh],
         "symptoms": {"logging_enabled": user.symptom_diary_on, "hot_flash_dates": [...], "night_sweat_dates": [...]},
@@ -110,6 +115,7 @@ def build_request(user, today, ring_nights, period_starts, lh, symptoms, labs, m
 
 | Блок | `status` | Что показать |
 |---|---|---|
+| любой | `profile_required` | Задайте вопрос о гормональной контрацепции и передайте ответ. Даты и прогнозы до ответа отсутствуют. |
 | fertility | `ok` | Экран цикла (4.2) |
 | fertility | `anchor_required` | «Укажите дату начала последних месячных» + поле даты |
 | fertility | `anchor_stale` | «Последняя отмеченная менструация была больше 100 дней назад — укажите дату последних месячных» |
@@ -132,7 +138,7 @@ def build_request(user, today, ring_nights, period_starts, lh, symptoms, labs, m
 | Подтверждение незалогированных месячных | Если `unlogged_period_suggestions` не пуст: «Похоже, месячные начались {date}. Подтвердить?» → да: добавить дату в календарь и пересчитать. `cycle_start_source = inferred_from_physiology` — день цикла посчитан от предполагаемой даты |
 | Инсайты | `insights`: медиана и диапазон длины цикла, `regularity`, `luteal_length_median`, `possible_anovulatory_cycles`, `short_luteal_cycles` |
 | История | `history[]`: старт, длина, `ovulation_detected` + `ovulation_date` (если false — можно показать `ovulation_date_estimate` с пометкой «оценка»), `luteal_length`, `temperature_shift_c` |
-| Качество данных | `data_quality.confidence` (high/medium/low) → полупрозрачность прогноза. `coverage_last14`, `days_since_last_temperature`; `possible_illness_nights_last14 > 0` → «Похоже, вы болели — эти ночи исключены» |
+| Качество данных | `data_quality.confidence = high` → «Данных достаточно». При `possible_illness_nights_last14 > 0` можно предупредить о необычных показаниях. Не утверждайте, что женщина болела. |
 
 Цвета календаря: менструация (дни 1…`menses_length` от `cycle_start` и окно `next_period.interval_80`), фертильное окно (`window`), день овуляции (`ovulation.date`), лютеиновая фаза — после овуляции.
 
@@ -154,7 +160,7 @@ menstruation — «Менструация»; follicular — «Фолликуля
 ## 5. Типы и схемы
 
 - `types/ring_health_v3.ts` — TypeScript-интерфейсы запроса и ответа с комментариями.
-- `schemas/request.schema.json` — JSON Schema запроса (из pydantic, авторитетная).
+- `schemas/request-v3.1.schema.json` — JSON Schema запроса (из pydantic, авторитетная).
 - `schemas/response.schema.json` — JSON Schema ответа, выведенная из всех примеров.
 - `schemas/openapi.json` — OpenAPI HTTP-сервиса.
 
@@ -179,8 +185,8 @@ export async function analyze(req: AnalyzeRequest): Promise<AnalyzeResponse> {
 
 ## 7. Проверка интеграции (чек-лист агента)
 
-1. `python -m pytest tests -q` → 24 passed.
-2. `python scripts/run_demo.py` → 10/10 OK.
-3. Отправить в свой эндпоинт `demo_users/*/input.json` и сравнить с `output.json`. Поле `artifact_registry_sha256` должно совпасть.
+1. `python -m pytest tests -q` → 44 passed.
+2. `python scripts/run_demo.py` → `26 identical, 0 different`.
+3. Для 3.1 выполнить `python scripts/run_demo.py --v31`. Проверить маршрут `/v3.1/analyze`, версию ответа и `artifact_registry_sha256`. Подстановка ответа `false` в этом скрипте допустима только для вымышленных примеров.
 4. Проверить UI на всех статусах. Готовые входы для них: `examples/fertility_new_user_*` (мало данных), `examples/fertility_calendar_only_*` (нет кольца), `examples/fertility_out_of_scope_*`, `examples/menopause_insufficient_*`, `demo_users/03_*` (подсказка о незалогированных месячных), `demo_users/05_*` (ночи болезни).
 5. Не отправлять в API файлы `_ground_truth_for_qa.json` — это скрытая «истина» генератора только для QA.

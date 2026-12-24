@@ -80,8 +80,8 @@ class CycleModel:
         return out
 
     @staticmethod
-    def illness_mask(frame):
-        """Nights likely affected by fever/acute illness: large temperature excursion with HR rise."""
+    def illness_mask(frame, *, watch=False, current_start=0):
+        """Original exclusion mask plus an optional causal, short-term v3.1 detection hold."""
         t = frame["temperature_deviation"].to_numpy(float)
         hr = frame["resting_hr"].to_numpy(float)
         tm = pd.Series(t).rolling(21, min_periods=5, center=False).median().shift(1).to_numpy()
@@ -89,7 +89,34 @@ class CycleModel:
         hot = np.isfinite(t) & np.isfinite(tm) & (t - tm > 0.75)
         hrup = np.isfinite(hr) & np.isfinite(hm) & (hr - hm > 5)
         very_hot = np.isfinite(t) & np.isfinite(tm) & (t - tm > 1.1)
-        return (hot & (hrup | ~np.isfinite(hr))) | very_hot
+        excluded = (hot & (hrup | ~np.isfinite(hr))) | very_hot
+        if not watch:
+            return excluded
+
+        # A pair may straddle missing nights. Index by calendar day, never by wear count.
+        warm = t >= tm + 0.30 - 1e-12
+        paired = warm & (hr >= hm + 4)
+        episodes = paired & (pd.Series(paired).rolling(5, min_periods=1).sum().to_numpy() >= 2)
+        suspected = paired.copy()
+        # A flat pulse series cannot corroborate a sustained temperature excursion.
+        # Require four consecutive warm days above HR baseline and two larger excursions.
+        for i in np.flatnonzero(warm & (hr > hm)):
+            if i < 3:
+                continue
+            span = slice(i - 3, i + 1)
+            if (np.all(hr[span] == hr[i]) and np.all(hr[span] > hm[span]) and warm[span].all()
+                    and np.count_nonzero(t[span] >= tm[span] + 0.50 - 1e-12) >= 2):
+                episodes[i] = True
+                suspected[span] = True
+        # The trigger day and the following 14 full days. Do not extend the hold on quiet days.
+        held = bool(episodes[-15:].any())
+        # A hold can cross a logged start. Never refit earlier cycles merely because
+        # a later night turned the hold on or off.
+        recent = int((excluded | suspected)[-14:].sum())
+        if held:
+            start = max(current_start, len(t) - 19)
+            excluded[start:] |= suspected[start:]
+        return excluded, recent, held
 
     # ---------- per-cycle likelihood
     def signal_loglik(self, s, days, y, grid, noise, amp_prior, cycle_len=None, baseline=None):
@@ -315,11 +342,18 @@ class CycleModel:
     def expected_cycle(self, per):
         return per["foll"]["mean"] + per["luteal"]["mean"], float(np.sqrt(per["foll"]["sd"] ** 2 + per["luteal"]["sd"] ** 2))
 
-    def run(self, daily, starts, as_of, *, age=None, lh=None, log_reliability=0.9, max_history_cycles=12, infer_unlogged=True):
+    def run(self, daily, starts, as_of, *, age=None, lh=None, log_reliability=0.9, max_history_cycles=12,
+            infer_unlogged=True, denied_starts=(), watch=False):
         """daily: DataFrame with date + signals (continuous calendar up to as_of). starts: sorted Timestamps."""
         frame = to_model_frame(daily).reset_index(drop=True)
         dates = frame["date"].to_numpy("datetime64[D]")
-        frame["_ill"] = self.illness_mask(frame)
+        denied = {np.datetime64(d, "D") for d in denied_starts}
+        if watch:
+            first = np.searchsorted(dates, np.datetime64(starts[-1], "D")) if len(starts) else 0
+            frame["_ill"], recent, held = self.illness_mask(frame, watch=True, current_start=first)
+        else:
+            frame["_ill"] = self.illness_mask(frame)
+            recent, held = int(frame["_ill"].tail(14).sum()), False
         arr = {k: frame[k].to_numpy(float) for k in MODEL_SIGNALS}
         arr["_ill"] = frame["_ill"].to_numpy(bool); arr["n"] = len(frame)
         clean = frame.loc[~frame["_ill"]]
@@ -379,7 +413,7 @@ class CycleModel:
             mu, sd = self.expected_cycle(per)
             if infer_unlogged and (qlt != "ok" or L > mu + max(10, 3 * sd)) and 36 <= L <= MAX_SPLIT_SEGMENT:
                 n, pr = self._split(arr, s, e, per, noise, lh_idx, baselines, log_reliability)
-                if n is not None and pr >= 0.8:
+                if n is not None and pr >= 0.8 and dates[n] not in denied:
                     inferred.append({"index": n, "probability": pr, "where": "history"})
                     add_completed(s, n, False); add_completed(n, e, True)
                     continue
@@ -389,7 +423,7 @@ class CycleModel:
             add_completed(s, e)
         per = self.update_personal(age, completed[-max_history_cycles:])
         out = {"history": history, "personal": per, "noise": noise, "frame": frame, "dates": dates, "current": None,
-               "illness_nights_recent": int(frame["_ill"].tail(14).sum()), "inferred_starts": inferred, "baselines": baselines}
+               "illness_nights_recent": recent, "illness_hold": held, "inferred_starts": inferred, "baselines": baselines}
         if current is None:
             return out
         if len(frame) - current > MAX_SPLIT_SEGMENT:
@@ -403,7 +437,8 @@ class CycleModel:
             if not infer_unlogged or today_day < max(mu + max(6, 2 * sd), 30):
                 break
             n, pr = self._split(arr, s, None, per, noise, lh_idx, baselines, log_reliability)
-            if n is None or pr < 0.8:
+            # Refusal rejects the proposed split. Do not promote its neighbouring day.
+            if n is None or pr < 0.8 or dates[n] in denied:
                 break
             inferred.append({"index": n, "probability": pr, "where": "current"})
             add_completed(s, n, s_inferred)

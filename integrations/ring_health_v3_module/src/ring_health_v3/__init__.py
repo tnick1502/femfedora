@@ -4,3 +4,4 @@ Research/demonstration models. Synthetic training data is generated from literat
 real-data-fitted parameters (see params.py); clinical validity on real ring users is not established.
 """
 VERSION = "ring-health-v3.0.0"
+VERSION_31 = "ring-health-v3.1.0"

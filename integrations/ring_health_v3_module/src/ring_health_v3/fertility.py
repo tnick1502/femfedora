@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 from scipy.special import ndtr
 
-from .cycle_engine import CycleModel, max3
+from .cycle_engine import O_MIN, CycleModel, max3
 
 DEFAULT_THRESHOLDS = {
     "window_probability": 0.30,     # day shown as fertile window
@@ -72,12 +72,17 @@ def phase_of_day(cycle_day, menses_len, p_fertile, window_threshold, ovulation_s
 
 
 def analyze_fertility(model: CycleModel, daily: pd.DataFrame, starts, as_of, *, age=None, lh=None, log_reliability=0.9,
-                      menses_length=None, thresholds=None, ml=None):
+                      menses_length=None, thresholds=None, ml=None, v31=False, infer_unlogged=True, denied_starts=()):
     th = {**DEFAULT_THRESHOLDS, **(model.p.get("thresholds") or {}), **(thresholds or {})}
     as_of = pd.Timestamp(as_of)
     if not starts:
         return {"status": "anchor_required", "message": "Need at least one period start date (or current cycle day)."}
-    run = model.run(daily, starts, as_of, age=age, lh=lh, log_reliability=log_reliability)
+    options = dict(age=age, lh=lh, log_reliability=log_reliability, denied_starts=denied_starts, watch=v31)
+    run = model.run(daily, starts, as_of, **options)
+    proposals = run["inferred_starts"]
+    if proposals and not infer_unlogged:
+        # Preserve the questions, but rebuild the posterior and personal priors on logged starts alone.
+        run = model.run(daily, starts, as_of, infer_unlogged=False, **options)
     if run.get("anchor_stale") or run["current"] is None:
         return {"status": "anchor_stale", "message": "The latest logged period start is more than 100 days ago; ask for the most recent period start date.",
                 "needed": ["cycle.period_starts (most recent start)"]}
@@ -103,7 +108,7 @@ def analyze_fertility(model: CycleModel, daily: pd.DataFrame, starts, as_of, *, 
     nights_after = int(temp_obs[ov_mode:].sum()) if ov_mode < len(temp_obs) else 0
     days_since_temp = int(len(temp_obs) - 1 - np.flatnonzero(temp_obs)[-1]) if temp_obs.any() else None
     coverage14 = float(frame["temperature_deviation"].tail(14).notna().mean())
-    detected = (p_post2 >= th["detect_post_mass"] and conc >= th["detect_concentration"] and nights_after >= th["detect_min_temp_nights_after"]
+    detected = (not run["illness_hold"] and p_post2 >= th["detect_post_mass"] and conc >= th["detect_concentration"] and nights_after >= th["detect_min_temp_nights_after"]
                 and (days_since_temp is not None and days_since_temp <= 5))
     if detected:
         ov_status = "detected"
@@ -173,11 +178,24 @@ def analyze_fertility(model: CycleModel, daily: pd.DataFrame, starts, as_of, *, 
         "possible_anovulatory_cycles": int(sum(1 for h in hist if h.get("possible_anovulatory"))),
         "personal_follicular_mean": round(per["foll"]["mean"], 1), "personal_luteal_mean": round(per["luteal"]["mean"], 1),
     }
-    inferred_now = [x for x in run["inferred_starts"] if x["where"] == "current"]
-    inferred_hist = [x for x in run["inferred_starts"] if x["where"] == "history"]
+    if v31:
+        if conf == "high" and (insights["regularity"] != "regular" or run["illness_hold"]):
+            conf = "medium"
+        # Use the last six observed gaps, never an inferred split, for the uncertainty allowance.
+        gaps = np.diff(np.asarray(starts[-7:], dtype="datetime64[D]")).astype(int)
+        if len(gaps) >= 3:
+            spread = int(np.ptp(gaps))
+            pad = min(7, max(0, (spread - 1) // 7))
+            if pad:
+                q10, q90 = max(O_MIN, q10 - pad), min(int(grid[-1]), q90 + pad)
+                n10, n90 = max(t + 1, n10 - pad), min(int(horizon[-1]), n90 + pad)
+                if conf == "high":
+                    conf = "medium"
+    inferred_now = [x for x in proposals if x["where"] == "current"]
+    inferred_hist = [x for x in proposals if x["where"] == "history"]
     res = {
         "status": "ok", "as_of": _iso(as_of), "cycle_start": _iso(start_date), "cycle_day": int(t), "phase": phase,
-        "cycle_start_source": "inferred_from_physiology" if inferred_now else "logged",
+        "cycle_start_source": "inferred_from_physiology" if infer_unlogged and inferred_now else "logged",
         "unlogged_period_suggestions": [{"date": _iso(run["dates"][x["index"]]), "probability": round(x["probability"], 3),
                                           "action": "ask_user_to_confirm_period_start"} for x in inferred_now + inferred_hist],
         "fertile_window": {"today_probability": round(p_today, 3), "in_window_today": bool(p_today >= th["window_probability"]), "window": window, "forecast_7d": forecast},

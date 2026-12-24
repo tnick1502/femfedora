@@ -11,12 +11,13 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from pydantic import ValidationError
 
-from . import VERSION
+from . import VERSION, VERSION_31
 from .cycle_engine import CycleModel
 from .fertility import analyze_fertility
 from .menopause import analyze_menopause
-from .schema import AnalyzeRequest, Night
+from .schema import AnalyzeRequest, AnalyzeRequest31, Night, Night31, _num
 
 import os
 # Module root (contains models/exported/ring_health/v3 and models/registry/ring_health_v3.json).
@@ -25,7 +26,7 @@ ROOT = Path(os.getenv("RING_HEALTH_V3_ROOT", Path(__file__).resolve().parents[2]
 NIGHT_COLS = ["temperature_deviation", "resting_hr", "hrv_ms", "respiratory_rate", "sleep_minutes", "sleep_efficiency", "awake_minutes"]
 
 
-def normalize_oura(oura: dict) -> list[dict]:
+def normalize_oura(oura: dict, *, night_type=Night) -> list[dict]:
     """Oura API v2 documents -> nights. Uses the longest long_sleep per Oura 'day'; temperature from daily_readiness."""
     rec = {}
     for r in oura.get("daily_readiness", []):
@@ -37,15 +38,41 @@ def normalize_oura(oura: dict) -> list[dict]:
     for r in oura.get("sleep", []):
         if r.get("type") != "long_sleep" or r.get("day") is None:
             continue
-        dur = r.get("total_sleep_duration") or 0
+        dur = _num(r.get("total_sleep_duration")) or 0
         if r["day"] not in best or dur > (best[r["day"]].get("total_sleep_duration") or 0):
             best[r["day"]] = r
     for day, r in best.items():
         x = rec.setdefault(day, {"date": day})
         x.update(resting_hr=r.get("lowest_heart_rate"), hrv_ms=r.get("average_hrv"), respiratory_rate=r.get("average_breath"),
                  sleep_minutes=(r["total_sleep_duration"] / 60) if r.get("total_sleep_duration") is not None else None,
-                 sleep_efficiency=r.get("efficiency"), awake_minutes=(r["awake_time"] / 60) if r.get("awake_time") is not None else None)
-    return [Night.model_validate(rec[k]).model_dump(mode="json") for k in sorted(rec)]
+                 sleep_efficiency=r.get("efficiency"), awake_minutes=(_num(r["awake_time"]) / 60) if r.get("awake_time") is not None else None)
+    return [night_type.model_validate(rec[k]).model_dump(mode="json") for k in sorted(rec)]
+
+
+def _clean_ranges(rows):
+    """Only finite out-of-range values are recoverable. Keep every other signal on the same night."""
+    invalid = {name: set() for name in NIGHT_COLS}
+    for i, row in enumerate(rows):
+        try:
+            Night.model_validate(row)
+        except ValidationError as exc:
+            for err in exc.errors():
+                if err["type"] not in {"greater_than_equal", "less_than_equal"}:
+                    raise
+                invalid[err["loc"][0]].add(i)
+    unit_errors, dropped = [], []
+    for name, indices in invalid.items():
+        if not indices:
+            continue
+        measured = [i for i, row in enumerate(rows) if row[name] is not None]
+        if len(indices) * 2 > len(measured):
+            unit_errors.append(name)
+            indices = measured
+        for i in sorted(indices):
+            row = rows[i]
+            dropped.append({"date": row["date"], "field": name, "value": row[name]})
+            row[name] = None
+    return {"dropped": dropped, "unit_errors": unit_errors}
 
 
 def nights_frame(rows, as_of, first_date=None):
@@ -106,19 +133,36 @@ class RingHealthV3:
         self.digest = hashlib.sha256((self.root / "models/registry/ring_health_v3.json").read_bytes()).hexdigest()
 
     def analyze(self, payload):
-        req = payload if isinstance(payload, AnalyzeRequest) else AnalyzeRequest.model_validate(payload)
+        if isinstance(payload, AnalyzeRequest31):
+            raise ValueError("Use analyze_v31 for a v3.1 request")
+        return self._analyze(AnalyzeRequest.model_validate(payload), v31=False)
+
+    def analyze_v31(self, payload):
+        return self._analyze(AnalyzeRequest31.model_validate(payload), v31=True)
+
+    def _analyze(self, req, *, v31):
         prof = req.profile.model_dump()
-        rows = [n.model_dump(mode="json") for n in req.nights] if req.nights is not None else (normalize_oura(req.oura.model_dump()) if req.oura else [])
+        rows = [n.model_dump(mode="json") for n in req.nights or []]
+        if req.oura:
+            rows = normalize_oura(req.oura.model_dump(), night_type=Night31 if v31 else Night)
         for r in rows:
-            if pd.Timestamp(r["date"]).date() > req.as_of:
+            day = pd.Timestamp(r["date"]).date()
+            if day > req.as_of:
                 raise ValueError("Night after as_of")
+            if v31 and (req.as_of - day).days > 800:
+                raise ValueError("History longer than 800 days")
+        quality = _clean_ranges(rows) if v31 else {}
         starts_all = sorted(pd.Timestamp(x) for x in req.cycle.period_starts)
         d = nights_frame(rows, req.as_of, first_date=starts_all[0] if starts_all else None)
         starts = [s for s in starts_all if s >= d["date"].iloc[0]]  # cycle model window (<=800 days); menopause gets all starts
         lh = [(pd.Timestamp(t.date), t.result == "positive") for t in req.lh_tests]
-        out = {"model_version": VERSION, "artifact_registry_sha256": self.digest, "as_of": req.as_of.isoformat(), "mode": "demonstration",
+        out = {"model_version": VERSION_31 if v31 else VERSION, "artifact_registry_sha256": self.digest, "as_of": req.as_of.isoformat(), "mode": "demonstration",
                "clinical_validation": "not_established", "training_data": "synthetic (literature- and real-data-calibrated generator)",
-               "recommendations": [], "data_quality": {"nights_supplied": len(rows), "coverage": coverage(d)}}
+               "recommendations": [], "data_quality": {"nights_supplied": len(rows), "coverage": coverage(d), **quality}}
+        if prof["hormonal_contraception"] is None:
+            for module in req.modules:
+                out[module] = {"status": "profile_required", "needed": ["profile.hormonal_contraception"]}
+            return out
         if "fertility" in req.modules:
             excl = [k for k in ["pregnant", "breastfeeding", "hormonal_contraception", "menopausal_hormone_therapy", "hysterectomy", "bilateral_oophorectomy"] if prof.get(k)]
             if excl:
@@ -129,7 +173,10 @@ class RingHealthV3:
                 out["fertility"] = {"status": "anchor_required", "needed": ["at least one period start date"]}
             else:
                 rel = 0.97 if req.cycle.period_logs_complete else 0.9
-                f = analyze_fertility(self.cycle, d, starts, req.as_of, age=prof["age"], lh=lh, log_reliability=rel, menses_length=req.cycle.menses_length)
+                options = ({"v31": True, "infer_unlogged": req.cycle.infer_unlogged,
+                            "denied_starts": req.cycle.denied_starts} if v31 else {})
+                f = analyze_fertility(self.cycle, d, starts, req.as_of, age=prof["age"], lh=lh, log_reliability=rel,
+                                      menses_length=req.cycle.menses_length, **options)
                 f.pop("_internal", None)
                 out["fertility"] = f
         if "menopause" in req.modules:
@@ -139,6 +186,12 @@ class RingHealthV3:
                                                  last_period_date=req.cycle.last_period_date, logs_complete=req.cycle.period_logs_complete,
                                                  logging_since=req.cycle.logging_since, symptoms=sym, labs=labs)
         return json.loads(json.dumps(out, default=_json))
+
+
+class RingHealthV31(RingHealthV3):
+    """Explicit v3.1 entry point. Uses the same four verified v3.0 fitted artifacts."""
+
+    analyze = RingHealthV3.analyze_v31
 
 
 def _json(o):

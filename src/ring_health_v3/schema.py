@@ -9,7 +9,7 @@ import re
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator, model_validator
 
 
 def calendar_date(v):
@@ -32,15 +32,16 @@ def _num(v):
     return v
 
 
-class Night(Strict):
+class Night31(Strict):
+    """Finite raw observations. The engine reports range errors per field in v3.1."""
     date: date
-    temperature_deviation: float | None = Field(default=None, ge=-3, le=3, description="Nightly skin temperature deviation from personal baseline, deg C (Oura daily_readiness.temperature_deviation)")
-    resting_hr: float | None = Field(default=None, ge=25, le=180, description="Lowest/resting nightly HR, bpm (Oura sleep.lowest_heart_rate)")
-    hrv_ms: float | None = Field(default=None, ge=1, le=400, description="Nightly average RMSSD, ms (Oura sleep.average_hrv)")
-    respiratory_rate: float | None = Field(default=None, ge=5, le=40, description="breaths/min (Oura sleep.average_breath)")
-    sleep_minutes: float | None = Field(default=None, ge=0, le=1440)
-    sleep_efficiency: float | None = Field(default=None, ge=0, le=100)
-    awake_minutes: float | None = Field(default=None, ge=0, le=1000, description="Awake time inside the sleep period, minutes (Oura sleep.awake_time/60)")
+    temperature_deviation: float | None = None
+    resting_hr: float | None = None
+    hrv_ms: float | None = None
+    respiratory_rate: float | None = None
+    sleep_minutes: float | None = None
+    sleep_efficiency: float | None = None
+    awake_minutes: float | None = None
 
     @field_validator("date", mode="before")
     @classmethod
@@ -51,6 +52,17 @@ class Night(Strict):
     @classmethod
     def _n(cls, v):
         return _num(v)
+
+
+class Night(Night31):
+    """Validated night, also the strict v3.0 wire contract."""
+    temperature_deviation: float | None = Field(default=None, ge=-3, le=3, description="Nightly skin temperature deviation from personal baseline, deg C (Oura daily_readiness.temperature_deviation)")
+    resting_hr: float | None = Field(default=None, ge=25, le=180, description="Lowest/resting nightly HR, bpm (Oura sleep.lowest_heart_rate)")
+    hrv_ms: float | None = Field(default=None, ge=1, le=400, description="Nightly average RMSSD, ms (Oura sleep.average_hrv)")
+    respiratory_rate: float | None = Field(default=None, ge=5, le=40, description="breaths/min (Oura sleep.average_breath)")
+    sleep_minutes: float | None = Field(default=None, ge=0, le=1440)
+    sleep_efficiency: float | None = Field(default=None, ge=0, le=100)
+    awake_minutes: float | None = Field(default=None, ge=0, le=1000, description="Awake time inside the sleep period, minutes (Oura sleep.awake_time/60)")
 
 
 class Profile(Strict):
@@ -174,4 +186,33 @@ class AnalyzeRequest(Strict):
                 raise ValueError("Lab date after as_of")
         if any(x > self.as_of for x in self.symptoms.hot_flash_dates + self.symptoms.night_sweat_dates):
             raise ValueError("Symptom date after as_of")
+        return self
+
+
+class Profile31(Profile):
+    hormonal_contraception: StrictBool | None = None
+
+
+class Cycle31(Cycle):
+    infer_unlogged: StrictBool = Field(default=True, description="Use inferred starts for forecasts. False keeps suggestions only.")
+    denied_starts: list[date] = Field(default_factory=list, max_length=800)
+
+    @field_validator("denied_starts", mode="before")
+    @classmethod
+    def _denied(cls, v):
+        return cls._l(v)
+
+
+class AnalyzeRequest31(AnalyzeRequest):
+    profile: Profile31
+    cycle: Cycle31 = Field(default_factory=Cycle31)
+    nights: list[Night31] | None = Field(default=None, max_length=800)
+
+    @model_validator(mode="after")
+    def _check_denials(self):
+        denied = set(self.cycle.denied_starts)
+        if len(denied) != len(self.cycle.denied_starts) or any(x > self.as_of for x in denied):
+            raise ValueError("Duplicate or future denied start")
+        if denied.intersection(self.cycle.period_starts) or self.cycle.last_period_date in denied:
+            raise ValueError("A confirmed period start cannot also be denied")
         return self

@@ -24,12 +24,14 @@ def _profile(ctx_profile):
     return {k: v for k, v in (ctx_profile or {}).items() if k in Profile.model_fields}  # core profiles may carry extra keys
 
 
-def _payload(values, ctx, module):
+def _payload(values, ctx, module, *, v31):
     cyc = {"period_starts": values.get("period_starts", []), "last_period_date": values.get("last_period_date"),
            "period_logs_complete": bool(values.get("period_logs_complete", False)), "logging_since": values.get("logging_since"),
            "menses_length": values.get("menses_length")}
     p = {"as_of": ctx["as_of"], "modules": [module], "profile": _profile(ctx.get("profile")), "cycle": {k: v for k, v in cyc.items() if v is not None},
          "lh_tests": values.get("lh_tests", []), "symptoms": values.get("symptoms", {}), "labs": values.get("labs", {})}
+    if v31:
+        p["cycle"].update({key: values[key] for key in ("infer_unlogged", "denied_starts") if key in values})
     if values.get("oura") is not None:
         p["oura"] = values["oura"]
     else:
@@ -49,16 +51,20 @@ def _card(component, status, result=None, missing=None, error=None):
 
 class RingFertilityComponent:
     id = "ring.fertility.v3"
+    v31 = False
 
     def compute(self, values, ctx):
         try:
-            r = engine().analyze(_payload(values, ctx, "fertility"))["fertility"]
+            analyze = engine().analyze_v31 if self.v31 else engine().analyze
+            r = analyze(_payload(values, ctx, "fertility", v31=self.v31))["fertility"]
         except ValueError as e:
             return _card(self.id, "MANUAL_REVIEW", error=str(e))
         except Exception as e:  # noqa: BLE001
             return _card(self.id, "COMPONENT_ERROR", error=type(e).__name__)
         if r["status"] == "ok":
             return _card(self.id, "ok", r)
+        if r["status"] == "profile_required":
+            return _card(self.id, "insufficient_data", r, missing=r["needed"])
         if r["status"] in ("anchor_required", "anchor_stale"):
             return _card(self.id, "insufficient_data", r, missing=["cycle.period_start (most recent)"])
         return _card(self.id, "not_applicable", r)
@@ -66,16 +72,30 @@ class RingFertilityComponent:
 
 class RingMenopauseComponent:
     id = "ring.menopause.v3"
+    v31 = False
 
     def compute(self, values, ctx):
         try:
-            r = engine().analyze(_payload(values, ctx, "menopause"))["menopause"]
+            analyze = engine().analyze_v31 if self.v31 else engine().analyze
+            r = analyze(_payload(values, ctx, "menopause", v31=self.v31))["menopause"]
         except ValueError as e:
             return _card(self.id, "MANUAL_REVIEW", error=str(e))
         except Exception as e:  # noqa: BLE001
             return _card(self.id, "COMPONENT_ERROR", error=type(e).__name__)
         if r["status"] == "ok":
             return _card(self.id, "ok", r)
+        if r["status"] == "profile_required":
+            return _card(self.id, "insufficient_data", r, missing=r["needed"])
         if r["status"] == "insufficient_data":
             return _card(self.id, "insufficient_data", r, missing=["cycle.last_period_date", "ring.nights>=20"])
         return _card(self.id, "not_applicable", r)
+
+
+class RingFertilityComponent31(RingFertilityComponent):
+    id = "ring.fertility.v3.1"
+    v31 = True
+
+
+class RingMenopauseComponent31(RingMenopauseComponent):
+    id = "ring.menopause.v3.1"
+    v31 = True

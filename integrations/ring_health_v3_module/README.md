@@ -1,8 +1,8 @@
-# Ring Health v3 — модуль анализа цикла и менопаузы по данным умного кольца
+# Ring Health 3.1 — анализ цикла и менопаузы по данным умного кольца
 
 Самодостаточный модуль: код, обученные модели, контракт входов и выходов, документация для агента-интегратора, примеры и 10 тестовых пользовательниц.
 
-> Агенту: начни с **AGENT_INTEGRATION.md**. Задача «добавь модуль» = §1 установка → §2 вызов → §3 сборка request из данных приложения → §4 отрисовка ответа → §7 чек-лист.
+Для новой интеграции выбирайте `RingHealthV31()` или `POST /v3.1/analyze`. Исходные `RingHealthV3()` и `POST /v3/analyze` воспроизводят 3.0. Веса и реестр общие. [Условия перехода и результаты проверок](V3_1.md).
 
 ## Что внутри
 
@@ -17,7 +17,7 @@
 | `models/` | Артефакты (параметры модели цикла, модели менопаузы) + реестр с SHA256 |
 | `examples/` | 16 пар `*_input.json` / `*_output.json`: все режимы и статусы |
 | `demo_users/` | 10 реалистичных тестовых женщин (24–53 года, разные цели, привычки и профили) + `README_AGENT.md` |
-| `tests/` | 24 теста: контракт, причинность, пропуски, отказоустойчивость, HTTP |
+| `tests/` | 24 исходных теста и 20 проверок нового контракта, включая HTTP и карточки ядра |
 | `scripts/run_demo.py` | Прогон всех примеров и демо-пользовательниц со сверкой ответов |
 | `deployment/` | Dockerfile + compose |
 | `reports/` | Полный исследовательский отчёт, метрики, графики, доказательная база |
@@ -25,17 +25,22 @@
 ## Быстрый старт
 
 ```bash
-python3.12 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
-python -m pytest tests -q            # 24 passed
-python scripts/run_demo.py           # 26 identical, 0 different
+# Из корня ring_health_v3_module/
+python3.12 -m venv .venv && . .venv/bin/activate
+python -m pip install -r requirements.txt pytest httpx
+python -m pytest tests -q
+python scripts/run_demo.py           # 3.0, 26 identical, 0 different
+python scripts/run_demo.py --v31     # 3.1, проверка профиля, статусов и менопаузы
+OMP_NUM_THREADS=1 python scripts/check_v31.py
 python -c "
-import json; from src.ring_health_v3.engine import RingHealthV3
-r = RingHealthV3().analyze(json.load(open('demo_users/01_anna_24_ttc_lh/input.json')))
+import json; from src.ring_health_v3.engine import RingHealthV31
+q = json.load(open('demo_users/10_tatiana_31_sparse_data/input.json'))
+r = RingHealthV31().analyze(q)
 print(r['fertility']['phase'], r['fertility']['fertile_window']['today_probability'], r['fertility']['ovulation'])"
-uvicorn src.ring_health_v3.api:app --port 8790     # HTTP: POST /v3/analyze
+uvicorn src.ring_health_v3.api:app --host 127.0.0.1 --port 8790 --no-access-log
 ```
 
-Требования: Python 3.12+, scikit-learn **1.9.1** (артефакты привязаны к версии); остальное — в `requirements.txt`.
+Для запуска используйте Python 3.12, NumPy **2.3.5** и scikit-learn **1.9.1**. Версия NumPy 2.5.3 в реестре отражает окружение создания артефактов. Полный список зависимостей приведён в `requirements.txt`.
 
 ## Важно
 
