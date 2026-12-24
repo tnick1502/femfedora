@@ -1,0 +1,48 @@
+x-g1: &base
+  image: fem-stage-bff:${BFF_RELEASE:?}
+  restart: unless-stopped
+  mem_limit: 144m
+  cpus: 0.5
+  pids_limit: 40
+  read_only: true
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  logging:
+    options: {max-size: "2m", max-file: "2"}
+  depends_on: {pg: {condition: service_healthy}}
+
+services:
+  ring:
+    profiles: [ring-off]
+  bff:
+    <<: *base
+    env_file: [bff.env, stage.env, g1-ids.env]
+    environment:
+      EMO_CHAT_ENABLED: "0"
+      EMO_VOICE_ENABLED: "0"
+    command: [node, server.cjs]
+    healthcheck:
+      test: ["CMD", "node","-e","fetch('http://127.0.0.1:3001/api/internal/emo/jwks').then(r=>process.exit(r.ok?0:1))"]
+      interval: 20s
+      timeout: 5s
+  gateway:
+    <<: *base
+    env_file: [g1-gateway.env, g1-ids.env]
+    ports: ["127.0.0.1:18782:3002"]
+    networks: [default, labels]
+    healthcheck:
+      test: ["CMD", "node","-e","fetch('http://127.0.0.1:3002/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      timeout: 4s
+  explain:
+    <<: *base
+    image: python:3.12-slim
+    depends_on: {}
+    user: "10001:10001"
+    networks: [labels]
+    env_file: [g1-model.env]
+    mem_limit: 64m
+    command: [python, -B, /app/explain.py]
+    volumes: ["./explain.py:/app/explain.py:ro"]
+networks:
+  labels: {}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru" data-theme="auto"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>FemFedora · Календарь и шкалы</title>
+<link rel="stylesheet" href="emo.css"><link rel="stylesheet" href="g1.css">
+<script src="app.js" defer></script></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 42 46" width="38" height="42" aria-hidden="true">
+<path fill="currentColor" d="M5 41V18Q5 4 20 4H36Q36 15 24 15H16V21H30Q30 31 18 31H16Q16 41 5 41Z"/>
+<circle cx="32" cy="36" r="5" fill="#F2B04C"/></svg>FemFedora</div>
+<div class="inline"><span class="tag">G1 · Демо</span><button id="theme" class="quiet" aria-label="Сменить тему">◐</button><button id="exit" class="quiet" hidden>Выйти</button></div></header>
+<main>
+<section id="welcome">
+<div class="intro"><div class="kicker">Закрытый стенд</div>
+<h1>Календарь<br>и шкалы</h1>
+<p>Пройдите путь Ани от подтверждения даты до расчёта срока. У Кати можно начать опрос и вернуться к сохранённым ответам.</p>
+<svg class="art" viewBox="0 0 320 118" aria-hidden="true"><path d="M4 99Q78 5 144 64T316 29" stroke="currentColor" fill="none" stroke-width="2" stroke-dasharray="3 7"/><g stroke="currentColor" fill="var(--surface)" stroke-width="2"><circle cx="43" cy="62" r="6"/><circle cx="119" cy="50" r="6"/><circle cx="235" cy="81" r="6"/></g><circle cx="186" cy="83" r="25" fill="var(--lamp-glow)"/><circle cx="186" cy="83" r="12" fill="var(--lamp)"/></svg>
+</div>
+<form id="signin" class="card"><h2>Вход в демо</h2>
+<p>Для одноразового кода введите логин g1.</p>
+<label>Логин<input name="login" required autocomplete="username" maxlength="128" autocapitalize="off"></label>
+<label>Пароль или код<input name="password" type="password" required autocomplete="current-password" maxlength="512"></label>
+<label id="loginPair" hidden>Номер сценария<input name="pair" type="number" value="1" min="1" max="32"></label>
+<button class="main">Войти</button></form>
+</section>
+<section id="desk" hidden>
+<nav><div class="switch"><button id="anya">Аня · Срок</button><button id="katya">Катя · Шкалы</button></div>
+<label class="inline">Сценарий <select id="scenario"></select></label></nav>
+<div class="page"><aside><div class="kicker" id="module"></div><h1 id="title"></h1><p id="subtitle"></p>
+<div id="permission"></div></aside>
+<div id="stage" aria-live="polite"></div></div>
+</section>
+<p id="error" role="alert" hidden></p>
+</main>
+<footer><span>Только вымышленные профили. Клиническая проверка не проводилась.</span>
+<button id="invite" hidden class="quiet">Создать код доступа</button></footer>
+<dialog id="dialog"><h2>Одноразовый вход</h2><p><strong id="pairInfo"></strong> Логин g1. Передайте номер и код через защищённый канал. Он действует 10 минут и даёт доступ только к демо.</p>
+<input aria-label="Одноразовый код" id="code" readonly><div class="inline"><button id="copy" class="main">Скопировать</button><button class="quiet" id="close">Закрыть</button></div></dialog>
+</body></html>

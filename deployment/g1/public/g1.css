@@ -1,0 +1,58 @@
+body{min-height:100dvh;display:flex;flex-direction:column}
+header,footer,main{width:min(1040px,91vw);margin-inline:auto}
+header,footer,nav,.inline,.brand,.switch{display:flex;align-items:center;gap:12px}
+header,footer,nav{justify-content:space-between}
+header{padding-block:26px;border-bottom:1px solid var(--line)}
+.brand{font:650 23px var(--font-voice);letter-spacing:-.7px;gap:8px;color:var(--primary)}
+.tag,.kicker,small{font-size:12px;font-weight:550;letter-spacing:.04em}
+.kicker{text-transform:uppercase;letter-spacing:.12em;color:var(--primary)}
+.tag{padding:7px 12px;border-radius:20px;background:var(--tint);color:var(--primary)}
+main{flex:1}
+#welcome,.page{display:grid;grid-template-columns:1fr 1.13fr;align-items:start;gap:clamp(34px,7vw,100px)}
+#welcome{padding:clamp(44px,11vh,112px) 4%;align-items:center}
+h1,h2,.term,h3{font-family:var(--font-voice);font-weight:550;line-height:1.24;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,4.6vw,56px);letter-spacing:-.04em;margin:16px 0 24px}
+h2{font-size:26px;letter-spacing:-.025em}h3{font-size:20px}
+p{color:var(--ink-2);line-height:1.65;margin:12px 0 22px}
+.intro p,aside p{font-size:16px}
+.art{width:85%;color:var(--ink-3)}
+.card,dialog{border-radius:26px;border:1px solid var(--line);background:var(--surface);padding:clamp(22px,3vw,36px);color:var(--ink)}
+.card+.card{margin-top:16px}
+form label{display:block;font-weight:520;font-size:14px;margin:17px 0}
+input,select,button{font:inherit;color:inherit;min-height:44px}
+input,select{border:1px solid var(--line-strong);background:var(--raised);border-radius:13px;padding:12px 14px}
+input{display:block;width:100%;margin-top:6px;min-height:50px}
+button{border:none;cursor:pointer;background:var(--tint);border-radius:15px;padding:12px 19px;font-weight:520;color:var(--primary)}
+button:hover{background:var(--tint-strong)}button:disabled{opacity:.6;cursor:progress}
+.main{color:var(--on-primary);background:var(--primary)}.main:hover{background:var(--primary-hover)}
+form button.main{width:100%;margin-top:9px}
+.quiet,.switch button{background:transparent;padding:9px 13px}.quiet:hover{background:var(--tint)}
+#theme{font-size:22px;line-height:1;min-width:44px}
+nav{margin:28px 0 48px;flex-wrap:wrap}
+.switch{border-radius:18px;background:var(--tint);gap:3px;padding:4px}
+.switch [aria-pressed=true]{background:var(--raised);color:var(--ink);box-shadow:0 1px 5px #18114218}
+nav label,footer,small{color:var(--ink-2);font-size:14px}
+select{min-height:42px;padding-block:6px}
+footer{padding:24px 0;margin-top:64px;border-top:1px solid var(--line);font-size:13px}
+aside h1{font-size:clamp(32px,3.8vw,46px)}
+#permission .quiet{padding-left:0;text-decoration:underline;text-underline-offset:4px}
+.term{font-size:clamp(64px,9vw,92px);letter-spacing:-.05em;line-height:1.2;color:var(--primary);margin:14px 0}
+.track{display:flex;gap:6px;margin:25px 0}.track span{background:var(--tint);height:7px;border-radius:8px;flex:1}
+.track .past{background:var(--primary)}.track .today{background:var(--lamp)}
+.choice{display:block;width:100%;text-align:left;background:var(--raised);border:1px solid var(--line);margin-top:10px}
+.note,.alert,#error{background:var(--lamp-soft);color:var(--lamp-deep);padding:16px;border-radius:16px}
+.alert,#error{color:var(--danger);background:var(--danger-soft)}
+small{display:block;margin:10px 0 16px}
+.card button+button{margin-top:9px}
+dialog{max-width:min(460px,92vw);box-shadow:var(--shadow)}dialog::backdrop{background:#15142d66}
+dialog .inline{margin-top:20px}
+@media(max-width:740px){
+ header{padding:14px 0}.brand{font-size:19px}.brand svg{width:26px}.tag{padding:6px 9px;font-size:10px}
+ .inline{gap:4px}.quiet{padding:8px}
+ #welcome,.page{grid-template-columns:1fr;gap:16px}#welcome{padding:34px 0 0}.art{display:none}
+ h1,aside h1{font-size:34px;margin:10px 0 12px}.intro p,aside p{font-size:15px;margin-bottom:12px}
+ nav{margin:18px 0 22px;gap:9px}nav label{font-size:12px}.switch button{font-size:13px;padding:6px 9px}
+ footer{margin-top:36px;flex-direction:column;align-items:start}.page{gap:15px}
+}
+@media(max-width:400px){.tag{display:none}nav label{margin-left:auto}}
+.date{margin:14px 0 22px}.explanation{color:var(--ink)}
