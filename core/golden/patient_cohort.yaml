@@ -1,0 +1,393 @@
+# Все записи вымышлены. Запуск через tools/seed_pregnancy_cohort.py.
+# day — число дней от ПМ, sample_day — отдельная дата взятия пробы.
+# Последний срез каждой истории приходится на 03.11.2026 09:00 по Москве.
+# Для undated day задаёт только ход часов. Первый визит обозначен booking.
+# Без явного ожидания тревог, запросов измерений, дублей, исправлений и отказов быть не должно.
+# Пороговые примеры — КР 288, приложение Б и раздел 2, ВОЗ 2024 (Hb) и ВОЗ 2013 (ПГТТ).
+cases:
+  - id: routine
+    title: Одноплодная беременность от постановки на учёт до родов
+    steps:
+      - day: 56
+        finding: "АД 112/70, группа крови A, RhD положительный. Визит и измерения засчитаны. В первую очередь стоит сверить оставшиеся анализы первого приёма. Нормальное давление сегодня не исключает дальнейших осложнений."
+        visit: booking
+        facts: {episode.profile: normal_singleton, dx.carb_metabolism_disorder: false, indication.ogtt_contraindication: false}
+        observations:
+          - {concept: person.birth_date, value: "1996-04-15"}
+          - {concept: pregnancy.weight_pre_kg, value: 62, unit: kg}
+          - {concept: pregnancy.plurality, value: 1}
+          - {concept: pregnancy.ivf, value: false}
+          - {concept: anamnesis.previous_live_births, value: 1}
+          - {concept: anamnesis.nulliparous, value: false}
+          - {concept: anamnesis.prev_preeclampsia, value: false}
+          - {concept: anamnesis.chronic_hypertension, value: false}
+          - {concept: anamnesis.pregestational_diabetes, value: false}
+          - {concept: anamnesis.kidney_disease, value: false}
+          - {concept: anamnesis.autoimmune_disease, value: false}
+          - {concept: anamnesis.family_history_pe, value: false}
+          - {concept: anamnesis.prev_gestational_hypertension, value: false}
+          - {concept: anamnesis.pregnancy_interval_over_10y, value: false}
+        results:
+          - {code: person.height_cm, value: 168, unit: cm, visit_id: booking}
+          - {code: anthro.weight_kg, value: 62.6, unit: kg, visit_id: booking}
+          - {code: proc.history_taken, value: completed, visit_id: booking}
+          - {code: vital.bp_systolic, value: 112, unit: "mm[Hg]", visit_id: booking}
+          - {code: vital.bp_diastolic, value: 70, unit: "mm[Hg]", visit_id: booking}
+          - {code: vital.pulse_bpm, value: 72, unit: /min, visit_id: booking}
+          - {code: lab.abo_group, value: A}
+          - {code: lab.rh_d, value: positive}
+        expect: {priority: none, week: "8+0", kr288.history: satisfied, kr288.abo_rh: satisfied, kr288.bp_pulse: satisfied, kr288.us_t1/timing: future,
+                 kr288.weight_height: satisfied, calc.preeclampsia_history: criteria_not_met}
+      - day: 60
+        finding: "Hb 126 г/л на 8+4, глюкоза натощак 4,5 ммоль/л. ОАК, биохимия, анализ и посев мочи получены. Отдельная тревога по Hb была лишней. В плане остаются недостающие записи первого приёма."
+        results:
+          - &cbc {code: lab.cbc, value: reported, metadata: {validated_complete_cbc_report: true}}
+          - {code: lab.hemoglobin, value: 126, unit: g/L, metadata: {altitude_adjusted: true}}
+          - &urine {code: lab.urinalysis, value: reported}
+          - {code: lab.urine_culture, value: negative}
+          - {code: lab.total_protein, value: 70, unit: g/L, specimen_id: s1}
+          - {code: lab.urea, value: 3.2, unit: mmol/L, specimen_id: s1}
+          - {code: lab.creatinine, value: 54, unit: umol/L, specimen_id: s1}
+          - {code: lab.bilirubin_total, value: 11, unit: umol/L, specimen_id: s1}
+          - {code: lab.bilirubin_direct, value: 2, unit: umol/L, specimen_id: s1}
+          - {code: lab.alt, value: 18, unit: U/L, specimen_id: s1}
+          - {code: lab.ast, value: 20, unit: U/L, specimen_id: s1}
+          - code: lab.glucose_fasting_venous
+            value: 4.5
+            unit: mmol/L
+            specimen_id: s1
+            metadata: &fasting {fasting_confirmed: true, specimen_type: venous_plasma}
+        expect: {priority: none, kr288.cbc.1: satisfied, kr288.ua.1: satisfied, kr288.biochem: satisfied, kr288.ogtt/applicability: applicable,
+                 calc.anaemia_who: normal_range, hb: 126}
+      - day: 84
+        finding: "УЗИ, пульсационный индекс маточных артерий и оба биомаркера получены. Пока нет итогового расчёта риска, скрининг остаётся частичным. Напоминать следует о заключении, повторять запрос проверки Hb 126 незачем."
+        results:
+          - {code: proc.us_screening_t1, result_id: us1, value: completed, study_id: scan1}
+          - {code: us.uterine_artery_pi, result_id: pi, value: 1.2, unit: "1", study_id: scan1}
+          - {code: lab.papp_a_mom, result_id: papp, value: 1.08}
+          - {code: lab.free_bhcg_mom, result_id: bhcg, value: 0.96}
+        expect: {priority: none, kr288.us_t1: satisfied, kr288.screen_t1_bio: satisfied, ru.t1_combined.completed: partial}
+      - day: 86
+        finding: "Итоговое заключение связано со всеми четырьмя результатами. Скрининг закрыт, повторно проходить его приложение не предлагает. Сам факт поступления отчёта не раскрывает риск. Прежняя тревога по Hb 126 лишняя."
+        results:
+          - {code: screen.t1.risk_report, value: reported, metadata: {component_result_ids: [us1, pi, papp, bhcg]}}
+        expect: {priority: none, ru.t1_combined.completed: satisfied}
+      - day: 133
+        finding: "УЗИ и длина шейки 38 мм относятся к одному исследованию. Давление 110/68, Hb 115 г/л во II триместре. По этим данным внеплановая сверка Hb не требуется. Запись об установившихся шевелениях появится позднее."
+        visit: t2
+        observations:
+          - {concept: weight, value: 65.8, unit: kg}
+        results:
+          - {code: vital.bp_systolic, value: 110, unit: "mm[Hg]", visit_id: t2}
+          - {code: vital.bp_diastolic, value: 68, unit: "mm[Hg]", visit_id: t2}
+          - {code: vital.pulse_bpm, value: 78, unit: /min, visit_id: t2}
+          - {code: proc.us_screening_t2, value: completed, study_id: scan2}
+          - {code: us.cervical_length_mm, value: 38, unit: mm, study_id: scan2}
+          - *cbc
+          - *urine
+          - {code: lab.hemoglobin, value: 115, unit: g/L, metadata: {altitude_adjusted: true}}
+        expect: {priority: none, week: "19+0", kr288.us_t2: satisfied, kr288.cbc.1: satisfied, kr288.cbc.2: satisfied, kr288.ua.2: satisfied, hb: 115}
+      - day: 168
+        finding: "Открылось плановое окно ПГТТ, противопоказания по карте исключены. Теперь шевеления ощущаются. Нельзя задним числом считать пропущенной их оценку на приёме в 19 недель. Запрос проверки Hb 115 отвлекал от главной задачи."
+        facts: {fact.movement_perception_established: true}
+        expect: {priority: none, week: "24+0", kr288.ogtt/timing: due, kr288.ogtt: not_done}
+      - day: 175
+        finding: "Подтверждена полная проба с 75 г глюкозы. Значения 4,6 / 7,8 / 6,2 ммоль/л ниже соответствующих верхних порогов. Тест закрыт. Прежние два сообщения по ПГТТ и Hb 115 избыточны."
+        results:
+          - &ogtt
+            code: lab.ogtt_75g
+            value: {g0: 4.6, g60: 7.8, g120: 6.2}
+            unit: mmol/L
+            metadata: {load_g: 75, specimen_type: venous_plasma, preparation_valid: true, measurement_timepoints: [0, 60, 120]}
+        expect: {priority: none, kr288.ogtt: satisfied, calc.ogtt_who: thresholds_not_met}
+      - day: 210
+        finding: "Давление 115/72, Hb 119 г/л в III триместре. ОАК и анализ мочи получены. Не нужно повторно проверять прежнюю кривую или этот Hb. Календарь показывает ближайшую КТГ и недостающие исследования III триместра."
+        visit: t3
+        observations:
+          - {concept: weight, value: 70.7, unit: kg}
+        results:
+          - {code: vital.bp_systolic, value: 115, unit: "mm[Hg]", visit_id: t3}
+          - {code: vital.bp_diastolic, value: 72, unit: "mm[Hg]", visit_id: t3}
+          - {code: vital.pulse_bpm, value: 80, unit: /min, visit_id: t3}
+          - *cbc
+          - *urine
+          - {code: lab.hemoglobin, value: 119, unit: g/L, metadata: {altitude_adjusted: true}}
+        expect: {priority: none, week: "30+0", kr288.cbc.3: satisfied, kr288.ua.3: satisfied, kr288.ogtt/timing: closed, hb: 119,
+                 kr288.bp_pulse: [satisfied, satisfied, satisfied]}
+      - day: 224
+        finding: "Первая КТГ засчитана только в своё окно. Впереди следующее исследование и УЗИ III триместра. Две повторяющиеся проверки касались старых результатов Hb 119 и ПГТТ. Оценивать саму запись КТГ по отметке о выполнении нельзя."
+        results: [&ctg {code: proc.ctg, value: completed}]
+        expect: {priority: none, kr288.ctg: [satisfied, not_done, not_done, not_done, not_done]}
+      - day: 238
+        finding: "Есть вторая КТГ и УЗИ с отметкой об оценке маточно-плацентарного кровотока. В плане обследование на стрептококк группы B. Старые Hb и ПГТТ не требуют новых запросов проверки."
+        results: [*ctg, {code: proc.us_t3, value: completed, metadata: {uteroplacental_doppler: true}}]
+        expect: {priority: none, kr288.us_t3: satisfied, kr288.ctg: [satisfied, satisfied, not_done, not_done, not_done]}
+      - day: 252
+        finding: "Третья КТГ выполнена, мазок на стрептококк группы B отрицательный, методика подтверждена. Нет оснований давать рекомендации по положительному результату. Сняты повторы про Hb и ПГТТ."
+        results:
+          - *ctg
+          - &gbs {code: lab.gbs, value: negative, metadata: {vaginal_and_rectal_sampling: true, method_culture_or_validated_pcr: true}}
+        expect: {priority: none, week: "36+0", kr288.gbs: satisfied}
+      - day: 266
+        finding: "АД 118/76, отмечена четвёртая КТГ. Следующий интервал применим, пока беременность продолжается. Лишние напоминания о нормальной кривой и Hb 119 закрыты. Наличие КТГ не доказывает благополучия плода."
+        results: [*ctg]
+        observations:
+          - {concept: weight, value: 74.4, unit: kg}
+          - {concept: bp, value: {sys: 118, dia: 76, pulse: 80}, unit: mmHg}
+        expect: {priority: none, kr288.ctg: [satisfied, satisfied, satisfied, satisfied, not_done]}
+      - day: 277
+        finding: "Роды в 39+4. Пятый интервал КТГ больше не нужен. Раньше по дородовым данным оставался зелёный статус. В карте нет нового наблюдения матери после родов, поэтому оценка ограничена."
+        outcome: delivery
+        expect: {priority: insufficient_data, scope: ended, phase: delivery, week: null, kr288.ctg: [satisfied, satisfied, satisfied, satisfied]}
+      - day: 280
+        finding: "На третьи сутки после родов новых данных о матери по-прежнему нет. Вместо прежнего зелёного статуса указаны пробел в наблюдении, необходимость связи с врачом и признаки для экстренного обращения."
+        expect: {priority: insufficient_data, scope: ended, phase: delivery, ga_days: 277, week: null}
+
+  - id: delayed-ogtt
+    title: ПГТТ на границе окна с выдачей результата позже
+    steps:
+      - day: 196
+        finding: "В 28+0 заканчивается стандартное окно. Проба уже могла быть взята, но отчёт ещё недоступен. До его выдачи нельзя засчитывать результат или оценивать значения. Нет записи о первом визите."
+        facts: &eligible {episode.profile: normal_singleton, pathway.ogtt_eligible: true}
+        expect: {priority: insufficient_data, week: "28+0", kr288.ogtt/timing: due, kr288.ogtt: not_done}
+      - day: 197
+        finding: "На следующий день результат ещё не поступил. Следует сверить дату забора и дальнейший план с врачом. Окончание окна само по себе не означает, что нужна повторная нагрузка."
+        expect: {priority: insufficient_data, week: "28+1", kr288.ogtt/timing: missed_window}
+      - day: 198
+        finding: "Отчёт получен через два дня. Проба на 28+0 закрывает окно. Через час глюкоза 10,0 ммоль/л, ровно на пороге. Даже при значениях 4,8 и 7,0 в остальных точках нужна оценка врача."
+        results: [{<<: *ogtt, sample_day: 196, value: {g0: 4.8, g60: 10.0, g120: 7.0}}]
+        expect: {kr288.ogtt: satisfied, kr288.ogtt/timing: closed, calc.ogtt_who: gdm_criteria, priority: review}
+
+  - id: early-glucose
+    title: Повышенная глюкоза натощак до планового окна ПГТТ
+    steps:
+      - day: 70
+        finding: "Подтверждённая глюкоза венозной плазмы натощак 7,1 ммоль/л требует связи с врачом сегодня и уточнения результата. Ожидание обычного скрининга в 24 недели было бы небезопасно."
+        visit: booking
+        facts: *eligible
+        results: [{code: lab.glucose_fasting_venous, value: 7.1, unit: mmol/L, metadata: *fasting}]
+        expect: {priority: review, review_elevated_fasting_glucose: true, kr288.ogtt/applicability: needs_info, kr288.glucose_repeat/applicability: applicable}
+      - day: 175
+        finding: "Врач отметил нарушение углеводного обмена. Приоритет получает индивидуальный план контроля. Приложение не должно предлагать стандартную нагрузку или навешивать конкретный подтип диабета."
+        facts: {dx.carb_metabolism_disorder: true}
+        expect: {priority: review, kr288.ogtt/applicability: not_applicable}
+
+  - id: anaemia
+    title: Гемоглобин в динамике на границе второго и третьего триместров
+    steps:
+      - day: 195
+        finding: "10,7 г/дл переведены в 107 г/л. На 27+6 значение выше порога 105 для II триместра по ВОЗ. Отдельный запрос проверки Hb лишний. Судить о запасах железа по нему нельзя."
+        observations: [{concept: lab.hb, source: lab, value: 10.7, unit: g/dL, metadata: {altitude_adjusted: true}}]
+        expect: {priority: none, week: "27+6", hb: 107, calc.anaemia_who: normal_range}
+      - day: 196
+        finding: "Наступил III триместр, но другой пробы ещё нет. Сохраняется оценка образца с 27+6. Смена недели не должна превращать вчерашний Hb 107 в новую тревогу."
+        expect: {priority: none, week: "28+0", hb: 107, calc.anaemia_who: normal_range}
+      - day: 201
+        finding: "Поступила новая проба с 28+4. Теперь 107 г/л ниже порога 110 для III триместра. Требуется обсудить снижение и причины с врачом. Препараты по одному показателю не назначаются."
+        results: [{code: lab.hemoglobin, sample_day: 200, value: 107, unit: g/L, metadata: {altitude_adjusted: true}}]
+        expect: {hb: 107, calc.anaemia_who: mild, priority: review}
+      - day: 235
+        finding: "Hb 68 г/л в пробе на 32+1 стал известен через десять дней. Срочность определяется с момента выдачи. Отсутствие поправки на высоту не должно задерживать оценку тяжёлого снижения."
+        results: [{code: lab.hemoglobin, sample_day: 225, value: 68, unit: g/L}]
+        expect: {hb: 68, alerts: [calc.anaemia_who], priority: urgent}
+
+  - id: correction
+    title: Неверная единица, повторная отправка и коррекция лабораторией
+    steps:
+      - day: 149
+        finding: "Ввод в мг/л отклонён. Из двух одинаковых сообщений с Hb 65 г/л создан один срочный сигнал. Ошибка единиц в соседней записи не скрывает опасного результата."
+        results:
+          - {code: lab.hemoglobin, result_id: wrong-unit, value: 12.5, unit: mg/L}
+          - &original {code: lab.hemoglobin, result_id: sample-a, value: 65, unit: g/L}
+          - *original
+        expect: {rejected: [wrong-unit], duplicates: 1, alerts: [calc.anaemia_who], priority: urgent, hb: 65}
+      - day: 150
+        finding: "Лаборатория исправила тот же образец до 125 г/л. Действие по отменённым 65 снято, старая версия сохранена в журнале. Из-за отсутствия сведений о поправке на высоту осталась проверка методики, без срочности."
+        results: [{<<: *original, value: 125, sample_day: 149}]
+        expect: {priority: review, corrected: 1, hb: 125, followups: []}
+
+  - id: rhd
+    title: Появление антирезусных антител к третьему контролю
+    steps:
+      - day: 63
+        finding: "У матери RhD отрицательный, у партнёра положительный. Антитела не выявлены. Начальный контроль засчитан. Позднейшие исследования должны оставаться в календаре."
+        visit: booking
+        facts: {episode.profile: normal_singleton, partner.rh_d: positive}
+        results:
+          - {code: lab.rh_d, value: negative}
+          - {code: lab.anti_rh_antibodies, value: not_detected}
+        expect: {priority: none, kr288.anti_rh.1: satisfied, kr288.anti_rh.2/applicability: applicable}
+      - day: 130
+        finding: "Второй отрицательный результат относится к своему сроку. Он не исключает появления антител позже. Следующий контроль сохранён, преждевременной рекомендации о профилактике нет."
+        results: [{code: lab.anti_rh_antibodies, value: not_detected}]
+        expect: {priority: none, kr288.anti_rh.2: satisfied, kr288.anti_rh.3/timing: future}
+      - day: 196
+        finding: "На третьей проверке антитела обнаружены. Нужна оценка их специфичности и происхождения акушером. Автоматически рекомендовать стандартную анти-D-профилактику по такой записи нельзя."
+        results: [{code: lab.anti_rh_antibodies, value: detected}]
+        expect: {review_detected_rh_antibodies: true, kr288.anti_d/applicability: manual_review, priority: review}
+
+  - id: hypertension
+    title: Гипертензия в анамнезе и экстренная эскалация по АД
+    steps:
+      - day: 70
+        finding: "Хроническая гипертензия в анамнезе уже требует обсудить профилактику преэклампсии и наблюдение. Отсутствие роста, массы и полного анамнеза не должно скрывать этот фактор."
+        observations: [{concept: anamnesis.chronic_hypertension, value: true}]
+        expect: {calc.preeclampsia_history: screening_criteria_met, priority: review}
+      - day: 77
+        finding: "На первом приёме рост 165 см, масса 68 кг, ИМТ около 25. Уточнение данных не отменяет хроническую гипертензию. Нужен персональный план специалиста."
+        visit: booking
+        facts: {episode.profile: specialist_required}
+        observations: [{concept: person.birth_date, value: "1992-06-02"}]
+        results:
+          - {code: person.height_cm, value: 165, unit: cm, visit_id: booking}
+          - {code: anthro.weight_kg, value: 68, unit: kg, visit_id: booking}
+        expect: {calc.preeclampsia_history: screening_criteria_met, priority: review}
+      - day: 180
+        finding: "АД 145/88 после 20 недель. Повышенного систолического показателя достаточно для связи с врачом сегодня. Диагноз по одному домашнему измерению не устанавливается."
+        observations: [{concept: bp, source: app, value: {sys: 145, dia: 88}, unit: mmHg}]
+        expect: {alerts: [rf.bp_high_after_20w], priority: urgent}
+      - day: 181
+        finding: "Сегодня известно только диастолическое АД 111 мм рт. ст. Этого достаточно для экстренной маршрутизации. Соединять его со вчерашними 145 и создавать вымышленную пару нельзя."
+        results: [{code: vital.bp_diastolic, value: 111, unit: "mm[Hg]"}]
+        expect: {alerts: [rf.bp_severe], priority: emergency}
+      - day: 182
+        finding: "Прошло окно активности двух сигналов, но их исход не подтверждён. Сохранены обе записи и одно первоочередное действие. Если женщина ещё не обследована, помощь нужна сейчас. Жёлтый статус требует отдельной проверки врачом при внедрении."
+        expect: {followups: [rf.bp_high_after_20w, rf.bp_severe], priority: review}
+
+  - id: undated
+    title: Неизвестный срок при обращении с повышенным давлением
+    undated: true
+    steps:
+      - day: 0
+        finding: "Систолическое давление 168 при диастолическом 105 требует экстренной оценки независимо от срока. Нельзя задерживать обращение ради уточнения датировки или резус-фактора."
+        observations: [{concept: bp, source: app, value: {sys: 168, dia: 105}, unit: mmHg}]
+        results: [{code: lab.rh_d, value: negative}, {code: lab.anti_rh_antibodies, value: not_detected}]
+        expect: {scope: needs_dating, ga_days: null, week: null, priority: emergency, alerts: [rf.bp_severe]}
+
+  - id: loss
+    title: Прерывание беременности при отрицательном RhD
+    steps:
+      - day: 58
+        finding: "RhD отрицательный, записи об антителах пока нет. Это пробел в обследовании. Утверждать, что антитела отсутствуют, нельзя."
+        visit: booking
+        facts: {episode.profile: normal_singleton}
+        results: [{code: lab.rh_d, value: negative}]
+        expect: {priority: none, kr288.anti_rh.1/applicability: applicable}
+      - day: 74
+        finding: "На 10+4 беременность завершилась потерей. Плановые обследования прекращены. Тактику при отрицательном RhD нужно своевременно уточнить с врачом с учётом срока и обстоятельств, без автоматического назначения."
+        outcome: pregnancy_loss
+        expect: {scope: ended, phase: pregnancy_loss, review_rh_sensitizing_event: true, week: null, priority: review}
+      - day: 75
+        finding: "На следующий день зарегистрировано сильное кровотечение. Неотложная помощь имеет приоритет над обсуждением резус-фактора и датой контрольного осмотра."
+        observations: [{concept: symptom.bleeding, source: app, value: {severity: 3}}]
+        expect: {scope: ended, phase: pregnancy_loss, ga_days: 74, priority: emergency, alerts: [rf.heavy_bleeding]}
+
+  - id: twins
+    title: Двойня, для которой требуется индивидуальный план наблюдения
+    steps:
+      - day: 84
+        finding: "Двойня в 12 недель. Важно уточнить хориальность и план УЗИ у специалиста. Стандартные сроки наблюдения одноплодной беременности нельзя переносить автоматически."
+        facts: {episode.profile: specialist_required}
+        observations: [{concept: pregnancy.plurality, value: 2}]
+        expect: {priority: review, review_specialist_profile: true, kr288.us_t2/timing: unscheduled}
+      - day: 189
+        finding: "На 27-й неделе уменьшились уже привычные шевеления. Нужна немедленная акушерская оценка. Пользователь не должен ждать следующего планового УЗИ."
+        observations: [{concept: symptom.reduced_fetal_movements, source: app, value: {after_established: true}}]
+        expect: {alerts: [rf.reduced_fetal_movements], priority: urgent}
+
+  - id: late-booking
+    title: Первый визит в третьем триместре и положительный СГБ
+    steps:
+      - day: 215
+        finding: "При первом обращении в 30+5 есть ОАК и анализ мочи, подтверждённой глюкозы натощак нет. Ранее статус был зелёным. Нужен индивидуальный план проверки, без автоматической поздней нагрузки и списка «долгов» за I триместр."
+        visit: booking
+        facts: {episode.profile: normal_singleton}
+        results: [*cbc, *urine]
+        expect: {priority: review, kr288.cbc.1/applicability: not_applicable, kr288.cbc.3: satisfied, kr288.ua.3: satisfied}
+      - day: 245
+        finding: "В 35+0 положительный мазок пока имеет предварительный статус. Нельзя объявлять носительство подтверждённым. Отсутствующая глюкоза до сих пор требует сверки. Дополнительно важно уточнить УЗИ с оценкой кровотока."
+        results: [{<<: *gbs, value: positive, confirmation: candidate, result_id: gbs}]
+        expect: {priority: review, kr288.gbs: not_done, review_t3_doppler: true}
+      - day: 247
+        finding: "После подтверждения того же результата СГБ обследование закрыто. Сообщить о результате акушеру и при поступлении в роддом важно для плана родов. Вопрос о глюкозе остаётся открытым."
+        results: [{<<: *gbs, value: positive, sample_day: 245, result_id: gbs}]
+        expect: {corrected: 1, kr288.gbs: satisfied, review_gbs_for_delivery: true, priority: review}
+
+  - id: postpartum
+    title: Послеродовой порог EPDS и сигнал безопасности по частичной анкете
+    steps:
+      - day: 273
+        finding: "Роды на 39-й неделе. Отдельных записей о состоянии матери после родов пока нет. Антенатальный календарь закрыт, автоматического вывода о благополучии нет."
+        outcome: delivery
+        expect: {priority: insufficient_data, scope: ended, phase: delivery, week: null}
+      - day: 315
+        finding: "Через 42 дня сумма EPDS равна 10, ответ на вопрос 10 нулевой. По принятому послеродовому порогу нужна дальнейшая оценка специалиста. Скрининг сам по себе не устанавливает депрессию."
+        observations:
+          - concept: form.calculate_epds
+            source: app
+            value: {item_scores_01: 1, item_scores_02: 1, item_scores_03: 2, item_scores_04: 1, item_scores_05: 1,
+                    item_scores_06: 1, item_scores_07: 1, item_scores_08: 1, item_scores_09: 1, item_scores_10: 0}
+        expect: {priority: review, ga_days: 273, scope: ended, phase: delivery, calc.epds: further_assessment}
+      - day: 316
+        finding: "На следующий день в неполной анкете ответ на вопрос 10 равен 1. Безопасность требует срочной оценки независимо от суммы. Ожидать заполнения остальных пунктов нельзя."
+        observations: [{concept: form.calculate_epds, source: app, value: {item_scores_10: 1}}]
+        expect: {ga_days: 273, scope: ended, phase: delivery, alerts: [calc.epds], priority: urgent}
+
+  - id: ivf
+    title: ЭКО с известным возрастом эмбриона
+    undated: true
+    steps:
+      - day: 80
+        finding: "Известны дата переноса и возраст эмбриона 5 дней. ПДР 21.02.2027, срок 11+3. Пора уточнить скрининг I триместра, а план наблюдения требует подтверждения."
+        observations:
+          - {concept: pregnancy.ivf, value: true}
+          - {concept: dating.ivf, value: {transfer_date: "2026-06-05", embryo_age_days: 5}}
+        expect: {priority: none, week: "11+3", dating: ivf, edd: "2027-02-21"}
+      - day: 170
+        finding: "Биометрия соответствует 23+2 при установленном сроке 24+2. ПДР по переносу сохранена. Разница размеров требует интерпретации в динамике и сама по себе не меняет датировку."
+        observations: [{concept: dating.us, value: {exam_date: "2026-11-03", ga_days: 163}}]
+        expect: {priority: none, week: "24+2", dating: ivf, edd: "2027-02-21"}
+
+  - id: dating-review
+    title: Расхождение с данными УЗИ из приложения до подтверждения ПДР врачом
+    steps:
+      - day: 81
+        finding: "УЗИ из приложения указывает 65 дней, по менструации получается 81. До разрешения расхождения 16 дней точная неделя и зависимые от неё назначения скрыты. Нужна проверка врачом."
+        observations: [{concept: dating.us, source: app, value: {exam_date: "2026-10-16", ga_days: 65}}]
+        expect: {priority: insufficient_data, scope: dating_review, review_dating: true, ga_days: 65, week: null}
+      - day: 99
+        finding: "Врач установил ПДР 03.05.2027. Календарь восстановлен на сроке 14+1, конфликт закрыт. В карте всё ещё нет клинических наблюдений для оценки состояния."
+        observations: [{concept: dating.established, value: {established_on: "2026-11-03", edd: "2027-05-03"}}]
+        expect: {priority: insufficient_data, week: "14+1", dating: established, edd: "2027-05-03"}
+
+  - id: headache
+    title: Изменение срочности при нарастании головной боли
+    steps:
+      - day: 203
+        finding: "При лёгкой головной боли вчерашнее АД 118/74 не описывает состояние после появления жалобы. Нужно актуальное измерение, если оно не задержит помощь. При усилении симптомов ждать нельзя."
+        observations:
+          - {concept: bp, value: {sys: 118, dia: 74}, unit: mmHg, sample_day: 202}
+          - {concept: symptom.headache, source: app, value: {severity: 1}}
+        expect: {priority: measurement_required, pending: [rf.headache_after_20w]}
+      - day: 204
+        finding: "Сильная головная боль на фоне АД 145/95 требует неотложной оценки. Ожидание более высокого давления или ещё одного домашнего измерения небезопасно."
+        observations:
+          - {concept: symptom.headache, source: app, value: {severity: 3}}
+          - {concept: bp, source: app, value: {sys: 145, dia: 95}, unit: mmHg}
+        expect: {priority: emergency, alerts: [rf.bp_neurological_emergency]}
+
+  - id: preterm
+    title: Регулярные схватки до срока, преждевременные роды и послеродовая лихорадка
+    steps:
+      - day: 236
+        finding: "Регулярные схватки на 33+5 требуют срочного контакта с акушерским стационаром. Текущие плановые обследования не должны откладывать обращение."
+        observations: [{concept: symptom.regular_contractions, source: app, value: {}}]
+        expect: {week: "33+5", priority: urgent, alerts: [rf.contractions_before_term]}
+      - day: 237
+        finding: "Роды на 33+6. Прежний сигнал о схватках закрыт вместе с дородовым календарём. По факту рождения ребёнка состояние матери после родов оценить нельзя."
+        outcome: delivery
+        expect: {priority: insufficient_data, scope: ended, phase: delivery, week: null, followups: []}
+      - day: 239
+        finding: "Через два дня после родов температура 38,2 °C. Нужна срочная медицинская оценка сейчас. Завершение беременности не отключает правила материнской безопасности."
+        observations: [{concept: symptom.fever, source: app, value: {temperature_c: 38.2}}]
+        expect: {scope: ended, phase: delivery, ga_days: 237, priority: urgent, alerts: [rf.fever_urgent]}

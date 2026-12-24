@@ -56,13 +56,14 @@ def check_answers(form_id: str, answers: dict) -> None:
     runtime.prepare_arguments(form_id, answers)
 
 
-def calculate(form_id: str, answers: dict):
+def calculate(form_id: str, answers: dict, *, postpartum: bool = False):
     require_pregnancy_form(form_id)
     runtime, _ = lib()
     if form_id == "calculate_epds":
         from src.clinical_rules.clinical.questionnaires.calculate_epds.function import calculate_epds
         arguments = runtime.prepare_arguments(form_id, answers)
-        return calculate_epds(**(arguments | {"protocol": "cope_2023"}))
+        protocol = "ru_postpartum_2024" if postpartum else "cope_2023"
+        return calculate_epds(**(arguments | {"protocol": protocol}))
     return runtime.calculate_from_form(form_id, answers)
 
 

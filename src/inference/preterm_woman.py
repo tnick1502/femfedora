@@ -6,19 +6,17 @@ observed pregnancies. Outputs are model forecasts for the source population.
 
 from __future__ import annotations
 
-import hashlib
 import json
 from dataclasses import asdict, dataclass
 from functools import lru_cache
 from pathlib import Path
 from typing import Mapping
 
-import joblib
 import numpy as np
 import pandas as pd
 
-from src.data.preterm_cdc import BASE_FEATURES, FEATURES
-from src.training.preterm_cdc import temperature_scale
+from src.inference.cdc_weights import DIGESTS, PTB, checked_bytes, load_catboost
+from src.inference.ptb_contract import BASE_FEATURES, FEATURES, temperature_scale
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -140,16 +138,16 @@ def snapshot_features(snapshot: PregnancySnapshot | Mapping) -> pd.DataFrame:
 @lru_cache(maxsize=2)
 def _model_and_profile(profile_path: str):
     bundle_dir = Path(profile_path).parent
-    model_path = bundle_dir / "model.joblib"
-    profile = json.loads(Path(profile_path).read_text())
-    manifest = json.loads((bundle_dir / "manifest.json").read_text())
+    if Path(profile_path).name != "profile.json" or bundle_dir.name != "preterm_woman":
+        raise ValueError("Expected the pinned PTB profile")
+    profile = json.loads(checked_bytes("preterm_woman/profile.json", bundle_dir.parent))
+    manifest = json.loads(checked_bytes("preterm_woman/manifest.json", bundle_dir.parent))
     if (manifest.get("input_contract_version") != INPUT_CONTRACT_VERSION or
             manifest.get("version") != profile.get("version") or
             manifest.get("model_sha256") != profile.get("model_sha256") or
             manifest.get("feature_order") != list(FEATURES)):
         raise RuntimeError("Model bundle does not match the input contract")
-    actual_hash = hashlib.sha256(model_path.read_bytes()).hexdigest()
-    if actual_hash != profile["model_sha256"]:
+    if DIGESTS[PTB] != profile["model_sha256"]:
         raise RuntimeError("Week profile was built for a different model")
     if profile.get("week_values") != WEEKS.tolist():
         raise RuntimeError("Week grid differs from preparation contract")
@@ -165,8 +163,8 @@ def _model_and_profile(profile_path: str):
     for band in range(3):
         if not np.allclose(weights[:, WEEK_BAND == band].sum(axis=1), 1, atol=1e-6):
             raise RuntimeError("Week profile does not normalize within a risk band")
-    model = joblib.load(model_path)
-    if list(model.feature_names_) != list(FEATURES):
+    model = load_catboost("ptb", bundle_dir.parent)
+    if list(model.feature_names_) != list(FEATURES) or list(model.classes_) != [0, 1, 2, 3]:
         raise RuntimeError("Model feature order differs from preparation contract")
     return model, profile, weights
 
@@ -202,8 +200,8 @@ def predict_woman(snapshot: PregnancySnapshot | Mapping, *, profile_path: Path =
         return base
     try:
         model, profile, weights = _model_and_profile(str(profile_path))
-    except (FileNotFoundError, KeyError, ValueError, RuntimeError) as exc:
-        base.update(status="MODEL_UNAVAILABLE", reasons=[str(exc)])
+    except (OSError, ImportError, KeyError, ValueError, RuntimeError):
+        base.update(status="MODEL_UNAVAILABLE", reasons=["Недоступны проверенные веса или профиль PTB."])
         return base
     frame = snapshot_features(values)
     raw = np.asarray(model.predict_proba(frame), dtype=np.float64)
@@ -242,9 +240,11 @@ def predict_woman(snapshot: PregnancySnapshot | Mapping, *, profile_path: Path =
 
 def get_feature_importance(*, bundle_dir: Path = BUNDLE_DIR) -> list[dict]:
     """Return global diagnostic importance with each value grouped with its mask."""
-    profile = json.loads((bundle_dir / "profile.json").read_text())
-    manifest = json.loads((bundle_dir / "manifest.json").read_text())
-    result = json.loads((bundle_dir / "feature_importance.json").read_text())
+    if bundle_dir.name != "preterm_woman":
+        raise ValueError("Expected the pinned PTB bundle")
+    profile = json.loads(checked_bytes("preterm_woman/profile.json", bundle_dir.parent))
+    manifest = json.loads(checked_bytes("preterm_woman/manifest.json", bundle_dir.parent))
+    result = json.loads(checked_bytes("preterm_woman/feature_importance.json", bundle_dir.parent))
     if (result.get("model_sha256") != profile.get("model_sha256") or
             manifest.get("model_sha256") != profile.get("model_sha256") or
             result.get("input_contract_version") != INPUT_CONTRACT_VERSION or

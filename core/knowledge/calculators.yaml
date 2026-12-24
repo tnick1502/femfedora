@@ -1,6 +1,6 @@
 # Калькуляторы ядра = функции из src/clinical_rules, вызываемые через их form.yaml (forms/runtime.calculate_from_form).
-# Здесь только связь «поле формы <- данные состояния». Пороги, версии протоколов, источники и проверка ввода
-# живут в функции и её форме — ядро их не дублирует.
+# Здесь связь полей форм с данными состояния. Формы проверяют входы и задают пороги.
+# При неполных числовых данных NICE отдельно выявляем достаточные положительные факторы в risk.py.
 #
 # Источник для поля формы:
 #   lab.hb                          последнее значение концепта; derived.*; ga.days | ga.week | ga.trimester
@@ -16,7 +16,7 @@
 # ЧЕРНОВИК: все элементы требуют клинического ревью; status: reviewed ставит клиницист.
 calculators:
   - id: calc.anaemia_who
-    version: 1
+    version: 2
     status: draft
     form: assess_pregnancy_anaemia_who
     title: "Гемоглобин: анемия по порогам ВОЗ 2024"
@@ -28,7 +28,7 @@ calculators:
       altitude_adjusted: {fact: lab.hb, metadata: altitude_adjusted}
 
   - id: calc.ogtt_who
-    version: 1
+    version: 2
     status: draft
     form: assess_ogtt_75g
     title: "ПГТТ 75 г: критерии ГСД (WHO 2013)"
@@ -43,7 +43,7 @@ calculators:
       protocol: {value: who_2013}
 
   - id: calc.preeclampsia_history
-    version: 1
+    version: 2
     status: draft
     form: assess_preeclampsia_history
     title: "Анамнестические факторы преэклампсии (NICE NG133)"
@@ -59,12 +59,12 @@ calculators:
       factors_nulliparity: anamnesis.nulliparous
       factors_family_history_preeclampsia: anamnesis.family_history_pe
       factors_pregnancy_interval_over_10_years: anamnesis.pregnancy_interval_over_10y
-      age_years: derived.age_at_edd
-      bmi_at_booking: derived.bmi_pre
+      age_years: derived.age_at_assessment
+      bmi_at_booking: derived.bmi_at_booking
       protocol: {value: nice_ng133}
 
   - id: calc.epds
-    version: 1
+    version: 2
     status: draft
     form: calculate_epds
     title: "EPDS: скрининг депрессии"

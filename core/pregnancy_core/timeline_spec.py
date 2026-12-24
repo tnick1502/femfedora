@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from datetime import datetime
 import math
 import re
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -17,6 +17,31 @@ COMPARISONS = {"eq", "gte", "gt", "lte", "lt", "in"}
 
 
 TRIMESTER_RANGES = {1: [0, 97], 2: [98, 195], 3: [196, 293]}
+
+
+def available_at(fact: dict) -> datetime:
+    """Earliest instant a journal entry may influence a calculation. Sampling still sets GA."""
+    at = fact["observed_at"]
+    if fact.get("received_at"):
+        at = max(at, fact["received_at"])
+    if fact["concept"] == "timeline.result" and (fact.get("value") or {}).get("reported_at"):
+        at = max(at, datetime.fromisoformat(fact["value"]["reported_at"]))
+    return at
+
+
+def ogtt_method_valid(row: dict, *, require_complete: bool = True) -> bool:
+    """Validate actual measured points. A partial set may inform risk but cannot close the screen."""
+    metadata, value = row.get("metadata") or {}, row.get("value")
+    points = metadata.get("measurement_timepoints")
+    if (row.get("unit") != "mmol/L" or not isinstance(value, dict) or set(value) - {"g0", "g60", "g120"}
+            or not finite_number(metadata.get("load_g")) or metadata["load_g"] != 75
+            or metadata.get("specimen_type") != "venous_plasma" or metadata.get("preparation_valid") is not True
+            or not isinstance(points, list) or not all(type(p) is int for p in points)
+            or points != sorted(set(points)) or not set(points) <= {0, 60, 120}):
+        return False
+    observed = [p for p in (0, 60, 120) if value.get(f"g{p}") is not None]
+    return (bool(observed) and (not require_complete or observed == [0, 60, 120])
+            and all(p in points and finite_number(value[f"g{p}"]) and 0 < value[f"g{p}"] <= 60 for p in observed))
 
 
 def trimester_at(day: int | None) -> int | None:
@@ -227,8 +252,10 @@ def preview_windows(item: dict, *, episode_id: str, booking_day: int | None = No
     timing, plan = item["schedule"], clinician_plan or {}
     days = ([booking_day] if booking_day is not None else []) + [day for _, day in visit_days or []]
     days += [plan[key] for key in ("start_day", "end_day", "interval_days") if key in plan]
-    if any(type(day) is not int or day < 0 for day in days):
-        raise ValueError("Scheduling inputs must be nonnegative integer days")
+    if any(type(day) is not int or not 0 <= day <= 293 for day in days):
+        raise ValueError("Scheduling inputs must be integer days within the supported range")
+    if "start_day" in plan and "end_day" in plan and plan["start_day"] > plan["end_day"]:
+        raise ValueError("Reversed clinician schedule")
     kind = timing["kind"]
     spans: list[tuple[str, int, int]] = []
     if kind in ("ga_window", "trimester", "ongoing"):
@@ -247,7 +274,7 @@ def preview_windows(item: dict, *, episode_id: str, booking_day: int | None = No
             start = plan["start_day"]
             if not timing["start_range_days"][0] <= start <= timing["start_range_days"][1]:
                 raise ValueError("Clinician start outside source range")
-        spans = [(visit_id, day, day) for visit_id, day in visit_days or [] if start <= day <= 293]
+        spans = [(visit_id, day, day) for visit_id, day in visit_days or [] if start <= day <= plan.get("end_day", 293)]
     elif kind == "repeat_interval":
         interval = timing["interval_days"]
         spans = [(str(day), day, min(day + interval - 1, timing["end_day"]))
@@ -293,25 +320,42 @@ def evidence_satisfies(item: dict, results: list[dict], *, episode_id: str, subj
     return required <= {row["code"] for row in valid}
 
 
+def result_is_confirmed(row: dict) -> bool:
+    """A confirmed record is evidence only when the underlying action actually took place."""
+    value = row.get("value")
+    if isinstance(value, str):
+        value = value.strip().casefold()
+    if (row.get("confirmation") != "confirmed" or row.get("quality") != "valid"
+            or row.get("performed") is not True or not row.get("result_id") or row.get("status") != "active"
+            or value in (None, "", "unknown", "pending", "not_performed", "cancelled", "declined", "not_done", {}, [])):
+        return False
+    code = row.get("code")
+    if not isinstance(code, str):
+        return False
+    return not (code.startswith(("proc.", "completion.", "assessment.", "counseling."))
+                and value in (False, "false", "0"))
+
+
 def evidence_matches(item: dict, row: dict, *, episode_id: str, subject_id: str,
                      start_day: int, end_day: int, as_of: datetime) -> bool:
     """Check one component before allocation to a specific occurrence."""
     evidence = item["evidence"]
     if (row.get("code") not in evidence["codes"]
             or row.get("episode_id") != episode_id or row.get("subject_id") != subject_id
-            or row.get("confirmation") != "confirmed" or row.get("quality") != "valid"
-            or row.get("performed") is not True or not row.get("result_id") or row.get("status") != "active"
-            or row.get("value") in (None, "", "unknown", "pending", "not_performed", "cancelled", {}, [])):
+            or not result_is_confirmed(row)):
         return False
     try:
         at = datetime.fromisoformat(row["observed_at"])
+        if row.get("reported_at") and not at <= datetime.fromisoformat(row["reported_at"]) <= as_of:
+            return False
     except (KeyError, TypeError, ValueError):
         return False
     day = row.get("ga_days_at_observation")
     if at.utcoffset() is None or at > as_of or type(day) is not int or not start_day <= day <= end_day:
         return False
     code = row["code"]
-    if row["value"] is False and code.startswith(("proc.", "completion.", "assessment.", "counseling.")):
+    if code in ("lab.papp_a_mom", "lab.free_bhcg_mom") and (
+            not finite_number(row["value"]) or row["value"] <= 0 or row.get("unit") not in (None, "MoM", "1")):
         return False
     metadata = row.get("metadata") or {}
     if code == "lab.gbs" and row["value"] not in ("positive", "negative"):
@@ -325,17 +369,13 @@ def evidence_matches(item: dict, row: dict, *, episode_id: str, subject_id: str,
         if not metadata.get(name) or (name in boolean_metadata and metadata[name] is not True):
             return False
     canonical_unit = evidence.get("unit_requirements", {}).get(row["code"])
-    if canonical_unit and (row.get("unit") != canonical_unit or not finite_number(row["value"])):
+    if canonical_unit and (row.get("unit") != canonical_unit or not finite_number(row["value"]) or row["value"] < 0):
+        return False
+    if code == "lab.glucose_fasting_venous" and row["value"] == 0:
         return False
     if item["id"] == "kr288.ogtt":
-        value = row["value"]
-        return (finite_number(metadata.get("load_g")) and metadata["load_g"] == 75
-                and metadata.get("specimen_type") == "venous_plasma"
-                and metadata.get("preparation_valid") is True
-                and metadata.get("measurement_timepoints") == [0, 60, 120]
-                and all(type(n) is int for n in metadata["measurement_timepoints"])
-                and isinstance(value, dict) and all(finite_number(value.get(key)) and 0 < value[key] <= 60
-                                                      for key in ("g0", "g60", "g120")))
+        # Standalone v1.1 previews use canonical mmol/L by default. Journal ingestion requires explicit units.
+        return ogtt_method_valid({"unit": "mmol/L", **row})
     return True
 
 

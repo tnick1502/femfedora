@@ -303,12 +303,15 @@ const diagnostics = (() => {
     // Готовность считается независимо от общего выключателя: видно, что заработает после включения.
     const ready = {deepgram: keys.deepgram && live, gigaam: keys.gigaam};
     const lines = [
-      ['Deepgram', ready.deepgram, !keys.deepgram ? 'нет ключа DEEPGRAM_API_KEY' : live ? 'ключ задан, режим Live' : 'ключ задан, но внешние вызовы идут только в режиме Live'],
       ['GigaAM', ready.gigaam, ready.gigaam ? 'веса модели установлены' : 'веса не найдены — выполни emo-voice-model на сервере'],
+      ['Deepgram', ready.deepgram, !keys.deepgram ? 'нет ключа DEEPGRAM_API_KEY' : live ? 'ключ задан, режим Live' : 'ключ задан, но внешние вызовы идут только в режиме Live'],
       ['Behavioral Signals', keys.behavioral_signals && live, !keys.behavioral_signals ? 'нужны ключ и числовой Client ID' : live ? 'ключ и Client ID заданы' : 'настроен, но работает только в режиме Live'],
     ];
     $('#voice-provider-status').replaceChildren(...lines.map(([name, ok, text]) => { const li = node('li'); li.dataset.tone = ok ? 'ok' : 'idle'; li.append(node('strong', name), node('span', text)); return li; }));
-    for (const option of $('#voice-model').options) option.disabled = !ready[option.value] && option.value !== registry.voice.backend;
+    for (const option of $('#voice-model').options) {
+      option.label = `${option.textContent} · до ${registry.voice.backend_max_seconds[option.value]} с`;
+      option.disabled = !ready[option.value] && option.value !== registry.voice.backend;
+    }
     $('#runtime-description').textContent=registry.runtime.configuration_error || `Ревизия ${registry.runtime.revision}. Общая LLM: ${registry.runtime.llm.model||'отключена'}; общий Jev: ${registry.runtime.jev.model||'отключён'}.`;
     $('#model-hosts').textContent=`Разрешённые hosts из .env: LLM — ${registry.allowed_hosts.llm||'не заданы'}; Jev — ${registry.allowed_hosts.jev||'не заданы'}.`;
     const refs=$('#model-credential-ref'); refs.replaceChildren(node('option','Выберите ключ из .env')); refs.firstElementChild.value='';

@@ -9,6 +9,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)
     app_env: Literal["development", "test", "production"] = "development"
+    pilot_release: str = ""
     log_level: str = "INFO"
     database_url: str = Field(default="postgresql+asyncpg://localhost/emo", repr=False)
     db_pool_size: int = Field(default=10, ge=1, le=200)
@@ -16,6 +17,8 @@ class Settings(BaseSettings):
     jwt_issuer: str = "https://identity.example.invalid/"
     jwt_audience: str = "emo-core"
     jwt_jwks_url: str = ""
+    emo_consent_url: str = ""
+    emo_consent_token: str = Field(default="", repr=False)
     demo_auth_enabled: bool = False
     demo_jwt_secret: str = Field(default="", repr=False)
     admin_api_token: str = Field(default="", repr=False)
@@ -69,7 +72,7 @@ class Settings(BaseSettings):
     prompt_trace_retention_days: int = Field(default=7, ge=1, le=30)
     policy_dir: str = ""
     voice_enabled: bool = False
-    voice_backend: Literal["deepgram", "gigaam"] = "deepgram"
+    voice_backend: Literal["deepgram", "gigaam"] = "gigaam"
     deepgram_api_key: str = Field(default="", repr=False)
     behavioral_signals_api_key: str = Field(default="", repr=False)
     behavioral_signals_client_id: str = ""
@@ -106,6 +109,23 @@ class Settings(BaseSettings):
                 Fernet(self.model_secrets_key.encode())
             except (ValueError, TypeError):
                 raise ValueError("MODEL_SECRETS_KEY must be a valid Fernet key") from None
+        if self.emo_consent_url or self.emo_consent_token:
+            url = urlparse(self.emo_consent_url)
+            local = self.app_env != "production" and url.hostname in (
+                "bff",
+                "127.0.0.1",
+                "localhost",
+            )
+            if (
+                len(self.emo_consent_token) < 32
+                or not url.hostname
+                or url.username
+                or url.password
+                or url.fragment
+                or url.query
+                or not (url.scheme == "https" or (local and url.scheme == "http"))
+            ):
+                raise ValueError("Invalid EMO_CONSENT_URL or EMO_CONSENT_TOKEN")
         if self.app_env == "production":
             if self.demo_auth_enabled or self.ai_mode == "mock":
                 raise ValueError("Production forbids demo authentication and mock AI")

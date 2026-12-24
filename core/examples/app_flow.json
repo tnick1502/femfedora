@@ -1,0 +1,487 @@
+{
+  "description": "Синтетический HTTP-сценарий. Полученный id беременности подставляется в следующие маршруты и в episode_id типизированного лабораторного результата.",
+  "as_of": "2026-12-11T06:00:00+00:00",
+  "data": "synthetic",
+  "environment": {
+    "FEMCORE_ALLOW_DRAFT": "1"
+  },
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/pregnancies",
+        "headers": {
+          "X-Api-Key": "${FEMCORE_APP_KEY}"
+        },
+        "body": {
+          "person_id": "synthetic-person-001",
+          "tz": "Europe/Moscow"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "id": "58474c18e10d"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/pregnancies/58474c18e10d/observations",
+        "headers": {
+          "X-Api-Key": "${FEMCORE_APP_KEY}"
+        },
+        "body": [
+          {
+            "concept": "dating.lmp",
+            "value": {
+              "date": "2026-06-18"
+            },
+            "source": "app",
+            "source_ref": "synthetic-onboarding-lmp",
+            "observed_at": "2026-12-11T08:30:00+03:00"
+          },
+          {
+            "concept": "weight",
+            "value": 68.2,
+            "unit": "kg",
+            "source": "app",
+            "source_ref": "synthetic-weight-001",
+            "observed_at": "2026-12-11T08:30:00+03:00"
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "accepted": 2,
+          "corrected": 0,
+          "duplicates": 0,
+          "rejected": [],
+          "state_status": "fresh",
+          "facts_seq": 2,
+          "alerts": [],
+          "pending_checks": [],
+          "safety": {
+            "coverage": "baseline_only",
+            "assessment_status": "incomplete",
+            "scope": "recorded_facts_only"
+          },
+          "safety_followups": [],
+          "missing_now": [],
+          "changes": [
+            {
+              "kind": "risk.changed",
+              "component_id": "calc.anaemia_who",
+              "status": "INSUFFICIENT_DATA",
+              "category": null
+            },
+            {
+              "kind": "risk.changed",
+              "component_id": "calc.ogtt_who",
+              "status": "INSUFFICIENT_DATA",
+              "category": null
+            },
+            {
+              "kind": "risk.changed",
+              "component_id": "calc.preeclampsia_history",
+              "status": "INSUFFICIENT_DATA",
+              "category": null
+            },
+            {
+              "kind": "risk.changed",
+              "component_id": "calc.weight_gain",
+              "status": "INSUFFICIENT_DATA",
+              "category": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/pregnancies/58474c18e10d/observations",
+        "headers": {
+          "X-Api-Key": "${FEMCORE_LAB_KEY}"
+        },
+        "body": [
+          {
+            "concept": "timeline.result",
+            "source": "lab",
+            "source_ref": "synthetic-ogtt-001",
+            "observed_at": "2026-12-11T08:30:00+03:00",
+            "value": {
+              "subject_id": "synthetic-person-001",
+              "episode_id": "58474c18e10d",
+              "result_id": "synthetic-glucose-curve",
+              "code": "lab.ogtt_75g",
+              "value": {
+                "g0": 4.7,
+                "g60": 7.3,
+                "g120": 6.1
+              },
+              "unit": "mmol/L",
+              "performed": true,
+              "confirmation": "confirmed",
+              "quality": "valid",
+              "metadata": {
+                "load_g": 75,
+                "specimen_type": "venous_plasma",
+                "preparation_valid": true,
+                "measurement_timepoints": [
+                  0,
+                  60,
+                  120
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "accepted": 1,
+          "corrected": 0,
+          "duplicates": 0,
+          "rejected": [],
+          "state_status": "fresh",
+          "facts_seq": 3,
+          "alerts": [],
+          "pending_checks": [],
+          "safety": {
+            "coverage": "baseline_only",
+            "assessment_status": "incomplete",
+            "scope": "recorded_facts_only"
+          },
+          "safety_followups": [],
+          "missing_now": [],
+          "changes": [
+            {
+              "kind": "timeline.status",
+              "item_id": "58474c18e10d:kr288.ogtt:window",
+              "title": "Глюкозотолерантный тест",
+              "preview": true,
+              "from": null,
+              "to": "present"
+            },
+            {
+              "kind": "risk.changed",
+              "component_id": "calc.ogtt_who",
+              "status": "OK",
+              "category": "thresholds_not_met"
+            },
+            {
+              "kind": "risk.removed",
+              "component_id": "ml.preterm_woman"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/v1/pregnancies/58474c18e10d/state",
+        "headers": {
+          "X-Api-Key": "${FEMCORE_APP_KEY}"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "meta": {
+            "pregnancy_id": "58474c18e10d",
+            "facts_seq": 3,
+            "engine_version": "1.1.2+0a37c2dce0",
+            "kb_version": "3208b73414a6",
+            "as_of_date": "2026-12-11"
+          },
+          "dating": {
+            "status": "OK",
+            "method": "lmp",
+            "edd": "2027-03-25",
+            "anchor": "2026-06-18",
+            "confidence": "low",
+            "conflicts": [],
+            "obs_id": 1,
+            "unresolved": []
+          },
+          "week": {
+            "ga_days": 176,
+            "label": "25+1",
+            "week": 25,
+            "trimester": 2,
+            "periods": [
+              "always",
+              "pe_window",
+              "w20-36",
+              "w24-27",
+              "w24-28"
+            ]
+          },
+          "latest": {
+            "weight": {
+              "value": 68.2,
+              "observed_at": "2026-12-11T08:30:00+03:00",
+              "ga": "25+1",
+              "obs_id": 2,
+              "source": "app"
+            },
+            "lab.ogtt": {
+              "value": {
+                "g0": 4.7,
+                "g120": 6.1,
+                "g60": 7.3
+              },
+              "observed_at": "2026-12-11T08:30:00+03:00",
+              "ga": "25+1",
+              "obs_id": 3,
+              "source": "lab"
+            }
+          },
+          "derived": {
+            "derived.dating_confidence": "low"
+          },
+          "series": {
+            "bp": [],
+            "weight": [
+              {
+                "value": 68.2,
+                "ga": "25+1",
+                "obs_id": 2,
+                "observed_at": "2026-12-11T08:30:00+03:00"
+              }
+            ]
+          },
+          "conflicts": [],
+          "timeline": [
+            {
+              "id": "58474c18e10d:kr288.ogtt:window",
+              "check_id": "kr288.ogtt",
+              "title": "Глюкозотолерантный тест",
+              "kind": "lab",
+              "period": "24+0–28+0",
+              "when": "now",
+              "status": "present",
+              "preview": true,
+              "start_day": 168,
+              "end_day": 196,
+              "reason": "episode_profile_unknown",
+              "late": false,
+              "until": null,
+              "missing_facts": [
+                "episode.profile",
+                "derived.ogtt_eligible"
+              ],
+              "evidence": [],
+              "clinician_actions": []
+            }
+          ],
+          "antenatal_closed": false,
+          "risks": [
+            {
+              "component_id": "calc.anaemia_who",
+              "version": "1",
+              "title": "Гемоглобин: анемия по порогам ВОЗ 2024",
+              "kind": "calculator",
+              "mode": "RULE_ONLY",
+              "attached": "4–41",
+              "status": "INSUFFICIENT_DATA",
+              "category": null,
+              "category_floor": null,
+              "value": null,
+              "missing": [
+                "lab.hb"
+              ],
+              "reasons": [],
+              "urgent": false,
+              "details": null
+            },
+            {
+              "component_id": "calc.ogtt_who",
+              "version": "1",
+              "title": "ПГТТ 75 г: критерии ГСД (WHO 2013)",
+              "kind": "calculator",
+              "mode": "RULE_ONLY",
+              "attached": "24–28",
+              "status": "OK",
+              "category": "thresholds_not_met",
+              "category_floor": null,
+              "value": null,
+              "missing": [],
+              "reasons": [],
+              "urgent": false,
+              "details": {
+                "rule_id": "who_2013_ogtt_v1",
+                "source_ids": [
+                  "who_gdm_2013"
+                ],
+                "library_category": "thresholds_not_met",
+                "library_missing": []
+              }
+            },
+            {
+              "component_id": "calc.preeclampsia_history",
+              "version": "1",
+              "title": "Анамнестические факторы преэклампсии (NICE NG133)",
+              "kind": "calculator",
+              "mode": "RULE_ONLY",
+              "attached": "4–28",
+              "status": "INSUFFICIENT_DATA",
+              "category": null,
+              "category_floor": null,
+              "value": null,
+              "missing": [
+                "derived.age_at_edd",
+                "derived.bmi_pre"
+              ],
+              "reasons": [],
+              "urgent": false,
+              "details": null
+            },
+            {
+              "component_id": "calc.weight_gain",
+              "version": "1",
+              "title": "Прибавка веса",
+              "kind": "calculator",
+              "mode": "RULE_ONLY",
+              "attached": "4–41",
+              "status": "INSUFFICIENT_DATA",
+              "category": null,
+              "category_floor": null,
+              "value": null,
+              "missing": [
+                "derived.bmi_pre",
+                "pregnancy.weight_pre_kg",
+                "pregnancy.plurality"
+              ],
+              "reasons": [],
+              "urgent": false,
+              "details": null
+            }
+          ],
+          "alerts": [],
+          "safety_followups": [],
+          "safety_coverage": "baseline_only",
+          "pending_checks": [],
+          "symptoms": [],
+          "knowledge": [
+            {
+              "item_id": "week.24-27",
+              "version": 1,
+              "why": "неделя 25"
+            },
+            {
+              "item_id": "anamnesis",
+              "version": 1,
+              "why": "нет на этой неделе (4–41)"
+            },
+            {
+              "item_id": "bp_week",
+              "version": 1,
+              "why": "нет на этой неделе (4–41)"
+            },
+            {
+              "item_id": "wellbeing_week",
+              "version": 1,
+              "why": "нет на этой неделе (4–41)"
+            },
+            {
+              "item_id": "first_visit_labs",
+              "version": 1,
+              "why": "просрочено (4–12)"
+            },
+            {
+              "item_id": "t1_screening",
+              "version": 1,
+              "why": "просрочено (11–13)"
+            },
+            {
+              "item_id": "t2_ultrasound",
+              "version": 1,
+              "why": "просрочено (18–20)"
+            },
+            {
+              "item_id": "rh_antibodies",
+              "version": 1,
+              "why": "нужны данные (27–28)"
+            },
+            {
+              "item_id": "calc.anaemia_who",
+              "version": 1,
+              "why": "риск недели"
+            },
+            {
+              "item_id": "calc.ogtt_who",
+              "version": 1,
+              "why": "риск недели"
+            },
+            {
+              "item_id": "calc.preeclampsia_history",
+              "version": 1,
+              "why": "риск недели"
+            }
+          ],
+          "todo": [
+            {
+              "id": "dating",
+              "title": "Срок беременности: дата последней менструации или УЗИ",
+              "kind": "questionnaire",
+              "priority": 3,
+              "why": [
+                "нужно для: Анамнестические факторы преэклампсии (NICE NG133)"
+              ],
+              "concepts": [
+                "Датировка по ПМ"
+              ],
+              "text": "Укажите дату последней менструации или срок по УЗИ — от этого считается вся неделя."
+            }
+          ],
+          "safety": {
+            "coverage": "baseline_only",
+            "assessment_status": "incomplete",
+            "scope": "recorded_facts_only"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/pregnancies/58474c18e10d/evaluate/calc.ogtt_who",
+        "headers": {
+          "X-Api-Key": "${FEMCORE_APP_KEY}"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "component_id": "calc.ogtt_who",
+          "version": "1",
+          "title": "ПГТТ 75 г: критерии ГСД (WHO 2013)",
+          "kind": "calculator",
+          "mode": "RULE_ONLY",
+          "attached": "24–28",
+          "status": "OK",
+          "category": "thresholds_not_met",
+          "category_floor": null,
+          "value": null,
+          "missing": [],
+          "reasons": [],
+          "urgent": false,
+          "details": {
+            "rule_id": "who_2013_ogtt_v1",
+            "source_ids": [
+              "who_gdm_2013"
+            ],
+            "library_category": "thresholds_not_met",
+            "library_missing": []
+          }
+        }
+      }
+    }
+  ]
+}

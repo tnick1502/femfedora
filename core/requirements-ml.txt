@@ -1,0 +1,6 @@
+# Optional local research profile for the two pinned CatBoost exports.
+-r requirements.txt
+catboost==1.2.10
+numpy==2.4.3
+pandas==2.3.3
+scipy==1.17.1

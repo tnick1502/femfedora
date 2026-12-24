@@ -6,6 +6,7 @@ import os
 import threading
 from pathlib import Path
 
+from emo_core.audio.gigaam_segments import segments, transcript
 from emo_core.core.exceptions import ProviderUnavailable
 
 FILES = {
@@ -13,7 +14,7 @@ FILES = {
     "tokens.txt": "142de7570b3de5b3035ce111a89c228e80e6085273731d944093ddf24fa539cd",
 }
 REPOSITORY = "nocmt/GigaAM-v3-E2E-CTC-int8-ONNX"
-MAX_SECONDS = 25  # Upstream short-form contract; no implicit sentence-cutting or VAD service.
+MAX_RECORDING_SECONDS = 60
 
 
 def verify(directory):
@@ -29,9 +30,27 @@ class GigaAM:
         self.recognizer = None
         self.lock = threading.Lock()
         self.running = None
+        self._verification_lock = threading.Lock()
+        self._verification = None
 
     def installed(self):
         return all((self.directory / name).is_file() for name in FILES)
+
+    def verified(self):
+        """Для пробы готовности перечитывает веса только при изменении файлов."""
+        with self._verification_lock:
+            files = [(self.directory / name).stat() for name in FILES]
+            stamp = tuple(
+                (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns) for s in files
+            )
+            if self._verification is None or self._verification[0] != stamp:
+                try:
+                    verify(self.directory)
+                except ProviderUnavailable:
+                    self._verification = (stamp, False)
+                else:
+                    self._verification = (stamp, True)
+            return self._verification[1]
 
     def _transcribe(self, recording):
         # The lock remains held even if the request awaiting to_thread is cancelled.
@@ -51,17 +70,19 @@ class GigaAM:
                         decoding_method="greedy_search",
                         provider="cpu",
                     )
-                stream = self.recognizer.create_stream()
-                stream.accept_waveform(
-                    16000, np.frombuffer(recording.pcm, dtype="<i2").astype(np.float32) / 32768
-                )
-                self.recognizer.decode_stream(stream)
-                return stream.result.text.strip()
+                samples = np.frombuffer(recording.pcm, dtype="<i2").astype(np.float32) / 32768
+                chunks = []
+                for start, end in segments(samples, recording.rate):
+                    stream = self.recognizer.create_stream()
+                    stream.accept_waveform(recording.rate, samples[start:end])
+                    self.recognizer.decode_stream(stream)
+                    chunks.append((start, end, stream.result))
+                return transcript(chunks, recording.rate)
             except (ImportError, OSError, RuntimeError, ValueError):
                 raise ProviderUnavailable("gigaam_unavailable") from None
 
     async def transcribe(self, recording):
-        if recording.seconds > MAX_SECONDS:
+        if recording.seconds > MAX_RECORDING_SECONDS:
             raise ProviderUnavailable("gigaam_recording_too_long")
         if self.running is not None and not self.running.done():
             raise ProviderUnavailable("gigaam_busy")

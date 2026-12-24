@@ -1,0 +1,94 @@
+name: fem-ml-integration
+
+x-service: &service
+  restart: unless-stopped
+  read_only: true
+  tmpfs: ["/tmp:size=32m,mode=1777"]
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  pids_limit: 96
+  logging:
+    driver: json-file
+    options: {max-size: "5m", max-file: "2"}
+
+x-health: &health
+  interval: 20s
+  timeout: 5s
+  start_period: 15s
+  retries: 5
+
+services:
+  pg:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    networks: [database]
+    env_file: [./private/pg.env]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - type: bind
+        source: ./init.sql
+        target: /docker-entrypoint-initdb.d/10-services.sql
+        read_only: true
+        bind: {create_host_path: false}
+    healthcheck:
+      <<: *health
+      interval: 5s
+      test:
+        - CMD-SHELL
+        - >-
+          PGPASSWORD="$$POSTGRES_PASSWORD" psql -X -h 127.0.0.1 -U postgres -d postgres
+          -Atc "select count(*) from pg_database where datname in ('emo','reasoning')
+          and pg_get_userbyid(datdba) = datname
+          and not has_database_privilege('emo','reasoning','CONNECT')
+          and not has_database_privilege('reasoning','emo','CONNECT')" | grep -qx 2
+
+  reasoning:
+    <<: *service
+    image: fem-app-reasoning:${ML_RELEASE:?set ML_RELEASE}
+    env_file: [./private/reasoning.env]
+    networks: [database, backend]
+    depends_on: {pg: {condition: service_healthy}}
+    command: [uvicorn, pregnancy_core.api:app, --host, 0.0.0.0, --port, "8000", --no-access-log]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
+
+  emo:
+    <<: *service
+    image: fem-app-emo:${ML_RELEASE:?set ML_RELEASE}
+    env_file: [./private/emo.env]
+    networks: [database, backend]
+    depends_on: {pg: {condition: service_healthy}}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+
+  retention:
+    <<: *service
+    image: fem-app-emo:${ML_RELEASE:?set ML_RELEASE}
+    env_file: [./private/emo.env]
+    networks: [database]
+    depends_on: {emo: {condition: service_healthy}}
+    command: ["sh", "-ec", "while true; do emo-config prune && touch /tmp/pruned && sleep 86400 || sleep 600; done"]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import os,time; assert time.time()-os.stat('/tmp/pruned').st_mtime < 90000"]
+
+  ring:
+    <<: *service
+    profiles: [ring]
+    image: fem-app-ring:${ML_RELEASE:?set ML_RELEASE}
+    env_file: [./private/ring.env]
+    networks: [backend]
+    command: [uvicorn, src.ring_health_v3.api:app, --host, 0.0.0.0, --port, "8790", --no-access-log]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8790/health/ready')"]
+
+networks:
+  database:
+    internal: true
+  backend:
+    internal: true
+volumes:
+  pgdata:

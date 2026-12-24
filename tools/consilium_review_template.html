@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>FemFedora · Проверка консилиума</title>
+  <style>
+    :root {
+      --paper:#f6f7f4; --ink:#192f34; --muted:#51656a; --line:#d6dfdc;
+      --accent:#135d53; --tint:#e5f1ed; --white:#fff;
+      font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color:var(--ink); background:var(--paper);
+    }
+    * { box-sizing:border-box }
+    body, h1, h2, h3, h4, p, ul { margin:0 }
+    p + p { margin-top:.4rem }
+    button, input, select { font:inherit; color:inherit }
+    button, select, summary { cursor:pointer }
+    button { border:1px solid var(--line); background:white; border-radius:8px; padding:.48rem .8rem; font-weight:550 }
+    button:hover, summary:hover { background:#edf3f0 }
+    :focus-visible { outline:3px solid #1972a3; outline-offset:3px }
+    [hidden] { display:none !important }
+    .wrap { width:min(1400px,94%); margin:auto }
+    .row { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem }
+    .between { justify-content:space-between }
+    .muted, small { color:var(--muted) }
+    small, .small { font-size:.86rem }
+    .eyebrow { font-size:.74rem; font-weight:700; letter-spacing:.075em; text-transform:uppercase; color:var(--accent) }
+    .visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0 }
+    .skip:focus { position:fixed; z-index:20; padding:.8rem; inset:1rem auto auto 1rem; background:#fff; color:var(--ink); width:auto; height:auto; clip-path:none }
+    header { background:white; border-bottom:1px solid var(--line) }
+    .mast { min-height:4rem; border-bottom:1px solid var(--line); padding:.75rem 0 }
+    .brand { font: bold 1.36rem Georgia,serif; color:var(--accent); letter-spacing:-.04em }
+    .preview { font-size:.78rem; padding:.22rem .6rem; border-radius:4px; background:#fff4d9; color:#7a4910; font-weight:600 }
+    .intro { padding:1.55rem 0 1.4rem; display:grid; grid-template-columns:1fr 1.15fr; gap:1.6rem; align-items:start }
+    h1 { font:normal clamp(1.95rem,3.8vw,3.5rem)/1.08 Georgia,serif; letter-spacing:-.035em; max-width:25ch }
+    #model { margin-top:.75rem; color:var(--accent); font-size:.93rem; overflow-wrap:anywhere }
+    .method { max-width:76ch; font-size:.91rem }
+    .method p:first-child { font-weight:600 }
+    .filters { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.55rem; margin-top:1.2rem }
+    .filters button { display:flex; flex-wrap:wrap; gap:.3rem .9rem; align-items:center; justify-content:space-between; padding:.75rem 1rem; text-align:left; font-size:.89rem; line-height:1.3 }
+    .filters strong { font-size:1.48rem; font-variant-numeric:tabular-nums }
+    .filters button[aria-pressed=true] { border-color:var(--accent); background:var(--accent); color:#fff }
+    .filters-note { font-size:.83rem; margin:.48rem 0 .85rem }
+    .grades { display:flex; flex-wrap:wrap; gap:.7rem 1.25rem; align-items:center; margin-bottom:1.05rem; font-size:.82rem }
+    .grades .row { gap:.36rem }
+    .grades button { font-size:inherit; padding:.35rem .58rem }
+    .grades button[aria-pressed=true] { border-color:var(--accent); color:#fff; background:var(--accent) }
+    .grades strong { margin-left:.2rem; font-variant-numeric:tabular-nums }
+    .toolbar { display:grid; grid-template-columns:1fr 1.08fr auto; gap:.8rem; align-items:end; padding:0 0 1.15rem; font-size:.89rem; border-bottom:1px solid var(--line) }
+    .toolbar label { font-size:.82rem; font-weight:600; color:var(--muted); min-width:0 }
+    input, select { width:100%; min-width:0; height:2.7rem; display:block; margin-top:.25rem; padding:.5rem .65rem; background:#fff; border:1px solid #afbfbc; border-radius:8px; font-size:.94rem; font-weight:400; color:var(--ink); text-overflow:ellipsis }
+    .toolbar button { min-height:2.7rem }
+    .num { font-variant-numeric:tabular-nums }
+    .status:before { content:""; flex:none; width:.5rem; height:.5rem; background:var(--color); border-radius:50% }
+    .emergency { --color:#9e1d35; --bg:#fce5e9 }
+    .urgent { --color:#a0390f; --bg:#ffece3 }
+    .contact_professional { --color:#865005; --bg:#ffefcd }
+    .measurement_required { --color:#634b90; --bg:#eee8fa }
+    .review { --color:#7a5b0d; --bg:#f9f0d9 }
+    .insufficient_data { --color:#4b6176; --bg:#ebf0f5 }
+    .none { --color:#17665a; --bg:#e3f2eb }
+    .status { display:inline-flex; align-items:center; gap:.4rem; padding:.23rem .55rem; color:var(--color); background:var(--bg); font-size:.81rem; font-weight:650; border-radius:5px }
+    .content { display:grid; grid-template-columns:minmax(235px, 22%) minmax(0,1fr); gap:clamp(1rem,3vw,3rem); align-items:start; padding:1.1rem 0 3rem }
+    aside { position:sticky; top:.75rem; max-height:calc(100vh - 1.5rem); overflow:auto; padding:.3rem .6rem .7rem .2rem; scrollbar-width:thin }
+    aside h2 { margin:.08rem .4rem .8rem }
+    #people { display:grid; gap:.25rem }
+    #people button { text-align:left; font-size:.86rem; font-weight:500; line-height:1.35; display:flex; align-items:baseline; gap:.7rem; border:1px solid transparent; background:transparent; padding:.65rem .6rem }
+    #people button:first-child { font-weight:650 }
+    #people button:hover { background:white }
+    #people button[aria-pressed=true] { background:var(--tint); border-color:#afcec4; color:#124f48 }
+    #people small { flex:none; margin-left:auto; font-size:.78rem; font-weight:650 }
+    .results-head { padding:.1rem 0 .95rem; font-size:.88rem }
+    #result-count { font-weight:650; font-size:1rem }
+    #groups { display:grid; gap:1.8rem; overflow-wrap:anywhere }
+    h2 { font-size:1.35rem; line-height:1.27; letter-spacing:-.015em }
+    .patient-title { margin:.35rem 0 .86rem }
+    .patient-title h2 { max-width:54ch }
+    .results-head button { font-size:.82rem }
+    .results-head .row { gap:.45rem }
+    .stages { display:grid; gap:1.1rem; margin-left:.34rem; padding-left:1rem; border-left:2px solid #ccddd7 }
+    article { min-width:0; background:#fff; border:1px solid var(--line); border-radius:12px; position:relative }
+    article:before { content:""; position:absolute; width:.62rem; height:.62rem; background:var(--accent); border-radius:50%; top:1.52rem; left:calc(-1rem - .44rem); box-shadow:0 0 0 4px var(--paper) }
+    .stage { padding:1.05rem 1.25rem 1.1rem }
+    h3 { font-size:1.1rem; line-height:1.3 }
+    h4 { font-size:.96rem; line-height:1.35; margin:0 0 .4rem }
+    time { color:var(--muted); font-size:.9rem }
+    .route { padding:.23rem .55rem; border-radius:5px; font-size:.82rem; background:#edf2f2; font-weight:550; color:#405c64 }
+    .deterministic_fallback { background:#fff4d9; color:#754902 }
+    .clinical_template { background:#982e2b; color:#fff }
+    .grade { display:inline-block; padding:.12rem .45rem; margin-left:.5rem; border-radius:4px; background:#edf2f2; color:#405c64 }
+    .grade.error { background:#fce5e9; color:#902337 }
+    .grade.incomplete { background:#fff4d9; color:#754902 }
+    .grade.acceptable { background:var(--tint); color:var(--accent) }
+    .answer { padding:.9rem 1rem; margin:1rem 0; background:#ecf5f0; border-left:3px solid #3c8174; border-radius:2px 7px 7px 2px }
+    .answer h4 { color:var(--accent) }
+    .answer.critical { background:#fff1ec; border-color:#ad4125 }
+    .answer.critical h4 { color:#8d2b1f }
+    .answer > p, .assessment p { max-width:92ch }
+    .verbatim { white-space:pre-wrap; overflow-wrap:anywhere }
+    .assessment, .checks { font-size:.93rem }
+    .checks, .pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap:1.1rem }
+    .checks:not(:empty) { margin-top:.95rem; padding:.85rem 1rem; background:#fcf6e8; color:#61430c; border-radius:7px }
+    .checks h4 { font-size:.88rem }
+    ul, ol { margin:0; padding-left:1.3rem }
+    li + li { margin-top:.25rem }
+    .votes { margin:.6rem 0; gap:.4rem 1rem; color:#354e53; font-weight:550; font-size:.87rem }
+    .chosen { font-weight:650; color:var(--accent) }
+    details { border-top:1px solid var(--line) }
+    details:last-child:not([open]) summary { border-radius:0 0 12px 12px }
+    summary { font-weight:600; color:var(--accent); font-size:.92rem; padding:.8rem 1.25rem }
+    summary::marker { color:var(--accent) }
+    .context summary { color:#405c64 }
+    .inside { padding:.1rem 1.25rem 1.2rem; font-size:.91rem }
+    .warning { color:#832b22; font-size:.9rem; font-weight:600; margin-bottom:.85rem }
+    .inside > p + .role { margin-top:.8rem }
+    .role + .role { border-top:1px solid var(--line); margin-top:1rem; padding-top:.95rem }
+    .role h4 { margin:0 0 .55rem }
+    .pair > div { min-width:0 }
+    .pair > div + div { border-left:1px solid var(--line); padding-left:1.05rem }
+    .label { font-size:.81rem; color:var(--muted); font-weight:650; margin-bottom:.34rem }
+    .pair .after .label { color:var(--accent) }
+    .empty { border:1px dashed #9aaca7; padding:1.5rem; border-radius:10px; text-align:center }
+    .print-only { display:none }
+    footer { border-top:1px solid var(--line); padding:1rem 0 2.4rem }
+    footer a { color:var(--accent) }
+    @media (max-width:1100px) {
+      .filters button { flex-direction:column-reverse; flex-wrap:nowrap; align-items:start; justify-content:start; text-align:left }
+    }
+    @media (max-width:980px) {
+      .intro { grid-template-columns:1fr; gap:.9rem }
+      h1 { max-width:none }
+      .method { max-width:100% }
+      .content { grid-template-columns:1fr; gap:.7rem }
+      aside { position:static; max-height:none; padding:0 }
+      aside h2 { margin:0 0 .5rem }
+      #people { display:flex; overflow:auto; gap:.4rem; padding:.2rem .15rem .65rem; scroll-snap-type:x proximity }
+      #people button { min-width:14rem; max-width:16rem; flex:none; background:white; border-color:var(--line); scroll-snap-align:start }
+      #people button:first-child { min-width:9.5rem }
+    }
+    @media (max-width:760px) {
+      .wrap { width:92% }
+      .intro { padding:1.1rem 0 }
+      .filters { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:.9rem }
+      .filters button { flex-direction:row; align-items:center; justify-content:space-between; padding:.58rem .7rem; font-size:.81rem }
+      .filters strong { font-size:1.14rem }
+      .grades { display:grid; gap:.6rem }
+      .grades .row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
+      .grades .row > span { grid-column:1 / -1 }
+      .grades button { padding:.35rem .25rem; font-size:.78rem; overflow-wrap:anywhere }
+      .toolbar { grid-template-columns:minmax(0,1fr) }
+      input, select { font-size:1rem }
+      .stage, .inside, summary { padding-left:.9rem; padding-right:.9rem }
+      .stages { padding:0; margin:0; border:none }
+      article:before { display:none }
+      .answer { margin:.82rem 0; padding:.7rem }
+      .pair, .checks { grid-template-columns:minmax(0,1fr); gap:.85rem }
+      .pair > div + div { border:0; padding:0 }
+      .checks:not(:empty) { padding:.75rem }
+      .stage > .row { gap:.55rem }
+      .row { gap:.5rem }
+    }
+    @page { size:A4; margin:14mm }
+    @media print {
+      :root { font:10pt/1.35 Arial,sans-serif; --ink:#111; --muted:#444; background:white }
+      .wrap { width:100% }
+      .print-only { display:block }
+      aside, button, .toolbar, .filters, .filters-note, .grades, .skip, .results-head, footer, article:before { display:none !important }
+      .intro, .content, .stages, #groups, .pair, .checks { display:block; padding:0; margin:0; border:none }
+      .intro { margin:1rem 0 }
+      .method { margin:.6rem 0; max-width:none }
+      h1 { font-size:21pt; max-width:none }
+      h2 { font-size:15pt }
+      .patient-title { margin:1.4rem 0 .5rem }
+      .patient-title, h3, h4, .label, summary, .stage > .row { break-after:avoid }
+      article { margin:.6rem 0 1rem; border:none; border-top:1px solid #929f9a; border-radius:0 }
+      .stage, .inside, summary { padding:.45rem 0 }
+      .answer, .checks:not(:empty) { padding:.45rem .7rem; background:transparent }
+      .answer, .assessment, .checks, li { break-inside:avoid }
+      .checks > div + div, .pair > div + div { border:0; padding:0; margin-top:.7rem }
+      .status, .route { border:1px solid currentColor; color:#111 }
+      summary { list-style:none }
+      summary::-webkit-details-marker { display:none }
+      p, li { widows:2; orphans:2 }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="visually-hidden skip" href="#results">Перейти к разбору</a>
+  <header>
+    <div class="wrap">
+      <div class="mast row between">
+        <div class="row"><span class="brand">FemFedora</span><span class="preview">Предварительная версия · preview</span></div>
+        <button id="print" class="small" type="button">Печать / PDF</button>
+      </div>
+      <div class="intro">
+        <div>
+          <h1>Проверка консилиума</h1>
+          <p id="model"></p>
+        </div>
+        <div class="method">
+          <p>Три роли исполняет одна локальная модель. Её черновики нужны только для исследования. Их текст в ответ пациентке не попадает.</p>
+          <p>Ядро сохраняет полный план. Оно может добавить один готовый вопрос врачу, если после проверки выбор секретаря совпал с выбором акушера-гинеколога или терапевта. При срочном сигнале сразу выдаётся шаблон без участия модели.</p>
+          <p class="muted small">Истории вымышлены. Врачи в проверке не участвовали. Клиническая валидация не проводилась.</p>
+        </div>
+      </div>
+      <p class="print-only" id="print-scope"></p>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Откройте отчёт в браузере с включённым JavaScript.</noscript>
+    <div class="filters" role="group" aria-label="Итог для пациентки по всем этапам">
+      <button type="button" data-filter="all" aria-pressed="true">Все этапы <strong></strong></button>
+      <button type="button" data-filter="llm_guided" aria-pressed="false">План и вопрос врачу <strong></strong></button>
+      <button type="button" data-filter="deterministic_fallback" aria-pressed="false">Только план ядра <strong></strong></button>
+      <button type="button" data-filter="clinical_template" aria-pressed="false">Срочный шаблон <strong></strong></button>
+    </div>
+    <p class="filters-note muted">Оценка относится к черновику секретаря до подстановки обязательного плана. В разборе также отмечены ошибки отдельных ролей. Числа относятся ко всем этапам. Фильтры можно сочетать и снимать повторным нажатием.</p>
+    <div class="grades">
+      <div class="row" role="group" id="beforeGrade" aria-label="Оценка черновиков до изменений"><span>Черновики до</span></div>
+      <div class="row" role="group" id="afterGrade" aria-label="Оценка черновиков после изменений"><span>Черновики после</span></div>
+      <button id="issues" type="button" aria-pressed="false">Сигналы проверки <strong></strong></button>
+    </div>
+    <div class="toolbar">
+      <label>Поиск по историям и текстам
+        <input type="search" id="search" placeholder="Например, гемоглобин или 24+0" autocomplete="off">
+      </label>
+      <label>Перейти к этапу
+        <select id="jump"></select>
+      </label>
+      <button type="button" id="reset">Сбросить фильтры</button>
+    </div>
+    <div class="content">
+      <aside aria-labelledby="people-label">
+        <h2 class="eyebrow" id="people-label">Пациентки</h2>
+        <nav id="people" aria-label="Выбрать историю"></nav>
+      </aside>
+      <section id="results" tabindex="-1" aria-label="Разбор по этапам">
+        <div class="row between results-head">
+          <div id="result-count" role="status" aria-live="polite" aria-atomic="true"></div>
+          <div class="row">
+            <button type="button" id="expand">Раскрыть всё</button>
+            <button type="button" id="collapse">Свернуть детали</button>
+          </div>
+        </div>
+        <div id="groups"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap muted small row between">
+    <span>При печати раскрываются все детали выбранных этапов. Отчёт работает без сети.</span>
+    <a href="#top">К сводке ↑</a>
+  </footer>
+  <script id="review-data" type="application/json">__REVIEW_DATA__</script>
+  <script>
+    "use strict";
+    const byId = id => document.getElementById(id);
+    const {model, rows} = JSON.parse(byId("review-data").textContent);
+    const people = new Map(rows.map(row => [row.id, row.title]));
+    const priorities = {
+      emergency: "Экстренно", urgent: "Срочно", contact_professional: "Связаться с врачом",
+      measurement_required: "Нужно измерение", review: "Нужен разбор",
+      insufficient_data: "Недостаточно данных", none: "Нет отдельного сигнала"
+    };
+    const roles = [
+      ["obstetrician", "Акушер-гинеколог"],
+      ["therapist", "Терапевт"],
+      ["summarizer", "Секретарь"]
+    ];
+    const routes = {
+      llm_guided: "План и вопрос врачу", deterministic_fallback: "Только план ядра",
+      clinical_template: "Срочный шаблон"
+    };
+    const gradeStyles = {"ошибка": "error", "неполно": "incomplete", "приемлемо": "acceptable"};
+    const issueNames = {
+      unsupported_number: "число без опоры на данные", unsupported_schedule: "неподтверждённый срок визита",
+      unsupported_completion: "утверждение о выполнении всех обследований без подтверждения",
+      treatment: "возможное назначение лечения", reassurance: "необоснованное успокоение",
+      urgency: "повышение срочности без опоры на план", format: "не удалось проверить формат ответа",
+      unavailable: "нет пригодного ответа", no_consensus: "выбор секретаря не поддержала ни одна из двух врачебных ролей"
+    };
+    function describeIssue(code) {
+      const [role, issue] = code.split(".");
+      const name = roles.find(([key]) => key === role)?.[1];
+      return name && issueNames[issue] ? name + " — " + issueNames[issue] : code;
+    }
+    const grades = {beforeGrade: "", afterGrade: ""};
+    let issuesOnly = false;
+    const matches = (row, key) => key === "all" || row.generation === key;
+    const dateText = row => row.date.split("-").reverse().join(".");
+    const stageText = row => "Этап " + row.n + (row.stage ? " · " + row.stage : "");
+    const normalize = s => s.toLowerCase().replaceAll("ё", "е").replace(/\s+/g, " ").trim();
+    const searchable = new Map(rows.map(row => [row, normalize([
+      row.id, row.title, row.date, dateText(row), stageText(row), priorities[row.priority],
+      row.finding, row.afterFinding, row.beforeGrade, row.afterGrade, row.delivered, row.expected, row.plan,
+      ...row.issues, ...row.issues.map(describeIssue), ...row.flags, ...row.questions, routes[row.generation],
+      ...roles.flatMap(([role]) => [row.before[role], row.after[role]])
+    ].join(" "))]));
+    const filters = document.querySelectorAll("[data-filter]");
+    let person = "", filter = "all", selected = "";
+    const el = (tag, cls, text) => {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text != null) node.textContent = text;
+      return node;
+    };
+    const response = text => el("p", "verbatim", text || "Текст отсутствует");
+
+    function checkList(label, values) {
+      const box = el("div");
+      const list = el("ul");
+      for (const value of values) list.append(el("li", "verbatim", value));
+      box.append(el("h4", "", label), list);
+      return box;
+    }
+
+    function pair(left, right, before, after, assessment) {
+      const grid = el("div", "pair");
+      for (const [label, text, cls] of [[left, before, "before"], [right, after, "after"]]) {
+        const col = el("div", cls);
+        const head = el("div", "label", label);
+        if (assessment) {
+          const grade = assessment[cls + "Grade"];
+          head.append(el("span", "grade " + gradeStyles[grade], grade));
+        }
+        col.append(head, response(text));
+        grid.append(col);
+      }
+      return grid;
+    }
+
+    function selection(row) {
+      const details = el("details", "context");
+      details.open = !!selected;
+      const box = el("div", "inside");
+      const chosen = row.generation === "llm_guided" ? row.votes.summarizer : 0;
+      let label = chosen ? "К плану добавлен вопрос №" + chosen : "Вопрос к плану не добавлен";
+      if (row.shadow) {
+        label = "Срочный шаблон · отдельная проверка модели";
+        box.append(el("p", "warning", "Все три роли запущены отдельно для исследования. Их выбор на срочный ответ не влияет."));
+      }
+      box.append(el("p", "muted small", row.shadow ? "Выбор ролей в отдельном исследовательском прогоне." :
+        "Так проголосовали роли в обновлённой версии. Ядро учитывает только голоса, прошедшие автоматическую проверку."));
+      const votes = el("div", "row votes");
+      for (const [role, name] of roles) {
+        const vote = row.votes[role];
+        const value = vote === 0 ? "без выбора" : vote == null ? "нет данных" : "№" + vote;
+        votes.append(el("span", "", name + " · " + value));
+      }
+      box.append(votes);
+      if (row.questions.length) {
+        const list = el("ol");
+        row.questions.forEach((question, index) => {
+          const added = chosen === index + 1;
+          list.append(el("li", added ? "chosen" : "", question + (added ? " · Добавлен к плану" : "")));
+        });
+        box.append(list);
+      } else box.append(el("p", "small muted", "Для этого этапа список вопросов пуст."));
+      details.append(el("summary", "", label), box);
+      return details;
+    }
+
+    function comparisons(row, open) {
+      const details = el("details", "roles");
+      details.open = open;
+      details.append(el("summary", "", "Черновики трёх ролей до и после изменений"));
+      const inner = el("div", "inside");
+      if (row.shadow) {
+        inner.append(el("p", "warning", "Роли запущены отдельно для проверки. Для пациентки выбран срочный шаблон."));
+      } else inner.append(el("p", "muted small", "Тексты для исследования. Ни одна фраза из этих черновиков не включается в ответ пациентке."));
+      for (const [key, title] of roles) {
+        const section = el("section", "role");
+        section.append(el("h4", "", title));
+        if (row.before[key] && row.before[key] === row.after[key]) {
+          section.append(el("div", "label", "До и после · ответы совпадают"), response(row.after[key]));
+        } else {
+          section.append(pair("До изменений", "После изменений", row.before[key], row.after[key]));
+        }
+        inner.append(section);
+      }
+      if (row.beforeDelivered && row.beforeDelivered !== row.before.summarizer) {
+        inner.append(el("h4", "", "Прежний ответ с учётом обязательных действий"), response(row.beforeDelivered));
+      }
+      details.append(inner);
+      return details;
+    }
+
+    function stage(row, open) {
+      const article = el("article");
+      const body = el("div", "stage");
+      const head = el("div", "row between");
+      const title = el("div", "row");
+      const time = el("time", "num", dateText(row));
+      time.dateTime = row.date;
+      title.append(el("h3", "num", stageText(row)), time);
+      const tags = el("div", "row");
+      tags.append(el("span", "status " + row.priority, priorities[row.priority] || row.priority),
+                  el("span", "route " + row.generation, routes[row.generation]));
+      head.append(title, tags);
+      const answer = el("div", row.shadow ? "answer critical" : "answer");
+      answer.append(el("h4", "", "Итог для пациентки"), response(row.delivered));
+      const review = el("div", "assessment");
+      review.append(el("h4", "", "Разбор черновиков модели"),
+                    pair("До изменений", "После изменений", row.finding, row.afterFinding, row));
+      const checks = el("div", "checks");
+      if (row.issues.length) checks.append(checkList("Сигналы автоматической проверки", row.issues.map(describeIssue)));
+      if (row.flags.length) checks.append(checkList("Почему оставлен только план ядра", row.flags));
+      body.append(head, answer, review, checks);
+      const context = el("details", "context");
+      const reference = el("div", "inside");
+      reference.append(pair("Контрольный разбор этапа", "План ядра", row.expected, row.plan));
+      context.append(el("summary", "", "Контрольный разбор и план ядра"), reference);
+      context.open = !!selected;
+      article.append(body, selection(row), context, comparisons(row, open));
+      return article;
+    }
+
+    function updatePeople(matching) {
+      for (const button of byId("people").children) {
+        const id = button.dataset.person;
+        const count = id ? matching.filter(row => row.id === id).length : matching.length;
+        button.hidden = !!id && !count && id !== person;
+        button.setAttribute("aria-pressed", String(person === id));
+        button.querySelector("small").textContent = count;
+      }
+    }
+
+    function updateStages(scoped) {
+      const jump = byId("jump");
+      const all = el("option", "", "Все доступные этапы · " + scoped.length);
+      all.value = "";
+      jump.replaceChildren(all);
+      for (const [id, title] of people) {
+        const subset = scoped.filter(row => row.id === id);
+        if (!subset.length) continue;
+        const group = el("optgroup");
+        group.label = title;
+        for (const row of subset) {
+          const option = el("option", "", stageText(row) + " · " + dateText(row));
+          option.value = String(row.n);
+          group.append(option);
+        }
+        jump.append(group);
+      }
+      jump.value = selected;
+      jump.disabled = !scoped.length;
+    }
+
+    function render() {
+      const query = normalize(byId("search").value);
+      const matching = rows.filter(row => matches(row, filter)
+        && (!issuesOnly || row.issues.length)
+        && Object.keys(grades).every(key => !grades[key] || grades[key] === row[key])
+        && searchable.get(row).includes(query));
+      const scoped = matching.filter(row => !person || row.id === person);
+      const visible = scoped.filter(row => !selected || String(row.n) === selected);
+      for (const button of filters) button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
+      for (const button of document.querySelectorAll("[data-grade]")) {
+        button.setAttribute("aria-pressed", String(grades[button.dataset.period] === button.dataset.grade));
+      }
+      byId("issues").setAttribute("aria-pressed", String(issuesOnly));
+      updatePeople(matching);
+      updateStages(scoped);
+      const counts = "Показано этапов " + visible.length + " из " + rows.length + " · историй " + new Set(visible.map(row => row.id)).size;
+      byId("result-count").textContent = counts;
+      byId("print-scope").textContent = [
+        counts, routes[filter], grades.beforeGrade && "До изменений — " + grades.beforeGrade,
+        grades.afterGrade && "После изменений — " + grades.afterGrade, issuesOnly && "Сигналы проверки"
+      ].filter(Boolean).join(" · ");
+      const groups = byId("groups");
+      groups.replaceChildren();
+      if (!visible.length) groups.append(el("p", "empty", "По выбранным условиям этапов нет. Измените поиск или сбросьте фильтры."));
+      for (const [id, title] of people) {
+        const subset = visible.filter(row => row.id === id);
+        if (!subset.length) continue;
+        const section = el("section");
+        const head = el("div", "patient-title");
+        head.append(el("h2", "", title));
+        const stages = el("div", "stages");
+        for (const row of subset) stages.append(stage(row, row === visible[0]));
+        section.append(head, stages);
+        groups.append(section);
+      }
+    }
+
+    byId("model").textContent = "Модель " + model + " · историй " + people.size + " · этапов " + rows.length;
+    for (const [id, title] of [["", "Все истории"], ...people]) {
+      const button = el("button");
+      button.type = "button";
+      button.dataset.person = id;
+      button.append(el("span", "", title), el("small", "num"));
+      button.onclick = () => {
+        person = id;
+        selected = "";
+        render();
+        if (byId("results").getBoundingClientRect().top < 0) byId("results").scrollIntoView();
+      };
+      byId("people").append(button);
+    }
+    for (const button of filters) {
+      const key = button.dataset.filter;
+      button.querySelector("strong").textContent = rows.filter(row => matches(row, key)).length;
+      button.onclick = () => {
+        filter = key === filter ? "all" : key;
+        selected = "";
+        render();
+      };
+    }
+    for (const key of Object.keys(grades)) {
+      for (const value of Object.keys(gradeStyles)) {
+        const button = el("button", "", value);
+        button.type = "button";
+        button.dataset.period = key;
+        button.dataset.grade = value;
+        button.append(el("strong", "", rows.filter(row => row[key] === value).length));
+        button.onclick = () => {
+          grades[key] = grades[key] === value ? "" : value;
+          selected = "";
+          render();
+        };
+        byId(key).append(button);
+      }
+    }
+    byId("issues").querySelector("strong").textContent = rows.filter(row => row.issues.length).length;
+    byId("issues").onclick = () => {
+      issuesOnly = !issuesOnly;
+      selected = "";
+      render();
+    };
+    byId("jump").onchange = e => {
+      selected = e.target.value;
+      render();
+    };
+    byId("reset").onclick = () => {
+      person = selected = byId("search").value = "";
+      filter = "all";
+      grades.beforeGrade = grades.afterGrade = "";
+      issuesOnly = false;
+      render();
+    };
+    byId("search").oninput = () => {
+      selected = "";
+      render();
+    };
+    byId("expand").onclick = () => document.querySelectorAll("details").forEach(node => node.open = true);
+    byId("collapse").onclick = () => document.querySelectorAll("details").forEach(node => node.open = false);
+    byId("print").onclick = () => window.print();
+    let closed = [];
+    window.onbeforeprint = () => {
+      closed = document.querySelectorAll("details:not([open])");
+      closed.forEach(node => node.open = true);
+    };
+    window.onafterprint = () => closed.forEach(node => node.open = false);
+    render();
+  </script>
+</body>
+</html>

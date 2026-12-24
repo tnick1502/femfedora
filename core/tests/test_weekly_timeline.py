@@ -366,7 +366,7 @@ def test_migration_builds_weekly_state_for_existing_observations(tmp_path, env):
         assert len({row.item_id for row in snapshot.timeline_v1_1.positions}) == 89
         migrated.end_pregnancy("existing")
         assert migrated.get_state("existing").timeline_v1_1.scope == "ended"
-        assert migrated.db.q("SELECT version FROM schema_migrations ORDER BY version") == [{"version": 1}, {"version": 2}, {"version": 3}, {"version": 4}]
+        assert migrated.db.q("SELECT version FROM schema_migrations ORDER BY version") == [{"version": 1}, {"version": 2}, {"version": 3}, {"version": 4}, {"version": 5}]
     finally:
         migrated.db.close()
 

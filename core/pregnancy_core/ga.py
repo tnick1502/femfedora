@@ -65,6 +65,9 @@ def resolve_dating(dating_obs: list[dict], policy: dict) -> dict:
     unresolved = []
     for obs in sorted(dating_obs, key=lambda o: (o["observed_at"], o["id"])):
         method = obs["concept"].split(".", 1)[1]
+        if (method in ("lmp", "ivf") and by_method.get(method, {}).get("source") == "doctor"
+                and obs.get("source") != "doctor"):
+            continue
         if method == "us":
             ultrasound.append(obs)
         elif method == "ivf" and type(obs["value"].get("embryo_age_days")) is not int:
@@ -79,7 +82,7 @@ def resolve_dating(dating_obs: list[dict], policy: dict) -> dict:
     ultrasound.sort(key=lambda o: (o["value"]["exam_date"], o["id"]))
     early = [o for o in ultrasound if o["value"]["ga_days"] <= 97]
     verified_early = [o for o in early if o.get("source") in {"doctor", "lab"}
-                      or o["value"].get("dating_method") == "crown_rump_length"]
+                      and o["value"].get("dating_method") != "other"]
     if early:
         by_method["us"] = (verified_early or early)[0]
     elif ultrasound and "lmp" not in by_method:
@@ -99,15 +102,23 @@ def resolve_dating(dating_obs: list[dict], policy: dict) -> dict:
     precedence = ["established", *(m for m in policy["precedence"] if m != "established")]
     method = next(m for m in precedence if m in candidates)
     edd, anchor = candidates[method]
-    reviewed = method in ("established", "ivf") or (method == "us" and by_method["us"] in verified_early)
+    reviewed = (method == "established" or method == "ivf" and by_method["ivf"].get("source") == "doctor"
+                or method == "us" and by_method["us"] in verified_early)
     conflicts = []
     for other, (other_edd, _) in candidates.items():
         diff = abs((other_edd - edd).days)
         if other != method and diff > policy["max_discrepancy_days"]:
             conflicts.append({"method": other, "edd": other_edd.isoformat(), "diff_days": diff,
                               "obs_id": by_method[other]["id"]})
-    decision_review = bool(conflicts and not reviewed)
+    # Do not silently choose between two materially different early dating studies.
+    if method == "us":
+        for obs in (verified_early or early)[1:]:
+            other_edd, _ = _edd_from("us", obs["value"])
+            diff = abs((other_edd - edd).days)
+            if diff > policy["max_discrepancy_days"]:
+                conflicts.append({"method": "us", "edd": other_edd.isoformat(), "diff_days": diff, "obs_id": obs["id"]})
+    decision_review = bool(conflicts and (not reviewed or any(c["method"] == method for c in conflicts)))
     return {"status": "OK", "method": method, "edd": edd.isoformat(), "anchor": anchor.isoformat(),
-            "confidence": "high" if reviewed or (method == "us" and bool(early)) else "low",
+            "confidence": "high" if reviewed and not decision_review else "low",
             "conflicts": conflicts, "obs_id": by_method[method]["id"],
             "unresolved": ["dating_review"] if decision_review else []}

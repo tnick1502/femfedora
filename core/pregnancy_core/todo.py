@@ -47,6 +47,8 @@ def build(kb, s: dict, risk_titles: dict[str, str]) -> list[dict]:
         """Входы, которых не хватает -> проверки, которые их собирают."""
         for name in names:
             for concept, checks in kb.collected_by(name):
+                if concept == "dating.lmp" and (s["week"] is not None or s["dating"]["unresolved"]):
+                    continue
                 if checks and concept not in latest:
                     add_check(checks[0], priority, why, [kb.concepts[concept]["label"]])
 

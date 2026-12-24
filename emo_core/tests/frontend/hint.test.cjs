@@ -24,6 +24,20 @@ function render(message) {
   return {element, opened, hint: element.children.find(child => child.className === 'msg__hint')};
 }
 
+test('voice history shows the whole transcript as one user message with a separate microphone label', () => {
+  const content = 'Сначала я очень волновалась. Потом вышла прогуляться. Теперь мне спокойнее.';
+  const {element} = render({role: 'user', origin: 'user_input', content, metadata: {voice: {backend: 'gigaam', seconds: 59.9}}});
+  const [text, meta] = element.children;
+  assert.equal(element.className, 'msg msg--user');
+  assert.equal(element.children.length, 2);
+  assert.equal(text.className, 'msg__text');
+  assert.equal(text.textContent, content);
+  const badge = meta.children[0];
+  assert.equal(badge.className, 'msg__voice');
+  assert.equal(badge.children[1].textContent, 'Голосом');
+  assert.match(badge.children[2].textContent, /GigaAM/);
+});
+
 test('questionnaire hint is a separate line that opens the questionnaires section', async () => {
   const {element, hint, opened} = render({content: 'Я рядом.', metadata: {state: {screening_offer: 'GAD7', screening_attempt_id: null}}});
   assert.equal(element.children[0].textContent, 'Я рядом.');

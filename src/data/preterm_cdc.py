@@ -17,24 +17,14 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from src.inference.ptb_contract import BASE_FEATURES, FEATURES
+
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "data/processed/cdc_natality/natality_ml_2023_2024.sqlite"
 OUT = ROOT / "data/processed/preterm_cdc"
 SEED = 20261004
 
-BASE_FEATURES = (
-    "maternal_age_at_birth",
-    "prepregnancy_bmi",
-    "previous_live_births",
-    "previous_terminations",
-    "previous_preterm_birth",
-    "chronic_hypertension",
-    "preexisting_diabetes",
-    "previous_cesarean",
-    "prepregnancy_cigarettes_per_day",
-)
-FEATURES = BASE_FEATURES + tuple(f"{name}_missing" for name in BASE_FEATURES[1:])
 CLASS_NAMES = ("<32", "32–33", "34–36", "≥37")
 
 SOURCE_COLUMNS = (

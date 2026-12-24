@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>FemFedora · Две модели в историях беременности</title>
+<style>
+  :root {
+    font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    --ink:#192e39; --sub:#475e69; --line:#d5dfdf; --sea:#105e5a; --wash:#e5f2ee;
+    color:var(--ink); background:#f4f6f5; font-variant-numeric:tabular-nums;
+  }
+  * { box-sizing:border-box }
+  body,h1,h2,h3,h4,p,dl,dd,ul { margin:0 }
+  h1,h2,h3,h4 { line-height:1.23; text-wrap:pretty }
+  h1 { font-size:clamp(1.6rem,3vw,2.1rem); letter-spacing:-.03em }
+  h2 { font-size:1.42rem; letter-spacing:-.02em }
+  h3 { font-size:1.12rem }
+  h4 { font-size:1rem }
+  p,dd,dt,td,button,li,h2,h3 { overflow-wrap:anywhere }
+  ul { padding-left:1.2rem }
+  li + li,p + p { margin-top:.4rem }
+  button,input,select { color:inherit; font:inherit; min-width:0; max-width:100%; min-height:2.66rem;
+    background:white; border:1px solid #b5c6ca; border-radius:.5rem; padding:.46rem .8rem }
+  button,summary,select { cursor:pointer }
+  button { font-weight:600 }
+  button:hover:not(:disabled),button:focus-visible,summary:hover { background:#e9f1f0 }
+  button:disabled { cursor:default; opacity:.47 }
+  :focus-visible { outline:3px solid #186b9f; outline-offset:3px }
+  [hidden] { display:none !important }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+  .wrap { width:min(94%,1420px); margin:auto }
+  .row { display:flex; flex-wrap:wrap; gap:.68rem; align-items:center }
+  .spread { justify-content:space-between }
+  .muted,small,dt,summary { color:var(--sub) }
+  .small,small { font-size:.9rem }
+  .kicker { font-size:.78rem; font-weight:700; letter-spacing:.075em; text-transform:uppercase; color:var(--sea) }
+  .panel { background:white; border:1px solid var(--line); border-radius:.85rem; min-width:0 }
+  header { background:white; border-bottom:1px solid var(--line); padding:1.15rem 0 1rem }
+  .brand { display:flex; align-items:center; gap:.55rem; font-size:1.08rem; font-weight:700; color:var(--sea) }
+  .brand svg { width:1.65rem; height:1.65rem }
+  .tag { background:var(--wash); color:var(--sea); border-radius:.35rem; padding:.18rem .56rem; font-size:.88rem; font-weight:600 }
+  .intro { margin:1rem 0 .47rem }
+  .stats { margin:1.1rem 0 .75rem; display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem }
+  .stat { border-top:2px solid var(--line); padding-top:.53rem }
+  .stat p { font-size:.93rem; color:var(--sub) }
+  .stat strong { font-size:1.5rem; letter-spacing:-.025em; font-weight:650 }
+  .stat span { margin-left:.4rem; white-space:nowrap; color:var(--sub) }
+  summary { font-weight:600; color:var(--sea); width:fit-content; padding:.3rem 0 }
+  .notes { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; padding:.65rem 0; max-width:80rem }
+  .notes h3 { margin-bottom:.45rem }
+  .views { display:flex; gap:1.5rem; border-bottom:1px solid #c5d3d3; margin:.45rem 0 1.15rem }
+  .views button { border:none; background:none; padding:.72rem .2rem; color:var(--sub);
+    border-bottom:3px solid transparent; border-radius:0 }
+  .views [aria-pressed=true] { border-color:var(--sea); color:var(--sea) }
+  #single { display:grid; grid-template-columns:clamp(16rem,23vw,21rem) minmax(0,1fr);
+    align-items:start; gap:clamp(1rem,2vw,2rem) }
+  aside { position:sticky; top:.75rem; display:flex; flex-direction:column; max-height:calc(100vh - 1.5rem) }
+  aside h2 { padding:1rem; font-size:1.07rem }
+  #people { overflow:auto; overscroll-behavior:contain; padding:0 .45rem .45rem }
+  #people button { width:100%; text-align:left; border:none; padding:.75rem .6rem; font-size:.94rem;
+    display:grid; grid-template-columns:1.6rem 1fr; gap:.35rem; line-height:1.38; font-weight:500 }
+  #people .num { color:var(--sub); font-size:.85rem; padding-top:.06rem }
+  #people button[aria-current] { background:var(--wash); color:#104e4c; font-weight:650 }
+  .mobile { display:none }
+  #case { min-width:0; scroll-margin-top:1rem }
+  #caseTitle { margin:.3rem 0 .9rem }
+  #caseTitle:focus { outline:none }
+  #stage { flex:1; font-weight:600 }
+  .route { margin:1rem 0; padding:1.05rem 1.25rem; border-left:4px solid var(--sea) }
+  .route h3 { color:var(--sea) }
+  .route .priority { padding:.22rem .58rem; background:#edf2f3; font-weight:600; border-radius:.4rem }
+  #plan,#previousPlan { margin:.6rem 0 .7rem; white-space:pre-line; max-width:80ch }
+  #previousPlan { color:var(--sub); padding-left:.88rem; border-left:3px solid var(--line) }
+  #change { padding-top:.66rem; border-top:1px solid var(--line) }
+  #change.changed,#priorityChange { font-weight:650; color:var(--sea) }
+  #drafts summary { width:100% }
+  #drafts[open] summary { margin-bottom:.45rem }
+  #drafts section { margin-top:.85rem; padding-top:.85rem; border-top:1px solid var(--line); break-inside:avoid }
+  #drafts h4 { margin-bottom:.35rem }
+  #drafts section p { white-space:pre-wrap; max-width:80ch }
+  #drafts .muted { max-width:90ch }
+  #drafts ul { margin-top:.5rem }
+  .priorityDiff { display:block; font-size:.86rem; color:var(--sea); margin-top:.24rem }
+  .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:.65rem 0 1rem }
+  .expert { padding:1.1rem 1.2rem; display:flex; flex-direction:column; align-items:flex-start }
+  .expert .value { margin:.45rem 0 .25rem; font-size:1.95rem; font-weight:650; letter-spacing:-.025em }
+  .expert .unavailable { background:#edf1f3; border-radius:.38rem; font-weight:600; padding:.27rem .5rem; margin:.75rem 0 }
+  .expert .detail { margin-top:.7rem; padding-top:.65rem; border-top:1px solid var(--line); width:100% }
+  .expert dl { width:100% }
+  .expert dl div { display:flex; justify-content:space-between; gap:.8rem }
+  .expert dd { white-space:nowrap; font-weight:600 }
+  .expert .version { margin-top:auto; padding-top:1rem; color:var(--sub); font-size:.83rem }
+  .expert ul,.expert h4 { margin-top:.52rem }
+  .block { padding:1rem 1.15rem; margin:1rem 0 }
+  .block h3 { margin-bottom:.35rem }
+  .scroll { overflow:auto; margin:1rem -1.15rem -.5rem }
+  table { border-collapse:separate; border-spacing:0; width:100%; text-align:left; font-size:.93rem }
+  th,td { padding:.65rem .82rem; border-top:1px solid var(--line); vertical-align:middle }
+  th { background:#f1f5f5; color:var(--sub); font-size:.86rem }
+  td:first-child,th:first-child { padding-left:1.15rem }
+  td:last-child,th:last-child { padding-right:1.15rem }
+  table button { font-size:.94rem; min-height:2.25rem; min-width:2.7rem; color:var(--sea); border-color:#c1d3d4; padding:.3rem .6rem }
+  tr[data-selected] td { background:var(--wash) }
+  tr[data-selected] button,tr[data-selected] button:hover:not(:disabled),tr[data-selected] button:focus-visible {
+    background:var(--sea); color:white; border-color:var(--sea) }
+  tbody tr { cursor:pointer }
+  tbody tr:hover td { background:#eef4f3 }
+  .measure { min-width:7rem; max-width:13rem; text-align:right }
+  .track { height:.27rem; display:block; background:#dce4e7; border-radius:.4rem; margin-top:.25rem; overflow:hidden }
+  .bar { display:block; background:#526c7c; height:100% }
+  .empty { color:var(--sub); font-size:.87rem }
+  .history { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem; margin-top:.7rem }
+  .history div { display:flex; justify-content:space-between; gap:.6rem; padding:.6rem 0; border-top:1px solid var(--line) }
+  .history dd { font-weight:600; text-align:right; max-width:55% }
+  .filters { margin:.85rem 0; display:flex; align-items:flex-end; flex-wrap:wrap; gap:.8rem }
+  .filters label { flex:1 1 14rem; min-width:0; color:var(--sub); font-size:.9rem }
+  .filters input,.filters select,.mobile select { display:block; width:100%; margin-top:.22rem; font-size:1rem; color:var(--ink) }
+  #allTable { max-height:70vh }
+  #allTable th { position:sticky; top:0; z-index:1 }
+  #allTable table { min-width:60rem }
+  #allTable td:nth-child(2) { width:28% }
+  #allTable td:nth-child(3) { min-width:8rem }
+  #allTable .measure { width:17% }
+  #allTable small { display:block; margin-top:.24rem; font-size:.84rem; color:var(--sub) }
+  #validation { margin-top:.55rem }
+  #validation th:not(:first-child), #validation td:not(:first-child) { text-align:right; white-space:nowrap }
+  #validation table { min-width:46rem; margin:.6rem 0 }
+  #validation .scroll { margin:0 }
+  #draftBody ol { padding-left:1.55rem }
+  #draftBody li { margin-bottom:.3rem }
+  #draftBody .cite { margin-top:.2rem; color:var(--sea); font-size:.88rem }
+  footer { padding:1.15rem 0 2rem; color:var(--sub); font-size:.9rem }
+  @media(max-width:1100px) {
+    #single { display:block }
+    aside { display:none }
+    .mobile { display:block; margin-bottom:1rem }
+  }
+  @media(max-width:760px) {
+    .stats { grid-template-columns:repeat(2,1fr); gap:.7rem 1rem }
+    .pair,.history,.notes { grid-template-columns:1fr }
+    .pair { gap:.7rem }
+    .pager { gap:.55rem }
+    #stage { flex-basis:100%; order:-1 }
+    .pager button { flex:1 }
+    .route,.expert { padding:.95rem }
+    .block { padding:.9rem }
+    .scroll { margin-left:-.9rem; margin-right:-.9rem }
+    .views { gap:1rem }
+    .stats span { display:block; margin-left:0 }
+    td,th { padding:.55rem }
+    #timeline table { min-width:40rem }
+  }
+  @media print {
+    :root { background:white; font-size:11pt }
+    .wrap { width:100% }
+    aside,.views,.filters,.mobile,.pager button,.brand svg,summary { display:none }
+    #single { display:block }
+    #allTable,.scroll { max-height:none; overflow:visible }
+    #allTable table,#timeline table { min-width:0; font-size:9pt }
+    #allTable td:nth-child(3),.measure { min-width:0 }
+    .route,.expert,tr,.history div { break-inside:avoid }
+    .pair,.stats { grid-template-columns:repeat(2,1fr) }
+    td,th,table button { padding:.25rem }
+    #allTable th { position:static }
+    .panel,table button { border:none }
+    tr[data-selected] button { color:var(--ink); text-decoration:underline }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="row spread">
+      <div class="brand">
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M5 22V12a8 8 0 0 1 8-8h10a8 8 0 0 1-8 8h-4M11 24v-3a4 4 0 0 1 4-4h5a6 6 0 0 1-6 6"/>
+        </svg>
+        FemFedora <small id="version"></small>
+      </div>
+      <div class="row small"><span>Синтетические истории</span><span class="tag">Исследовательский режим</span></div>
+    </div>
+    <h1 class="intro">Две модели в историях беременности</h1>
+    <p>Клинический план формирует ядро по данным карты. Прогнозы показаны для проверки и не влияют на срочность или назначения.</p>
+    <p id="control" class="small" hidden></p>
+    <div id="stats" class="stats" aria-label="Охват по всем этапам"></div>
+    <details>
+      <summary>Как читать результаты и в чём ограничения</summary>
+      <div class="notes">
+        <section>
+          <h3>Роды до 37 недель</h3>
+          <p>Расчёт учитывает, что беременность продолжается на выбранную дату. Он применим с 20+0 до 36+6 при подтверждённом сроке и одном плоде. С течением времени оставшийся интервал сокращается. Снижение оценки само по себе не означает улучшения состояния.</p>
+          <p>Модель не различает спонтанные роды и родоразрешение по показаниям. Она не учитывает текущие симптомы и длину шейки матки. Распределение по дням внутри недели приблизительное.</p>
+        </section>
+        <section>
+          <h3>Гипертензивные нарушения</h3>
+          <p>Модель оценивает по анамнезу вероятность комбинированной отметки о гипертензивных нарушениях в записи о родах. При неизменных исходных данных повторные оценки могут совпадать.</p>
+          <p>Отдельного прогноза преэклампсии нет. Эта оценка не отражает текущее давление или срочность состояния. Сведения о хронической гипертензии важны для проверки применимости модели.</p>
+        </section>
+      </div>
+      <p>Обе модели опираются на американские записи об одноплодных живорождениях. Переносимость на другие популяции ограничена. Повторные этапы одной истории связаны между собой. Доля этапов с результатом показывает доступность расчёта и ничего не говорит о его точности.</p>
+    </details>
+    <details id="validation" hidden>
+      <summary>Как модели различали исходы в записях США за 2024 год</summary>
+      <p>Фиксированные модели 2023 года проверены на записях NCHS о живорождениях. Для PTB на каждом сроке остаются роды на этой неделе или позже. Для HDP исключены записи с хронической гипертензией и неизвестным исходом. В таблице показаны полные данные в пределах входных диапазонов.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Результаты по срокам и группам">
+        <table>
+          <thead><tr><th>Исход и выборка</th><th>Записей</th><th>Исходов</th><th>Средний прогноз</th><th>Наблюдалось</th><th>AUROC</th></tr></thead>
+          <tbody id="metrics"></tbody>
+        </table>
+      </div>
+      <p class="small">AUROC показывает, как часто прогноз выше у записи с исходом по сравнению с записью без него. При случайном порядке ожидается 0,5. Сравнение средних не гарантирует точности для отдельной беременности. В расчёте использован возраст на дату родов, в приложении используется возраст на ПДР. Проверка относится к записям США и не подтверждает клиническую применимость здесь.</p>
+      <p class="small">Данные из <a href="https://wonder.cdc.gov/wonder/help/natality-expanded.html" rel="noreferrer">реестра рождений NCHS</a>. Выборки пересекаются. Группы по анамнезу входят в соответствующие итоги.</p>
+    </details>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="views" aria-label="Режим отчёта">
+    <button id="showCase" aria-controls="single" aria-pressed="true">Разбор истории</button>
+    <button id="showTable" aria-controls="overview" aria-pressed="false">Все этапы</button>
+  </nav>
+  <section id="single" aria-label="Разбор истории">
+    <aside class="panel">
+      <h2>Истории <span class="muted" id="peopleCount"></span></h2>
+      <nav id="people" aria-label="Выбрать историю"></nav>
+    </aside>
+    <article id="case">
+      <label class="mobile">Выбрать историю<select id="mobileCase"></select></label>
+      <p class="kicker" id="position"></p>
+      <h2 id="caseTitle" tabindex="-1"></h2>
+      <div class="row pager">
+        <button id="prev" aria-label="Перейти на предыдущий этап">← Назад</button>
+        <select id="stage" aria-label="Выбрать этап истории"></select>
+        <button id="next" aria-label="Перейти на следующий этап">Далее →</button>
+      </div>
+      <p class="sr" id="current" aria-live="polite"></p>
+      <section class="panel route">
+        <div class="row spread"><h3>Обязательный план ядра</h3><span class="priority" id="priority"></span></div>
+        <p id="plan"></p>
+        <p id="change" class="muted small"></p>
+        <p id="priorityChange" class="small" hidden></p>
+        <details id="previous" hidden>
+          <summary>План до дополнения анамнеза</summary>
+          <p id="previousPlan"></p>
+        </details>
+      </section>
+      <div class="row spread">
+        <h3>Оценки на выбранную дату</h3>
+        <span class="muted small">Только для исследования</span>
+      </div>
+      <div class="pair" id="experts"></div>
+      <details class="panel block" id="drafts" hidden>
+        <summary id="draftTitle">Черновики Qwen в трёх ролях</summary>
+        <p>Одна модель Qwen последовательно отвечает в ролях акушера-гинеколога, терапевта и секретаря. Черновики могут содержать ошибки и не заменяют независимых заключений врачей.</p>
+        <p class="muted small" id="draftNote"></p>
+        <div id="draftBody"></div>
+      </details>
+      <section class="panel block">
+        <h3>Динамика по этапам</h3>
+        <p class="small muted">Нажмите на строку, чтобы открыть этап. Каждая полоса показывает долю по шкале от 0 до 100 %. Модели оценивают разные события.</p>
+        <div class="scroll" id="timeline" tabindex="0" role="region" aria-label="Таблица этапов этой истории"></div>
+      </section>
+      <section class="panel block">
+        <h3>Анамнез и исходные данные</h3>
+        <p id="historyDate" class="muted small"></p>
+        <dl class="history" id="history"></dl>
+      </section>
+    </article>
+  </section>
+  <section id="overview" class="panel block" hidden>
+    <h2>Все этапы</h2>
+    <p class="muted small">Выберите строку для разбора. После уточнения анамнеза приоритет ядра может измениться при том же тексте плана.</p>
+    <div class="filters">
+      <label>Поиск<input id="search" type="search" placeholder="История, срок, дата, причина"></label>
+      <label>Результаты моделей
+        <select id="filter">
+          <option value="all">Любые</option>
+          <option value="both">Обе оценки получены</option>
+          <option value="ptb">Есть оценка родов до 37 недель</option>
+          <option value="hdp">Есть оценка гипертензивных нарушений</option>
+          <option value="some">Хотя бы один отказ</option>
+          <option value="none">Обе оценки отсутствуют</option>
+          <option value="missing">Не хватает данных</option>
+          <option value="na">Есть неприменимая модель</option>
+          <option value="other">Другие причины отказа</option>
+          <option value="review">Проверить черновики ролей</option>
+        </select>
+      </label>
+      <label>После дополнения анамнеза
+        <select id="plans">
+          <option value="all">Все этапы</option>
+          <option value="changed">Изменился текст плана</option>
+          <option value="priority">Изменился приоритет</option>
+          <option value="same">Текст и приоритет прежние</option>
+        </select>
+      </label>
+      <button id="reset">Сбросить</button>
+    </div>
+    <p id="found" aria-live="polite"></p>
+    <div id="allTable" class="scroll" tabindex="0" role="region" aria-label="Результаты по всем историям"></div>
+  </section>
+</main>
+<footer class="wrap">Синтетические данные для проверки работы моделей и клинического ядра. Отказ от расчёта не означает нулевую вероятность события.</footer>
+<noscript>Для просмотра локального отчёта включите JavaScript.</noscript>
+<script id="notes" type="application/json">__ML_NOTES__</script>
+<script id="data" type="application/json">__ML_DATA__</script>
+<script>
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const {version, rows, paired_days, temporal} = JSON.parse($("data").textContent);
+  const notes = JSON.parse($("notes").textContent);
+  const PTB = "ml.preterm_woman", HDP = "ml.hdp_history";
+  const titles = {[PTB]:"Роды до 37 недель", [HDP]:"Отметка о гипертензивных нарушениях"};
+  const statuses = {
+    INSUFFICIENT_DATA:"Не хватает данных", NOT_APPLICABLE:"Неприменимо",
+    MANUAL_REVIEW:"Нужна ручная проверка", MODEL_UNAVAILABLE:"Модель недоступна",
+    MODEL_ERROR:"Ошибка модели", COMPONENT_ERROR:"Ошибка расчёта", OOD:"Данные вне области обучения",
+    OUT_OF_SCOPE:"Вне области применения", NO_RESULT:"Нет результата"
+  };
+  const priorities = {
+    emergency:"Экстренно", urgent:"Срочно", contact_professional:"Связаться с врачом",
+    measurement_required:"Нужно измерение", review:"Нужен разбор",
+    insufficient_data:"Недостаточно данных", none:"Нет отдельного сигнала"
+  };
+  const phases = {antenatal:"Беременность", delivery:"Роды и послеродовой период",
+    pregnancy_loss:"Потеря беременности", closed:"Эпизод завершён"};
+  const priorityChanged = row => !!row.previous_priority && row.previous_priority !== row.priority;
+  const priorityDiff = row => (priorities[row.previous_priority] || row.previous_priority) + " → " +
+                             (priorities[row.priority] || row.priority);
+  const roles = {obstetrician:"Акушер-гинеколог", therapist:"Терапевт", summarizer:"Секретарь"};
+  const issueText = {
+    inline_reference:"номер строки попал в текст заключения",
+    unsupported_plan:"добавлена тактика или частота контроля без основания в карте",
+    missing_support:"не все ключевые строки карты указаны в обосновании",
+    unsupported_number:"число без подтверждения в данных", unsupported_schedule:"срок требует сверки с картой",
+    research_score:"в черновике упомянут исследовательский прогноз",
+    unsupported_completion:"нет подтверждения выполнения обследований", treatment:"возможное назначение лечения",
+    reassurance:"необоснованное успокоение", urgency:"повышение срочности без опоры на план",
+    format:"ошибка формата", unavailable:"нет пригодного ответа",
+    no_consensus:"обе врачебные роли выбрали другой вариант"
+  };
+  function describeIssue(code) {
+    const [role,issue] = code.split(".");
+    return roles[role] && issueText[issue] ? roles[role] + " — " + issueText[issue] : code;
+  }
+  const fields = {
+    "derived.age_at_edd":"Возраст на предполагаемую дату родов", "derived.bmi_pre":"ИМТ до беременности",
+    "anamnesis.previous_live_births":"Число предыдущих живорождений",
+    "anamnesis.previous_terminations":"Число других исходов предыдущих беременностей",
+    "anamnesis.prev_preterm_birth":"Преждевременные роды в анамнезе",
+    "anamnesis.chronic_hypertension":"Хроническая гипертензия",
+    "anamnesis.pregestational_diabetes":"Диабет до беременности",
+    "anamnesis.previous_cesarean":"Кесарево сечение в анамнезе",
+    "pregnancy.cigarettes_per_day_pre":"Число сигарет в день до беременности",
+    "pregnancy.plurality":"Число плодов", "derived.dating_confidence":"Подтверждение срока беременности"
+  };
+  const cases = new Map();
+  for (const row of rows) {
+    if (!cases.has(row.id)) cases.set(row.id, []);
+    cases.get(row.id).push(row);
+  }
+  const ids = [...cases.keys()];
+  const number = id => String(ids.indexOf(id) + 1).padStart(2, "0");
+  const date = row => row.date.slice(0,10).split("-").reverse().join(".");
+  const stage = row => "№ " + row.n + " · " + row.stage + " · " + date(row);
+  const valid = value => Number.isFinite(value) && value >= 0 && value <= 1;
+  const ok = e => e.status === "OK" && valid(e.value);
+  const status = e => e.status === "OK" ? "Нет корректной оценки" : statuses[e.status] || e.status;
+  const expert = (row, id) => row.experts.find(e => e.component_id === id) || {component_id:id, status:"NO_RESULT"};
+  const fieldsMissing = e => (e.missing || []).map(k => fields[k] || k);
+  const reasons = e => [...new Set([...(e.reasons || []), ...fieldsMissing(e)])];
+  const percent = new Intl.NumberFormat("ru-RU", {style:"percent", minimumFractionDigits:2, maximumFractionDigits:2});
+  const fmt = v => v > 0 && v < .0001 ? "< 0,01 %" : v < 1 && v > .9999 ? "> 99,99 %" : percent.format(v);
+  const normalize = s => s.toLowerCase().replaceAll("ё","е").trim();
+  let selected = rows[0];
+  function el(tag, text, cls) {
+    const node = document.createElement(tag);
+    if (text != null) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  }
+  function option(label, value) {
+    const node = el("option", label);
+    node.value = value;
+    return node;
+  }
+  function summary() {
+    $("version").textContent = version;
+    if (temporal) {
+      const {ptb,hdp} = temporal;
+      const metrics = [20,24,28,32,34,36].map(week => ["Роды до 37+0 со срока " + week + "+0", ptb[week + "_37"]]);
+      metrics.push(["Из группы 28+0 без прошлых живорождений",ptb["28_37"].no_prior_live],
+                   ["Из группы 28+0 с прошлыми живорождениями",ptb["28_37"].prior_live],
+                   ["Роды в следующие 4 недели с 28+0",ptb["28_32"]],
+                   ["Отметка HDP в записи о родах",hdp.complete],
+                   ["HDP без прошлых живорождений",hdp.no_prior_live],
+                   ["HDP с прошлыми живорождениями",hdp.prior_live]);
+      for (const [label,m] of metrics) {
+        const tr = el("tr");
+        for (const v of [label,m.n.toLocaleString("ru"),m.events.toLocaleString("ru"),
+                          fmt(m.predicted),fmt(m.observed),m.auc.toFixed(3).replace(".",",")]) tr.append(el("td",v));
+        $("metrics").append(tr);
+      }
+      $("validation").hidden = false;
+    }
+    if (paired_days) {
+      $("control").hidden = false;
+      $("control").textContent = "Для всех " + paired_days + " дней наблюдения проверили те же истории без прогнозов. План и срочность совпали во всех случаях.";
+    }
+    $("peopleCount").textContent = cases.size;
+    const totals = [
+      [titles[PTB], rows.filter(row => ok(expert(row, PTB))).length],
+      [titles[HDP], rows.filter(row => ok(expert(row, HDP))).length],
+      ["Обе оценки на одном этапе", rows.filter(row => ok(expert(row, PTB)) && ok(expert(row, HDP))).length],
+      ["Изменился текст плана после уточнения анамнеза", rows.filter(row => row.changed).length]
+    ];
+    for (const [label, count] of totals) {
+      const card = el("div", null, "stat");
+      card.append(el("strong", count + " из " + rows.length), el("span","этапов"), el("p",label));
+      $("stats").append(card);
+    }
+    const changes = rows.filter(priorityChanged);
+    if (changes.length) {
+      $("stats").lastElementChild.append(el("p","Изменился приоритет на этапах № " + changes.map(r => r.n).join(", ")));
+    }
+  }
+  function list(parent, values) {
+    const ul = el("ul");
+    for (const entry of values) ul.append(el("li",entry));
+    parent.append(ul);
+  }
+  function pair(label, value) {
+    const box = el("div");
+    box.append(el("dt",label), el("dd",value));
+    return box;
+  }
+  function result(e) {
+    const box = el("section", null, "panel expert");
+    const preterm = e.component_id === PTB;
+    box.append(el("h3", titles[e.component_id] || e.title));
+    if (ok(e)) {
+      const value = el("p",fmt(e.value),"value");
+      value.title = "Исходная вероятность " + String(e.value).replace(".",",");
+      box.append(value);
+    } else {
+      box.append(el("p",status(e),"unavailable"));
+    }
+    box.append(el("p",preterm
+      ? "Вероятность родов до 37+0 с учётом срока на дату расчёта."
+      : "Фоновая вероятность комбинированной отметки в записи о родах. Модель не оценивает преэклампсию отдельно и не показывает текущий риск.",
+      "small muted"));
+    if (ok(e) && preterm && e.details) {
+      const items = el("dl",null,"detail small");
+      for (const [key,label] of [["before_32","До 32+0"],["before_34","До 34+0"],["next_4_weeks","В ближайшие 4 недели, до 37+0"]]) {
+        const v = e.details[key];
+        if (valid(v)) items.append(pair(label,fmt(v)));
+      }
+      if (items.childElementCount) box.append(items);
+    }
+    if (e.reasons?.length) list(box,e.reasons);
+    if (e.missing?.length) {
+      box.append(el("h4","Каких данных нет","detail"));
+      list(box,fieldsMissing(e));
+    }
+    if (!ok(e) && !reasons(e).length) box.append(el("p","Дополнительная причина не указана.","small muted"));
+    if (e.details?.model_version) box.append(el("p","Версия модели " + e.details.model_version,"version"));
+    return box;
+  }
+  function showDrafts(c, flags) {
+    const panel = $("drafts"), body = $("draftBody");
+    panel.open = false;
+    body.replaceChildren();
+    panel.hidden = !c?.outputs;
+    if (panel.hidden) return;
+    $("draftTitle").textContent = "Черновики Qwen в трёх ролях" + (c.shadow ? " · отдельный прогон" : "")
+      + (notes[c.n] || flags?.length || c.issues?.length ? " · нужна сверка" : "");
+    $("draftNote").textContent = c.shadow
+      ? "На этом этапе ядро выдало срочный ответ по клиническому шаблону. Черновики получены отдельно и не участвовали в выборе действий."
+      : "Для срочных и экстренных случаев ядро использует отдельный клинический шаблон. Обязательный план для выбранного этапа приведён выше.";
+    if (notes[c.n]) entry("Замечание по итогам аудита",notes[c.n]);
+    const record = el("ol");
+    for (const row of c.record) record.append(el("li",row.detail));
+    body.append(el("h4","Карта для обсуждения"),record,
+                el("p","Ссылки на строки указаны самой моделью. Проверьте, следует ли из них вывод.","muted small"));
+    function entry(label, text, refs) {
+      const section = el("section");
+      section.append(el("h4",label));
+      if (Array.isArray(text)) list(section,text);
+      else section.append(el("p",text));
+      if (refs) section.append(el("p","Строки карты по ответу модели — " + refs.join(", "),"cite"));
+      body.append(section);
+    }
+    for (const [role,label] of Object.entries(roles)) {
+      const revised = role === "summarizer" && c.firstDraft;
+      if (revised) entry("Секретарь · первый вариант",c.firstDraft,c.support.summarizer);
+      if (role === "summarizer" && c.feedback?.length) entry("Замечания для доработки",c.feedback);
+      entry(revised ? "Секретарь · после доработки" : label,c.outputs[role] || "Ответ отсутствует.",
+            c.support[revised ? "revision" : role]);
+    }
+    if (c.issues?.length) entry("Сигналы автоматической проверки",c.issues.map(describeIssue));
+    if (flags?.length) entry("Что осталось сверить в последнем черновике",flags);
+  }
+  function measurement(e, all) {
+    const cell = el("td",null,"measure");
+    if (!ok(e)) {
+      cell.append(el("span",status(e),"empty"));
+      if (all && reasons(e).length) cell.append(el("small",reasons(e).join(" · ")));
+    } else {
+      cell.append(el("strong",fmt(e.value)));
+      if (!all) {
+        const track = el("span",null,"track"), bar = el("span",null,"bar");
+        bar.style.width = (100 * e.value) + "%";
+        track.append(bar);
+        cell.append(track);
+      }
+    }
+    return cell;
+  }
+  function table(subset, all) {
+    const t = el("table"), head = el("thead"), tr = el("tr"), body = el("tbody");
+    const labels = all ? ["Этап","История","Срок и дата"] : ["Этап","Срок","Дата"];
+    labels.push(titles[PTB],titles[HDP],"План после уточнения");
+    for (const [i,label] of labels.entries()) {
+      const th = el("th",label,i === 3 || i === 4 ? "measure" : "");
+      th.scope = "col";
+      tr.append(th);
+    }
+    head.append(tr);
+    for (const row of subset) {
+      const line = el("tr"), first = el("td"), button = el("button","№ " + row.n);
+      button.setAttribute("aria-label","Открыть этап " + row.n + ", " + row.stage + ", " + date(row));
+      if (row === selected) {
+        line.dataset.selected = "true";
+        button.setAttribute("aria-current","step");
+      }
+      line.onclick = () => openRow(row,true);
+      first.append(button);
+      line.append(first);
+      if (all) {
+        const info = el("td",row.stage);
+        info.append(el("small",date(row)));
+        line.append(el("td",number(row.id) + " · " + row.title),info);
+      } else {
+        line.append(el("td",row.stage),el("td",date(row)));
+      }
+      const planCell = el("td",row.changed ? "Текст изменился" : "Текст прежний");
+      if (priorityChanged(row)) planCell.append(el("strong","Приоритет изменился","priorityDiff"),el("small",priorityDiff(row)));
+      line.append(measurement(expert(row,PTB),all),measurement(expert(row,HDP),all),planCell);
+      body.append(line);
+    }
+    t.append(head,body);
+    return t;
+  }
+  function filterRows() {
+    const q = normalize($("search").value);
+    const subset = rows.filter(row => {
+      const a = expert(row,PTB), b = expert(row,HDP);
+      const both = ok(a) && ok(b);
+      const allowed = {
+        all:true, both, ptb:ok(a), hdp:ok(b), some:!both, none:!ok(a) && !ok(b),
+        missing:[a,b].some(e => e.status === "INSUFFICIENT_DATA"),
+        na:[a,b].some(e => e.status === "NOT_APPLICABLE"),
+        other:[a,b].some(e => !ok(e) && !["INSUFFICIENT_DATA","NOT_APPLICABLE"].includes(e.status)),
+        review:!!(notes[row.n] || row.consilium?.issues?.length || row.review_flags?.length)
+      };
+      if (!allowed[$("filter").value]) return false;
+      const plans = {all:true,changed:row.changed,priority:priorityChanged(row),same:!row.changed && !priorityChanged(row)};
+      if (!plans[$("plans").value]) return false;
+      return !q || normalize([number(row.id),row.id,row.title,stage(row),row.date,priorities[row.priority],
+        row.plan,...row.experts.flatMap(e => [e.status,ok(e) ? fmt(e.value) : status(e),...reasons(e)])].join(" ")).includes(q);
+    });
+    $("found").textContent = subset.length ? "Показано этапов " + subset.length + " из " + rows.length : "По выбранным условиям этапов нет.";
+    $("allTable").replaceChildren(...(subset.length ? [table(subset,true)] : []));
+    $("allTable").scrollTop = 0;
+  }
+  function view(all) {
+    $("single").hidden = all;
+    $("overview").hidden = !all;
+    $("showCase").setAttribute("aria-pressed",String(!all));
+    $("showTable").setAttribute("aria-pressed",String(all));
+    if (all) filterRows();
+  }
+  function openRow(row, focus = false) {
+    if (!row) return;
+    const switchCase = row.id !== selected?.id || $("overview").hidden === false;
+    const group = cases.get(row.id);
+    const index = rows.indexOf(row);
+    selected = row;
+    view(false);
+    $("mobileCase").value = row.id;
+    for (const button of $("people").children) {
+      if (button.dataset.id === row.id) {
+        button.setAttribute("aria-current","true");
+        const nav = $("people");
+        if (switchCase && nav.clientHeight) {
+          const top = button.offsetTop - nav.offsetTop;
+          if (top < nav.scrollTop || top + button.offsetHeight > nav.scrollTop + nav.clientHeight) {
+            nav.scrollTop = Math.max(0,top - nav.clientHeight / 3);
+          }
+        }
+      } else button.removeAttribute("aria-current");
+    }
+    $("position").textContent = "История " + number(row.id) + " из " + cases.size + " · " +
+      (phases[row.phase] || row.phase) + " · Этап " + (group.indexOf(row) + 1) + " из " + group.length;
+    $("caseTitle").textContent = row.title;
+    $("stage").replaceChildren(...group.map(r => option(stage(r),r.n)));
+    $("stage").value = row.n;
+    $("prev").disabled = index === 0;
+    $("next").disabled = index === rows.length - 1;
+    $("current").textContent = row.title + ". " + stage(row);
+    $("priority").textContent = priorities[row.priority] || row.priority;
+    $("plan").textContent = row.plan || "Текст плана отсутствует.";
+    $("change").classList.toggle("changed",row.changed);
+    $("change").textContent = row.changed ? "После дополнения анамнеза текст плана изменился."
+                                         : "После дополнения анамнеза текст плана остался прежним.";
+    $("priorityChange").hidden = !priorityChanged(row);
+    $("priorityChange").textContent = priorityChanged(row) ? "Приоритет изменился. " + priorityDiff(row) : "";
+    $("previous").open = false;
+    $("previous").hidden = !row.changed || !row.previous_plan;
+    $("previousPlan").textContent = row.changed ? row.previous_plan || "" : "";
+    $("experts").replaceChildren(result(expert(row,PTB)), result(expert(row,HDP)));
+    showDrafts(row.consilium, row.review_flags);
+    $("timeline").replaceChildren(table(group,false));
+    const history = Object.entries(row.history);
+    $("historyDate").textContent = (history.length ? "Сведения на " : "Нет сведений на ") + date(row);
+    $("history").replaceChildren(...history.map(([key,value]) => pair(key,value === "" || value == null ? "Нет данных" : value)));
+    if (focus) {
+      $("caseTitle").focus({preventScroll:true});
+      $("case").scrollIntoView({block:"start"});
+    }
+  }
+  summary();
+  for (const [id, group] of cases) {
+    const button = el("button");
+    button.dataset.id = id;
+    button.append(el("span",number(id),"num"),el("span",group[0].title));
+    button.onclick = () => openRow(group[0],true);
+    $("people").append(button);
+    $("mobileCase").append(option(number(id) + " · " + group[0].title,id));
+  }
+  $("mobileCase").onchange = e => openRow(cases.get(e.target.value)[0]);
+  $("stage").onchange = e => openRow(rows.find(r => r.n === Number(e.target.value)));
+  $("prev").onclick = () => openRow(rows[rows.indexOf(selected)-1]);
+  $("next").onclick = () => openRow(rows[rows.indexOf(selected)+1]);
+  $("showCase").onclick = () => view(false);
+  $("showTable").onclick = () => view(true);
+  $("filter").onchange = $("plans").onchange = $("search").oninput = filterRows;
+  $("reset").onclick = () => {
+    $("filter").value = $("plans").value = "all";
+    $("search").value = "";
+    filterRows();
+  };
+  openRow(selected);
+</script>
+</body>
+</html>

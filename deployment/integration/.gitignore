@@ -1,0 +1,7 @@
+/private/
+*.env
+.env*
+*.pem
+*.key
+*.dump
+/.check-*/

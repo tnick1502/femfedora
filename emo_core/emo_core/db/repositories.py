@@ -10,7 +10,9 @@ from emo_core.core.auth import current_user
 from emo_core.db.models import Conversation, UserSettings
 
 
-async def ensure_user(session: AsyncSession, user_id: UUID, lock: bool = True) -> UserSettings:
+async def ensure_user(
+    session: AsyncSession, user_id: UUID, lock: bool = True, *, deleting: bool = False
+) -> UserSettings:
     """Находит или создаёт настройки пользователя и проверяет деактивацию.
 
     При lock=True берёт блокировку строки FOR UPDATE до конца транзакции.
@@ -24,7 +26,7 @@ async def ensure_user(session: AsyncSession, user_id: UUID, lock: bool = True) -
         insert = pg_insert if dialect == "postgresql" else sqlite_insert
         await session.execute(insert(UserSettings).values(user_id=user_id).on_conflict_do_nothing())
         result = await session.scalar(query.with_for_update() if lock else query)
-    if result.deleted_at:
+    if result.deleted_at and not deleting:
         raise HTTPException(410, "Данные удалены, профиль EMO деактивирован")
     return result
 
@@ -37,6 +39,12 @@ async def tenant_session(request: Request, user_id: UUID = Depends(current_user)
     """
     async with request.app.state.sessions() as session, session.begin():
         await ensure_user(session, user_id)
+        yield session
+
+
+async def deletion_session(request: Request, user_id: UUID = Depends(current_user)):
+    async with request.app.state.sessions() as session, session.begin():
+        await ensure_user(session, user_id, deleting=True)
         yield session
 
 

@@ -10,7 +10,7 @@ from emo_core.db.models import Message
 from emo_core.services.proactive_engine import ProactiveMessagingEngine
 from tests.conftest import conversation, send
 from tests.test_proactive import NOW, prepare
-from tests.test_questionnaire_workflow import start
+from tests.test_questionnaire_workflow import catalog, start
 
 postgres = pytest.mark.skipif(
     not os.getenv("TEST_DATABASE_URL", "").startswith("postgresql"),
@@ -70,6 +70,32 @@ async def test_questionnaire_parallel_start_is_idempotent(client, auth):
     key = str(uuid4())
     attempts = await asyncio.gather(*(start(client, auth, request_id=key) for _ in range(3)))
     assert len({a["id"] for a in attempts}) == 1
+
+
+@postgres
+@pytest.mark.postgres
+async def test_questionnaire_parallel_start_from_separate_devices(client, auth):
+    """Два устройства с разными client_request_id получают один пустой черновик."""
+    form = await catalog(client, auth, "GAD7")
+    path = "/api/v1/emo/questionnaire-attempts"
+    attempts = await asyncio.gather(
+        *(
+            client.post(
+                path,
+                headers=auth["anna"],
+                json={
+                    "questionnaire_id": form["id"],
+                    "client_request_id": str(uuid4()),
+                    "resume_in_progress": True,
+                },
+            )
+            for _ in range(3)
+        )
+    )
+    assert all(response.status_code == 200 for response in attempts)
+    assert len({response.json()["id"] for response in attempts}) == 1
+    history = await client.get(path, headers=auth["anna"])
+    assert len(history.json()["items"]) == 1
 
 
 @postgres

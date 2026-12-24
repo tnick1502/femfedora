@@ -4,6 +4,7 @@ from unittest.mock import patch
 import numpy as np
 
 from src.evaluation.preterm_woman_inputs import _serving_eligible
+from src.inference.cdc_weights import EXPORTS, PTB
 from src.inference.preterm_woman import WEEK_BAND, WEEKS, predict_woman, snapshot_features
 
 
@@ -34,12 +35,31 @@ class PretermWomanTest(unittest.TestCase):
                         "version": "test-profile"}
         self.weights = weights
 
+    @unittest.skipUnless((EXPORTS / PTB).is_file(), "Local PTB export not restored")
+    def test_restored_catboost_and_profile(self):
+        for week, day, expected in ((20, 0, .04477551774796901), (28, 0, .042918643457125566),
+                                    (33, 0, .038584566226106794), (36, 6, .0033603239699695774)):
+            forecast = predict_woman(dict(self.snapshot, gestational_week=week, gestational_day=day))
+            self.assertEqual(forecast["status"], "OK")
+            p = forecast["probabilities"]
+            self.assertAlmostEqual(p["before_37_weeks"], expected, places=10)
+            if week >= 33:
+                self.assertAlmostEqual(p["preterm_within_next_4_weeks"], expected, places=10)
+
     def test_unknown_field_and_out_of_source_range_are_rejected(self):
         unknown = predict_woman({**self.snapshot, "unsupported_field": 1})
         self.assertEqual(unknown["status"], "OUT_OF_SCOPE")
         self.assertNotIn("probabilities", unknown)
         out_of_range = predict_woman({**self.snapshot, "prepregnancy_bmi": 12})
         self.assertEqual(out_of_range["status"], "OUT_OF_SCOPE")
+
+    def test_explicit_profile_cannot_silently_load_a_sibling_bundle(self):
+        # A missing or differently named sibling previously fell through to the
+        # installed model because only the parent's parent was used.
+        with patch("src.inference.preterm_woman.checked_bytes") as load:
+            row = predict_woman(self.snapshot, profile_path=EXPORTS / "another" / "profile.json")
+            self.assertEqual(row["status"], "MODEL_UNAVAILABLE")
+            load.assert_not_called()
 
     def test_missing_prior_history_is_not_false(self):
         feature = snapshot_features({**self.snapshot, "previous_preterm_birth": None})

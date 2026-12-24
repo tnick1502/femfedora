@@ -2,16 +2,49 @@
 const voice = (() => {
   const el = id => document.getElementById('voice-' + id);
   const MIN_SECONDS = 1; // Сервер отклоняет записи короче 0,5 с; не тратим на них попытку и трафик.
+  const GIGAAM_MAX_MS = 59_900;
+  const PCM_RATE = 16000;
   let hooks, config = null, recorder = null, stream = null, timer = null, chunks = [], bytes = 0;
-  let draft = null, preview = '', serial = 0, started = 0, busy = false, opening = false;
+  let draft = null, preview = '', serial = 0, cutoff = null, busy = false, opening = false;
   let press = null, stopAfterOpen = false, recordingBackend = '', limitReached = false;
   let configEpoch = null;
   let configRequest = 0;
   const backend = () => recordingBackend || config?.backend;
-  const limit = () => config.backend_max_seconds[backend()];
-  const clock = value => `${Math.floor(Math.max(0, value) / 60)}:${String(Math.floor(Math.max(0, value) % 60)).padStart(2, '0')}`;
+  const uploadLimit = () => config.backend_max_seconds[backend()];
+  const recordLimitMs = () => backend() === 'gigaam' ? Math.min(GIGAAM_MAX_MS, uploadLimit() * 1000 - 100) : (uploadLimit() - 1) * 1000;
+  const limitText = () => String(backend() === 'gigaam' ? recordLimitMs() / 1000 : uploadLimit()).replace('.', ',');
+  function clock(value) {
+    const tenths = Math.floor(Math.max(0, value) * 10);
+    const whole = `${Math.floor(tenths / 600)}:${String(Math.floor(tenths / 10) % 60).padStart(2, '0')}`;
+    return backend() === 'gigaam' && tenths >= Math.floor(recordLimitMs() / 1000) * 10 ? `${whole},${tenths % 10}` : whole;
+  }
   const say = text => { el('status').textContent = text; };
-  function stopTracks() { stream?.getTracks().forEach(track => track.stop()); stream = null; clearInterval(timer); timer = null; }
+  function stopTracks() {
+    stream?.getTracks().forEach(track => track.stop()); stream = null;
+    clearInterval(timer); timer = null; clearTimeout(cutoff); cutoff = null;
+  }
+  // Таймер может опоздать в занятой вкладке, а кодек — дописать последний фрейм.
+  // Для записей у предела и предпросмотр, и отправка используют один срез PCM.
+  async function boundedWav(blob, limitMs) {
+    const Decoder = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    const decoder = new Decoder(1, 1, PCM_RATE);
+    const audio = await decoder.decodeAudioData(await blob.arrayBuffer());
+    const count = Math.min(audio.length, Math.floor(limitMs * PCM_RATE / 1000));
+    if (!count || audio.sampleRate !== PCM_RATE || !audio.numberOfChannels) throw Error();
+    const channels = Array.from({length: audio.numberOfChannels}, (_, i) => audio.getChannelData(i));
+    const wav = new DataView(new ArrayBuffer(44 + count * 2));
+    const tag = (at, text) => { for (let i = 0; i < text.length; i++) wav.setUint8(at + i, text.charCodeAt(i)); };
+    tag(0, 'RIFF'); wav.setUint32(4, wav.byteLength - 8, true); tag(8, 'WAVEfmt ');
+    wav.setUint32(16, 16, true); wav.setUint16(20, 1, true); wav.setUint16(22, 1, true);
+    wav.setUint32(24, PCM_RATE, true); wav.setUint32(28, PCM_RATE * 2, true);
+    wav.setUint16(32, 2, true); wav.setUint16(34, 16, true); tag(36, 'data'); wav.setUint32(40, count * 2, true);
+    for (let i = 0; i < count; i++) {
+      let sum = 0;
+      for (const channel of channels) sum += channel[i];
+      wav.setInt16(44 + i * 2, Math.max(-32768, Math.min(32767, Math.round(sum / channels.length * 32768))), true);
+    }
+    return {blob: new Blob([wav], {type: 'audio/wav'}), seconds: count / PCM_RATE};
+  }
   function releasePreview() {
     el('preview').pause(); el('preview').removeAttribute('src');
     if (preview) URL.revokeObjectURL(preview);
@@ -25,14 +58,14 @@ const voice = (() => {
     const available = !!config?.backends[backend()];
     el('record').hidden = !shown || !!draft;
     // Недоступный распознаватель не блокирует кнопку молча: нажатие объясняет причину.
-    el('record').disabled = busy;
+    el('record').disabled = busy || recorder?.state === 'inactive';
     el('record').setAttribute('aria-disabled', String(!available));
     el('record').setAttribute('aria-pressed', String(active));
     el('record').setAttribute('aria-label', active ? 'Остановить запись' : 'Записать голосовое сообщение');
-    el('record').title = active ? 'Остановить запись' : available ? `Удерживай для записи · до ${limit()} сек. Клик — запись без удержания` : 'Голосовой ввод сейчас недоступен';
+    el('record').title = active ? 'Остановить запись' : available ? `Удерживай для записи · до ${limitText()} сек. Клик — запись без удержания` : 'Голосовой ввод сейчас недоступен';
     el('record-icon').setAttribute('href', active ? '#i-stop' : '#i-mic');
     el('draft').hidden = !shown || !(active || draft);
-    el('cancel').disabled = busy; el('send').hidden = !draft; el('send').disabled = busy;
+    el('cancel').disabled = busy; el('send').hidden = !draft; el('send').disabled = busy || !!draft?.outdated;
     el('play').hidden = !draft; el('play').disabled = busy;
     el('wave').hidden = !active; el('progress').hidden = !draft;
     const form = document.getElementById('chat-form');
@@ -72,7 +105,9 @@ const voice = (() => {
       }
       const mime = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'].find(type => MediaRecorder.isTypeSupported(type));
       recorder = new MediaRecorder(stream, mime ? {mimeType: mime} : undefined);
-      const active = recorder; chunks = []; bytes = 0; started = Date.now();
+      const active = recorder, started = performance.now(), startedAt = Date.now();
+      const elapsedMs = () => Math.max(performance.now() - started, Date.now() - startedAt);
+      chunks = []; bytes = 0;
       active.ondataavailable = event => {
         if (mine !== serial || !event.data.size) return;
         bytes += event.data.size;
@@ -80,24 +115,44 @@ const voice = (() => {
         chunks.push(event.data);
       };
       active.onerror = () => { if (mine === serial) { reset(); hooks.notice('Не удалось записать звук. Проверь микрофон и попробуй ещё раз.', true); } };
-      active.onstop = () => {
-        stopTracks(); if (mine !== serial) return;
-        const blob = new Blob(chunks, {type: active.mimeType || mime || 'audio/webm'}), length = (Date.now() - started) / 1000, full = limitReached;
-        recorder = null; chunks = []; press = null;
+      active.onstop = async () => {
+        if (mine !== serial) return;
+        stopTracks(); press = null;
+        let blob = new Blob(chunks, {type: active.mimeType || mime || 'audio/webm'}), seconds = elapsedMs() / 1000;
+        chunks = [];
         if (!blob.size) { reset(); hooks.notice('Запись пустая. Попробуй ещё раз.', true); return; }
-        if (length < MIN_SECONDS) { reset(); hooks.notice('Запись слишком короткая. Удерживай кнопку, пока говоришь, или нажми её ещё раз, чтобы остановить.', true); return; }
-        draft = {blob, backend: recordingBackend, id: crypto.randomUUID(), epoch: context.epoch, cid: context.cid, seconds: length};
+        if (recordingBackend === 'gigaam' && (limitReached || seconds * 1000 >= recordLimitMs() - 1000)) {
+          say('Готовим запись для прослушивания…'); update();
+          try { ({blob, seconds} = await boundedWav(blob, recordLimitMs())); }
+          catch {
+            if (mine === serial) { reset(); hooks.notice('Браузер не смог проверить длительность записи. Запиши сообщение короче или напиши текстом.', true); }
+            return;
+          }
+          if (mine !== serial) return;
+          if (blob.size > config.max_bytes) { reset(); hooks.notice('Запись слишком большая. Запиши сообщение короче.', true); return; }
+          if (seconds * 1000 >= recordLimitMs()) limitReached = true;
+        }
+        recorder = null;
+        if (seconds < MIN_SECONDS) { reset(); hooks.notice('Запись слишком короткая. Удерживай кнопку, пока говоришь, или нажми ещё раз, чтобы остановить.', true); return; }
+        draft = {blob, backend: recordingBackend, id: crypto.randomUUID(), epoch: context.epoch, cid: context.cid, seconds};
         preview = URL.createObjectURL(blob); el('preview').src = preview;
-        say(full ? `Достигнут предел ${limit()} сек. Прослушай запись и отправь её или удали.` : 'Запись готова. Прослушай её и отправь или удали.'); update();
+        say(limitReached ? `Достигнут предел ${limitText()} сек. Прослушай запись и отправь её или удали.` : 'Запись готова. Прослушай её и отправь или удали.'); update();
       };
       active.start(1000); say('Идёт запись. Отпусти или нажми ещё раз — остановится.');
-      const tick = () => {
-        const max = limit(), seconds = (Date.now() - started) / 1000;
-        el('time').textContent = `${clock(seconds)} / ${clock(max)}`;
-        if (seconds >= max - 6) el('time').dataset.ending = 'true';
-        if (seconds >= max - 1) { limitReached = true; stop(); }
+      const finish = () => {
+        if (mine !== serial || active.state !== 'recording') return;
+        limitReached = true; stop();
       };
-      timer = setInterval(tick, 200); tick();
+      const tick = () => {
+        if (mine !== serial || active.state !== 'recording') return;
+        const max = recordingBackend === 'gigaam' ? recordLimitMs() / 1000 : uploadLimit();
+        const elapsed = elapsedMs();
+        el('time').textContent = `${clock(Math.min(elapsed / 1000, max))} / ${clock(max)}`;
+        if (elapsed >= (max - 6) * 1000) el('time').dataset.ending = 'true';
+        if (elapsed >= recordLimitMs()) finish();
+      };
+      cutoff = setTimeout(finish, Math.max(0, recordLimitMs() - elapsedMs()));
+      timer = setInterval(tick, 100); tick();
     } catch (error) {
       if (mine !== serial) return;
       reset();
@@ -105,9 +160,12 @@ const voice = (() => {
     } finally { if (mine === serial) { opening = false; update(); } }
   }
   async function send() {
-    if (!draft || busy || hooks.context().busy) return;
+    if (!draft || draft.outdated || busy || hooks.context().busy) return;
     const item = draft, context = hooks.context();
     if (item.epoch !== context.epoch || item.cid !== context.cid) { reset(); return; }
+    if (item.backend === 'gigaam' && item.seconds * 1000 > recordLimitMs()) {
+      say('Изменился предел длительности. Удали запись и запиши сообщение короче.'); return;
+    }
     el('preview').pause(); say('Распознаём речь и готовим ответ…');
     const params = new URLSearchParams({client_message_id: item.id, backend: item.backend, external_audio_consent: String(!!config?.external_audio_consent)});
     try {
@@ -116,6 +174,12 @@ const voice = (() => {
       reset();
       if (result?.user_message?.metadata?.voice?.emotion?.status === 'unavailable') hooks.notice('Сообщение отправлено. Анализ интонации недоступен — ответ подготовлен по тексту.');
     } catch (error) {
+      if (draft === item && error.detail?.code === 'message_outdated') {
+        item.outdated = true;
+        say('Расшифровка уже в чате. Удали черновик, чтобы отправить новое сообщение.');
+        update();
+        throw error;
+      }
       // 4xx с этой записью (не распознана, слишком длинная, повреждена) повтор не исправит.
       const rerecord = [413, 415, 422].includes(error.status);
       if (item.epoch === hooks.context().epoch) say(rerecord ? 'Эту запись отправить не получится. Удали её и запиши заново или напиши текстом.' : 'Не отправлено. Запись сохранена — можно повторить отправку или удалить её.');

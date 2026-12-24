@@ -377,7 +377,10 @@ $('#chat-form').onsubmit = e => { e.preventDefault(); safe(async () => {
     if (epoch === profileEpoch) pendingMessage = null;
   } catch (error) {
     // Набранное во время ожидания не теряется: неотправленный текст возвращается перед ним.
-    if (epoch === profileEpoch) { field.value = field.value.trim() ? text + '\n' + field.value : text; autosize(); }
+    if (epoch === profileEpoch) {
+      if (error.detail?.code === 'message_outdated') pendingMessage = null;
+      field.value = field.value.trim() ? text + '\n' + field.value : text; autosize();
+    }
     throw error;
   }
 }); };

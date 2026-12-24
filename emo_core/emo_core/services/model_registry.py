@@ -11,6 +11,7 @@ from sqlalchemy.orm import aliased
 from emo_core.core.config import Settings
 from emo_core.core.secrets import SecretConfigurationError, decrypt_key, encrypt_key, reveal
 from emo_core.db.models import ModelConfigEvent, ModelProfile, ModelRuntime
+from emo_core.services.pilot_release import compatible_runtime
 
 
 @dataclass
@@ -105,18 +106,20 @@ class ModelRegistry:
         except SecretConfigurationError as error:
             raise HTTPException(422, str(error)) from None
 
-    async def resolve(self, session) -> RuntimeSnapshot:
+    async def resolve(self, session, *, read_only=False) -> RuntimeSnapshot:
         """Собирает согласованный снимок моделей и настроек из БД и окружения.
 
         Выбранные профили и режим перекрывают .env. Одним запросом читает ревизию
         и оба профиля; секреты расшифровывает только для live. Возвращает
         RuntimeSnapshot с внутренними настройками и публичными описаниями моделей.
+        При read_only отсутствующая строка считается пустой ревизией без INSERT.
         Недоступный ключ даёт HTTP 503, несовместимая конфигурация — 409.
         """
-        await self.control(session)
+        if not read_only:
+            await self.control(session)
         llm, jev = aliased(ModelProfile), aliased(ModelProfile)
         # One MVCC statement gives a consistent revision/profile snapshot across API replicas.
-        row, llm_profile, jev_profile = (
+        snapshot = (
             await session.execute(
                 select(ModelRuntime, llm, jev)
                 .outerjoin(llm, ModelRuntime.llm_profile_id == llm.id)
@@ -124,7 +127,10 @@ class ModelRegistry:
                 .where(ModelRuntime.id == 1)
                 .execution_options(populate_existing=True)
             )
-        ).one()
+        ).one_or_none()
+        row, llm_profile, jev_profile = snapshot or (ModelRuntime(id=1, revision=0), None, None)
+        if self.settings.pilot_release and not compatible_runtime(row):
+            raise HTTPException(409, "Настройки моделей несовместимы с версией пилота")
         values = self.settings.model_dump()
         values["ai_mode"] = row.ai_mode or self.settings.ai_mode
         values["voice_enabled"] = (

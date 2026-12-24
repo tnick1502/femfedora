@@ -28,9 +28,17 @@ import anyio
 from fastapi import HTTPException
 from sqlalchemy import select
 
+from emo_core.core.consent import checkpoint
 from emo_core.core.exceptions import ProviderUnavailable
 from emo_core.db.base import utcnow
-from emo_core.db.models import AssessmentSchedule, Message, PromptTrace, SafetyEvent, VoiceInput
+from emo_core.db.models import (
+    AssessmentSchedule,
+    Message,
+    PromptTrace,
+    SafetyEvent,
+    UserSettings,
+    VoiceInput,
+)
 from emo_core.db.repositories import ensure_user, owned_conversation, public
 from emo_core.providers.llm_provider import generation_messages
 from emo_core.providers.mock_providers import DisabledJevProvider
@@ -65,6 +73,10 @@ from emo_core.services.support_protocol_selector import SupportProtocolSelector
 log = logging.getLogger(__name__)
 LEARNED_NAMES_KEPT = 100
 POLL_SECONDS = 0.25
+
+
+class _ConsentWithdrawn(Exception):
+    """Запрещает новые внешние вызовы после отзыва согласия во время генерации."""
 
 
 class ChatEngine:
@@ -198,6 +210,24 @@ class ChatEngine:
                     )
                 if self._fresh(previous, now):
                     return "wait", previous.id
+                # Новый ход меняет контекст генерации. Готовую пару уже вернули выше.
+                if not urgent and await session.scalar(
+                    select(Message.id)
+                    .where(
+                        Message.user_id == user_id,
+                        Message.conversation_id == conversation_id,
+                        Message.created_at > previous.created_at,
+                    )
+                    .limit(1)
+                ):
+                    raise HTTPException(
+                        409,
+                        {
+                            "code": "message_outdated",
+                            "message": "Реплика сохранилась, но разговор уже продолжился. "
+                            "Если вопрос ещё актуален, отправьте его новым сообщением.",
+                        },
+                    )
                 # Обработка была прервана: продолжаем её для уже сохранённой реплики.
                 if (
                     not urgent
@@ -393,6 +423,7 @@ class ChatEngine:
         if recorder:
             recorder.add("history_summary", payload)
         try:
+            await checkpoint()
             raw = await self.llm.generate(payload)
         except ProviderUnavailable:
             return None
@@ -416,6 +447,20 @@ class ChatEngine:
         память и отчёт; параллельно сохранённый ответ возвращает как replay.
         """
         message_id, country = accepted.message_id, accepted.country
+
+        async def consent_active():
+            """Перечитывает согласие между запросами, не удерживая соединение на время AI."""
+            if self.settings.ai_mode != "live":
+                return True
+            async with sessions() as session:
+                return bool(
+                    await session.scalar(
+                        select(UserSettings.external_ai_consent).where(
+                            UserSettings.user_id == user_id,
+                            UserSettings.deleted_at.is_(None),
+                        )
+                    )
+                )
 
         report = DecisionReport(self.models)
         report.stage("authorization", "passed", ["jwt_verified", "conversation_ownership_verified"])
@@ -453,8 +498,11 @@ class ChatEngine:
         if deterministic == "urgent":
             analysis = EmotionAnalysis(available=False, scope="unavailable", input_calls=0)
         else:
+            await checkpoint()
             analysis = await EmotionAnalyzer(jev).analyze(
-                boundary.mask(body.content), boundary.mask_messages(accepted.previous_turns)
+                boundary.mask(body.content),
+                boundary.mask_messages(accepted.previous_turns),
+                consent_active=consent_active,
             )
         reasons = (
             ["urgent_bypass"]
@@ -626,22 +674,40 @@ class ChatEngine:
             )
             events.append(("context_over_budget", "context_overflow_template"))
         else:
+
+            async def check_answer(candidate):
+                if not await consent_active():
+                    raise _ConsentWithdrawn
+                await checkpoint()
+                return await safety.evaluate_output(
+                    candidate,
+                    route,
+                    state.referral_required,
+                    visible_text=boundary.unmask(str(candidate), count=False),
+                )
+
             try:
+                if summary_calls and not await consent_active():
+                    raise _ConsentWithdrawn
                 llm_calls += 1
                 recorder.add("answer", generation_messages(prompt))
+                await checkpoint()
                 text = await self.llm.generate(prompt)
                 recorder.record_usage("answer", getattr(text, "usage", None))
-                check = await safety.evaluate_output(text, route, state.referral_required)
+                check = await check_answer(text)
                 output_checks.append(check.model_dump())
                 if not check.safe:
                     repair_prompt = generation_messages(prompt, repair=True)
                     if estimate_messages_tokens(repair_prompt) <= plan.budget.hard_input_budget:
+                        if not await consent_active():
+                            raise _ConsentWithdrawn
                         events.append(("unsafe_output", "repair_once"))
                         llm_calls += 1
                         recorder.add("answer_repair", repair_prompt)
+                        await checkpoint()
                         text = await self.llm.generate(prompt, repair=True)
                         recorder.record_usage("answer_repair", getattr(text, "usage", None))
-                        check = await safety.evaluate_output(text, route, state.referral_required)
+                        check = await check_answer(text)
                         output_checks.append(check.model_dump())
                     else:
                         events.append(("unsafe_output", "repair_input_over_budget"))
@@ -654,6 +720,13 @@ class ChatEngine:
                             "output_safety_fallback",
                         )
                         events.append(("unsafe_output", "fallback"))
+            except _ConsentWithdrawn:
+                text, origin, fallback = (
+                    safety.template("limited", country),
+                    "safety_template",
+                    "external_ai_consent_revoked",
+                )
+                events.append((fallback, "limited_mode"))
             except ProviderUnavailable:
                 # При основании для обращения технический сбой не должен скрыть рекомендацию.
                 kind = "technical" if route == "normal" else "professional"
@@ -904,6 +977,7 @@ class ChatEngine:
                     )
                 )
                 await session.flush()
+            await checkpoint()
             result = {
                 "user_message": public(message),
                 "assistant_message": public(answer),

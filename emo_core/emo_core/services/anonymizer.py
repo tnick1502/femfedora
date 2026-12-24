@@ -361,8 +361,8 @@ class PrivacyBoundary:
                 self.mask(message["content"])
         return [{**m, "content": self.mask(m["content"])} for m in messages]
 
-    def unmask(self, text):
-        """Восстанавливает известные обозначения в ответе и считает восстановленные вхождения."""
+    def unmask(self, text, *, count=True):
+        """Восстанавливает обозначения. Для предварительной проверки счётчик не меняется."""
         if not self.enabled or not text or not self._alias_to_text:
             return text
 
@@ -370,12 +370,14 @@ class PrivacyBoundary:
             """Восстанавливает точный псевдоним или его известную базовую форму; чужой оставляет."""
             alias = match.group(0)
             if alias in self._alias_to_text:
-                self.report.restored_in_reply += 1
+                if count:
+                    self.report.restored_in_reply += 1
                 return self._alias_to_text[alias]
             # Модель могла употребить базовый псевдоним без суффикса формы.
             base = re.sub(r"\.\d+\]$", "]", alias)
             if base in self._alias_to_text:
-                self.report.restored_in_reply += 1
+                if count:
+                    self.report.restored_in_reply += 1
                 return self._alias_to_text[base]
             return alias
 

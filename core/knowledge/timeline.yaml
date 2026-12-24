@@ -1,7 +1,7 @@
 schema_version: pregnancy-timeline/1.1
 id: femfedora-pregnancy-timeline-ru
-version: 1.1.2
-prepared_on: '2026-12-07'
+version: 1.1.4
+prepared_on: '2026-12-24'
 language: ru
 jurisdiction: RU
 status: complete_implementation_specification
@@ -13,6 +13,16 @@ implementation:
   old_engine_must_not_silently_claim_full_schedule_support: true
   reference_validator: tools/validate_pregnancy_timeline.py
 sources:
+  ru_order_747n:
+    title: 'Порядок оказания медицинской помощи по профилю «акушерство и гинекология», приказ Минздрава России № 747н'
+    year: 2025
+    publisher: Минздрав России
+    document_url: https://www.garant.ru/products/ipo/prime/doc/413295780/
+    effective_from: '2026-01-10'
+    verified_on: '2026-12-24'
+    verification_scope: prenatal_screening_windows_and_third_trimester_components
+    latest_revision_guaranteed: false
+    clinical_activation_approved: false
   ru_normal_2023:
     title: 'КР РФ: Нормальная беременность'
     year: 2023
@@ -2382,6 +2392,8 @@ items:
   source_refs:
   - source: ru_normal_2023
     section: Прил. Б; 2.4 («в 34⁰–35⁶»)
+  - source: ru_order_747n
+    section: п. 64, состав скрининга III триместра
   evidence:
     codes: [proc.us_t3]
     require: all
@@ -2397,7 +2409,7 @@ items:
     automatic_reuse_across_repeat_occurrences: false
   status: source_checked_pending_clinical_activation
   patient_title: УЗИ третьего триместра
-  notes: []
+  notes: ['Статус относится к УЗИ плода. Маточно-плацентарный кровоток проверяется отдельно по п. 64 приказа № 747н.']
 - id: kr288.us_repeat
   concept: us.repeat
   title: Повторное УЗИ плода
@@ -2512,7 +2524,7 @@ items:
     automatic_reuse_across_repeat_occurrences: false
   status: source_checked_pending_clinical_activation
   patient_title: Допплер (кровоток)
-  notes: ['Допплер по группе высокого акушерского/перинатального риска, а не универсально всем.']
+  notes: ['Окно 30+0–33+6 относится к группе высокого риска. Состав скрининга 34+0–35+6 проверяется отдельно.']
 - id: kr288.ecg.1
   concept: proc.ecg
   title: ЭКГ
@@ -2523,6 +2535,7 @@ items:
   population: ru_normal_singleton_or_explicit_specialist_plan
   schedule:
     kind: first_visit
+    booking_latest_day: 195
     anchor_event: antenatal.booking.completed
     operational_due_after_days: 14
     due_offset_is_clinical_window: false

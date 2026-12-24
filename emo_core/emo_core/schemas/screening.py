@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Any, Literal
 from uuid import UUID
 
-from pydantic import Field, StrictInt
+from pydantic import Field, StrictBool, StrictInt
 
 from emo_core.schemas.user import StrictModel
 
@@ -15,6 +15,7 @@ class AttemptCreate(StrictModel):
     client_request_id: UUID | None = None
     expected_revision: StrictInt | None = Field(None, ge=0)
     complete: bool = False
+    resume_in_progress: StrictBool = False
 
 
 class AttemptUpdate(StrictModel):

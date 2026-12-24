@@ -4,11 +4,13 @@ import json
 
 import httpx
 
+from emo_core.core.consent import checkpoint
 from emo_core.core.exceptions import ProviderUnavailable
 
 
 async def json_request(client, method, url, **kwargs):
     try:
+        await checkpoint()
         async with client.stream(method, url, **kwargs) as response:
             response.raise_for_status()
             data = bytearray()

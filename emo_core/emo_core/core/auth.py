@@ -184,6 +184,7 @@ async def current_user(
             audience=settings.jwt_audience,
             options={"require": ["sub", "exp", "iat", "iss", "aud"]},
         )
+        request.state.verified_claims = payload
         return UUID(payload["sub"])
     except (jwt.PyJWTError, ValueError, KeyError, TypeError, httpx.HTTPError):
         raise HTTPException(

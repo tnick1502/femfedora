@@ -28,9 +28,12 @@ class Clock:
 def fake_predict(calls):
     def predict(snapshot):
         calls.append(snapshot)
+        day = 7 * snapshot["gestational_week"] + snapshot["gestational_day"]
+        def cumulative(limit):
+            return .07 * max(min(limit, 259) - day, 0) / (259 - day)
         return {"status": "OK", "reasons": [], "model_version": "fake", "input_contract_version": "preterm-woman-input-v2",
-                "probabilities": {"before_32_weeks": 0.01, "before_34_weeks": 0.02, "before_37_weeks": 0.07,
-                                  "preterm_within_next_4_weeks": 0.02}}
+                "probabilities": {"before_32_weeks": cumulative(224), "before_34_weeks": cumulative(238),
+                                  "before_37_weeks": .07, "preterm_within_next_4_weeks": cumulative(day + 28)}}
     return predict
 
 

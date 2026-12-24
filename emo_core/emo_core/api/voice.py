@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, Query, Request
 
 from emo_core.api.conversations import send_message
 from emo_core.core.auth import current_user
+from emo_core.core.consent import chat_consent
 from emo_core.db.repositories import ensure_user
 from emo_core.schemas.chat import MessageCreate
 
@@ -21,6 +22,8 @@ async def config(request: Request, user_id: UUID = Depends(current_user)):
 
 @router.post(
     "/conversations/{conversation_id}/voice-messages",
+    summary="Отправить голосовое сообщение (GigaAM до 60 секунд)",
+    dependencies=[Depends(chat_consent)],
     openapi_extra={
         "requestBody": {
             "required": True,
@@ -35,13 +38,22 @@ async def voice_message(
     conversation_id: UUID,
     request: Request,
     client_message_id: UUID,
-    backend: Literal["deepgram", "gigaam"] = Query("deepgram"),
+    backend: Literal["deepgram", "gigaam"] | None = Query(
+        None, description="По умолчанию используется распознаватель из /voice/config."
+    ),
     external_audio_consent: bool = Query(False),
     user_id: UUID = Depends(current_user),
 ):
-    """Raw audio body, bounded before decoding. Scores can only come from server adapters."""
+    """Одно аудио в теле запроса. Для GigaAM допустимо до 60 секунд включительно.
+
+    Фактический предел задаёт backend_max_seconds из GET /voice/config.
+    При превышении сервер отвечает HTTP 422. Расшифровка сохраняется одной
+    репликой в истории чата и возвращается в user_message.content.
+    """
     service, sessions = request.app.state.voice, request.app.state.sessions
-    await service.authorize(sessions, user_id, conversation_id, backend, external_audio_consent)
+    backend = await service.authorize(
+        sessions, user_id, conversation_id, backend, external_audio_consent
+    )
     async with service.admission():
         data = await service.read(request)
         text, details = await service.prepare(

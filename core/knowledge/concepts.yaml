@@ -61,7 +61,8 @@ concepts:
   lab.first_visit_panel: {type: any, label: "Анализы первого визита"}
   screening.t1: {type: any, label: "Скрининг I триместра"}
   us.t2: {type: any, label: "УЗИ II триместра"}
-  lab.ogtt: {type: object, unit: mmol/L, convert: {mg/dL: 0.0555}, label: "ПГТТ 75 г (лаборатория, венозная плазма)",
+  # 1/18 сохраняет соответствие 126/180/153 мг/дл и 7,0/10,0/8,5 ммоль/л у границ WHO 2013.
+  lab.ogtt: {type: object, unit: mmol/L, convert: {mg/dL: 0.05555555555555555}, label: "ПГТТ 75 г (лаборатория, венозная плазма)",
              fields: {g0: {min: 1, max: 30}, g60: {min: 1, max: 40, required: false}, g120: {min: 1, max: 40, required: false}}}
   lab.rh_antibodies: {type: enum, values: [detected, not_detected], label: "Антирезусные антитела"}
   lab.gbs: {type: enum, values: [positive, negative], label: "Стрептококк группы B"}
@@ -75,26 +76,28 @@ concepts:
   form.calculate_epds: {type: form, form: calculate_epds, label: "Анкета EPDS"}
 
   # --- дневник симптомов (severity 1–3)
-  symptom.headache: {type: object, label: "Головная боль", fields: {severity: {min: 1, max: 3}}}
+  symptom.headache: {type: object, label: "Головная боль", fields: {severity: {type: integer, min: 1, max: 3}}}
   careplan.safety_resolution: {type: object, sources: [doctor], label: "Клиническое закрытие сигнала",
                                fields: {incident_id: {type: str}, action: {type: enum, values: [assessed, documented_outcome]}}}
   safety.epds_q10: {type: number, sources: [core], internal: true, label: "Пункт безопасности EPDS"}
+  safety.lab_critical: {type: bool, sources: [core], internal: true, label: "Критическая отметка лаборатории"}
   safety.movement_perception_established: {type: tri, sources: [core], internal: true, label: "Шевеления уже ощущались"}
   safety.movement_context_unknown: {type: tri, sources: [core], internal: true, label: "Контекст шевелений неизвестен"}
   symptom.reduced_fetal_movements: {type: object, label: "Снижение или исчезновение привычных шевелений плода",
-                                   fields: {severity: {min: 1, max: 3, required: false}, after_established: {type: bool, required: false}}}
+                                   fields: {severity: {type: integer, min: 1, max: 3, required: false}, after_established: {type: bool, required: false}}}
   symptom.vomiting: {type: object, label: "Рвота", fields: {episodes_last_24h: {type: integer, min: 0, max: 200, required: false},
                     cannot_keep_fluids: {type: bool, required: false}}}
   symptom.recent_weight_loss: {type: object, label: "Недавняя потеря массы",
                                fields: {kg_lost_in_last_10_days: {min: 0, max: 40}}}
-  symptom.lower_abdominal_pain: {type: object, label: "Боль внизу живота", fields: {severity: {min: 1, max: 3, required: false}}}
-  symptom.epigastric_pain: {type: object, label: "Боль в эпигастрии", fields: {severity: {min: 1, max: 3, required: false}}}
-  symptom.face_or_hand_swelling: {type: object, label: "Отёк лица или рук"}
+  symptom.lower_abdominal_pain: {type: object, label: "Боль внизу живота", fields: {severity: {type: integer, min: 1, max: 3, required: false}}}
+  symptom.epigastric_pain: {type: object, label: "Боль в эпигастрии", fields: {severity: {type: integer, min: 1, max: 3, required: false}}}
+  symptom.face_or_hand_swelling: {type: object, label: "Отёк лица или рук",
+                                  fields: {severity: {type: integer, min: 1, max: 3, required: false}}}
   symptom.fluid_leak: {type: object, label: "Водянистые выделения"}
   symptom.fever: {type: object, label: "Повышенная температура", fields: {temperature_c: {min: 30, max: 46}}}
-  symptom.nausea: {type: object, label: "Тошнота", fields: {severity: {min: 1, max: 3}}}
-  symptom.bleeding: {type: object, label: "Кровянистые выделения", fields: {severity: {min: 1, max: 3}}}
-  symptom.vision: {type: object, label: "Мушки/пелена перед глазами", fields: {severity: {min: 1, max: 3}}}
+  symptom.nausea: {type: object, label: "Тошнота", fields: {severity: {type: integer, min: 1, max: 3}}}
+  symptom.bleeding: {type: object, label: "Кровянистые выделения", fields: {severity: {type: integer, min: 1, max: 3}}}
+  symptom.vision: {type: object, label: "Мушки/пелена перед глазами", fields: {severity: {type: integer, min: 1, max: 3}}}
 
   # --- действия по таймлайну: отказ/перенос (item = id проверки) и задачи, добавленные врачом
   careplan.action: {type: object, label: "Действие по плану", sources: [doctor],
@@ -102,3 +105,11 @@ concepts:
                              reason: {type: str, required: false}, until: {type: date, required: false}}}
   careplan.custom: {type: object, label: "Задача врача", sources: [doctor],
                     fields: {id: {type: str}, title: {type: str}, from: {min: 0, max: 41}, to: {min: 0, max: 41}, satisfied_by: {type: str}}}
+
+  # Сам факт означает наличие симптома. Отсутствие записи не исключает его.
+  symptom.seizure: {type: object, label: "Судорожный приступ"}
+  symptom.loss_of_consciousness: {type: object, label: "Потеря сознания"}
+  symptom.chest_pain: {type: object, label: "Боль или сдавление в груди"}
+  symptom.severe_dyspnea: {type: object, label: "Выраженная нехватка воздуха, трудно говорить или дышать"}
+  symptom.unilateral_leg_pain_or_swelling: {type: object, label: "Новая боль или отёк одной ноги"}
+  symptom.regular_contractions: {type: object, label: "Регулярные схватки"}

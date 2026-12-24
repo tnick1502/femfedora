@@ -98,11 +98,14 @@ def plan_reasoning(ctx: dict, signals: ReasoningSignals | None = None,
     message_route = message_safety_route(signals)
     urgent = [a for a in alerts if a["level"] in ("emergency", "urgent")]
     ordered = sorted(alerts, key=lambda a: ALERT_PRIORITY[a["level"]])
-    prefix = list(dict.fromkeys([a["text"] for a in ordered] + [c["text"] for c in checks]))
+    # Keep pending measurements in the trace, never ask for them before urgent care.
+    prefix = list(dict.fromkeys(a["text"] for a in ordered if a in urgent)) if urgent else []
     if message_route == "urgent" and not urgent:
         prefix.insert(0, URGENT_MESSAGE_TEXT)
-    elif message_route == "recommend_professional":
-        prefix.append(PROFESSIONAL_MESSAGE_TEXT)
+    elif not urgent:
+        prefix = list(dict.fromkeys([a["text"] for a in ordered] + [c["text"] for c in checks]))
+        if message_route == "recommend_professional":
+            prefix.append(PROFESSIONAL_MESSAGE_TEXT)
     goal = signals.answer_goal if full else None
     direct = full and (signals.intent in ("medical", "information") or goal is not None)
     if urgent or message_route == "urgent":

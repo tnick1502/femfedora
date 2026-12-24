@@ -2,13 +2,13 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import Field
-from sqlalchemy import delete, select
+from sqlalchemy import delete, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from emo_core.core.auth import current_user
 from emo_core.db import models as m
 from emo_core.db.base import utcnow
-from emo_core.db.repositories import public, tenant_read_session, tenant_session
+from emo_core.db.repositories import deletion_session, public, tenant_read_session, tenant_session
 from emo_core.schemas.chat import FeedbackCreate, MemoryPatch
 from emo_core.schemas.user import (
     ContextSettings,
@@ -123,7 +123,8 @@ async def patch(
 
     Проверяет цель контекста по серверному бюджету, привязывает срок беременности
     к дате передачи и отмечает пользовательскую паузу отдельной причиной.
-    Выключение инициативных сообщений отменяет ожидающие задания.
+    Выключение инициативных сообщений отменяет ожидающие задания и push.
+    При отключении только push задания для чата остаются в силе.
     Недопустимый null или превышение бюджета возвращает HTTP 422.
     """
     obj = await session.get(m.UserSettings, user_id)
@@ -218,6 +219,16 @@ async def patch(
         )
         for job in jobs:
             job.status, job.last_error = "cancelled", "consent_disabled"
+    if changes.get("proactive_enabled") is False or changes.get("push_enabled") is False:
+        # Отзыв действует даже при повторном включении до следующего цикла worker.
+        await session.execute(
+            update(m.NotificationOutbox)
+            .where(
+                m.NotificationOutbox.user_id == user_id,
+                m.NotificationOutbox.status == "pending",
+            )
+            .values(status="cancelled", last_error="consent_disabled")
+        )
     await session.flush()
     return settings_view(obj, server)
 
@@ -314,7 +325,7 @@ async def feedback(
 async def remove_data(
     request: Request,
     user_id: UUID = Depends(current_user),
-    session: AsyncSession = Depends(tenant_session, scope="function"),
+    session: AsyncSession = Depends(deletion_session, scope="function"),
 ):
     # Delete dependents first; retain only a tombstone so a still-valid JWT cannot reactivate the profile.
     """Удаляет данные EMO владельца JWT и деактивирует профиль.
@@ -324,6 +335,7 @@ async def remove_data(
     Резервные копии этой операцией не удаляются.
     """
     for model in (
+        m.RemovedConversation,
         m.NotificationOutbox,
         m.SupportFeedback,
         m.PromptTrace,
@@ -342,7 +354,7 @@ async def remove_data(
         await session.execute(delete(model).where(model.user_id == user_id))
     user = await session.get(m.UserSettings, user_id)
     user.proactive_enabled = user.push_enabled = user.external_ai_consent = False
-    user.deleted_at = utcnow()
+    user.deleted_at = user.deleted_at or utcnow()
     user.pregnancy_id = user.gestational_week = user.birth_date = user.country_code = None
     user.gestational_week_recorded_at = user.estimated_due_date = user.pregnancy_outcome = None
     user.reproductive_stage = None

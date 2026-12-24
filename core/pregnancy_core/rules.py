@@ -3,11 +3,36 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime
 from hashlib import sha256
 import json
 from typing import Literal
 
 from .conditions import evaluate
+from .reasoning import ALERT_PRIORITY
+
+
+# Убираем менее срочную инструкцию только для тех же наблюдений.
+_SUPERSEDES = {
+    "rf.lab_critical": {"calc.anaemia_who"},
+    "rf.bp_severe": {"rf.bp_high_after_20w"},
+    "rf.heavy_bleeding": {"rf.bleeding"},
+    "rf.bp_neurological_emergency": {"rf.headache_after_20w", "rf.neurological_warning", "rf.bp_high_after_20w"},
+    "rf.bp_epigastric_emergency": {"rf.bp_high_after_20w", "rf.abdominal_pain_or_swelling",
+                                  "rf.severe_abdominal_pain_or_fluid"},
+    "rf.bleeding_with_severe_pain": {"rf.bleeding", "rf.heavy_bleeding", "rf.abdominal_pain_or_swelling",
+                                     "rf.severe_abdominal_pain_or_fluid"},
+    "rf.severe_abdominal_pain_or_fluid": {"rf.abdominal_pain_or_swelling"},
+    "rf.severe_swelling": {"rf.abdominal_pain_or_swelling"},
+    "rf.fever_urgent": {"rf.fever"},
+    "rf.reduced_fetal_movements": {"rf.fetal_movements_context"},
+    "rf.contractions_before_term": {"rf.contractions_at_term"},
+}
+
+
+def _superseded(rule_id, evidence, alerts, *, include_same=False):
+    return any((rule_id in _SUPERSEDES.get(other["rule_id"], ()) or (include_same and rule_id == other["rule_id"]))
+               and set(evidence) <= set(other["evidence"]) for other in alerts)
 
 
 @dataclass(frozen=True)
@@ -28,15 +53,26 @@ def consistency(kb, ctx) -> list[dict]:
 
 
 def alerts(kb, ctx, *, unresolved: list[UnresolvedAlert] | None = None) -> tuple[list[dict], list[dict]]:
-    """Return (fired alerts, pending checks).
+    """Return (alert candidates, pending checks).
 
     trigger must be True to consider the rule. Optional `when` confirms it:
     True -> alert, False -> nothing, unknown -> ask for the missing measurement.
     unresolved records input gaps that did not produce an alert or a pending check.
+    For selected single measurements, track_safety also accepts late imports as follow-ups.
     """
     fired, pending = [], []
     for rule in kb.alerts:
         trig = evaluate(rule["trigger"], ctx)
+        stale = False
+        if trig.value is not True and rule.get("followup_if_stale") and ctx.as_of is not None:
+            # При импорте истории смотрим только последний результат с обычным приоритетом источников.
+            # Старая проба или анкета не свидетельствует о состоянии пациентки прямо сейчас.
+            leaf = {k: v for k, v in rule["trigger"].items() if k != "within_hours"}
+            latest = evaluate(leaf, ctx)
+            if latest.value is True:
+                trig, stale = latest, True
+                if row := ctx.state["latest"].get(leaf["fact"]):
+                    trig.evidence = [row["obs_id"]]
         if trig.value is not True:
             if trig.value is None and unresolved is not None:
                 unresolved.append(UnresolvedAlert(rule["id"], rule["version"], "trigger", trig.unknown, trig.evidence))
@@ -45,6 +81,8 @@ def alerts(kb, ctx, *, unresolved: list[UnresolvedAlert] | None = None) -> tuple
         conf = evaluate(rule.get("when"), ctx, trigger_at=max(times, default=None))
         base = {"rule_id": rule.get("signal_id", rule["id"]), "version": rule["version"]}
         if conf.value is True:
+            if stale:
+                base["life_status"] = "needs_followup"
             fired.append({**base, "level": rule["level"], "text": rule["patient_text"],
                           "because": trig.because + conf.because,
                           "evidence": sorted(set(trig.evidence + conf.evidence)),
@@ -56,14 +94,8 @@ def alerts(kb, ctx, *, unresolved: list[UnresolvedAlert] | None = None) -> tuple
         elif conf.value is None and unresolved is not None:
             unresolved.append(UnresolvedAlert(rule["id"], rule["version"], "confirmation",
                                               conf.unknown, trig.evidence))
-    supersedes = {
-        "rf.bp_severe": {"rf.bp_high_after_20w"},
-        "rf.heavy_bleeding": {"rf.bleeding"},
-        "rf.bp_neurological_emergency": {"rf.headache_after_20w", "rf.neurological_warning"},
-    }
-    dominant = [a for a in fired if a["rule_id"] in supersedes]
-    fired = [a for a in fired if not any(a["rule_id"] in supersedes[b["rule_id"]]
-                                        and set(a["evidence"]) <= set(b["evidence"]) for b in dominant)]
+    fired = [a for a in fired if not _superseded(a["rule_id"], a["evidence"], fired)]
+    fired.sort(key=lambda a: ALERT_PRIORITY[a["level"]])
     pending = [p for p in pending if not any(p["rule_id"] == "rf.headache_after_20w" and
                                             set(p["evidence"]) <= set(a["evidence"]) and
                                             a["rule_id"] in ("rf.neurological_warning", "rf.bp_neurological_emergency")
@@ -83,16 +115,19 @@ def assess_symptoms(kb, ctx, fired: list[dict], typical: dict[str, str], pending
         for observation_id in entry["evidence"]:
             matched.setdefault(observation_id, []).append(entry["rule_id"])
     requested = {observation_id for entry in pending for observation_id in entry["evidence"]}
+    flagged = {o["concept"] for o in ctx.facts_prefix("symptom.") if o["id"] in matched}
     out = []
     for code, o in sorted(latest.items()):
         guide = kb.symptoms.get(code)
+        severity = (o["value"] or {}).get("severity")
+        # Предыдущие версии принимали и дробную тяжесть, несовместимую с моделью Symptom.
         row = {"code": code, "obs_id": o["id"], "reported_at": o["observed_at"].isoformat(),
-               "severity": (o["value"] or {}).get("severity")}
+               "severity": int(severity) if severity in (1, 2, 3) else None}
         if o["id"] in matched:
             row.update(assessment="red_flag", alerts=sorted(set(matched[o["id"]])))
             if guide:
                 row["guide_id"] = guide["id"]
-        elif o["id"] in requested:
+        elif o["id"] in requested or o["concept"] in flagged or severity == 3:
             row.update(assessment="discuss_with_doctor")
         elif guide is None:
             row.update(assessment="no_guide")
@@ -103,22 +138,47 @@ def assess_symptoms(kb, ctx, fired: list[dict], typical: dict[str, str], pending
     return out
 
 
-def track_safety(current, previous, facts):
+def track_safety(current, previous, facts, *, kb=None):
     """Keep unresolved incidents. Freshness changes the wording and current triage, never the resolution."""
     revisions = {f["id"]: sha256(json.dumps((f["concept"], f["value"], f["observed_at"].isoformat()),
                                            sort_keys=True).encode()).hexdigest()[:16] for f in facts}
-    resolved = {f["value"]["incident_id"] for f in facts if f["concept"] == "careplan.safety_resolution"}
-    live_rules = {(a["rule_id"], obs): a for a in current for obs in a["evidence"]}
+    observed = {f["id"]: f["observed_at"] for f in facts}
+    for f in facts:
+        if f["concept"] == "timeline.result" and (reported := f["value"].get("reported_at")):
+            observed[f["id"]] = max(observed[f["id"]], datetime.fromisoformat(reported))
+    reviewed_at = {f["value"]["incident_id"]: f["observed_at"] for f in facts
+                   if f["concept"] == "careplan.safety_resolution" and f["source"] == "doctor"}
+
+    def resolved(incident, refs):
+        return incident in reviewed_at and all(observed[obs] <= reviewed_at[incident] for obs in refs)
+
+    live_rules = {a["rule_id"]: a for a in current}
+    independent = {r.get("signal_id", r["id"]) for r in (kb.alerts if kb else ())
+                   if "when" not in r and "all" not in r["trigger"]}
+    bp_parts = {f["id"] for f in facts if f["concept"] == "timeline.result"
+                and f["value"]["code"].startswith("vital.")}
+    reviewed = []
     followups = []
     for alert in previous:
-        prior = alert.evidence_revisions
-        valid = {obs: rev for obs, rev in prior.items() if revisions.get(obs) == rev}
-        if not valid or not alert.incident_id:
+        prior = {obs: rev for obs, rev in alert.evidence_revisions.items() if revisions.get(obs) == rev}
+        if not prior or not alert.incident_id:
             continue
-        hits = [live_rules[alert.rule_id, obs] for obs in valid if (alert.rule_id, obs) in live_rules]
-        for hit in hits:
-            hit.setdefault("prior_incidents", []).append((alert.incident_id, set(prior.items())))
-        if not hits and alert.incident_id not in resolved:
+        if prior != alert.evidence_revisions:
+            # Отзыв одной из независимых записей сохраняет остальные. Один уцелевший
+            # компонент составного АД либо сочетания симптомов не подтверждает прежний вывод.
+            if alert.rule_id not in independent or prior.keys() & bp_parts:
+                continue
+            alert = alert.model_copy(update={"evidence": sorted(prior), "evidence_revisions": prior})
+        closed = resolved(alert.incident_id, prior)
+        if closed:
+            reviewed.append(alert.model_dump())
+        hit = live_rules.get(alert.rule_id)
+        if hit and prior.keys() & set(hit["evidence"]):
+            # Повторный сигнал с общими фактами обновляет открытый инцидент.
+            # После врачебного закрытия новое доказательство открывает другой инцидент.
+            if not closed or set(hit["evidence"]) <= prior.keys():
+                hit["incident_id"] = alert.incident_id
+        elif not closed and not _superseded(alert.rule_id, prior, current):
             followups.append(alert.model_copy(update={"life_status": "needs_followup"}).model_dump())
     active = []
     for alert in current:
@@ -127,9 +187,16 @@ def track_safety(current, previous, facts):
             continue
         refs = {obs: revisions[obs] for obs in alert["evidence"] if obs in revisions}
         digest = sha256(json.dumps([alert["rule_id"], sorted(refs.items())]).encode()).hexdigest()[:24]
-        incidents = alert.pop("prior_incidents", [])
-        incident = next((key for key, evidence in incidents if set(refs.items()) <= evidence), digest)
-        if incident not in resolved:
+        incident = alert.get("incident_id", digest)
+        if not resolved(incident, refs):
             alert.update(incident_id=incident, evidence_revisions=refs)
-            active.append(alert)
-    return active, followups
+            if alert.get("life_status") == "needs_followup":
+                followups.append(alert)
+            else:
+                active.append(alert)
+    # После исправления одного из повторных показаний может остаться только уже
+    # рассмотренное врачом. Результат не должен зависеть от порядка строк в БД.
+    def unreviewed(entries):
+        return [a for a in entries if not _superseded(a["rule_id"], a["evidence"], reviewed, include_same=True)]
+
+    return unreviewed(active), unreviewed(followups)

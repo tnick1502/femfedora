@@ -288,6 +288,14 @@ class ScreeningEngine:
         Commit и блокировка профиля остаются за вызывающей транзакцией.
         """
         is_new = body.attempt_id is None
+        if body.resume_in_progress and (
+            not is_new
+            or not body.client_request_id
+            or body.answers
+            or body.auxiliary_answers
+            or body.complete
+        ):
+            raise HTTPException(422, "Для продолжения нужен пустой старт с client_request_id")
         if (body.attempt_id and body.client_request_id) or (
             is_new and body.expected_revision is not None
         ):
@@ -356,6 +364,24 @@ class ScreeningEngine:
                 raise HTTPException(409, "Шкала снята с использования; доступна только история")
             if questionnaire.code not in STAGE_SCALES[perinatal.stage]:
                 raise HTTPException(409, "Шкала не применяется на текущем этапе")
+            if body.resume_in_progress:
+                # tenant_session удерживает FOR UPDATE на настройках владельца.
+                # Поиск и запись входят в ту же транзакцию даже с разными UUID запросов.
+                draft = await session.scalar(
+                    select(TestAttempt)
+                    .join(Questionnaire)
+                    .where(
+                        TestAttempt.user_id == user_id,
+                        Questionnaire.code == questionnaire.code,
+                        TestAttempt.status == "in_progress",
+                    )
+                    .order_by(TestAttempt.started_at.desc(), TestAttempt.id)
+                    .limit(1)
+                )
+                if draft is not None and same_assessment_episode(draft, settings):
+                    if draft.questionnaire_id != questionnaire.id:
+                        raise HTTPException(409, "Открыта другая редакция. Обновите список")
+                    return await self.detail(session, user_id, draft.id)
             attempt = TestAttempt(
                 user_id=user_id,
                 questionnaire_id=questionnaire.id,

@@ -15,15 +15,14 @@ import joblib
 import numpy as np
 import pandas as pd
 from catboost import CatBoostClassifier
-from lightgbm import LGBMClassifier, early_stopping
 from scipy.optimize import minimize_scalar
-from scipy.special import softmax
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, log_loss, roc_auc_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+from src.inference.ptb_contract import temperature_scale
 from src.data.preterm_cdc import BASE_FEATURES, FEATURES, OUT, SEED, load_year
 
 
@@ -96,6 +95,8 @@ def make_model(candidate: dict, iterations: int | None = None):
             LogisticRegression(C=candidate["C"], max_iter=250, solver="lbfgs", tol=1e-4),
         )
     if family == "lightgbm":
+        from lightgbm import LGBMClassifier
+
         return LGBMClassifier(
             objective="multiclass", num_class=N_CLASSES, n_estimators=iterations or 350,
             learning_rate=.05, num_leaves=candidate["num_leaves"],
@@ -123,6 +124,8 @@ def fit_model(candidate: dict, train: pd.DataFrame, validation: pd.DataFrame | N
     if validation is None or candidate["family"] == "logreg" or iterations is not None:
         model.fit(x_train, y_train)
     elif candidate["family"] == "lightgbm":
+        from lightgbm import early_stopping
+
         model.fit(x_train, y_train, eval_set=[(validation[features], validation.risk_band)],
                   eval_metric="multi_logloss", callbacks=[early_stopping(30, verbose=False)])
     else:
@@ -277,13 +280,6 @@ def run_importance(force: bool = False, repeats: int = 3) -> pd.DataFrame:
     result = pd.DataFrame(rows)
     result.to_csv(path, index=False)
     return result
-
-
-def temperature_scale(probabilities: np.ndarray, temperature: float) -> np.ndarray:
-    if temperature <= 0:
-        raise ValueError("Temperature must be positive")
-    logits = np.log(np.clip(probabilities, 1e-12, 1))
-    return softmax(logits / temperature, axis=1)
 
 
 def run_temporal(force: bool = False) -> tuple[pd.DataFrame, dict]:

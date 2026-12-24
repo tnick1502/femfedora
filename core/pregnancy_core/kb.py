@@ -13,11 +13,13 @@ from pathlib import Path
 
 import yaml
 
-from .conditions import leaves
+from .conditions import OPS, leaves
+from .ga import parse_ga
 
 # Производные и «движковые» значения: что из них считается и какие концепты для этого нужно собрать.
 DATING = ["dating.lmp", "dating.us", "dating.ivf", "dating.established"]
 DERIVED_DEPS = {
+    "derived.age_at_assessment": ["person.birth_date"], "derived.bmi_at_booking": ["person.height_cm", "weight"],
     "derived.age_at_edd": ["person.birth_date", *DATING], "derived.bmi_pre": ["person.height_cm", "pregnancy.weight_pre_kg"],
     "derived.dating_confidence": DATING, "ga.days": DATING, "ga.week": DATING, "ga.trimester": DATING,
 }
@@ -216,8 +218,22 @@ def _check_items(kb: KB) -> list[str]:
                     errors.append(f"{iid}: неизвестный концепт {name}")
                 elif fld and fld not in kb.concepts.get(name, {}).get("fields", {}):
                     errors.append(f"{iid}: у {name} нет поля {fld}")
-            errors += [f"{iid}: неизвестный симптом {x['symptom']}" for x in leaves(c, "symptom")
-                       if f"symptom.{x['symptom']}" not in kb.concepts]
+            for leaf in leaves(c, "symptom"):
+                name = f"symptom.{leaf['symptom']}"
+                if name not in kb.concepts:
+                    errors.append(f"{iid}: неизвестный симптом {leaf['symptom']}")
+                elif "field" in leaf and leaf["field"] not in kb.concepts[name].get("fields", {}):
+                    errors.append(f"{iid}: у {name} нет поля {leaf['field']}")
+                if "ga_at_report" in leaf:
+                    bounds = leaf["ga_at_report"]
+                    try:
+                        if (not isinstance(bounds, dict) or not bounds or not set(bounds) <= OPS.keys() - {"in"}
+                                or type(leaf.get("include_undated", False)) is not bool):
+                            raise ValueError
+                        for value in bounds.values():
+                            parse_ga(value)
+                    except ValueError:
+                        errors.append(f"{iid}: неверное условие срока ga_at_report")
         errors += [f"{iid}: неизвестный концепт {n}" for n in item.get("names", []) + item.get("facts", [])
                    if not kb.known(n)]
         if iid in kb.checks and not FRESH.match(str(item.get("fresh", "window"))):

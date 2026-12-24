@@ -9,6 +9,7 @@
   {fact: person.rh, known: true}
   {ga: {gte: 20w0d, lt: 37w0d}}
   {symptom: headache, within_days: 2, min_severity: 2}       отмечен в дневнике (не отмечен = False)
+  {symptom: regular_contractions, ga_at_report: {lt: 37w0d}, include_undated: true}
   {risk: score.pe_aspirin_factors, category_in: [HIGH]}
 Комбинаторы: {all: [...]}, {any: [...]}, {not: {...}}
 """
@@ -132,6 +133,10 @@ def _leaf(leaf: dict, ctx, trigger_at=None) -> Result:
         concept = f"symptom.{leaf['symptom']}"
         reports = (ctx.recent_hours(concept, leaf["within_hours"]) if "within_hours" in leaf
                    else ctx.recent(concept, leaf.get("within_days", 3)))
+        if "ga_at_report" in leaf:
+            bounds = {k: parse_ga(v) for k, v in leaf["ga_at_report"].items()}
+            reports = [r for r in reports if (leaf.get("include_undated", False) if r.get("ga_days") is None
+                                              else _cmp(r["ga_days"], bounds))]
         if "min_severity" in leaf:
             reports = [r for r in reports if (r["value"] or {}).get("severity", 0) >= leaf["min_severity"]]
         if "field" in leaf:

@@ -67,6 +67,14 @@ class UserSettings(Base):
     updated_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow, onupdate=utcnow)
 
 
+class RemovedConversation(Base):
+    __tablename__ = "emo_removed_conversations"
+    user_id: Mapped[UUID] = mapped_column(
+        Uuid, ForeignKey("emo_user_settings.user_id", ondelete="CASCADE"), primary_key=True
+    )
+    conversation_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+
+
 class Conversation(Identified, Tenant, Created, Base):
     __tablename__ = "emo_conversations"
     __table_args__ = (UniqueConstraint("id", "user_id"),)

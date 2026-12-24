@@ -14,7 +14,7 @@ COPY src/clinical_rules src/clinical_rules
 COPY core/pregnancy_core core/pregnancy_core
 COPY core/knowledge core/knowledge
 
-RUN useradd --system --uid 10001 femcore
+RUN chmod -R a+rX core src && useradd --system --uid 10001 femcore
 USER femcore
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')"

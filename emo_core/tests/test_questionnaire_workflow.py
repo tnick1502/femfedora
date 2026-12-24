@@ -195,6 +195,63 @@ async def test_start_idempotency_is_scoped_and_detects_key_reuse(client, auth):
     assert len(history) == 1
 
 
+async def test_resume_from_another_device_keeps_answers_and_completed_history(client, auth):
+    """Второй пустой старт продолжает черновик. Завершение открывает следующий цикл."""
+    first = await start(client, auth)
+    path = P + "/questionnaire-attempts"
+    saved = await client.patch(
+        path + "/" + first["id"],
+        headers=auth["anna"],
+        json={"expected_revision": 0, "answers": {"1": 1}},
+    )
+    request = {
+        "questionnaire_id": first["questionnaire_id"],
+        "client_request_id": str(uuid4()),
+        "resume_in_progress": True,
+    }
+    resumed = await client.post(path, headers=auth["anna"], json=request)
+    assert resumed.status_code == 200 and resumed.json() == saved.json()
+    other = await client.post(path, headers=auth["maria"], json=request)
+    assert other.json()["id"] != first["id"] and not other.json()["answers"]
+    for extra in ({"answers": {"1": 2}}, {"complete": True}, {"client_request_id": None}):
+        response = await client.post(path, headers=auth["anna"], json={**request, **extra})
+        assert response.status_code == 422
+    done = await client.post(
+        path + "/" + first["id"] + "/complete",
+        headers=auth["anna"],
+        json={"expected_revision": 1, "answers": minimum_answers("GAD7")},
+    )
+    assert done.status_code == 200
+    new = await client.post(
+        path, headers=auth["anna"], json={**request, "client_request_id": str(uuid4())}
+    )
+    assert new.json()["id"] != first["id"] and new.json()["revision"] == 0
+    for status, expected in (("completed", first["id"]), ("in_progress", new.json()["id"])):
+        page = await client.get(
+            path, headers=auth["anna"], params={"code": "GAD7", "status": status, "limit": 1}
+        )
+        assert [row["id"] for row in page.json()["items"]] == [expected]
+
+
+async def test_draft_precedes_more_than_one_page_of_other_scales(client, auth, sessions):
+    """Фильтр по коду применяется в БД до лимита, включая старые черновики."""
+    first = await start(client, auth)
+    other = await catalog(client, auth, "PHQ9")
+    async with sessions() as session, session.begin():
+        session.add_all(
+            QuestionnaireAttempt(user_id=UUID(first["user_id"]), questionnaire_id=UUID(other["id"]))
+            for _ in range(101)
+        )
+    path = P + "/questionnaire-attempts"
+    page = await client.get(path, headers=auth["anna"], params={"limit": 100})
+    assert len(page.json()["items"]) == 100
+    assert all(row["id"] != first["id"] for row in page.json()["items"])
+    filtered = path + "?code=GAD7&status=in_progress&limit=1"
+    found = await client.get(filtered, headers=auth["anna"])
+    assert [row["id"] for row in found.json()["items"]] == [first["id"]]
+    assert (await client.get(filtered, headers=auth["maria"])).json()["items"] == []
+
+
 async def test_resume_revision_validation_and_idempotent_completion(client, auth):
     """Проверяет продолжение черновика, ревизии, полноту ответов и повтор завершения."""
     a = await start(client, auth)

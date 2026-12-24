@@ -1,6 +1,15 @@
 # Правила согласованности данных. Сработавшее правило блокирует компоненты риска,
 # которые читают перечисленные концепты (MANUAL_REVIEW), вместо того чтобы считать по противоречивому входу.
 rules:
+  - id: dq.prior_live_birth_with_nulliparity
+    version: 1
+    status: draft
+    when:
+      all:
+        - {fact: anamnesis.nulliparous, eq: true}
+        - {fact: anamnesis.previous_live_births, gt: 0}
+    names: [anamnesis.previous_live_births, anamnesis.nulliparous]
+    text: "Указаны и предыдущие живорождения, и отсутствие родов. Уточните анамнез."
   - id: dq.prev_ptb_without_births
     version: 1
     status: draft

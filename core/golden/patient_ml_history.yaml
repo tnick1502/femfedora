@@ -1,0 +1,208 @@
+# Дополнительные вымышленные сведения к patient_cohort.yaml, только для проверок ML.
+# day — когда данные стали доступны ядру. crl — заключение раннего УЗИ по КТР,
+# в том числе из другой клиники. Отметку о визите или полном скрининге оно не заменяет.
+# Вес указан до беременности. В анамнез входят только предшествующие беременности.
+# Сведения, уже имеющиеся в исходной истории, здесь не дублируются.
+routine:
+  day: 56
+  crl: {exam_date: "2026-03-24", ga_days: 56}
+  pregnancy: {cigarettes_per_day_pre: 0}
+  anamnesis: {previous_terminations: 0, prev_preterm_birth: false, previous_cesarean: false}
+
+delayed-ogtt:
+  day: 196
+  # Анамнез и антропометрия уже известны. Самого отчёта ПГТТ до дня 198 нет.
+  resolved_data_gap: [196, 197]
+  crl: {exam_date: "2026-07-12", ga_days: 84}
+  person: {birth_date: "1993-02-11", height_cm: 161}
+  pregnancy: {weight_pre_kg: 74, plurality: 1, cigarettes_per_day_pre: 0}
+  anamnesis:
+    previous_live_births: 2
+    previous_terminations: 1
+    prev_preterm_birth: false
+    previous_cesarean: true
+    chronic_hypertension: false
+    pregestational_diabetes: false
+
+early-glucose:
+  day: 70
+  crl: {exam_date: "2026-07-21", ga_days: 70}
+  person: {birth_date: "1995-09-04", height_cm: 167}
+  pregnancy: {weight_pre_kg: 89, plurality: 1, cigarettes_per_day_pre: 0}
+  anamnesis:
+    previous_live_births: 0
+    previous_terminations: 0
+    prev_preterm_birth: false
+    previous_cesarean: false
+    chronic_hypertension: false
+    pregestational_diabetes: false
+
+anaemia:
+  day: 195
+  crl: {exam_date: "2026-06-05", ga_days: 84}
+  person: {birth_date: "1991-04-22", height_cm: 164}
+  pregnancy: {weight_pre_kg: 53.5, plurality: 1, cigarettes_per_day_pre: 3}
+  anamnesis:
+    previous_live_births: 3
+    previous_terminations: 1
+    prev_preterm_birth: true
+    previous_cesarean: false
+    chronic_hypertension: false
+    pregestational_diabetes: false
+
+correction:
+  day: 149
+  crl: {exam_date: "2026-08-29", ga_days: 84}
+  person: {birth_date: "1990-08-19", height_cm: 163}
+  pregnancy: {weight_pre_kg: 70, plurality: 1, cigarettes_per_day_pre: 0}
+  anamnesis:
+    previous_live_births: 1
+    previous_terminations: 0
+    prev_preterm_birth: false
+    previous_cesarean: true
+    chronic_hypertension: false
+    pregestational_diabetes: true
+
+rhd:
+  day: 63
+  crl: {exam_date: "2026-06-23", ga_days: 63}
+  person: {birth_date: "1997-11-12", height_cm: 173}
+  pregnancy: {weight_pre_kg: 66.5, plurality: 1, cigarettes_per_day_pre: 0}
+  anamnesis:
+    previous_live_births: 1
+    previous_terminations: 1
+    prev_preterm_birth: false
+    previous_cesarean: false
+    chronic_hypertension: false
+    pregestational_diabetes: false
+
+# Рост, дата рождения и остальной анамнез появляются только на первом приёме.
+hypertension:
+  day: 77
+  crl: {exam_date: "2026-07-21", ga_days: 77}
+  pregnancy: {weight_pre_kg: 66, plurality: 1, cigarettes_per_day_pre: 5}
+  anamnesis:
+    previous_live_births: 2
+    previous_terminations: 0
+    prev_preterm_birth: true
+    previous_cesarean: true
+    pregestational_diabetes: false
+
+# Датировки нет. Возраст на ПДР получить нельзя.
+undated:
+  day: 0
+  person: {birth_date: "1999-12-05", height_cm: 158}
+  pregnancy: {weight_pre_kg: 48, plurality: 1, cigarettes_per_day_pre: 0}
+  anamnesis:
+    previous_live_births: 0
+    previous_terminations: 1
+    prev_preterm_birth: false
+    previous_cesarean: false
+    chronic_hypertension: false
+    pregestational_diabetes: false
+
+loss:
+  day: 58
+  crl: {exam_date: "2026-10-17", ga_days: 58}
+  person: {birth_date: "2001-01-17", height_cm: 169}
+  pregnancy: {weight_pre_kg: 59, plurality: 1, cigarettes_per_day_pre: 0}
+  anamnesis:
+    previous_live_births: 0
+    previous_terminations: 0
+    prev_preterm_birth: false
+    previous_cesarean: false
+    chronic_hypertension: false
+    pregestational_diabetes: false
+
+twins:
+  day: 84
+  crl: {exam_date: "2026-07-21", ga_days: 84}
+  person: {birth_date: "1989-03-18", height_cm: 171}
+  pregnancy: {weight_pre_kg: 72, cigarettes_per_day_pre: 0}
+  anamnesis:
+    previous_live_births: 1
+    previous_terminations: 2
+    prev_preterm_birth: false
+    previous_cesarean: false
+    chronic_hypertension: false
+    pregestational_diabetes: false
+
+late-booking:
+  day: 215
+  crl: {exam_date: "2026-05-24", ga_days: 84}
+  person: {birth_date: "1987-05-01", height_cm: 162}
+  pregnancy: {weight_pre_kg: 79.5, plurality: 1, cigarettes_per_day_pre: 8}
+  anamnesis:
+    previous_live_births: 4
+    previous_terminations: 1
+    prev_preterm_birth: false
+    previous_cesarean: true
+    chronic_hypertension: false
+    pregestational_diabetes: false
+
+postpartum:
+  day: 273
+  crl: {exam_date: "2026-03-16", ga_days: 84}
+  person: {birth_date: "1998-06-16", height_cm: 165}
+  pregnancy: {weight_pre_kg: 57.5, plurality: 1, cigarettes_per_day_pre: 0}
+  anamnesis:
+    previous_live_births: 0
+    previous_terminations: 0
+    prev_preterm_birth: false
+    previous_cesarean: false
+    chronic_hypertension: false
+    pregestational_diabetes: false
+
+# Датировка остаётся по переносу, поздняя биометрия не влияет на ПДР.
+ivf:
+  day: 80
+  person: {birth_date: "1988-08-08", height_cm: 170}
+  pregnancy: {weight_pre_kg: 64, plurality: 1, cigarettes_per_day_pre: 0}
+  anamnesis:
+    previous_live_births: 0
+    previous_terminations: 2
+    prev_preterm_birth: false
+    previous_cesarean: false
+    chronic_hypertension: false
+    pregestational_diabetes: false
+
+# До решения врача в исходной истории срок остаётся спорным.
+dating-review:
+  day: 81
+  # К моменту подтверждения ПДР анамнез получен. На 81-м дне конфликт ещё открыт.
+  resolved_data_gap: [99]
+  person: {birth_date: "2002-10-12", height_cm: 176}
+  pregnancy: {weight_pre_kg: 61, plurality: 1, cigarettes_per_day_pre: 2}
+  anamnesis:
+    previous_live_births: 0
+    previous_terminations: 0
+    prev_preterm_birth: false
+    previous_cesarean: false
+    chronic_hypertension: false
+    pregestational_diabetes: false
+
+headache:
+  day: 203
+  crl: {exam_date: "2026-07-06", ga_days: 84}
+  person: {birth_date: "1994-12-27", height_cm: 155}
+  pregnancy: {weight_pre_kg: 68, plurality: 1, cigarettes_per_day_pre: 0}
+  anamnesis:
+    previous_live_births: 1
+    previous_terminations: 0
+    prev_preterm_birth: false
+    previous_cesarean: false
+    chronic_hypertension: false
+    pregestational_diabetes: false
+
+preterm:
+  day: 236
+  crl: {exam_date: "2026-06-01", ga_days: 84}
+  person: {birth_date: "2000-09-29", height_cm: 168}
+  pregnancy: {weight_pre_kg: 51, plurality: 1, cigarettes_per_day_pre: 6}
+  anamnesis:
+    previous_live_births: 0
+    previous_terminations: 0
+    prev_preterm_birth: false
+    previous_cesarean: false
+    chronic_hypertension: false
+    pregestational_diabetes: false

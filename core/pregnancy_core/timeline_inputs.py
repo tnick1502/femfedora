@@ -9,6 +9,7 @@ from typing import Annotated, Literal
 
 from pydantic import AwareDatetime, Field, JsonValue, StrictBool, StrictInt, StringConstraints, ValidationError
 
+from .ga import ga_on, local_date
 from .model import Model
 
 Identifier = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=160,
@@ -17,6 +18,29 @@ Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max
 Day = Annotated[StrictInt, Field(ge=0, le=293)]
 
 RHD_CODES = {"lab.rh_d", "partner.rh_d", "lab.fetal_rhd"}
+
+
+def clinical_history(facts, *, edd: date | None, tz: str):
+    """Keep clinician-confirmed positive history and multiples until a clinician revises them.
+
+    Both projections consume the same chronologically ordered journal. A later
+    self-report can add a risk factor, but cannot clear a confirmed one.
+    """
+    protected = set()
+    for fact in facts:
+        concept, value = fact["concept"], fact["value"]
+        # A previous gestation's count cannot establish or protect this episode's plurality.
+        if concept == "pregnancy.plurality" and edd and ga_on(edd, local_date(fact["observed_at"], tz)) < 0:
+            continue
+        if concept.startswith("anamnesis.") or concept == "pregnancy.plurality":
+            if fact["source"] == "doctor":
+                if value is True or (concept == "pregnancy.plurality" and value > 1):
+                    protected.add(concept)
+                else:
+                    protected.discard(concept)
+            elif concept in protected:
+                continue
+        yield fact
 
 
 class EpisodePayload(Model):
@@ -127,6 +151,10 @@ def _validate_result(row: Result, catalog: dict, source: str) -> None:
         raise ValueError("код результата отсутствует в каталоге таймлайна")
     if source == "lab" and not row.code.startswith("lab."):
         raise ValueError("лабораторный источник записывает результаты lab.*")
+    if any(type(row.metadata.get(k, False)) is not bool for k in ("critical", "abnormal")):
+        raise ValueError("лабораторные отметки critical и abnormal должны быть логическими значениями")
+    if row.code in ("proc.us_t3", "proc.doppler") and type(row.metadata.get("uteroplacental_doppler", False)) is not bool:
+        raise ValueError("uteroplacental_doppler должен быть логическим значением")
     if row.code in RHD_CODES and row.value not in (None, "positive", "negative", "unknown"):
         raise ValueError("неизвестное значение RhD")
     if row.code == "lab.anti_rh_antibodies" and row.value not in (None, "detected", "not_detected", "unknown"):
@@ -134,6 +162,12 @@ def _validate_result(row: Result, catalog: dict, source: str) -> None:
     if code["type"] == "quantity" and row.value is not None and row.value != "unknown":
         if type(row.value) not in (int, float) or not _finite(row.value) or row.unit != code["canonical_unit"]:
             raise ValueError(f"ожидается конечное число в единице {code['canonical_unit']}")
+        if row.value < 0 or (row.code == "lab.glucose_fasting_venous" and row.value == 0):
+            raise ValueError("недопустимое значение измерения")
+    if row.code in ("lab.papp_a_mom", "lab.free_bhcg_mom") and row.value not in (None, "unknown"):
+        if (type(row.value) not in (int, float) or not _finite(row.value) or row.value <= 0
+                or row.unit not in (None, "MoM", "1")):
+            raise ValueError("ожидается положительное численное значение MoM")
     if row.code == "lab.gbs" and row.value not in (None, "positive", "negative", "unknown"):
         raise ValueError("ожидается результат GBS positive/negative/unknown")
     if row.code == "lab.abo_group" and row.value not in (None, "O", "A", "B", "AB", "unknown"):

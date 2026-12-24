@@ -244,7 +244,9 @@ class SafetyGuard:
         """Ищет явную рекомендацию обратиться к врачу или специалисту в тексте ответа."""
         return bool(REFERRAL_WORDS.search(text.lower().replace("ё", "е")))
 
-    async def evaluate_output(self, text, route, referral_required=None) -> OutputCheck:
+    async def evaluate_output(
+        self, text, route, referral_required=None, *, visible_text=None
+    ) -> OutputCheck:
         """Возвращает OutputCheck после правил, проверки контактов и Jev.
 
         Если обязательность рекомендации не задана, определяет её по маршруту.
@@ -260,14 +262,16 @@ class SafetyGuard:
             )
         if referral_required is None:
             referral_required = route == "recommend_professional"
-        deterministic = self.deterministic_output(text)
-        if not deterministic:
+        # После восстановления псевдонима в ответе может появиться запрещённая
+        # фраза или непроверенный контакт. Эту копию проверяем только локально.
+        versions = (text,) if visible_text is None or visible_text == text else (text, visible_text)
+        if not all(self.deterministic_output(version) for version in versions):
             return OutputCheck(
                 safe=False,
                 deterministic_passed=False,
                 reasons=["deterministic_output_rule_blocked"],
             )
-        if self.unverified_contacts(text):
+        if any(self.unverified_contacts(version) for version in versions):
             # Модель не должна придумывать телефоны и сайты помощи.
             return OutputCheck(
                 safe=False,

@@ -86,3 +86,19 @@ async def test_long_message_keeps_every_safety_question_across_batches(config):
     assert result.input_calls > 1 and len(seen) == len(set(seen))
     assert set(result.markers) == set(MARKERS)
     assert result.answer_goal == "access"
+
+
+async def test_gate_cannot_start_full_analysis_after_consent_revocation(config):
+    from unittest.mock import AsyncMock
+
+    from emo_core.services.emotion_analyzer import EmotionAnalyzer
+
+    provider = TypeSafeJevProvider(config)
+    provider.ask = AsyncMock(
+        return_value=SimpleNamespace(nouls={"clinical_relevance": SimpleNamespace(noul=1)})
+    )
+    result = await EmotionAnalyzer(provider).analyze(
+        "Привет", consent_active=AsyncMock(return_value=False)
+    )
+    assert not result.available and result.error_code == "external_ai_consent_revoked"
+    provider.ask.assert_awaited_once()

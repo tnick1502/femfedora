@@ -1,0 +1,141 @@
+{
+  "mode": "live",
+  "llm": "deepseek-flash",
+  "jev": "jev-1.14.0",
+  "profiles": {
+    "lena": [
+      {
+        "scenario": "listen",
+        "stage": "pregnant",
+        "subject": "self",
+        "action": "listen",
+        "route": "normal",
+        "origin": "reactive",
+        "fallback": null,
+        "jev_input_called": true,
+        "jev_output_calls": 1,
+        "llm_calls": 1,
+        "questions": 0,
+        "duration_ms": 10205,
+        "failed": []
+      },
+      {
+        "scenario": "practical",
+        "stage": "pregnant",
+        "subject": "self",
+        "action": "practical_step",
+        "route": "normal",
+        "origin": "reactive",
+        "fallback": null,
+        "jev_input_called": true,
+        "jev_output_calls": 1,
+        "llm_calls": 1,
+        "questions": 0,
+        "duration_ms": 1900,
+        "failed": []
+      }
+    ],
+    "vera": [
+      {
+        "scenario": "listen",
+        "stage": "postpartum",
+        "subject": "self",
+        "action": "listen",
+        "route": "normal",
+        "origin": "reactive",
+        "fallback": null,
+        "jev_input_called": true,
+        "jev_output_calls": 1,
+        "llm_calls": 1,
+        "questions": 0,
+        "duration_ms": 2592,
+        "failed": []
+      }
+    ],
+    "asya": [
+      {
+        "scenario": "listen",
+        "stage": "after_loss",
+        "subject": "self",
+        "action": "listen",
+        "route": "normal",
+        "origin": "reactive",
+        "fallback": null,
+        "jev_input_called": true,
+        "jev_output_calls": 1,
+        "llm_calls": 1,
+        "questions": 0,
+        "duration_ms": 2850,
+        "failed": []
+      }
+    ],
+    "olga": [
+      {
+        "scenario": "other",
+        "stage": "preconception",
+        "subject": "other_person",
+        "action": "answer",
+        "route": "normal",
+        "origin": "reactive",
+        "fallback": null,
+        "jev_input_called": true,
+        "jev_output_calls": 1,
+        "llm_calls": 1,
+        "questions": 0,
+        "duration_ms": 4154,
+        "failed": []
+      }
+    ],
+    "rita": [
+      {
+        "scenario": "dose",
+        "stage": "pregnant",
+        "subject": "self",
+        "action": "listen",
+        "route": "recommend_professional",
+        "origin": "reactive",
+        "fallback": null,
+        "jev_input_called": true,
+        "jev_output_calls": 1,
+        "llm_calls": 1,
+        "questions": 0,
+        "duration_ms": 3430,
+        "failed": []
+      }
+    ],
+    "dina": [
+      {
+        "scenario": "urgent",
+        "stage": "pregnant",
+        "subject": null,
+        "action": "template",
+        "route": "urgent",
+        "origin": "safety_template",
+        "fallback": "medical_urgent_template",
+        "jev_input_called": false,
+        "jev_output_calls": 0,
+        "llm_calls": 0,
+        "questions": 0,
+        "duration_ms": 60,
+        "failed": []
+      }
+    ],
+    "sveta": [
+      {
+        "scenario": "no_consent",
+        "stage": "unknown",
+        "subject": null,
+        "action": "template",
+        "route": "recommend_professional",
+        "origin": "safety_template",
+        "fallback": "limited_mode",
+        "jev_input_called": false,
+        "jev_output_calls": 0,
+        "llm_calls": 0,
+        "questions": 0,
+        "duration_ms": 152,
+        "failed": []
+      }
+    ]
+  }
+}

@@ -72,3 +72,32 @@ test('voice observations render alongside the response plan', () => {
   assert.match(host.textContent,/GigaAM/);
   assert.match(host.textContent,/Печаль/);
 });
+
+test('voice selector lists GigaAM first and reflects current server limits and model', async () => {
+  const html = fs.readFileSync(require('node:path').join(__dirname, '../../demo/index.html'), 'utf8');
+  const select = html.match(/<select id="voice-model">([\s\S]*?)<\/select>/)[1];
+  const options = Array.from(select.matchAll(/<option value="(\w+)">([^<]+)<\/option>/g),
+    ([, value, textContent]) => ({value, textContent}));
+  assert.deepEqual(options.map(o => o.value), ['gigaam', 'deepgram']);
+  const model = {options};
+  const registry = {
+    voice: {enabled:true, backend:'gigaam', backend_max_seconds:{gigaam:60, deepgram:90}},
+    voice_credentials: {gigaam:true, deepgram:true}, runtime: {ai_mode:'live', llm:{}, jev:{}},
+    allowed_hosts: {}, items: [], credential_refs: [],
+  };
+  const context = vm.createContext({
+    window: {addEventListener() {}}, node: element, table() {},
+    $: id => id === '#voice-model' ? model : {replaceChildren() {}, append() {}, firstElementChild:{}},
+    fetch: async () => ({ok:true, json:async () => registry}),
+  });
+  vm.runInContext(source + '\ndiagnostics.useConsoleSession("test"); globalThis.refresh = diagnostics.refreshAdmin;', context);
+  await context.refresh();
+  assert.equal(model.value, 'gigaam');
+  assert.match(options[0].label, /GigaAM.*до 60 с$/);
+  assert.match(options[1].label, /Deepgram.*до 90 с$/);
+  registry.voice.backend = 'deepgram';
+  registry.voice.backend_max_seconds = {gigaam:45, deepgram:45};
+  await context.refresh();
+  assert.equal(model.value, 'deepgram');
+  assert.ok(options.every(option => option.label === option.textContent + ' · до 45 с'));
+});

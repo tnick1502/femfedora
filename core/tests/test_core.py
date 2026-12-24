@@ -230,7 +230,11 @@ def test_contradiction_blocks_model(env):
 def test_shadow_model_runs_but_is_never_shown(env):
     core, clock, calls = env
     pid = new_pregnancy(core, clock)
-    assert calls and card(core, pid, "ml.preterm_woman").status == "OK"
+    assert not calls and card(core, pid, "ml.preterm_woman").status == "INSUFFICIENT_DATA"
+    core.ingest(pid, [obs("dating.established", {"established_on": "2026-10-10", "edd": "2027-02-24"},
+                          clock, "confirmed-date", source="doctor")])
+    assert not calls
+    assert card(core, pid, "ml.preterm_woman").status == "OK" and calls
     assert "ml.preterm_woman" not in core.get_context(pid)["context_md"]
     assert "ml.preterm_woman" not in str(core.get_patient_view(pid))
 

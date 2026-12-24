@@ -291,7 +291,10 @@
         <form id="voice-runtime-form" class="panel">
           <h2>Голос и распознавание речи</h2>
           <label class="switch"><input id="voice-global-enabled" type="checkbox"><span>Разрешить голосовой режим на сервере</span></label>
-          <label>Распознаватель речи<select id="voice-model"><option value="deepgram">Deepgram Nova-3 · облако · до 90 с</option><option value="gigaam">GigaAM v3 · сервер EMO · до 25 с</option></select></label>
+          <label>Распознаватель речи<select id="voice-model">
+            <option value="gigaam">GigaAM v3 · сервер EMO</option>
+            <option value="deepgram">Deepgram Nova-3 · облако</option>
+          </select></label>
           <ul id="voice-provider-status" class="status-list" aria-label="Готовность голосовых сервисов"></ul>
           <p class="hint">Ключи Deepgram и Behavioral Signals задаются в .env; их значения не передаются браузеру. Внешние запросы выполняются только в Live и с согласиями профиля. Выбор применяется к новым записям всех профилей.</p>
           <div class="actions"><button>Применить голосовые настройки</button></div>

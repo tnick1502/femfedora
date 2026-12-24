@@ -30,8 +30,10 @@ from emo_core.db.base import utcnow
 from emo_core.db.session import Session, engine
 from emo_core.providers.factory import providers
 from emo_core.schemas.user import StrictModel
-from emo_core.services.policies import policy
+from emo_core.services.pilot_release import verify_pilot, verify_registry
+from emo_core.services.policies import require_approved_safety
 from emo_core.services.proactive_engine import ProactiveMessagingEngine
+from emo_core.services.readiness import ready
 
 
 class DemoLogin(StrictModel):
@@ -63,24 +65,16 @@ def create_app(config=None, sessions=None, llm=None, jev=None):
     """
     config = config or get_settings()
     configure_logging(config.log_level)
-    if config.app_env == "production":
-        safety_policy = policy(config, "safety_rules.yaml")
-        if not all(
-            (
-                safety_policy.get("clinical_review_status") == "approved",
-                safety_policy.get("reviewed_by"),
-                safety_policy.get("approval_reference"),
-            )
-        ):
-            raise ValueError(
-                "Production requires a documented approval of safety templates and routing policy"
-            )
+    verify_pilot(config)
+    require_approved_safety(config)
 
     @asynccontextmanager
     async def lifespan(app):
         """Проверяет соединение с БД при старте и освобождает собственный пул при завершении."""
         async with app.state.sessions() as session:
             await session.execute(text("SELECT 1"))
+            if config.pilot_release:
+                await verify_registry(session)
         yield
         if sessions is None:
             await engine.dispose()
@@ -161,7 +155,25 @@ def create_app(config=None, sessions=None, llm=None, jev=None):
         """Проверяет доступность БД запросом SELECT 1 и возвращает status=ok."""
         async with app.state.sessions() as session:
             await session.execute(text("SELECT 1"))
+        if config.pilot_release:
+            return {
+                "status": "ok",
+                "pilot_release": config.pilot_release,
+                "clinical_approval": False,
+            }
         return {"status": "ok"}
+
+    @app.get("/ready", responses={503: {"description": "Сервис пока не готов"}})
+    async def readiness():
+        """Проверяет схему и модели без выдачи настроек, исключений или пользовательских данных."""
+        try:
+            async with asyncio.timeout(2):
+                if await ready(app.state):
+                    return {"status": "ok"}
+        except Exception:
+            # Не раскрываем наружу состояние БД, пути к весам или причину ошибки ключей.
+            pass
+        return JSONResponse(status_code=503, content={"status": "unavailable"})
 
     @app.get("/demo/config")
     async def demo_config():
@@ -178,7 +190,7 @@ def create_app(config=None, sessions=None, llm=None, jev=None):
         """Проверяет логин и пароль консоли, возвращает токен её сессии."""
         return console_login(request, body.login, body.password)
 
-    if config.app_env in ("development", "test"):
+    if config.app_env in ("development", "test") and not config.pilot_release:
 
         @app.post("/dev/token", dependencies=[Depends(console_session)])
         async def login(body: DemoLogin):

@@ -6,11 +6,11 @@ const vm = require('node:vm');
 const source = fs.readFileSync(require('node:path').join(__dirname, '../../demo/voice.js'), 'utf8');
 const flush = () => new Promise(resolve => setImmediate(resolve));
 
-function setup({backend = 'deepgram', consent = true, failOnce = false, getUserMedia} = {}) {
+function setup({backend = 'gigaam', consent = true, failOnce = false, getUserMedia, decode} = {}) {
   const elements = new Map(), errors = [], requests = [], stopped = [], urls = [];
   const state = {ready: true, busy: false, epoch: 1, cid: 'conversation-a'};
-  const caps = {enabled: true, backend, external_audio_consent: consent, user_ai_consent: consent, backends: {deepgram: true, gigaam: true}, behavioral_signals: true, max_seconds: 90, backend_max_seconds: {deepgram:90, gigaam:25}, max_bytes: 8388608};
-  let now = 1000;
+  const caps = {enabled: true, backend, external_audio_consent: consent, user_ai_consent: consent, backends: {deepgram: true, gigaam: true}, behavioral_signals: true, max_seconds: 90, backend_max_seconds: {deepgram:90, gigaam:60}, max_bytes: 8388608};
+  let now = 1000, tick = null, cutoff = null;
   class FakeDate extends Date { static now() { return now; } }
   const el = name => {
     if (!elements.has(name)) elements.set(name, {value: '', checked: false, hidden: false, disabled: false,
@@ -20,9 +20,10 @@ function setup({backend = 'deepgram', consent = true, failOnce = false, getUserM
     return elements.get(name);
   };
   const track = () => ({getTracks: () => [{stop: () => stopped.push(true)}]});
+  const recorders = [];
   class Recorder {
     static isTypeSupported() { return true; }
-    constructor(stream, options) { this.mimeType = options.mimeType; this.state = 'inactive'; }
+    constructor(stream, options) { recorders.push(this); this.mimeType = options.mimeType; this.state = 'inactive'; }
     start() { this.state = 'recording'; }
     stop() {
       this.state = 'inactive';
@@ -32,14 +33,24 @@ function setup({backend = 'deepgram', consent = true, failOnce = false, getUserM
       });
     }
   }
+  class Decoder {
+    constructor(channels, length, rate) { assert.equal(rate, 16000); }
+    async decodeAudioData(data) {
+      if (decode) return decode(data);
+      return decoded(60);
+    }
+  }
   const context = vm.createContext({
     document: {getElementById: id => el(id.replace('voice-', '')), addEventListener() {}},
-    window: {isSecureContext: true, MediaRecorder: Recorder, addEventListener() {}},
+    window: {isSecureContext: true, MediaRecorder: Recorder, OfflineAudioContext: Decoder, addEventListener() {}},
     navigator: {mediaDevices: {getUserMedia: getUserMedia || (async () => track())}},
     MediaRecorder: Recorder, Blob, URLSearchParams, Date: FakeDate, crypto: require('node:crypto').webcrypto,
     URL: {createObjectURL: () => 'blob:test', revokeObjectURL: value => urls.push(value)},
     localStorage: {getItem() { return null; }, setItem() {}},
-    setInterval: () => 1, clearInterval() {},
+    setInterval(callback) { tick = callback; return 1; }, clearInterval() { tick = null; },
+    performance: {now: () => now},
+    setTimeout(callback, ms) { cutoff = {callback, at: now + ms}; return 2; },
+    clearTimeout() { cutoff = null; },
   });
   vm.runInContext(source + '\nglobalThis.client = voice;', context);
   const client = context.client;
@@ -59,7 +70,19 @@ function setup({backend = 'deepgram', consent = true, failOnce = false, getUserM
     },
   };
   client.init(hooks);
-  return {client, el, state, errors, requests, stopped, urls, track, caps, hooks, advance: value => {now += value;}};
+  return {
+    client, el, state, errors, requests, stopped, urls, track, caps, hooks, recorders,
+    get cutoff() { return cutoff; },
+    advance(value, interval = true) {
+      now += value;
+      if (cutoff && now >= cutoff.at) cutoff.callback();
+      if (interval) tick?.();
+    },
+  };
+}
+
+function decoded(seconds, samples = new Float32Array(seconds * 16000)) {
+  return {sampleRate: 16000, numberOfChannels: 1, length: samples.length, getChannelData: () => samples};
 }
 
 async function record(fixture) {
@@ -86,6 +109,24 @@ test('a failed send retains the same blob and idempotency key for retry', async 
   assert.equal(f.requests[0].options.headers['Content-Type'], 'audio/webm;codecs=opus');
   assert.equal(f.el('draft').hidden, true);
   assert.equal(f.urls.length, 1);
+});
+
+test('a stale voice retry stays playable without offering an endless resend loop', async () => {
+  const f = setup();
+  await record(f);
+  let attempts = 0;
+  f.hooks.api = async () => {
+    attempts++;
+    throw Object.assign(Error('saved'), {status: 409, detail: {code: 'message_outdated'}});
+  };
+  await f.el('send').onclick();
+  assert.equal(f.el('send').disabled, true);
+  assert.equal(f.el('play').disabled, false);
+  assert.match(f.el('status').textContent, /Расшифровка уже в чате/);
+  await f.el('send').onclick();
+  assert.equal(attempts, 1);
+  f.el('cancel').onclick();
+  assert.equal(f.client.hasDraft, false);
 });
 
 test('reset after a profile change releases audio and cannot send the old draft', async () => {
@@ -116,7 +157,7 @@ test('a late microphone permission grant cannot attach to another profile', asyn
 });
 
 test('Deepgram requires explicit audio consent before opening the microphone', async () => {
-  const f = setup({consent: false});
+  const f = setup({backend: 'deepgram', consent: false});
   await f.client.refresh(); await f.el('record').onclick();
   assert.equal(f.client.active, false);
   assert.match(f.errors[0], /разреши внешнюю обработку/);
@@ -124,13 +165,135 @@ test('Deepgram requires explicit audio consent before opening the microphone', a
 });
 
 test('GigaAM can send a recording without external audio consent', async () => {
-  const f = setup({backend: 'gigaam', consent: false});
+  const f = setup({consent: false});
   await f.client.refresh();
-  assert.match(f.el('record').title, /25 сек/);
+  assert.match(f.el('record').title, /59,9 сек/);
   await record(f); await f.el('send').onclick();
   assert.equal(f.requests.length, 1);
   assert.match(f.requests[0].path, /backend=gigaam/);
   assert.match(f.requests[0].path, /external_audio_consent=false/);
+});
+
+test('a minute-long GigaAM recording stays one draft when the next backend changes', async () => {
+  const f = setup();
+  await f.client.refresh(); await f.el('record').onclick();
+  f.advance(30000);
+  assert.equal(f.el('time').textContent, '0:30 / 0:59,9');
+  f.caps.backend = 'deepgram';
+  await f.client.refresh(); f.advance(28000);
+  assert.equal(f.client.active, true);
+  assert.equal(f.el('time').textContent, '0:58 / 0:59,9');
+  assert.equal(f.el('time').dataset.ending, 'true');
+  f.advance(1899);
+  assert.equal(f.el('time').textContent, '0:59,8 / 0:59,9');
+  assert.equal(f.client.active, true);
+  f.advance(1, false); await flush(); // Независимый от отрисовки таймера автостоп.
+  assert.equal(f.client.active, false);
+  assert.equal(f.client.hasDraft, true);
+  assert.match(f.el('status').textContent, /предел 59,9 сек/);
+  assert.equal(f.el('time').textContent, '0:59,9');
+  assert.equal(f.stopped.length, 1);
+  assert.equal(f.cutoff, null);
+  assert.equal(f.requests.length, 0);
+  await f.el('send').onclick();
+  assert.equal(f.requests.length, 1);
+  assert.match(f.requests[0].path, /backend=gigaam/);
+  assert.match(f.el('record').title, /90 сек/);
+  await record(f); await f.el('send').onclick();
+  assert.match(f.requests[1].path, /backend=deepgram/);
+});
+
+test('a late timer trims actual PCM to 59.9 s and keeps the final MediaRecorder chunk', async () => {
+  const f = setup({decode: buffer => {
+    assert.equal(new TextDecoder().decode(buffer), 'start-audio');
+    const samples = new Float32Array(65 * 16000);
+    samples[958399] = 0.5;
+    samples[958400] = -1;
+    return decoded(65, samples);
+  }});
+  await f.client.refresh(); await f.el('record').onclick();
+  f.recorders[0].ondataavailable({data: new Blob(['start-'])});
+  f.advance(65000); await flush();
+  assert.equal(f.client.active, false);
+  assert.equal(f.client.hasDraft, true);
+  assert.equal(f.requests.length, 0);
+  assert.equal(f.stopped.length, 1);
+  await f.el('send').onclick();
+  const {headers, body} = f.requests[0].options;
+  assert.equal(headers['Content-Type'], 'audio/wav');
+  const wav = Buffer.from(await body.arrayBuffer());
+  assert.equal(wav.toString('ascii', 0, 4), 'RIFF');
+  assert.equal(wav.readUInt32LE(4), wav.length - 8);
+  assert.equal(wav.toString('ascii', 8, 16), 'WAVEfmt ');
+  assert.equal(wav.readUInt16LE(22), 1);
+  assert.equal(wav.readUInt32LE(24), 16000);
+  assert.equal(wav.readUInt16LE(34), 16);
+  assert.equal(wav.toString('ascii', 36, 40), 'data');
+  assert.equal(wav.readUInt32LE(40), 958400 * 2);
+  assert.equal(wav.length, 44 + 958400 * 2);
+  assert.equal(wav.readInt16LE(wav.length - 2), 16384);
+});
+
+test('new profile recording survives completion of a cancelled duration check', async () => {
+  let finish;
+  const f = setup({decode: () => new Promise(resolve => {finish = resolve;})});
+  await f.client.refresh(); await f.el('record').onclick();
+  f.advance(59900); await flush();
+  assert.equal(f.stopped.length, 1);
+  assert.equal(f.client.hasDraft, false);
+  assert.equal(f.el('send').hidden, true);
+  f.client.reset(); f.state.epoch++; f.state.cid = 'another';
+  await f.client.refresh(); await f.el('record').onclick();
+  finish(decoded(61)); await flush();
+  assert.equal(f.client.active, true);
+  assert.equal(f.client.hasDraft, false);
+  assert.equal(f.stopped.length, 1);
+  assert.ok(f.cutoff);
+  f.client.reset();
+  assert.equal(f.stopped.length, 2);
+  assert.equal(f.cutoff, null);
+});
+
+test('decoding failure and oversized clipped WAV cannot be sent', async () => {
+  for (const [options, expected] of [
+    [{decode: () => {throw Error('private failure');}}, /не смог проверить длительность/],
+    [{}, /слишком большая/],
+  ]) {
+    const f = setup(options);
+    f.caps.max_bytes = 1024;
+    await f.client.refresh(); await f.el('record').onclick();
+    f.advance(59900); await flush();
+    assert.equal(f.client.active, false);
+    assert.equal(f.client.hasDraft, false);
+    assert.match(f.errors[0], expected);
+    assert.equal(f.stopped.length, 1);
+    await f.el('send').onclick();
+    assert.equal(f.requests.length, 0);
+  }
+});
+
+test('a stricter GigaAM upload limit also applies to the automatic stop', async () => {
+  const f = setup();
+  f.caps.backend_max_seconds.gigaam = 30;
+  await f.client.refresh(); await f.el('record').onclick();
+  f.advance(29800);
+  assert.equal(f.client.active, true);
+  f.advance(100); await flush();
+  assert.equal(f.el('time').textContent, '0:29,9');
+  await f.el('send').onclick();
+  assert.equal(f.requests[0].options.body.size, 44 + 29900 * 32);
+});
+
+test('Deepgram retains its guard and uses original audio without conversion', async () => {
+  const f = setup({backend: 'deepgram', decode: () => {throw Error();}});
+  await f.client.refresh(); await f.el('record').onclick();
+  f.advance(60000);
+  assert.equal(f.client.active, true);
+  assert.equal(f.el('time').textContent, '1:00 / 1:30');
+  f.advance(29000); await flush();
+  assert.equal(f.client.active, false);
+  await f.el('send').onclick();
+  assert.equal(f.requests[0].options.body.type, 'audio/webm;codecs=opus');
 });
 
 const pointer = {button: 0, isPrimary: true, pointerId: 7, preventDefault() {}};
@@ -173,7 +336,7 @@ test('a recording shorter than a second is dropped with an explanation instead o
 });
 
 test('an unconfigured recogniser explains itself instead of a silently disabled button', async () => {
-  const f = setup(); f.caps.backends.deepgram = false; await f.client.refresh();
+  const f = setup(); f.caps.backends.gigaam = false; await f.client.refresh();
   assert.equal(f.el('record').hidden, false); assert.equal(f.el('record').disabled, false);
   await f.el('record').onclick();
   assert.equal(f.client.active, false); assert.match(f.errors[0], /распознаватель не настроен/);

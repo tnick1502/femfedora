@@ -37,6 +37,7 @@ class Dating(Model):
     conflicts: list[dict]
     obs_id: int | None
     unresolved: list[str] = []
+    biometry_note: str | None = None
 
 
 class Week(Model):
@@ -51,8 +52,11 @@ class Fact(Model):
     value: Any
     observed_at: str
     ga: str | None
+    ga_days: int | None = None
     obs_id: int
     source: str
+    reported_at: str | None = None
+    corrected: bool = False
 
 
 Status = Literal["present", "missing", "overdue", "missed_window", "planned", "not_applicable",
@@ -78,6 +82,15 @@ class Expectation(Model):
     preview: bool | None = None
     start_day: int | None = None
     end_day: int | None = None
+    start_date: str | None = None
+    end_date: str | None = None
+    days_until_start: int | None = None
+    days_until_end: int | None = None
+    deadline_is_clinical: bool = False
+    category: str | None = None
+    fulfillment: str | None = None
+    evidence_ids: list[str] = []
+    missing_evidence_codes: list[str] = []
     clinician_actions: list[str] = []
 
 
@@ -126,6 +139,7 @@ class Symptom(Model):
     obs_id: int
     reported_at: str
     severity: int | None
+    measurements: dict[str, int | float | bool] = {}
     assessment: Literal["typical_for_term", "discuss_with_doctor", "red_flag", "no_guide"]
     guide_id: str | None = None
     alerts: list[str] | None = None
@@ -160,13 +174,21 @@ class PregnancyState(Model):
     dating: Dating
     week: Week | None
     latest: dict[str, Fact]
+    last_partial_bp: Fact | None = None  # отдельное САД или ДАД, не входящее в пару
     derived: dict[str, Any]
     series: dict[str, list[dict]]
     conflicts: list[Conflict]
     timeline: list[Expectation]
     timeline_v1_1: WeeklyTimeline | None = None
     antenatal_closed: bool = False
+    ended_on: str | None = None         # местная дата завершения эпизода
+    ended_at: datetime | None = None
+    has_postnatal_observations: bool = False
     risks: list[RiskCard]
+    lab_review: dict[str, Literal["no_trigger", "verify", "low", "high", "prior", "scope"]] = {}
+    lab_discrepancies: dict[str, int] = {}
+    fasting_glucose: Fact | None = None
+    gbs_pending: bool = False
     alerts: list[Alert]
     safety_followups: list[Alert] = []
     safety_coverage: Literal["available", "baseline_only", "unavailable"] = "unavailable"

@@ -10,10 +10,11 @@ from fastapi import HTTPException
 from sqlalchemy import func, select
 
 from emo_core.audio.gate import emotion_gate
-from emo_core.audio.gigaam import MAX_SECONDS as GIGAAM_MAX_SECONDS
+from emo_core.audio.gigaam import MAX_RECORDING_SECONDS as GIGAAM_MAX_SECONDS
 from emo_core.audio.gigaam import GigaAM
 from emo_core.audio.normalize import normalize
 from emo_core.audio.providers import BehavioralSignals, Deepgram
+from emo_core.core.consent import checkpoint
 from emo_core.core.exceptions import ProviderUnavailable
 from emo_core.db.base import utcnow
 from emo_core.db.models import Message, ModelRuntime, VoiceInput
@@ -52,9 +53,15 @@ class VoiceService:
         # Reserve before reading bytes: concurrent slow uploads also consume memory.
         return capacity(self.slots, "Обработка голоса занята. Повторите через несколько секунд.")
 
+    def _limits(self):
+        maximum = self.settings.voice_max_seconds
+        return {"deepgram": maximum, "gigaam": min(maximum, GIGAAM_MAX_SECONDS)}
+
     def capabilities(self, mode=None, *, enabled=None, backend=None):
         s = self.settings
         enabled = s.voice_enabled if enabled is None else enabled
+        if s.pilot_release:
+            enabled = False
         external = s.external_ai_allowed and (mode or s.ai_mode) == "live"
         return {
             "enabled": enabled,
@@ -70,10 +77,7 @@ class VoiceService:
                 and s.behavioral_signals_client_id.isdecimal()
             ),
             "max_seconds": s.voice_max_seconds,
-            "backend_max_seconds": {
-                "deepgram": s.voice_max_seconds,
-                "gigaam": min(s.voice_max_seconds, GIGAAM_MAX_SECONDS),
-            },
+            "backend_max_seconds": self._limits(),
             "max_bytes": s.voice_max_bytes,
             "audio_retained": False,
         }
@@ -104,7 +108,9 @@ class VoiceService:
 
     async def authorize(self, sessions, user_id, cid, backend, consent):
         capabilities = await self.access(sessions, user_id, cid)
-        return self._allowed(backend, consent, capabilities)
+        backend = backend or capabilities["backend"]
+        self._allowed(backend, consent, capabilities)
+        return backend
 
     def _allowed(self, backend, consent, capabilities):
         if not capabilities["enabled"]:
@@ -119,7 +125,6 @@ class VoiceService:
                 403,
                 "Для отправки записи внешним сервисам нужно согласие на обработку AI в настройках и согласие на передачу аудио",
             )
-        return capabilities
 
     async def read(self, request):
         s = self.settings
@@ -225,17 +230,16 @@ class VoiceService:
             await session.flush()
             receipt_id = row.id
         try:
-            limit = (
-                min(self.settings.voice_max_seconds, GIGAAM_MAX_SECONDS)
-                if backend == "gigaam"
-                else self.settings.voice_max_seconds
-            )
             tick = perf_counter()
-            recording = await normalize(data, limit)
+            recording = await normalize(data, self._limits()[backend])
             timings = {"decode_ms": round((perf_counter() - tick) * 1000, 2)}
+            if backend == "deepgram":
+                # Пока FFmpeg декодировал запись, разрешение на передачу могло измениться.
+                await self.authorize(sessions, user_id, cid, backend, consent)
             tick = perf_counter()
             async with asyncio.timeout(self.settings.voice_timeout_seconds):
                 transcriber = self.deepgram if backend == "deepgram" else self.gigaam
+                await checkpoint()
                 text = await transcriber.transcribe(recording)
             timings["transcription_ms"] = round((perf_counter() - tick) * 1000, 2)
             if not isinstance(text, str) or not text.strip():
@@ -278,6 +282,7 @@ class VoiceService:
             if called:
                 try:
                     async with asyncio.timeout(self.settings.voice_timeout_seconds):
+                        await checkpoint()
                         emotion = await self.behavioral.analyze(recording)
                 except (ProviderUnavailable, TimeoutError):
                     emotion = {"status": "unavailable"}
@@ -300,6 +305,7 @@ class VoiceService:
                 row = await session.get(VoiceInput, receipt_id)
                 if row is None or row.lease != lease:
                     raise HTTPException(409, "Обработка записи уже возобновлена другим запросом")
+                await checkpoint()
                 row.transcript, row.details, row.status = text.strip(), details, "ready"
             return text.strip(), details
         except BaseException as error:

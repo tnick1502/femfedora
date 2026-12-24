@@ -7,6 +7,7 @@ from sqlalchemy import select
 
 from emo_core.core.config import get_settings
 from emo_core.db.models import Questionnaire
+from emo_core.services.pilot_release import verify_pilot
 from emo_core.services.retention import prune
 from emo_core.services.screening_engine import validate_material
 
@@ -31,14 +32,17 @@ def main():
         init_env(Path.cwd())
         print(".env готов; существующие значения сохранены, секреты не выводятся")
         return
+    settings = get_settings()
+    verify_pilot(settings)
     if args.command == "check-config":
-        settings = get_settings()
         print(
             f"Configuration valid; env={settings.app_env}; AI={settings.ai_mode}; secrets omitted"
         )
         return
     data = None
     if args.command == "import-questionnaire":
+        if settings.pilot_release:
+            raise ValueError("Изменение реестра запрещено в закреплённой версии пилота")
         data = validate_material(json.loads(args.path.read_text()))
     asyncio.run(execute(args.command, data))
 

@@ -315,3 +315,26 @@ def test_signal_contract_rejects_ambiguous_types_and_unknown_fields(changes: dic
     """
     with pytest.raises(ValidationError):
         signals(**changes)
+
+
+def test_week_shortcut_cannot_swallow_a_symptom_or_a_supplied_safety_route(env):
+    core, clock, _ = env
+    ctx = core.get_context(new_pregnancy(core, clock))
+    request = "Что на этой неделе?"
+    plain = consilium.run(ctx, None, question=request)
+    assert plain["zone"]["priority"] == ctx["zone"]["priority"]
+    assert plain["outputs"]["summarizer"] == ctx["week_summary"]
+    extra = consilium.run(ctx, None, question=request + " Появилась боль")
+    assert any(reason["code"] == "message_not_assessed" for reason in extra["zone"]["reasons"])
+    assert "требует оценки специалиста" in extra["outputs"]["summarizer"]
+    routed = consilium.run(ctx, None, question=request, signals=signals(safety_route="urgent"))
+    assert routed["generation"] == "clinical_template" and routed["zone"]["priority"] == "urgent"
+
+
+def test_urgent_template_never_waits_for_a_pending_measurement():
+    ctx = context()
+    ctx["safety"]["alerts"] = [{"rule_id": "high", "level": "urgent", "text": "Обратитесь сейчас."}]
+    ctx["safety"]["pending_checks"] = [{"rule_id": "check", "text": "Измерьте давление."}]
+    out = consilium.run(ctx, None, question="Что на этой неделе?")
+    assert out["outputs"]["summarizer"] == "Обратитесь сейчас."
+    assert out["reasoning_plan"]["clinical_rule_ids"] == ["high", "check"]

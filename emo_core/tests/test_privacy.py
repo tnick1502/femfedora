@@ -251,3 +251,80 @@ async def test_calibration_probes_are_gated(client):
     assert (await client.post("/dev/jev/analyze", json={"text": "Мне тревожно"})).json()["markers"][
         "anxiety"
     ] == 1
+
+
+@pytest.mark.parametrize(
+    "message,reply,reason",
+    [
+        (
+            "Мой телефон 8 916 123-45-67.",
+            "Позвони по номеру [ТЕЛЕФОН_1].",
+            "unverified_contact_blocked",
+        ),
+        ("Слышала фразу «ты нужна мне».", "[СКРЫТО_1].", "deterministic_output_rule_blocked"),
+    ],
+)
+async def test_restored_text_is_checked_locally_on_both_attempts(
+    client, auth, app, message, reply, reason
+):
+    app.state.jev, app.state.llm = SpyJev(), SpyLLM(reply)
+    await client.patch(
+        P + "/settings",
+        headers=auth["anna"],
+        json={"privacy": {"protected_terms": ["ты нужна мне"]}},
+    )
+    response = await send(client, auth, await conversation(client, auth), message)
+    assert response.status_code == 200
+    answer = response.json()["assistant_message"]
+    assert answer["origin"] == "safety_template"
+    assert "916" not in answer["content"] and "ты нужна мне" not in answer["content"]
+    stages = {s["stage"]: s for s in answer["metadata"]["decision_report"]["stages"]}
+    attempts = stages["output_safety"]["facts"]["attempts"]
+    assert [a["reasons"] for a in attempts] == [[reason], [reason]]
+    assert stages["privacy"]["facts"]["restored_in_reply"] == 0
+    assert not app.state.jev.outputs
+
+
+@pytest.mark.parametrize("during", ["generation", "output_check", "repair"])
+async def test_revocation_stops_later_provider_calls(client, auth, app, during):
+    """Отзыв согласия во время внешнего вызова останавливает последующие запросы."""
+    from unittest.mock import AsyncMock
+
+    settings = app.state.settings
+    settings.ai_mode = "live"
+    settings.external_ai_allowed = True
+    settings.ai_processing_region = "test"
+    settings.llm_api_key = settings.typesafe_api_key = "test-only"
+    settings.llm_model = "test-model"
+    settings.llm_base_url = "https://llm.example.invalid"
+    settings.allowed_llm_hosts = "llm.example.invalid"
+
+    async def consent(value):
+        response = await client.patch(
+            P + "/settings", headers=auth["anna"], json={"external_ai_consent": value}
+        )
+        assert response.status_code == 200
+
+    async def generate(messages, repair=False):
+        if during == ("repair" if repair else "generation"):
+            await consent(False)
+        return "Ответ, который ещё не проверен."
+
+    async def check(text, route):
+        if during == "output_check":
+            await consent(False)
+        return {"unsupported_medical_claim": 1}
+
+    await consent(True)
+    app.state.llm.generate = AsyncMock(side_effect=generate)
+    app.state.jev.check_output = AsyncMock(side_effect=check)
+    response = await send(client, auth, await conversation(client, auth), "Мне тревожно")
+    assert response.status_code == 200
+    answer = response.json()["assistant_message"]
+    assert answer["origin"] == "safety_template"
+    assert "не проверен" not in answer["content"]
+    assert (
+        answer["metadata"]["decision_report"]["result"]["fallback"] == "external_ai_consent_revoked"
+    )
+    assert app.state.llm.generate.await_count == (2 if during == "repair" else 1)
+    assert app.state.jev.check_output.await_count == (0 if during == "generation" else 1)

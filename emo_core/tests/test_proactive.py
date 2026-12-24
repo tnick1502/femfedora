@@ -1,15 +1,32 @@
 from datetime import UTC, datetime, time, timedelta
+from unittest.mock import AsyncMock
 from uuid import UUID
 
 import pytest
 from sqlalchemy import select
 
 from emo_core.core.auth import DEMO_USERS
-from emo_core.db.models import Message, SafetyEvent, UserSettings
+from emo_core.core.config import Settings
+from emo_core.db.models import Message, NotificationOutbox, SafetyEvent, UserSettings
+from emo_core.providers.notification_provider import GENERIC_PUSH
 from emo_core.services.proactive_engine import ProactiveMessagingEngine
+from emo_core.workers import proactive_worker
+from emo_core.workers.proactive_worker import dispatch_outbox
 from tests.conftest import conversation
 
 NOW = datetime(2026, 11, 10, 12, tzinfo=UTC)
+
+
+async def test_production_worker_checks_approval_before_scheduling(monkeypatch):
+    settings = Settings(_env_file=None, app_env="production", jwt_jwks_url="https://id.test/jwks")
+    monkeypatch.setattr(proactive_worker, "get_settings", lambda: settings)
+    monkeypatch.setattr(
+        proactive_worker,
+        "ProactiveMessagingEngine",
+        lambda *_: pytest.fail("worker started before policy approval"),
+    )
+    with pytest.raises(ValueError, match="documented approval"):
+        await proactive_worker.main()
 
 
 async def prepare(client, auth, sessions, now=NOW):
@@ -247,9 +264,6 @@ def test_timezone_dst_and_changes(config):
 
 async def test_notification_failure_never_duplicates_message(client, auth, sessions, config):
     """Проверяет повтор доставки push без дублирования сообщения в беседе."""
-    from emo_core.db.models import NotificationOutbox
-    from emo_core.workers.proactive_worker import dispatch_outbox
-
     cid = await prepare(client, auth, sessions)
     await client.patch("/api/v1/emo/settings", headers=auth["anna"], json={"push_enabled": True})
     worker = ProactiveMessagingEngine(config, sessions)
@@ -261,8 +275,8 @@ async def test_notification_failure_never_duplicates_message(client, auth, sessi
             assert text == "У вас новое сообщение в приложении"
             raise RuntimeError("secret provider body")
 
-    await dispatch_outbox(sessions, Broken())
-    await dispatch_outbox(sessions, Broken())
+    await dispatch_outbox(sessions, Broken(), scheduler=worker, now=NOW)
+    await dispatch_outbox(sessions, Broken(), scheduler=worker, now=NOW)
     async with sessions() as s:
         row = await s.scalar(select(NotificationOutbox))
         assert row.attempts == 2 and row.last_error == "notification_provider_failed"
@@ -275,3 +289,120 @@ async def test_notification_failure_never_duplicates_message(client, auth, sessi
         )
         == 1
     )
+
+
+@pytest.fixture
+async def pending_push(client, auth, sessions, config):
+    cid = await prepare(client, auth, sessions)
+    await client.patch("/api/v1/emo/settings", headers=auth["anna"], json={"push_enabled": True})
+    scheduler = ProactiveMessagingEngine(config, sessions)
+    assert (await scheduler.run_once(NOW))["sent"] == 1
+    return cid, scheduler, AsyncMock()
+
+
+@pytest.mark.parametrize("flag", ["proactive_enabled", "push_enabled"])
+async def test_revocation_cancels_pending_push_even_if_reenabled_before_dispatch(
+    client, auth, sessions, pending_push, flag
+):
+    _, scheduler, provider = pending_push
+    for enabled in (False, True):
+        response = await client.patch(
+            "/api/v1/emo/settings", headers=auth["anna"], json={flag: enabled}
+        )
+        assert response.status_code == 200
+    await dispatch_outbox(sessions, provider, scheduler=scheduler, now=NOW)
+    provider.send.assert_not_awaited()
+    async with sessions() as session:
+        row = await session.scalar(select(NotificationOutbox))
+        assert (row.status, row.attempts) == ("cancelled", 0)
+        assert await session.get(Message, row.message_id) is not None
+
+
+@pytest.mark.parametrize("flag", ["proactive_enabled", "push_enabled"])
+async def test_dispatch_rechecks_current_consent_under_profile_lock(sessions, pending_push, flag):
+    _, scheduler, provider = pending_push
+    async with sessions() as session, session.begin():
+        setattr(await session.get(UserSettings, DEMO_USERS["anna"]), flag, False)
+    await dispatch_outbox(sessions, provider, scheduler=scheduler, now=NOW)
+    provider.send.assert_not_awaited()
+    async with sessions() as session:
+        row = await session.scalar(select(NotificationOutbox))
+        assert (row.status, row.attempts) == ("cancelled", 0)
+
+
+async def test_user_can_disable_push_without_affecting_other_profiles(
+    client, auth, sessions, pending_push
+):
+    _, scheduler, provider = pending_push
+    await conversation(client, auth, user="maria")
+    response = await client.patch(
+        "/api/v1/emo/settings",
+        headers=auth["maria"],
+        json={"timezone": "UTC", "proactive_enabled": True, "push_enabled": True},
+    )
+    assert response.status_code == 200
+    assert (await scheduler.run_once(NOW, only_user=DEMO_USERS["maria"]))["sent"] == 1
+    response = await client.patch(
+        "/api/v1/emo/settings", headers=auth["anna"], json={"push_enabled": False}
+    )
+    assert response.json()["proactive_enabled"] is True
+    await dispatch_outbox(sessions, provider, scheduler=scheduler, now=NOW)
+    provider.send.assert_awaited_once()
+    assert provider.send.await_args.args[0] == DEMO_USERS["maria"]
+
+
+@pytest.mark.parametrize("reason", ["worker_disabled", "pause", "quiet_hours", "outside_window"])
+async def test_temporary_pause_defers_push_without_burning_retries(
+    client, auth, sessions, pending_push, reason
+):
+    _, scheduler, provider = pending_push
+    if reason == "worker_disabled":
+        scheduler.settings.proactive_worker_enabled = False
+    elif reason == "pause":
+        await client.patch(
+            "/api/v1/emo/settings",
+            headers=auth["anna"],
+            json={"proactive_paused_until": (NOW + timedelta(hours=1)).isoformat()},
+        )
+    elif reason == "quiet_hours":
+        await client.patch(
+            "/api/v1/emo/settings",
+            headers=auth["anna"],
+            json={"quiet_hours_start": "11:00:00", "quiet_hours_end": "13:00:00"},
+        )
+    blocked = NOW.replace(hour=19) if reason == "outside_window" else NOW
+    await dispatch_outbox(sessions, provider, scheduler=scheduler, now=blocked)
+    provider.send.assert_not_awaited()
+    async with sessions() as session:
+        row = await session.scalar(select(NotificationOutbox))
+        assert (row.status, row.attempts) == ("pending", 0)
+    scheduler.settings.proactive_worker_enabled = True
+    for _ in range(2):
+        await dispatch_outbox(
+            sessions, provider, scheduler=scheduler, now=NOW + timedelta(days=1, hours=1)
+        )
+    provider.send.assert_awaited_once_with(DEMO_USERS["anna"], GENERIC_PUSH, str(row.message_id))
+
+
+@pytest.mark.parametrize("reason", ["read", "urgent"])
+async def test_outdated_push_is_cancelled(client, auth, sessions, pending_push, reason):
+    cid, scheduler, provider = pending_push
+    if reason == "read":
+        await client.post(f"/api/v1/emo/conversations/{cid}/read", headers=auth["anna"])
+    else:
+        async with sessions() as session, session.begin():
+            session.add(
+                SafetyEvent(
+                    user_id=DEMO_USERS["anna"],
+                    risk_type="possible_danger",
+                    risk_route="urgent",
+                    action_taken="urgent_template",
+                    policy_version="1",
+                    created_at=NOW,
+                )
+            )
+    await dispatch_outbox(sessions, provider, scheduler=scheduler, now=NOW)
+    provider.send.assert_not_awaited()
+    async with sessions() as session:
+        row = await session.scalar(select(NotificationOutbox))
+        assert (row.status, row.attempts) == ("cancelled", 0)

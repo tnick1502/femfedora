@@ -4,10 +4,13 @@ from uuid import UUID
 
 import anyio
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from sqlalchemy import select, update
+from sqlalchemy import delete, select, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from emo_core.core.auth import current_user
+from emo_core.core.consent import chat_consent
+from emo_core.db import models as m
 from emo_core.db.base import utcnow
 from emo_core.db.models import Conversation, Message, PromptTrace
 from emo_core.db.repositories import owned_conversation, public, tenant_read_session, tenant_session
@@ -40,6 +43,68 @@ async def create(
     session.add(conversation)
     await session.flush()
     return public(conversation)
+
+
+@router.put("/conversations/{conversation_id}")
+async def ensure_conversation(
+    conversation_id: UUID,
+    body: ConversationCreate,
+    user_id: UUID = Depends(current_user),
+    session: AsyncSession = Depends(tenant_session, scope="function"),
+):
+    """Идемпотентная привязка. UUID генерирует BFF до первого вызова."""
+    if await session.get(m.RemovedConversation, (user_id, conversation_id)):
+        raise HTTPException(410, "Беседа удалена")
+    row = await session.scalar(
+        select(Conversation).where(
+            Conversation.user_id == user_id, Conversation.id == conversation_id
+        )
+    )
+    if not row:
+        row = Conversation(id=conversation_id, user_id=user_id, **body.model_dump())
+        session.add(row)
+        try:
+            await session.flush()
+        except IntegrityError:
+            raise HTTPException(409, "Невозможно создать беседу") from None
+    elif (row.title, row.pregnancy_id) != (body.title, body.pregnancy_id):
+        raise HTTPException(409, "Изменились параметры беседы")
+    return public(row)
+
+
+@router.delete("/conversations/{conversation_id}", status_code=204)
+async def purge_conversation(
+    conversation_id: UUID,
+    user_id: UUID = Depends(current_user),
+    session: AsyncSession = Depends(tenant_session, scope="function"),
+):
+    if await session.get(m.RemovedConversation, (user_id, conversation_id)):
+        return
+    session.add(m.RemovedConversation(user_id=user_id, conversation_id=conversation_id))
+    row = await session.scalar(
+        select(Conversation).where(
+            Conversation.user_id == user_id, Conversation.id == conversation_id
+        )
+    )
+    if not row:
+        return
+    ids = select(Message.id).where(
+        Message.user_id == user_id, Message.conversation_id == conversation_id
+    )
+    for model in (m.NotificationOutbox, m.SupportFeedback, m.SafetyEvent):
+        await session.execute(
+            delete(model).where(model.user_id == user_id, model.message_id.in_(ids))
+        )
+    # Сводка и извлечённые темы общие. Нельзя доказать отсутствие удалённого текста в них.
+    await session.execute(delete(m.UserState).where(m.UserState.user_id == user_id))
+    await session.execute(
+        delete(m.Complaint).where(
+            m.Complaint.user_id == user_id, m.Complaint.user_confirmed.is_(False)
+        )
+    )
+    user = await session.get(m.UserSettings, user_id)
+    user.ai_preferences = {k: v for k, v in user.ai_preferences.items() if k != "learned_names"}
+    await session.delete(row)
 
 
 @router.get("/conversations")
@@ -103,7 +168,7 @@ async def messages(
     }
 
 
-@router.post("/conversations/{conversation_id}/messages")
+@router.post("/conversations/{conversation_id}/messages", dependencies=[Depends(chat_consent)])
 async def send(
     conversation_id: UUID,
     body: MessageCreate,

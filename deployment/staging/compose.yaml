@@ -1,0 +1,74 @@
+name: fem-ml-stage
+x-service: &service
+  restart: unless-stopped
+  read_only: true
+  tmpfs: ["/tmp:size=32m,mode=1777"]
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  pids_limit: 64
+  cpus: 0.7
+  logging:
+    options: {max-size: "5m", max-file: "2"}
+x-health: &health
+  interval: 30s
+  timeout: 5s
+  retries: 5
+services:
+  pg:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.6
+    command: ["postgres", "-c", "shared_buffers=32MB", "-c", "max_connections=48", "-c", "work_mem=1MB", "-c", "log_min_error_statement=panic"]
+    env_file: [pg.env]
+    ports: ["127.0.0.1:18543:5432"]
+    volumes: ["data:/var/lib/postgresql/data", "./init.sh:/docker-entrypoint-initdb.d/init.sh:ro"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres"]
+      interval: 5s
+      retries: 10
+  reasoning:
+    <<: *service
+    image: fem-stage-reasoning:${RELEASE:?}
+    mem_limit: 224m
+    env_file: [reasoning.env]
+    command: [uvicorn, pregnancy_core.api:app, --host, 0.0.0.0, --no-access-log]
+    ports: ["127.0.0.1:18780:8000"]
+    depends_on: {pg: {condition: service_healthy}}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
+  emo:
+    <<: *service
+    image: fem-stage-emo:${RELEASE:?}
+    mem_limit: 280m
+    env_file: [emo.env]
+    ports: ["127.0.0.1:18781:8000"]
+    depends_on: {pg: {condition: service_healthy}}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+  retention:
+    <<: *service
+    image: fem-stage-emo:${RELEASE:?}
+    mem_limit: 150m
+    cpus: 0.2
+    env_file: [emo.env]
+    # Раздельные процессы очистки и отправки. Отправка на стенде отключена.
+    command: ["sh", "-ec", "while true; do emo-config prune && touch /tmp/pruned && sleep 86400 || sleep 600; done"]
+    depends_on: {pg: {condition: service_healthy}}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import os,time; assert time.time()-os.stat('/tmp/pruned').st_mtime < 90000"]
+  ring:
+    <<: *service
+    image: fem-stage-ring:${RING_RELEASE:?}
+    mem_limit: 400m
+    env_file: [ring.env]
+    command: [uvicorn, src.ring_health_v3.api:app, --host, 0.0.0.0, --port, "8790", --no-access-log]
+    ports: ["127.0.0.1:18790:8790"]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8790/health/ready')"]
+volumes:
+  data:

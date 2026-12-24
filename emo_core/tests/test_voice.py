@@ -3,7 +3,8 @@ import io
 import json
 import wave
 from datetime import timedelta
-from unittest.mock import AsyncMock
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, Mock
 from uuid import UUID, uuid4
 
 import httpx
@@ -18,6 +19,7 @@ from emo_core.audio.providers import BehavioralSignals, Deepgram, aggregate_emot
 from emo_core.core.exceptions import ProviderUnavailable
 from emo_core.db.base import utcnow
 from emo_core.db.models import Message, ModelRuntime, VoiceInput
+from emo_core.main import create_app
 from tests.conftest import conversation, send
 
 P = "/api/v1/emo"
@@ -93,7 +95,7 @@ async def upload(
         f"{P}/conversations/{cid}/voice-messages",
         params={
             "client_message_id": request_id or str(uuid4()),
-            "backend": backend,
+            **({"backend": backend} if backend is not None else {}),
             "external_audio_consent": str(consent).lower(),
         },
         headers={**auth[user], "Content-Type": media},
@@ -150,6 +152,26 @@ async def test_request_flag_cannot_override_saved_audio_revocation(client, auth,
         await upload(client, auth, await conversation(client, auth), consent=True)
     ).status_code == 403
     live_voice.deepgram.transcribe.assert_not_awaited()
+
+
+async def test_revocation_during_decode_stops_cloud_upload(client, auth, live_voice, monkeypatch):
+    await consent(client, auth)
+    cid = await conversation(client, auth)
+
+    async def decode(data, limit):
+        recording = await normalize(data, limit)
+        changed = await client.patch(
+            P + "/settings", headers=auth["anna"], json={"voice": {"external_audio_consent": False}}
+        )
+        assert changed.status_code == 200
+        return recording
+
+    monkeypatch.setattr("emo_core.audio.ingestion.normalize", decode)
+    assert (await upload(client, auth, cid)).status_code == 403
+    live_voice.deepgram.transcribe.assert_not_awaited()
+    live_voice.behavioral.analyze.assert_not_awaited()
+    history = await client.get(f"{P}/conversations/{cid}/messages", headers=auth["anna"])
+    assert history.json()["items"] == []
 
 
 async def test_revocation_during_asr_keeps_transcript_and_skips_emotions(client, auth, live_voice):
@@ -310,6 +332,7 @@ async def test_voice_owner_and_auth_checked_before_audio_work(client, auth, live
         ("audio/wav", wav(0.1), 422),
         ("audio/wav", wav(91), 422),
     ],
+    ids=["type", "broken", "empty", "short", "long"],
 )
 async def test_bad_audio_is_rejected_without_asr(client, auth, live_voice, media, data, status):
     await consent(client, auth)
@@ -329,7 +352,11 @@ async def test_upload_size_limit_is_enforced_for_chunked_body(client, auth, live
 
     response = await client.post(
         f"{P}/conversations/{cid}/voice-messages",
-        params={"client_message_id": str(uuid4()), "external_audio_consent": True},
+        params={
+            "client_message_id": str(uuid4()),
+            "backend": "deepgram",
+            "external_audio_consent": True,
+        },
         headers={**auth["anna"], "Content-Type": "audio/wav"},
         content=body(),
     )
@@ -378,8 +405,10 @@ async def test_local_gigaam_without_external_services_needs_no_external_consent(
 ):
     live_voice.settings.ai_mode = "disabled"
     monkeypatch.setattr(live_voice.gigaam, "installed", lambda: True)
+    caps = (await client.get(P + "/voice/config", headers=auth["anna"])).json()
+    assert caps["backend"] == "gigaam"
     response = await upload(
-        client, auth, await conversation(client, auth), backend="gigaam", consent=False
+        client, auth, await conversation(client, auth), backend=None, consent=False
     )
     assert response.status_code == 200
     assert response.json()["user_message"]["metadata"]["voice"]["backend"] == "gigaam"
@@ -516,22 +545,249 @@ async def test_gigaam_can_skip_behavioral_without_user_audio_consent(
     live_voice.behavioral.analyze.assert_not_awaited()
 
 
-async def test_gigaam_short_form_limit_is_exposed_and_enforced(
-    client, auth, live_voice, monkeypatch
+async def test_omitted_backend_respects_admin_choice_and_external_consent(
+    client, auth, live_voice, sessions
 ):
+    async with sessions() as session, session.begin():
+        session.add(ModelRuntime(id=1, voice_backend="deepgram"))
+    cid = await conversation(client, auth)
+    assert (await upload(client, auth, cid, backend=None, consent=False)).status_code == 403
+    await consent(client, auth)
+    response = await upload(client, auth, cid, backend=None, data=wav(90))
+    assert response.status_code == 200
+    assert response.json()["user_message"]["metadata"]["voice"]["backend"] == "deepgram"
+    live_voice.deepgram.transcribe.assert_awaited_once()
+    assert live_voice.deepgram.transcribe.await_args.args[0].seconds == 90
+    live_voice.gigaam.transcribe.assert_not_awaited()
+
+
+async def test_missing_local_model_does_not_fall_back_to_cloud(client, auth, live_voice):
+    await consent(client, auth)
+    response = await upload(client, auth, await conversation(client, auth), backend=None)
+    assert response.status_code == 503
+    live_voice.deepgram.transcribe.assert_not_awaited()
+
+
+@pytest.mark.parametrize("configured,maximum", [(90, 60), (30, 30)])
+async def test_gigaam_recording_limit_is_exposed_and_enforced(
+    client, auth, live_voice, monkeypatch, configured, maximum
+):
+    live_voice.settings.voice_max_seconds = configured
     monkeypatch.setattr(live_voice.gigaam, "installed", lambda: True)
     caps = (await client.get(P + "/voice/config", headers=auth["anna"])).json()
-    assert caps["backend_max_seconds"] == {"deepgram": 90, "gigaam": 25}
+    assert caps["backend_max_seconds"] == {"deepgram": configured, "gigaam": maximum}
     response = await upload(
         client,
         auth,
         await conversation(client, auth),
         backend="gigaam",
         consent=False,
-        data=wav(26),
+        data=wav(maximum + 1 / 16000),
     )
     assert response.status_code == 422
     live_voice.gigaam.transcribe.assert_not_awaited()
+    response = await upload(
+        client,
+        auth,
+        await conversation(client, auth),
+        backend="gigaam",
+        consent=False,
+        data=wav(maximum),
+    )
+    assert response.status_code == 200
+    assert live_voice.gigaam.transcribe.await_args.args[0].seconds == maximum
+
+
+@pytest.fixture
+def local_recognizer(live_voice, monkeypatch):
+    """Запускает весь адаптер GigaAM, подменяя только нативный распознаватель."""
+    model = live_voice.gigaam = GigaAM(live_voice.settings)
+    monkeypatch.setattr(model, "installed", lambda: True)
+    model.recognizer = Mock()
+    model.recognizer.create_stream.side_effect = lambda: SimpleNamespace(accept_waveform=Mock())
+    return model.recognizer
+
+
+async def test_minute_is_one_message_one_emotion_request_and_one_receipt(
+    client, auth, live_voice, local_recognizer
+):
+    await consent(client, auth)
+    texts = iter(["Я хочу", "сейчас спокойно", "поговорить."])
+    lengths = []
+
+    def decode(stream):
+        rate, samples = stream.accept_waveform.call_args.args
+        assert rate == 16000
+        lengths.append(len(samples) / rate)
+        stream.result = SimpleNamespace(text=next(texts))
+
+    local_recognizer.decode_stream.side_effect = decode
+    cid, request_id = await conversation(client, auth), str(uuid4())
+    params = {"backend": None, "data": wav(60), "request_id": request_id}
+    response = await upload(client, auth, cid, **params)
+    assert response.status_code == 200
+    message = response.json()["user_message"]
+    assert message["content"] == "Я хочу сейчас спокойно поговорить."
+    assert message["metadata"]["voice"]["seconds"] == 60
+    assert message["metadata"]["voice"]["backend"] == "gigaam"
+    replay = (await upload(client, auth, cid, **params)).json()
+    assert replay["replayed"] and replay["user_message"]["id"] == message["id"]
+    assert lengths == [22.5, 22.5, 15]
+    live_voice.deepgram.transcribe.assert_not_awaited()
+    live_voice.behavioral.analyze.assert_awaited_once()
+    assert live_voice.behavioral.analyze.await_args.args[0].seconds == 60
+
+
+async def test_gigaam_transcript_survives_reopen_and_reaches_only_owners_next_turn(
+    client, auth, local_recognizer, config, sessions
+):
+    phrases = ["Вчера я ходила к реке.", "Там было тихо.", "Хочу вернуться к реке завтра."]
+    transcript = " ".join(phrases)
+    remaining = iter(phrases)
+
+    def decode(stream):
+        stream.result = SimpleNamespace(text=next(remaining))
+
+    local_recognizer.decode_stream.side_effect = decode
+    cid = await conversation(client, auth)
+    path = f"{P}/conversations/{cid}/messages"
+    empty = (await client.get(path, headers=auth["anna"])).json()
+    request_id = str(uuid4())
+    params = {"backend": None, "data": wav(59.9), "request_id": request_id, "consent": False}
+    sent = (await upload(client, auth, cid, **params)).json()
+    replay = (await upload(client, auth, cid, **params)).json()
+    assert replay["replayed"] and local_recognizer.decode_stream.call_count == 3
+    page = (
+        await client.get(path, headers=auth["anna"], params={"known_version": empty["version"]})
+    ).json()
+    assert [m["id"] for m in page["items"]] == [
+        sent["assistant_message"]["id"],
+        sent["user_message"]["id"],
+    ]
+    answer, message = page["items"]
+    assert answer["metadata"]["reply_to"] == message["id"]
+    assert message["client_message_id"] == request_id
+    assert message["role"] == "user" and message["origin"] == "user_input"
+    assert message["content"] == transcript
+    assert message["metadata"]["voice"]["seconds"] == 59.9
+    assert message["metadata"]["voice"]["backend"] == "gigaam"
+
+    # Новое приложение и соединение видят историю даже с отключённым голосовым вводом.
+    restarted = create_app(config.model_copy(update={"voice_enabled": False}), sessions)
+    generate = restarted.state.llm.generate = AsyncMock(side_effect=restarted.state.llm.generate)
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=restarted), base_url="http://test"
+    ) as other:
+        history = await other.get(path, headers=auth["anna"], params={"limit": 1, "offset": 1})
+        assert history.json()["items"] == [message]
+        assert (await other.get(path, headers=auth["maria"])).status_code == 404
+        follow_up = "Что я хотела сделать завтра?"
+        assert (await send(other, auth, cid, follow_up)).status_code == 200
+        prompt = generate.await_args.args[0]
+        assert prompt[-3:] == [
+            {"role": "user", "content": transcript},
+            {"role": "assistant", "content": answer["content"]},
+            {"role": "user", "content": follow_up},
+        ]
+        assert sum(turn["content"] == transcript for turn in prompt) == 1
+        other_cid = await conversation(other, auth, user="maria")
+        assert (await send(other, auth, other_cid, follow_up, user="maria")).status_code == 200
+        assert all("к реке" not in turn["content"] for turn in generate.await_args.args[0])
+
+
+async def test_gigaam_chat_retry_reuses_saved_transcript_after_interruption(
+    client, auth, app, live_voice, monkeypatch
+):
+    monkeypatch.setattr(live_voice.gigaam, "installed", lambda: True)
+    cid = await conversation(client, auth)
+    path = f"{P}/conversations/{cid}/messages"
+    params = {"backend": None, "request_id": str(uuid4()), "consent": False}
+    generate = app.state.llm.generate
+    app.state.llm.generate = AsyncMock(side_effect=RuntimeError("test interruption"))
+    assert (await upload(client, auth, cid, **params)).status_code == 500
+    (pending,) = (await client.get(path, headers=auth["anna"])).json()["items"]
+    assert pending["content"] == live_voice.gigaam.transcribe.return_value
+    assert pending["metadata"]["processing"] == "interrupted"
+    app.state.llm.generate = generate
+    assert (await upload(client, auth, cid, **params)).status_code == 200
+    answer, saved = (await client.get(path, headers=auth["anna"])).json()["items"]
+    assert answer["metadata"]["reply_to"] == saved["id"] == pending["id"]
+    assert saved["content"] == pending["content"]
+    assert saved["metadata"]["voice"] == pending["metadata"]["voice"]
+    assert "processing" not in saved["metadata"]
+    assert (await send(client, auth, cid, "Продолжим?")).status_code == 200
+    replay = (await upload(client, auth, cid, **params)).json()
+    assert replay["replayed"] and replay["assistant_message"]["id"] == answer["id"]
+    live_voice.gigaam.transcribe.assert_awaited_once()
+
+
+@pytest.mark.parametrize(
+    "newer,origin",
+    [("Спасибо, я уже решила вопрос.", "reactive"), ("Я хочу убить себя.", "safety_template")],
+)
+async def test_interrupted_voice_retry_cannot_answer_a_newer_turn(
+    client, auth, app, live_voice, monkeypatch, newer, origin
+):
+    monkeypatch.setattr(live_voice.gigaam, "installed", lambda: True)
+    cid = await conversation(client, auth)
+    params = {"backend": None, "request_id": str(uuid4()), "consent": False}
+    generate = app.state.llm.generate
+    app.state.llm.generate = AsyncMock(side_effect=RuntimeError("test interruption"))
+    assert (await upload(client, auth, cid, **params)).status_code == 500
+    app.state.llm.generate = AsyncMock(side_effect=generate)
+    response = await send(client, auth, cid, newer)
+    assert response.status_code == 200 and response.json()["assistant_message"]["origin"] == origin
+    app.state.llm.generate.reset_mock()
+    stale = await upload(client, auth, cid, **params)
+    assert stale.status_code == 409 and stale.json()["detail"]["code"] == "message_outdated"
+    app.state.llm.generate.assert_not_awaited()
+    live_voice.gigaam.transcribe.assert_awaited_once()
+    page = (await client.get(f"{P}/conversations/{cid}/messages", headers=auth["anna"])).json()
+    assert [m["role"] for m in page["items"]] == ["assistant", "user", "user"]
+    assert page["items"][0]["id"] == response.json()["assistant_message"]["id"]
+
+
+async def test_gigaam_middle_failure_never_commits_partial_transcript(
+    client, auth, sessions, live_voice, local_recognizer
+):
+    def fail_second(stream):
+        if local_recognizer.decode_stream.call_count == 2:
+            raise RuntimeError("private ASR failure")
+        stream.result = SimpleNamespace(text="Начало сообщения.")
+
+    local_recognizer.decode_stream.side_effect = fail_second
+    response = await upload(
+        client, auth, await conversation(client, auth), backend=None, data=wav(60)
+    )
+    assert response.status_code == 503 and "private" not in response.text
+    assert local_recognizer.decode_stream.call_count == 2
+    live_voice.behavioral.analyze.assert_not_awaited()
+    async with sessions() as session:
+        receipt = await session.scalar(select(VoiceInput))
+        assert receipt.status == "failed" and not receipt.transcript
+        assert await session.scalar(select(Message)) is None
+
+
+async def test_urgent_phrase_across_gigaam_chunks_bypasses_emotion_analysis(
+    client, auth, live_voice, local_recognizer
+):
+    await consent(client, auth)
+    texts = iter(["", "Я хочу", "убить себя."])
+
+    def decode(stream):
+        stream.result = SimpleNamespace(text=next(texts))
+
+    local_recognizer.decode_stream.side_effect = decode
+    response = await upload(
+        client, auth, await conversation(client, auth), backend=None, data=wav(60)
+    )
+    assert response.status_code == 200
+    assert response.json()["assistant_message"]["origin"] == "safety_template"
+    assert (
+        response.json()["user_message"]["metadata"]["voice"]["emotion"]["status"]
+        == "skipped_safety"
+    )
+    live_voice.behavioral.analyze.assert_not_awaited()
 
 
 async def test_normalizer_downsamples_without_retaining_audio():

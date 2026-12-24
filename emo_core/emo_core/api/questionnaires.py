@@ -83,8 +83,9 @@ async def save_attempt(
     """Начинает или сохраняет прохождение через совместимый общий endpoint.
 
     questionnaire_id выбирает новую попытку, attempt_id — существующую.
-    client_request_id защищает начало от повторов; complete запрашивает
-    завершение. Подсчёт и проверки выполняет ScreeningEngine.
+    client_request_id защищает начало от повторов. Для пустого старта
+    resume_in_progress возвращает открытый черновик с другого устройства.
+    complete запрашивает завершение. Подсчёт и проверки выполняет ScreeningEngine.
     """
     return await ScreeningEngine(request.app.state.settings, request.app.state.jev).save(
         session, user_id, body
@@ -147,12 +148,14 @@ async def complete_attempt(
 async def attempts(
     request: Request,
     status: str | None = Query(None, pattern="^(in_progress|completed)$"),
+    code: str | None = Query(None, pattern="^[A-Z0-9_]{1,32}$"),
     limit: int = Query(30, ge=1, le=100),
     offset: int = Query(0, ge=0),
     user_id: UUID = Depends(current_user),
     session: AsyncSession = Depends(tenant_read_session, scope="function"),
 ):
-    """Возвращает страницу собственных прохождений с необязательным фильтром status."""
+    """Фильтрует свою историю по коду и статусу до ограничения размера страницы."""
+    sort_at = TestAttempt.completed_at if code and status == "completed" else TestAttempt.started_at
     rows = (
         await session.execute(
             select(TestAttempt, Questionnaire)
@@ -160,8 +163,9 @@ async def attempts(
             .where(
                 TestAttempt.user_id == user_id,
                 *([TestAttempt.status == status] if status else []),
+                *([Questionnaire.code == code] if code else []),
             )
-            .order_by(TestAttempt.started_at.desc(), TestAttempt.id)
+            .order_by(sort_at.desc(), TestAttempt.id)
             .offset(offset)
             .limit(limit)
         )

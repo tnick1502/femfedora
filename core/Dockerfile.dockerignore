@@ -1,0 +1,13 @@
+**
+!core/
+!core/requirements.txt
+!core/knowledge/
+!core/knowledge/**
+!core/pregnancy_core/
+!core/pregnancy_core/**
+!src/
+!src/__init__.py
+!src/clinical_rules/
+!src/clinical_rules/**
+**/__pycache__/
+**/*.py[cod]

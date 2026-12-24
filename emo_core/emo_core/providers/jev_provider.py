@@ -5,6 +5,7 @@ from typing import Protocol
 
 from typesafe_sdk import AsyncTypeSafeClient, Choice, Noul, RetryPolicy
 
+from emo_core.core.consent import checkpoint, guarded
 from emo_core.core.exceptions import ProviderUnavailable
 from emo_core.schemas.emotion import MARKERS, SUBJECTS, EmotionAnalysis
 from emo_core.services.context_manager import ContextBudget, estimate_tokens
@@ -208,6 +209,7 @@ class TypeSafeJevProvider:
         Число повторов и тайм-аут берёт из настроек. Любую ошибку SDK заменяет
         на ProviderUnavailable, не раскрывая исходный запрос или секреты.
         """
+        await checkpoint()
         try:
             async with AsyncTypeSafeClient(
                 api_key=self.settings.typesafe_api_key,
@@ -215,7 +217,7 @@ class TypeSafeJevProvider:
                 timeout=self.settings.jev_timeout_seconds,
                 # Один быстрый повтор при сетевом сбое или тайм-ауте; содержимое запроса не меняется.
                 retry=RetryPolicy(
-                    max_retries=getattr(self.settings, "jev_max_retries", 0),
+                    max_retries=0 if guarded() else getattr(self.settings, "jev_max_retries", 0),
                     backoff_initial=0.2,
                     backoff_max=1.0,
                 ),
@@ -248,7 +250,7 @@ class TypeSafeJevProvider:
     async def analyze(self, text):
         return await self.analyze_with_context(text)
 
-    async def analyze_with_context(self, text, previous_turns=None):
+    async def analyze_with_context(self, text, previous_turns=None, *, consent_active=None):
         """Оценивает эмоциональные и защитные маркеры реплики и её основное намерение.
 
         Возвращает EmotionAnalysis с версией модели. Набор маркеров фиксирован;
@@ -303,6 +305,8 @@ class TypeSafeJevProvider:
             state["previous_turns"] = previous_turns[-2:]
         markers, choices = {}, {}
         for batch in self.question_batches(state, questions):
+            if calls and consent_active and not await consent_active():
+                raise ProviderUnavailable("external_ai_consent_revoked")
             response = await self.ask(state, batch)
             calls += 1
             markers.update(self.read_nouls(response, [key for key in batch if key in MARKERS]))

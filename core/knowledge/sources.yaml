@@ -1,5 +1,9 @@
 # Реестр источников. Элементы базы знаний ссылаются сюда через source_refs: [{source, section}].
 sources:
+  critical_reporting:
+    title: "Joint Commission, National Performance Goal 1. Timely reporting of critical results"
+    official_url: https://www.jointcommission.org/en-us/standards/national-performance-goals/right-patient-right-care
+    verification_scope: "Принцип своевременной передачи. Окно 24 ч и текст являются локальной политикой."
   mz_kr_normal_pregnancy:
     title: "КР «Нормальная беременность» (Минздрав РФ)"
     version: "2023; ID 288_2"
@@ -40,3 +44,22 @@ sources:
   who_haemoglobin_2024:
     title: "WHO, Guideline on haemoglobin cutoffs to define anaemia, 2024"
     official_url: https://iris.who.int/handle/10665/376196
+  cdc_maternal_warning_signs:
+    title: "CDC HEAR HER, Urgent Maternal Warning Signs and Symptoms"
+    official_url: https://www.cdc.gov/hearher/maternal-warning-signs/index.html
+    version: "2024-05-15"
+  nhs_bleeding_in_pregnancy:
+    title: "NHS, Vaginal bleeding in pregnancy"
+    official_url: https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/
+  nhs_labour_signs:
+    title: "NHS, Signs that labour has begun"
+    official_url: https://www.nhs.uk/pregnancy/labour-and-birth/signs-that-labour-has-begun/
+  nhs_baby_movements:
+    title: "NHS, Your baby's movements"
+    official_url: https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/
+  rcog_pprom:
+    title: "RCOG, When your waters break prematurely"
+    official_url: https://www.rcog.org.uk/for-the-public/browse-our-patient-information/when-your-waters-break-prematurely/
+  rcog_vte:
+    title: "RCOG, Diagnosis and treatment of venous thrombosis in pregnancy and after birth"
+    official_url: https://www.rcog.org.uk/for-the-public/browse-our-patient-information/diagnosis-and-treatment-of-venous-thrombosis-in-pregnancy-and-after-birth/

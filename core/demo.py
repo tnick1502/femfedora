@@ -81,7 +81,8 @@ def main():
     ctx = core.get_context(pid)
     print(f"\n--- контекст консилиума ({len(ctx['context_md'])} симв., hash {ctx['context_hash']}) ---")
     print(ctx["context_md"])
-    llm = cons.OpenAICompatible(arg("--llm"), arg("--model", "default")) if arg("--llm") else EchoLLM()
+    llm = (cons.OpenAICompatible(arg("--llm"), arg("--model", "default"), json_mode=True,
+                                 temperature=0, max_tokens=320) if arg("--llm") else EchoLLM())
     cache = {}
     out = cons.run(ctx, llm, cache=cache)
     print("\n--- мини-консилиум ---")
