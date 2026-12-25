@@ -29,7 +29,7 @@ def payload(group, seed):
 @pytest.mark.parametrize("group,seed", [
     ("replication", 35_000_280), ("replication", 35_000_598),
     ("timing", 35_010_012), ("timing", 35_010_100), ("timing", 35_010_172),
-    ("timing", 35_010_311), ("timing", 35_010_338), ("timing", 35_010_551),
+    ("timing", 35_010_311), ("timing", 35_010_338), ("timing", 43_010_287),
 ])
 def test_old_cycle_detection_is_suppressed_without_a_new_question(group, seed):
     r = evaluate((group, seed))
@@ -49,7 +49,8 @@ def test_overdue_intact_cycle_preserves_or_recovers_date(group, seed, previous_c
 
 
 @pytest.mark.parametrize("group,seed", [
-    ("normal", 37_020_307), ("normal", 37_020_423), ("sparse", 45_050_037), ("sparse", 48_050_391),
+    ("normal", 37_020_307), ("normal", 37_020_423), ("normal", 49_020_584),
+    ("sparse", 45_050_037), ("sparse", 48_050_391),
 ])
 def test_preperiod_dip_or_single_noisy_channel_is_not_a_new_cycle(group, seed):
     r = evaluate((group, seed))
@@ -65,7 +66,7 @@ def test_detection_after_a_possible_split(seed, reason):
     assert r["v34_ovulation"] == r["v33_ovulation"]
 
 
-@pytest.mark.parametrize("seed", [35_010_105, 35_010_354, 35_010_519])
+@pytest.mark.parametrize("seed", [35_010_105, 35_010_354, 35_010_519, 35_010_551])
 def test_manual_log_clears_previous_cycle_in_difficult_early_cases(seed, engine):
     req = payload("timing", seed)
     _, dates, _ = scenario("timing", seed)
