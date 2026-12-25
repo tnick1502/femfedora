@@ -6,3 +6,4 @@ real-data-fitted parameters (see params.py); clinical validity on real ring user
 VERSION = "ring-health-v3.0.0"
 VERSION_31 = "ring-health-v3.1.0"
 VERSION_32 = "ring-health-v3.2.0"
+VERSION_33 = "ring-health-v3.3.0"

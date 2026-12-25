@@ -90,17 +90,24 @@ def _open_questions(dates, inferred_now, pending_starts, denied_starts, last_sta
 
 def analyze_fertility(model: CycleModel, daily: pd.DataFrame, starts, as_of, *, age=None, lh=None, log_reliability=0.9,
                       menses_length=None, thresholds=None, ml=None, v31=False, infer_unlogged=True, denied_starts=(),
-                      require_confirmation=False, pending_starts=()):
+                      require_confirmation=False, pending_starts=(), review_start=False, logs_complete=False):
     th = {**DEFAULT_THRESHOLDS, **(model.p.get("thresholds") or {}), **(thresholds or {})}
     as_of = pd.Timestamp(as_of)
     if not starts:
         return {"status": "anchor_required", "message": "Need at least one period start date (or current cycle day)."}
     options = dict(age=age, lh=lh, log_reliability=log_reliability, denied_starts=denied_starts, watch=v31)
+    if review_start:
+        options.update(review_start=True, logs_complete=logs_complete)
     run = model.run(daily, starts, as_of, **options)
     proposals = run["inferred_starts"]
+    if review_start and not infer_unlogged and any(x["where"] == "history" for x in proposals):
+        # A question about today must use the same history as the forecast would.
+        history = [x for x in proposals if x["where"] == "history"]
+        run = model.run(daily, starts, as_of, infer_unlogged=False, **options)
+        proposals = history + run["inferred_starts"]
     inferred_now = [x for x in proposals if x["where"] == "current"]
     questions = (_open_questions(run["dates"], inferred_now, pending_starts, denied_starts, pd.Timestamp(starts[-1]).date())
-                 if require_confirmation else [])
+                 if require_confirmation or review_start else [])
     if questions:
         # Neither the old anchor nor the suggested split can support a current forecast.
         # Do not expose a cycle day, phase, historical detection or seven-day forecast.
@@ -110,7 +117,15 @@ def analyze_fertility(model: CycleModel, daily: pd.DataFrame, starts, as_of, *, 
             "ovulation": {"status": "pending_confirmation", "date": None, "interval_80": None},
             "data_quality": {"confidence": "low", "possible_illness_nights_last14": run["illness_nights_recent"]},
         }
-    if proposals and not infer_unlogged:
+    if run.get("uncertain_start"):
+        # No date to confirm and no reminder. Never leave a stale forecast in the UI.
+        return {
+            "status": "cycle_start_uncertain",
+            "ovulation": {"status": "uncertain", "date": None, "interval_80": None},
+            "data_quality": {"confidence": "low", "possible_illness_nights_last14": run["illness_nights_recent"]},
+            "unlogged_period_suggestions": [],
+        }
+    if proposals and not infer_unlogged and not review_start:
         # Preserve the questions, but rebuild the posterior and personal priors on logged starts alone.
         run = model.run(daily, starts, as_of, infer_unlogged=False, **options)
     if run.get("anchor_stale") or run["current"] is None:
@@ -209,7 +224,9 @@ def analyze_fertility(model: CycleModel, daily: pd.DataFrame, starts, as_of, *, 
         "personal_follicular_mean": round(per["foll"]["mean"], 1), "personal_luteal_mean": round(per["luteal"]["mean"], 1),
     }
     if v31:
-        if conf == "high" and (insights["regularity"] != "regular" or run["illness_hold"]):
+        ambiguous = ("continuity" in post and
+                     (post["continuity"] < 0.8 or ov_status == "not_detected_possible_anovulatory_cycle"))
+        if conf == "high" and (insights["regularity"] != "regular" or run["illness_hold"] or ambiguous):
             conf = "medium"
         # Use the last six observed gaps, never an inferred split, for the uncertainty allowance.
         gaps = np.diff(np.asarray(starts[-7:], dtype="datetime64[D]")).astype(int)

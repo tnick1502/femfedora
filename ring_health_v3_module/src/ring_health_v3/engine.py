@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 from pydantic import ValidationError
 
-from . import VERSION, VERSION_31, VERSION_32
+from . import VERSION, VERSION_31, VERSION_32, VERSION_33
 from .cycle_engine import CycleModel
 from .fertility import analyze_fertility
 from .menopause import analyze_menopause
@@ -149,10 +149,14 @@ class RingHealthV3:
     def analyze_v32(self, payload):
         return self._analyze(AnalyzeRequest32.model_validate(payload), VERSION_32)
 
+    def analyze_v33(self, payload):
+        return self._analyze(AnalyzeRequest32.model_validate(payload), VERSION_33)
+
     def _analyze(self, req, version):
         if self.meno is None and req.modules != ["fertility"]:
             raise ValueError('cycle_only requires modules=["fertility"]')
-        v31 = version in (VERSION_31, VERSION_32)
+        v32 = version in (VERSION_32, VERSION_33)
+        v31 = version == VERSION_31 or v32
         prof = req.profile.model_dump()
         rows = [n.model_dump(mode="json") for n in req.nights or []]
         if req.oura:
@@ -171,7 +175,7 @@ class RingHealthV3:
         out = {"model_version": version, "artifact_registry_sha256": self.digest, "as_of": req.as_of.isoformat(), "mode": "demonstration",
                "clinical_validation": "not_established", "training_data": "synthetic (literature- and real-data-calibrated generator)",
                "recommendations": [], "data_quality": {"nights_supplied": len(rows), "coverage": coverage(d), **quality}}
-        questions = PROFILE_QUESTIONS if version == VERSION_32 else ("hormonal_contraception",)
+        questions = PROFILE_QUESTIONS if v32 else ("hormonal_contraception",)
         missing = [f"profile.{name}" for name in questions if prof[name] is None]
         if missing:
             for module in req.modules:
@@ -189,8 +193,10 @@ class RingHealthV3:
                 rel = 0.97 if req.cycle.period_logs_complete else 0.9
                 options = ({"v31": True, "infer_unlogged": req.cycle.infer_unlogged,
                             "denied_starts": req.cycle.denied_starts} if v31 else {})
-                if version == VERSION_32:
+                if v32:
                     options.update(require_confirmation=True, pending_starts=req.cycle.pending_starts)
+                if version == VERSION_33:
+                    options.update(review_start=True, logs_complete=req.cycle.period_logs_complete)
                 f = analyze_fertility(self.cycle, d, starts, req.as_of, age=prof["age"], lh=lh, log_reliability=rel,
                                       menses_length=req.cycle.menses_length, **options)
                 f.pop("_internal", None)
@@ -214,6 +220,12 @@ class RingHealthV32(RingHealthV3):
     """Explicit questions and confirmation before current-cycle forecasts."""
 
     analyze = RingHealthV3.analyze_v32
+
+
+class RingHealthV33(RingHealthV3):
+    """Review current-cycle continuity and corroborate new questions before showing a date."""
+
+    analyze = RingHealthV3.analyze_v33
 
 
 def _json(o):

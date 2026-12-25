@@ -1,0 +1,1374 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "RingHealthV33Response",
+ "type": "object",
+ "properties": {
+  "model_version": {
+   "const": "ring-health-v3.3.0"
+  },
+  "artifact_registry_sha256": {
+   "type": "string"
+  },
+  "as_of": {
+   "type": "string",
+   "format": "date"
+  },
+  "mode": {
+   "const": "demonstration"
+  },
+  "clinical_validation": {
+   "const": "not_established"
+  },
+  "training_data": {
+   "type": "string"
+  },
+  "recommendations": {
+   "type": "array",
+   "maxItems": 0
+  },
+  "data_quality": {
+   "type": "object",
+   "properties": {
+    "nights_supplied": {
+     "type": "integer"
+    },
+    "coverage": {
+     "type": "object",
+     "properties": {
+      "temperature_deviation": {
+       "type": "object",
+       "properties": {
+        "nights_last30": {
+         "type": "integer"
+        },
+        "coverage_last30": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "coverage_last30",
+        "nights_last30"
+       ],
+       "additionalProperties": false
+      },
+      "resting_hr": {
+       "type": "object",
+       "properties": {
+        "nights_last30": {
+         "type": "integer"
+        },
+        "coverage_last30": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "coverage_last30",
+        "nights_last30"
+       ],
+       "additionalProperties": false
+      },
+      "hrv_ms": {
+       "type": "object",
+       "properties": {
+        "nights_last30": {
+         "type": "integer"
+        },
+        "coverage_last30": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "coverage_last30",
+        "nights_last30"
+       ],
+       "additionalProperties": false
+      },
+      "respiratory_rate": {
+       "type": "object",
+       "properties": {
+        "nights_last30": {
+         "type": "integer"
+        },
+        "coverage_last30": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "coverage_last30",
+        "nights_last30"
+       ],
+       "additionalProperties": false
+      },
+      "sleep_minutes": {
+       "type": "object",
+       "properties": {
+        "nights_last30": {
+         "type": "integer"
+        },
+        "coverage_last30": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "coverage_last30",
+        "nights_last30"
+       ],
+       "additionalProperties": false
+      },
+      "sleep_efficiency": {
+       "type": "object",
+       "properties": {
+        "nights_last30": {
+         "type": "integer"
+        },
+        "coverage_last30": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "coverage_last30",
+        "nights_last30"
+       ],
+       "additionalProperties": false
+      },
+      "awake_minutes": {
+       "type": "object",
+       "properties": {
+        "nights_last30": {
+         "type": "integer"
+        },
+        "coverage_last30": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "coverage_last30",
+        "nights_last30"
+       ],
+       "additionalProperties": false
+      },
+      "longest_temperature_gap_last90": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "awake_minutes",
+      "hrv_ms",
+      "longest_temperature_gap_last90",
+      "respiratory_rate",
+      "resting_hr",
+      "sleep_efficiency",
+      "sleep_minutes",
+      "temperature_deviation"
+     ],
+     "additionalProperties": false
+    },
+    "dropped": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "field": {
+        "$ref": "#/$defs/signal"
+       },
+       "value": {
+        "type": "number"
+       },
+       "date": {
+        "type": "string",
+        "format": "date"
+       }
+      },
+      "required": [
+       "field",
+       "value",
+       "date"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "unit_errors": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/signal"
+     },
+     "uniqueItems": true
+    }
+   },
+   "required": [
+    "coverage",
+    "nights_supplied",
+    "dropped",
+    "unit_errors"
+   ],
+   "additionalProperties": false
+  },
+  "menopause": {
+   "oneOf": [
+    {
+     "$ref": "#/$defs/question"
+    },
+    {
+     "$ref": "#/$defs/excluded"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "status": {
+       "enum": [
+        "ok",
+        "insufficient_data"
+       ]
+      },
+      "stage": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "enum": [
+          null,
+          "reproductive",
+          "early_transition",
+          "late_transition",
+          "postmenopause"
+         ]
+        },
+        "label_ru": {
+         "type": [
+          "null",
+          "string"
+         ]
+        },
+        "basis": {
+         "type": "string"
+        },
+        "probabilities": {
+         "anyOf": [
+          {
+           "type": "null"
+          },
+          {
+           "type": "object",
+           "properties": {
+            "reproductive": {
+             "type": "number"
+            },
+            "early_transition": {
+             "type": "number"
+            },
+            "late_transition": {
+             "type": "number"
+            },
+            "postmenopause": {
+             "type": "number"
+            }
+           },
+           "required": [
+            "early_transition",
+            "late_transition",
+            "postmenopause",
+            "reproductive"
+           ],
+           "additionalProperties": false
+          }
+         ]
+        },
+        "grouped": {
+         "anyOf": [
+          {
+           "type": "null"
+          },
+          {
+           "type": "object",
+           "properties": {
+            "label": {
+             "enum": [
+              "reproductive",
+              "transition",
+              "postmenopause"
+             ]
+            },
+            "probabilities": {
+             "type": "object",
+             "properties": {
+              "reproductive": {
+               "type": "number"
+              },
+              "transition": {
+               "type": "number"
+              },
+              "postmenopause": {
+               "type": "number"
+              }
+             },
+             "required": [
+              "postmenopause",
+              "reproductive",
+              "transition"
+             ],
+             "additionalProperties": false
+            }
+           },
+           "required": [
+            "label",
+            "probabilities"
+           ],
+           "additionalProperties": false
+          }
+         ]
+        },
+        "model_used": {
+         "enum": [
+          "full",
+          "age_only",
+          "age_bleeding",
+          "age_ring"
+         ]
+        },
+        "age_only_reference": {
+         "type": "object",
+         "properties": {
+          "reproductive": {
+           "type": "number"
+          },
+          "early_transition": {
+           "type": "number"
+          },
+          "late_transition": {
+           "type": "number"
+          },
+          "postmenopause": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "early_transition",
+          "late_transition",
+          "postmenopause",
+          "reproductive"
+         ],
+         "additionalProperties": false
+        },
+        "straw10_criteria": {
+         "type": "object",
+         "properties": {
+          "amenorrhea_12m": {
+           "type": "boolean"
+          },
+          "interval_ge60": {
+           "type": "boolean"
+          },
+          "persistent_diff7": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "amenorrhea_12m",
+          "interval_ge60",
+          "persistent_diff7"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "required": [
+        "age_only_reference",
+        "basis",
+        "grouped",
+        "label",
+        "label_ru",
+        "probabilities",
+        "straw10_criteria"
+       ],
+       "additionalProperties": false
+      },
+      "final_menstrual_period": {
+       "type": "object",
+       "properties": {
+        "probability_by_months": {
+         "anyOf": [
+          {
+           "type": "null"
+          },
+          {
+           "type": "object",
+           "properties": {
+            "6": {
+             "type": "number"
+            },
+            "12": {
+             "type": "number"
+            },
+            "24": {
+             "type": "number"
+            },
+            "36": {
+             "type": "number"
+            },
+            "48": {
+             "type": "number"
+            },
+            "60": {
+             "type": "number"
+            }
+           },
+           "required": [
+            "12",
+            "24",
+            "36",
+            "48",
+            "6",
+            "60"
+           ],
+           "additionalProperties": false
+          }
+         ]
+        },
+        "median_months": {
+         "type": [
+          "null",
+          "number",
+          "string"
+         ]
+        },
+        "already_confirmed": {
+         "type": "boolean"
+        },
+        "definition": {
+         "type": "string"
+        },
+        "age_only_reference_by_months": {
+         "type": "object",
+         "properties": {
+          "6": {
+           "type": "number"
+          },
+          "12": {
+           "type": "number"
+          },
+          "24": {
+           "type": "number"
+          },
+          "36": {
+           "type": "number"
+          },
+          "48": {
+           "type": "number"
+          },
+          "60": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "12",
+          "24",
+          "36",
+          "48",
+          "6",
+          "60"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "required": [
+        "already_confirmed",
+        "median_months",
+        "probability_by_months"
+       ],
+       "additionalProperties": false
+      },
+      "vasomotor": {
+       "type": "object",
+       "properties": {
+        "index_last30": {
+         "type": [
+          "null",
+          "number"
+         ]
+        },
+        "share_of_scored_nights_with_likely_hot_flashes_last30": {
+         "type": [
+          "null",
+          "number"
+         ]
+        },
+        "self_reported_symptom_days_last30": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "index_last30",
+        "self_reported_symptom_days_last30",
+        "share_of_scored_nights_with_likely_hot_flashes_last30"
+       ],
+       "additionalProperties": false
+      },
+      "signals": {
+       "type": "object",
+       "properties": {
+        "ring_ovulatory_fraction": {
+         "type": [
+          "null",
+          "number"
+         ]
+        },
+        "ring_cycles_completed": {
+         "type": [
+          "null",
+          "number"
+         ]
+        },
+        "temp_cycle_power": {
+         "type": [
+          "null",
+          "number"
+         ]
+        },
+        "temp_night_sd": {
+         "type": [
+          "null",
+          "number"
+         ]
+        },
+        "lnhrv_age_resid": {
+         "type": [
+          "null",
+          "number"
+         ]
+        },
+        "eff_mean_30": {
+         "type": [
+          "null",
+          "number"
+         ]
+        },
+        "awake_mean_30": {
+         "type": [
+          "null",
+          "number"
+         ]
+        },
+        "days_since_last_period": {
+         "type": [
+          "null",
+          "number"
+         ]
+        },
+        "max_interval": {
+         "type": [
+          "null",
+          "number"
+         ]
+        },
+        "persistent_diff7": {
+         "type": [
+          "null",
+          "number"
+         ]
+        },
+        "hot_flash_days_30": {
+         "type": [
+          "null",
+          "number"
+         ]
+        }
+       },
+       "required": [
+        "awake_mean_30",
+        "days_since_last_period",
+        "eff_mean_30",
+        "hot_flash_days_30",
+        "lnhrv_age_resid",
+        "max_interval",
+        "persistent_diff7",
+        "ring_cycles_completed",
+        "ring_ovulatory_fraction",
+        "temp_cycle_power",
+        "temp_night_sd"
+       ],
+       "additionalProperties": false
+      },
+      "data_quality": {
+       "type": "object",
+       "properties": {
+        "input_pattern": {
+         "enum": [
+          "labs",
+          "bleeding_ring",
+          "bleeding_only",
+          "ring_only",
+          "age_only"
+         ]
+        },
+        "symptoms_used": {
+         "type": "boolean"
+        },
+        "bleeding_information": {
+         "type": "boolean"
+        },
+        "ring_nights_last90": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "labs_used": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "confidence": {
+         "enum": [
+          "high",
+          "medium",
+          "low"
+         ]
+        },
+        "missing_inputs_policy": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "bleeding_information",
+        "confidence",
+        "input_pattern",
+        "labs_used",
+        "missing_inputs_policy",
+        "ring_nights_last90",
+        "symptoms_used"
+       ],
+       "additionalProperties": false
+      },
+      "needed": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "data_quality",
+      "final_menstrual_period",
+      "signals",
+      "stage",
+      "status",
+      "vasomotor"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "fertility": {
+   "oneOf": [
+    {
+     "$ref": "#/$defs/question"
+    },
+    {
+     "$ref": "#/$defs/excluded"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "status": {
+       "const": "ok"
+      },
+      "as_of": {
+       "type": "string",
+       "format": "date"
+      },
+      "cycle_start": {
+       "type": "string",
+       "format": "date"
+      },
+      "cycle_day": {
+       "type": "integer"
+      },
+      "phase": {
+       "enum": [
+        "menstruation",
+        "follicular",
+        "fertile_window",
+        "ovulation",
+        "luteal",
+        "late_luteal",
+        "luteal_expected"
+       ]
+      },
+      "cycle_start_source": {
+       "enum": [
+        "logged",
+        "inferred_from_physiology"
+       ]
+      },
+      "unlogged_period_suggestions": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/suggestion"
+       }
+      },
+      "fertile_window": {
+       "type": "object",
+       "properties": {
+        "today_probability": {
+         "type": "number"
+        },
+        "in_window_today": {
+         "type": "boolean"
+        },
+        "window": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "start": {
+           "type": "string",
+           "format": "date"
+          },
+          "end": {
+           "type": "string",
+           "format": "date"
+          },
+          "peak_day": {
+           "type": "string",
+           "format": "date"
+          },
+          "status": {
+           "enum": [
+            "past",
+            "now",
+            "upcoming"
+           ]
+          }
+         },
+         "required": [
+          "end",
+          "peak_day",
+          "start",
+          "status"
+         ],
+         "additionalProperties": false
+        },
+        "forecast_7d": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "date": {
+            "type": "string",
+            "format": "date"
+           },
+           "cycle_day": {
+            "type": "integer"
+           },
+           "fertile_probability": {
+            "type": "number"
+           }
+          },
+          "required": [
+           "cycle_day",
+           "date",
+           "fertile_probability"
+          ],
+          "additionalProperties": false
+         },
+         "minItems": 7,
+         "maxItems": 7
+        }
+       },
+       "required": [
+        "forecast_7d",
+        "in_window_today",
+        "today_probability",
+        "window"
+       ],
+       "additionalProperties": false
+      },
+      "ovulation": {
+       "type": "object",
+       "properties": {
+        "status": {
+         "enum": [
+          "predicted",
+          "detected",
+          "likely_passed_not_confirmed",
+          "not_detected_possible_anovulatory_cycle"
+         ]
+        },
+        "date": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "format": "date"
+        },
+        "interval_80": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "format": "date"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "probability_already_passed": {
+         "type": "number"
+        },
+        "probability_ovulatory_cycle": {
+         "type": "number"
+        },
+        "concentration_3d": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "concentration_3d",
+        "date",
+        "interval_80",
+        "probability_already_passed",
+        "probability_ovulatory_cycle",
+        "status"
+       ],
+       "additionalProperties": false
+      },
+      "next_period": {
+       "type": "object",
+       "properties": {
+        "date": {
+         "type": "string",
+         "format": "date"
+        },
+        "interval_80": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "format": "date"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "days_until": {
+         "type": "integer"
+        },
+        "late_or_unlogged": {
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "date",
+        "days_until",
+        "interval_80",
+        "late_or_unlogged"
+       ],
+       "additionalProperties": false
+      },
+      "insights": {
+       "type": "object",
+       "properties": {
+        "completed_cycles": {
+         "type": "integer"
+        },
+        "cycle_length_median": {
+         "type": [
+          "null",
+          "number"
+         ]
+        },
+        "cycle_length_range": {
+         "anyOf": [
+          {
+           "type": "null"
+          },
+          {
+           "type": "array",
+           "items": {
+            "type": "integer"
+           },
+           "minItems": 2,
+           "maxItems": 2
+          }
+         ]
+        },
+        "cycle_variability_sd": {
+         "type": [
+          "null",
+          "number"
+         ]
+        },
+        "regularity": {
+         "enum": [
+          null,
+          "regular",
+          "somewhat_irregular",
+          "irregular"
+         ]
+        },
+        "luteal_length_median": {
+         "type": [
+          "null",
+          "number"
+         ]
+        },
+        "short_luteal_cycles": {
+         "type": "integer"
+        },
+        "possible_anovulatory_cycles": {
+         "type": "integer"
+        },
+        "personal_follicular_mean": {
+         "type": "number"
+        },
+        "personal_luteal_mean": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "completed_cycles",
+        "cycle_length_median",
+        "cycle_length_range",
+        "cycle_variability_sd",
+        "luteal_length_median",
+        "personal_follicular_mean",
+        "personal_luteal_mean",
+        "possible_anovulatory_cycles",
+        "regularity",
+        "short_luteal_cycles"
+       ],
+       "additionalProperties": false
+      },
+      "history": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "start": {
+          "type": "string",
+          "format": "date"
+         },
+         "length": {
+          "type": "integer"
+         },
+         "quality": {
+          "type": "string",
+          "enum": [
+           "ok",
+           "inferred_start",
+           "too_short",
+           "too_long_possible_missed_log"
+          ]
+         },
+         "ovulation_detected": {
+          "type": "boolean"
+         },
+         "ovulation_date": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "format": "date"
+         },
+         "ovulation_date_estimate": {
+          "type": "string",
+          "format": "date"
+         },
+         "estimate_basis": {
+          "type": "string",
+          "enum": [
+           "physiology",
+           "calendar_or_sparse_data"
+          ]
+         },
+         "luteal_length": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         },
+         "possible_anovulatory": {
+          "type": "boolean"
+         },
+         "temperature_shift_c": {
+          "type": [
+           "null",
+           "number"
+          ]
+         }
+        },
+        "required": [
+         "start",
+         "length",
+         "quality"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "data_quality": {
+       "type": "object",
+       "properties": {
+        "temperature_nights_last14": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 14
+        },
+        "coverage_last14": {
+         "type": "number"
+        },
+        "days_since_last_temperature": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "possible_illness_nights_last14": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 14
+        },
+        "evidence": {
+         "enum": [
+          "physiology_and_history",
+          "history_only",
+          "population_prior_only"
+         ]
+        },
+        "confidence": {
+         "enum": [
+          "high",
+          "medium",
+          "low"
+         ]
+        },
+        "observed_nights_current_cycle": {
+         "type": "object",
+         "properties": {
+          "temperature_deviation": {
+           "type": "integer"
+          },
+          "resting_hr": {
+           "type": "integer"
+          },
+          "lnhrv": {
+           "type": "integer"
+          },
+          "respiratory_rate": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "lnhrv",
+          "respiratory_rate",
+          "resting_hr",
+          "temperature_deviation"
+         ],
+         "additionalProperties": false
+        },
+        "imputation": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "confidence",
+        "coverage_last14",
+        "days_since_last_temperature",
+        "evidence",
+        "imputation",
+        "observed_nights_current_cycle",
+        "possible_illness_nights_last14",
+        "temperature_nights_last14"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "status",
+      "as_of",
+      "cycle_start",
+      "cycle_day",
+      "phase",
+      "cycle_start_source",
+      "unlogged_period_suggestions",
+      "fertile_window",
+      "ovulation",
+      "next_period",
+      "insights",
+      "history",
+      "data_quality"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "status": {
+       "enum": [
+        "anchor_required",
+        "anchor_stale"
+       ]
+      },
+      "needed": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "message": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "status",
+      "needed"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "$ref": "#/$defs/period_confirmation"
+    },
+    {
+     "$ref": "#/$defs/cycle_start_uncertain"
+    }
+   ]
+  }
+ },
+ "required": [
+  "artifact_registry_sha256",
+  "as_of",
+  "clinical_validation",
+  "data_quality",
+  "mode",
+  "model_version",
+  "recommendations",
+  "training_data"
+ ],
+ "$defs": {
+  "question": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "const": "profile_required"
+    },
+    "needed": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "profile.pregnant",
+       "profile.breastfeeding",
+       "profile.hormonal_contraception",
+       "profile.menopausal_hormone_therapy",
+       "profile.hysterectomy",
+       "profile.bilateral_oophorectomy"
+      ]
+     },
+     "minItems": 1,
+     "maxItems": 6,
+     "uniqueItems": true
+    }
+   },
+   "required": [
+    "status",
+    "needed"
+   ],
+   "additionalProperties": false
+  },
+  "excluded": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "enum": [
+      "out_of_scope",
+      "not_applicable_age"
+     ]
+    },
+    "reason": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "status",
+    "reason"
+   ],
+   "additionalProperties": false
+  },
+  "signal": {
+   "enum": [
+    "temperature_deviation",
+    "resting_hr",
+    "hrv_ms",
+    "respiratory_rate",
+    "sleep_minutes",
+    "sleep_efficiency",
+    "awake_minutes"
+   ]
+  },
+  "suggestion": {
+   "type": "object",
+   "properties": {
+    "date": {
+     "type": "string",
+     "format": "date"
+    },
+    "probability": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "action": {
+     "const": "ask_user_to_confirm_period_start"
+    }
+   },
+   "required": [
+    "date",
+    "probability",
+    "action"
+   ],
+   "additionalProperties": false
+  },
+  "pending_suggestion": {
+   "type": "object",
+   "properties": {
+    "date": {
+     "type": "string",
+     "format": "date"
+    },
+    "probability": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 1
+    },
+    "action": {
+     "const": "ask_user_to_confirm_period_start"
+    }
+   },
+   "required": [
+    "date",
+    "probability",
+    "action"
+   ],
+   "additionalProperties": false
+  },
+  "period_confirmation": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "const": "period_confirmation_required"
+    },
+    "ovulation": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "const": "pending_confirmation"
+      },
+      "date": {
+       "type": "null"
+      },
+      "interval_80": {
+       "type": "null"
+      }
+     },
+     "required": [
+      "status",
+      "date",
+      "interval_80"
+     ],
+     "additionalProperties": false
+    },
+    "data_quality": {
+     "type": "object",
+     "properties": {
+      "confidence": {
+       "const": "low"
+      },
+      "possible_illness_nights_last14": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 14
+      }
+     },
+     "required": [
+      "confidence",
+      "possible_illness_nights_last14"
+     ],
+     "additionalProperties": false
+    },
+    "unlogged_period_suggestions": {
+     "type": "array",
+     "minItems": 1,
+     "uniqueItems": true,
+     "items": {
+      "$ref": "#/$defs/pending_suggestion"
+     }
+    }
+   },
+   "required": [
+    "status",
+    "ovulation",
+    "data_quality",
+    "unlogged_period_suggestions"
+   ],
+   "additionalProperties": false
+  },
+  "cycle_start_uncertain": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "const": "cycle_start_uncertain"
+    },
+    "ovulation": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "const": "uncertain"
+      },
+      "date": {
+       "type": "null"
+      },
+      "interval_80": {
+       "type": "null"
+      }
+     },
+     "required": [
+      "status",
+      "date",
+      "interval_80"
+     ],
+     "additionalProperties": false
+    },
+    "data_quality": {
+     "type": "object",
+     "properties": {
+      "confidence": {
+       "const": "low"
+      },
+      "possible_illness_nights_last14": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 14
+      }
+     },
+     "required": [
+      "confidence",
+      "possible_illness_nights_last14"
+     ],
+     "additionalProperties": false
+    },
+    "unlogged_period_suggestions": {
+     "type": "array",
+     "maxItems": 0
+    }
+   },
+   "required": [
+    "status",
+    "ovulation",
+    "data_quality",
+    "unlogged_period_suggestions"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "additionalProperties": false
+}

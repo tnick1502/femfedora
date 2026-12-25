@@ -173,3 +173,17 @@ export interface AnalyzeResponse32 extends Omit<AnalyzeResponse31, "model_versio
   fertility?: Fertility32;
   menopause?: Menopause32;
 }
+
+export type AnalyzeRequest33 = AnalyzeRequest32;
+// Passive gap in the forecast. Clear cached dates and do not enqueue a reminder.
+export interface CycleStartUncertain33 {
+  status: "cycle_start_uncertain";
+  ovulation: { status: "uncertain"; date: null; interval_80: null };
+  data_quality: { confidence: "low"; possible_illness_nights_last14: number };
+  unlogged_period_suggestions: [];
+}
+export type Fertility33 = Fertility32 | CycleStartUncertain33;
+export interface AnalyzeResponse33 extends Omit<AnalyzeResponse32, "model_version" | "fertility"> {
+  model_version: "ring-health-v3.3.0";
+  fertility?: Fertility33;
+}

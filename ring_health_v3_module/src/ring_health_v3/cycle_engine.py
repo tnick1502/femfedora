@@ -321,13 +321,21 @@ class CycleModel:
 
     def _split(self, arr, s, e, per, noise, lh_idx, baselines, log_rel, min_len=18):
         """Probability that an unlogged period start exists inside [s, e); returns (best_index, probability)."""
+        post = self._post(arr, s, e, per, noise, lh_idx, baselines, log_rel)
+        days, weights = self._split_distribution(arr, s, e, per, noise, lh_idx, baselines, log_rel, post, min_len)
+        if not days:
+            return None, 0.0
+        return days[int(np.argmax(weights))], float(weights.sum())
+
+    def _split_distribution(self, arr, s, e, per, noise, lh_idx, baselines, log_rel, post, min_len=18):
+        """One weight per candidate. The remaining probability belongs to the unsplit segment."""
         end = arr["n"] if e is None else e
         q = max(1 - log_rel, 0.02)
-        base = self._post(arr, s, e, per, noise, lh_idx, baselines, log_rel)["log_evidence"]
+        base = post["log_evidence"]
         hi = end - (3 if e is None else min_len)
         cands = list(range(s + min_len, hi + 1))
         if not cands:
-            return None, 0.0
+            return [], np.empty(0)
         evs = []
         for n in cands:
             a = self._post(arr, s, n, per, noise, lh_idx, baselines, log_rel)["log_evidence"]
@@ -336,14 +344,101 @@ class CycleModel:
         evs = np.asarray(evs)
         allv = np.r_[base, evs]
         w = np.exp(allv - logsumexp(allv))
-        k = int(np.argmax(w[1:]))
-        return cands[k], float(w[1:].sum())
+        return cands, w[1:]
+
+    @staticmethod
+    def _continuity(post, per, t, log_rel):
+        """Mass of a still open cycle within the no-new-log posterior, including anovulation.
+
+        For each possible O, the likelihood in cycle_posterior includes BOTH an ongoing
+        cycle and an ended one with an unlogged start. Recover just the former before
+        comparing to explicit split hypotheses. Use the same half-day boundaries.
+        """
+        def fraction(age, prior):
+            surv = _sf(age - 0.5, prior["mean"], prior["sd"])
+            return surv / (surv + (1 - surv) * (1 - log_rel) + 1e-12)
+
+        ongoing = fraction(t - post["grid"], per["luteal"])
+        return float(post["p_o"] @ ongoing + post["p_anov"] * fraction(t, per["anov_len"]))
+
+    @staticmethod
+    def _transition(arr, n, noise):
+        """Robust local change across a possible start, using only eligible nights.
+
+        Skip the last pre-start night (decline can begin early). Limit the comparison
+        to the first week after the boundary so a later rise cannot erase the change.
+        """
+        supported = set()
+        for key in MODEL_SIGNALS:
+            def observed(i, j):
+                return arr[key][i:j][arr["_use_" + key][i:j]]
+
+            before, after = observed(n - 9, n - 1), observed(n, n + 7)
+            if min(len(before), len(after)) < 3:
+                continue
+            sign = -1 if key == "lnhrv" else 1
+            if sign * (np.median(before) - np.median(after)) >= 0.5 * noise[key]["sd"]:
+                supported.add(key)
+        return supported
+
+    def _review_start(self, arr, s, per, noise, lh_idx, baselines, log_rel, post, dates, denied, held):
+        """3.3 only. Audit the current anchor without ever inserting an inferred date."""
+        t = arr["n"] - s
+        mu, sd = self.expected_cycle(per)
+        due = t >= max(mu + max(6, 2 * sd), 30)
+        continuity = post["continuity"]
+        if t < 21 or (not due and continuity >= 0.5):
+            return None
+        days, weights = self._split_distribution(arr, s, None, per, noise, lh_idx, baselines, log_rel, post)
+        score = float(weights.sum())
+        if score <= 0:
+            return None
+        legacy = due and score >= 0.8
+        # Reweight the unsplit side only. A high score for *some* split does
+        # not provide the same confidence in any particular date.
+        corrected = score / (score + max(0., 1 - score) * continuity)
+        if not legacy and (continuity >= 0.5 or corrected < 0.8):
+            return None
+        # Preserve the mode for existing proposals. Use the conditional median
+        # for new dates to minimise expected absolute error across competing days.
+        idx = int(np.argmax(weights) if legacy else np.searchsorted(np.cumsum(weights), score / 2))
+        n = days[idx]
+        mass = weights[max(0, idx - 2):idx + 3].sum() / score
+        support = self._transition(arr, n, noise)
+        corroborated = "temperature_deviation" in support and len(support) >= 2
+        if not legacy:
+            # Below three nights the segment has no standalone signal likelihood.
+            # Do not displace a plausible long cycle on those data. After a long gap,
+            # one new measurement must not revive an extremely stale detection either.
+            observed = arr["_any"][n:].sum()
+            if observed < 3 and (continuity > 0.01 or (observed < 2 and arr["n"] - n < 7)):
+                return None
+            # A borderline anchor can only trigger a quiet pause, with independent
+            # evidence of the transition. A late calendar alone is never sufficient.
+            if continuity > 0.05 and not (corroborated and score >= 0.95):
+                return None
+        reason = None
+        if any(d > dates[s] and abs(dates[n] - d) <= np.timedelta64(2, "D") for d in denied):
+            reason = "denied"
+        elif held or arr["_ill"][n - 9:n].any():
+            # A resolved hot episode can sit outside today's hold but inside
+            # the candidate's reference window. Its recovery can mimic a start.
+            reason = "illness"
+        elif len(support) < 2 or continuity >= 0.5:
+            reason = "weak_transition"
+        elif not legacy:
+            if arr["n"] - n < 5 or mass * corrected < 0.8 or continuity > 0.1:
+                reason = "uncertain_date"
+            elif "temperature_deviation" not in support:
+                reason = "weak_transition"
+        return {"index": n, "probability": min(1., score if legacy else corrected),
+                "where": "current", "reason": reason}
 
     def expected_cycle(self, per):
         return per["foll"]["mean"] + per["luteal"]["mean"], float(np.sqrt(per["foll"]["sd"] ** 2 + per["luteal"]["sd"] ** 2))
 
     def run(self, daily, starts, as_of, *, age=None, lh=None, log_reliability=0.9, max_history_cycles=12,
-            infer_unlogged=True, denied_starts=(), watch=False):
+            infer_unlogged=True, denied_starts=(), watch=False, review_start=False, logs_complete=False):
         """daily: DataFrame with date + signals (continuous calendar up to as_of). starts: sorted Timestamps."""
         frame = to_model_frame(daily).reset_index(drop=True)
         dates = frame["date"].to_numpy("datetime64[D]")
@@ -431,6 +526,19 @@ class CycleModel:
             out["anchor_stale"] = True
             return out
         s = current; s_inferred = False
+        if review_start:
+            post = self._post(arr, s, None, per, noise, lh_idx, baselines, log_reliability)
+            post.update(start_index=s, today_day=len(frame) - s)
+            out["current"] = post
+            if not logs_complete:
+                post["continuity"] = self._continuity(post, per, post["today_day"], log_reliability)
+                review = self._review_start(arr, s, per, noise, lh_idx, baselines, log_reliability,
+                                            post, dates, denied, held)
+                if review and review["reason"]:
+                    out["uncertain_start"] = review["reason"]
+                elif review:
+                    inferred.append(review)
+            return out
         for _ in range(2):
             mu, sd = self.expected_cycle(per)
             today_day = len(frame) - s

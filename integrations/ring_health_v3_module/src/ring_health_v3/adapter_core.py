@@ -32,7 +32,7 @@ def _payload(values, ctx, module, *, version):
          "lh_tests": values.get("lh_tests", []), "symptoms": values.get("symptoms", {}), "labs": values.get("labs", {})}
     if version != "3.0":
         p["cycle"].update({key: values[key] for key in ("infer_unlogged", "denied_starts") if key in values})
-    if version == "3.2" and "pending_starts" in values:
+    if version in ("3.2", "3.3") and "pending_starts" in values:
         p["cycle"]["pending_starts"] = values["pending_starts"]
     if values.get("oura") is not None:
         p["oura"] = values["oura"]
@@ -43,7 +43,8 @@ def _payload(values, ctx, module, *, version):
 
 def _analyze(values, ctx, module, version):
     model = engine()
-    analyze = {"3.0": model.analyze, "3.1": model.analyze_v31, "3.2": model.analyze_v32}[version]
+    analyze = {"3.0": model.analyze, "3.1": model.analyze_v31,
+               "3.2": model.analyze_v32, "3.3": model.analyze_v33}[version]
     return analyze(_payload(values, ctx, module, version=version))[module]
 
 
@@ -68,7 +69,8 @@ class RingFertilityComponent:
             return _card(self.id, "MANUAL_REVIEW", error=str(e))
         except Exception as e:  # noqa: BLE001
             return _card(self.id, "COMPONENT_ERROR", error=type(e).__name__)
-        if r["status"] == "ok":
+        if r["status"] in ("ok", "cycle_start_uncertain"):
+            # A passive pause must not create an insufficient_data task.
             return _card(self.id, "ok", r)
         if r["status"] == "profile_required":
             return _card(self.id, "insufficient_data", r, missing=r["needed"])
@@ -117,3 +119,13 @@ class RingFertilityComponent32(RingFertilityComponent):
 class RingMenopauseComponent32(RingMenopauseComponent):
     id = "ring.menopause.v3.2"
     version = "3.2"
+
+
+class RingFertilityComponent33(RingFertilityComponent):
+    id = "ring.fertility.v3.3"
+    version = "3.3"
+
+
+class RingMenopauseComponent33(RingMenopauseComponent):
+    id = "ring.menopause.v3.3"
+    version = "3.3"
