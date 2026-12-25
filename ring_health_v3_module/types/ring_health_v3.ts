@@ -187,3 +187,9 @@ export interface AnalyzeResponse33 extends Omit<AnalyzeResponse32, "model_versio
   model_version: "ring-health-v3.3.0";
   fertility?: Fertility33;
 }
+
+export type AnalyzeRequest34 = AnalyzeRequest33;
+export type Fertility34 = Fertility33;
+export interface AnalyzeResponse34 extends Omit<AnalyzeResponse33, "model_version"> {
+  model_version: "ring-health-v3.4.0";
+}

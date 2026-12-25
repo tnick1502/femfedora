@@ -119,10 +119,10 @@ class CycleModel:
         return excluded, recent, held
 
     # ---------- per-cycle likelihood
-    def signal_loglik(self, s, days, y, grid, noise, amp_prior, cycle_len=None, baseline=None):
+    def signal_loglik(self, s, days, y, grid, noise, amp_prior, cycle_len=None, baseline=None, *, min_obs=3):
         """Returns (loglik(O) - loglik(anov), absolute loglik(anov), amplitude posterior per O)."""
         n = len(y)
-        if n < 3:
+        if n < min_obs:
             return np.zeros(len(grid)), 0.0, None
         sd, rho = noise["sd"], noise["rho"]
         tau = self.p["offset_sd"][s]
@@ -163,7 +163,7 @@ class CycleModel:
             ll0 += np.log(p0 if positive else 1 - p0)
         return ll, ll0
 
-    def cycle_posterior(self, frame_cycle, grid, prior_o, prior_anov, personal, noise, *, cycle_len=None, today_day=None, lh=None, log_reliability=0.9, baselines=None):
+    def cycle_posterior(self, frame_cycle, grid, prior_o, prior_anov, personal, noise, *, cycle_len=None, today_day=None, lh=None, log_reliability=0.9, baselines=None, min_obs=3):
         """frame_cycle: rows of this cycle (cycle_day, signals). Returns posterior dict incl. log evidence."""
         lam = self.p["tempering"]
         logp = np.log(prior_o) + np.log(max(1 - prior_anov, 1e-9))
@@ -192,7 +192,7 @@ class CycleModel:
                 r = np.abs(y - np.median(y)) > 4.5 * noise[s]["sd"]
                 days, y = days[~r], y[~r]
             ll, ll0_abs, ap = self.signal_loglik(s, days, y, grid, noise[s], personal["amp"][s], cycle_len=cycle_len,
-                                                 baseline=None if baselines is None else baselines[s])
+                                                 baseline=None if baselines is None else baselines[s], min_obs=min_obs)
             logp = logp + lam * ll
             const += lam * ll0_abs
             amp_post[s] = ap
@@ -303,7 +303,7 @@ class CycleModel:
         return np.arange(O_MIN, min(hi, 80) + 1)
 
     # ---------- segment posteriors and unlogged-period inference
-    def _post(self, arr, s, e, per, noise, lh_idx, baselines, log_rel):
+    def _post(self, arr, s, e, per, noise, lh_idx, baselines, log_rel, *, min_obs=3):
         """Posterior for segment [s, e) as a completed cycle (e given) or as the current cycle (e None)."""
         end = arr["n"] if e is None else e
         L = end - s
@@ -317,7 +317,8 @@ class CycleModel:
         prior = discrete_normal(grid, per["foll"]["mean"], per["foll"]["sd"])
         cl = [(i - s + 1, r) for i, r in lh_idx if s <= i < end]
         return self.cycle_posterior(fc, grid, prior, per["anov"], per, noise, cycle_len=L if e is not None else None,
-                                    today_day=L if e is None else None, lh=cl, log_reliability=log_rel, baselines=baselines)
+                                    today_day=L if e is None else None, lh=cl, log_reliability=log_rel,
+                                    baselines=baselines, min_obs=min_obs)
 
     def _split(self, arr, s, e, per, noise, lh_idx, baselines, log_rel, min_len=18):
         """Probability that an unlogged period start exists inside [s, e); returns (best_index, probability)."""
@@ -327,7 +328,7 @@ class CycleModel:
             return None, 0.0
         return days[int(np.argmax(weights))], float(weights.sum())
 
-    def _split_distribution(self, arr, s, e, per, noise, lh_idx, baselines, log_rel, post, min_len=18):
+    def _split_distribution(self, arr, s, e, per, noise, lh_idx, baselines, log_rel, post, min_len=18, *, min_obs=3):
         """One weight per candidate. The remaining probability belongs to the unsplit segment."""
         end = arr["n"] if e is None else e
         q = max(1 - log_rel, 0.02)
@@ -338,8 +339,8 @@ class CycleModel:
             return [], np.empty(0)
         evs = []
         for n in cands:
-            a = self._post(arr, s, n, per, noise, lh_idx, baselines, log_rel)["log_evidence"]
-            b = self._post(arr, n, e, per, noise, lh_idx, baselines, log_rel)["log_evidence"]
+            a = self._post(arr, s, n, per, noise, lh_idx, baselines, log_rel, min_obs=min_obs)["log_evidence"]
+            b = self._post(arr, n, e, per, noise, lh_idx, baselines, log_rel, min_obs=min_obs)["log_evidence"]
             evs.append(a + b + np.log(q))
         evs = np.asarray(evs)
         allv = np.r_[base, evs]
@@ -362,7 +363,7 @@ class CycleModel:
         return float(post["p_o"] @ ongoing + post["p_anov"] * fraction(t, per["anov_len"]))
 
     @staticmethod
-    def _transition(arr, n, noise):
+    def _transition(arr, n, noise, *, min_after=3, drop_sd=0.5, reference=None):
         """Robust local change across a possible start, using only eligible nights.
 
         Skip the last pre-start night (decline can begin early). Limit the comparison
@@ -374,15 +375,22 @@ class CycleModel:
                 return arr[key][i:j][arr["_use_" + key][i:j]]
 
             before, after = observed(n - 9, n - 1), observed(n, n + 7)
-            if min(len(before), len(after)) < 3:
+            if len(before) < 3 or len(after) < min_after:
                 continue
             sign = -1 if key == "lnhrv" else 1
-            if sign * (np.median(before) - np.median(after)) >= 0.5 * noise[key]["sd"]:
+            level = np.median(after)
+            if reference is not None:
+                # On a short tail a fall alone can be the normal pre-period dip.
+                # Require a return towards this cycle's pre-rise level as well.
+                early = observed(*reference)
+                if len(early) < 3 or sign * (level - np.median(early)) > 0.5 * noise[key]["sd"]:
+                    continue
+            if sign * (np.median(before) - level) >= drop_sd * noise[key]["sd"]:
                 supported.add(key)
         return supported
 
     def _review_start(self, arr, s, per, noise, lh_idx, baselines, log_rel, post, dates, denied, held):
-        """3.3 only. Audit the current anchor without ever inserting an inferred date."""
+        """3.3+. Audit the current anchor without ever inserting an inferred date."""
         t = arr["n"] - s
         mu, sd = self.expected_cycle(per)
         due = t >= max(mu + max(6, 2 * sd), 30)
@@ -437,8 +445,101 @@ class CycleModel:
     def expected_cycle(self, per):
         return per["foll"]["mean"] + per["luteal"]["mean"], float(np.sqrt(per["foll"]["sd"] ** 2 + per["luteal"]["sd"] ** 2))
 
+    def overdue(self, per, t):
+        mean, sd = self.expected_cycle(per)
+        return t > mean + 2.5 * sd + 2
+
+    def _review_detection(self, arr, s, per, noise, lh_idx, baselines, log_rel, post, dates, denied, thresholds):
+        """3.4 only. Re-evaluate an existing detection, never promote a prediction.
+
+        Compare a split with two plausible intact cycles (still open or about
+        to end). A late calendar also warrants a less restrictive timing prior.
+        No branch inserts a start, asks a question or changes personal history.
+        """
+        t = post["today_day"]
+        if t < 21:
+            return post, None
+        temp = np.isfinite(arr["temperature_deviation"][s:])
+        detected, day, *_ = detection_stats(post, temp, thresholds)
+        if not detected:
+            return post, None
+        overdue = self.overdue(per, t)
+        # A nearby LH positive protects the date against a calendar-driven refit.
+        supported = any(positive and abs(i - s + 1 - day) <= 2 for i, positive in lh_idx)
+        mean, sd = self.expected_cycle(per)
+        if post["continuity"] >= 0.9 and t < mean:
+            return post, None
+
+        # Keep every eligible observation in the evidence comparison. Dropping
+        # one/two-point tails only on the split side changes the density units.
+        def segment(end, prior, reliability):
+            return self._post(arr, s, end, prior, noise, lh_idx, baselines, reliability, min_obs=1)
+
+        ongoing = segment(None, per, 1.)
+        ending = segment(arr["n"], per, log_rel)["log_evidence"]
+        best_intact = max(ongoing["log_evidence"], ending)
+        if overdue and not supported:
+            broad = {**per, "foll": {**per["foll"], "sd": 2 * sd}}
+            late = segment(None, broad, 1.)
+            best_intact = max(best_intact, late["log_evidence"])
+            # Centre the best five-day interval to minimise misses at ±2 d.
+            mass = np.convolve(late["p_o"], np.ones(5), mode="valid")
+            centre = int(late["grid"][int(np.argmax(mass)) + 2])
+            late.update(today_day=t, start_index=s, detection_day=centre, continuity=post["continuity"])
+            base = segment(None, per, log_rel)["log_evidence"]
+            if (centre >= day + 2 and late["log_evidence"] >= max(base, ending) + np.log(2)
+                    and detection_stats(late, arr["_use_temperature_deviation"][s:], thresholds)[0]):
+                post = late
+            elif post["continuity"] < 0.01 and best_intact < base - np.log(10):
+                return post, "stale_detection"
+
+        days, weights = self._split_distribution(arr, s, None, per, noise, lh_idx, baselines, log_rel,
+                                                  {"log_evidence": best_intact}, min_obs=1)
+        score = float(weights.sum())
+        if score < 0.5:
+            return post, None
+        n = days[int(np.searchsorted(np.cumsum(weights), score / 2))]
+        if any(d > dates[s] and abs(dates[n] - d) <= np.timedelta64(2, "D") for d in denied):
+            return post, None
+        # A possible start can precede the event. In that case the same
+        # ovulation may be supported on both timelines. Compare absolute dates
+        # without writing the candidate to the diary or updating personal priors.
+        relative_day = post.get("detection_day", day) - (n - s)
+        if relative_day + 2 >= O_MIN:
+            tail = self._post(arr, n, None, per, noise, lh_idx, baselines, log_rel)
+            tail["today_day"] = arr["n"] - n
+            valid, tail_day, *_ = detection_stats(tail, arr["_use_temperature_deviation"][n:], thresholds)
+            if valid and abs(tail_day - relative_day) <= 2:
+                return {**post, "shared_detection": True}, None
+            # A drop before the rise cannot establish that the rise belongs to
+            # the previous cycle. When the original cycle is still plausible
+            # and the event fits after the split, retain it at reduced confidence.
+            if relative_day >= O_MIN and post["continuity"] >= 0.5:
+                return {**post, "earlier_boundary": True}, None
+        if arr["_ill"][n - 9:n].any() or any(positive and i >= n - 2 for i, positive in lh_idx):
+            return post, None
+        short = arr["n"] - n < 5
+        # A few nights at the end of a plausible ongoing cycle cannot
+        # distinguish an impending period from an unlogged one.
+        if short and post["continuity"] >= 0.5:
+            return post, None
+        change = self._transition(arr, n, noise, min_after=2, drop_sd=1.,
+                                  reference=(s, s + day - 1) if short else None)
+        # A second channel must agree unless the old date also fails under
+        # the intact-cycle hypothesis, with several nights beyond the drop.
+        close = np.abs(ongoing["grid"] - day) <= 2
+        inconsistent = (not short and t > mean + sd and not supported and "detection_day" not in post
+                        and post["continuity"] < 0.5 and ongoing["p_o"][close].sum() < 0.5)
+        if "temperature_deviation" in change:
+            if len(change) >= 2 and score >= 2 / 3:
+                return post, "corroborated_decline"
+            if inconsistent:
+                return post, "inconsistent_timing"
+        return post, None
+
     def run(self, daily, starts, as_of, *, age=None, lh=None, log_reliability=0.9, max_history_cycles=12,
-            infer_unlogged=True, denied_starts=(), watch=False, review_start=False, logs_complete=False):
+            infer_unlogged=True, denied_starts=(), watch=False, review_start=False, logs_complete=False,
+            detection_thresholds=None):
         """daily: DataFrame with date + signals (continuous calendar up to as_of). starts: sorted Timestamps."""
         frame = to_model_frame(daily).reset_index(drop=True)
         dates = frame["date"].to_numpy("datetime64[D]")
@@ -538,6 +639,10 @@ class CycleModel:
                     out["uncertain_start"] = review["reason"]
                 elif review:
                     inferred.append(review)
+                elif detection_thresholds is not None and not held:
+                    out["current"], out["uncertain_start"] = self._review_detection(
+                        arr, s, per, noise, lh_idx, baselines, log_reliability, post, dates, denied,
+                        detection_thresholds)
             return out
         for _ in range(2):
             mu, sd = self.expected_cycle(per)
@@ -563,3 +668,16 @@ def max3(p):
     if len(p) < 3:
         return float(np.sum(p))
     return float(np.max(np.convolve(p, np.ones(3), mode="valid")))
+
+
+def detection_stats(post, temp_obs, th):
+    """Same evidence thresholds for the original and revised posterior."""
+    grid, po = post["grid"], post["p_o"]
+    mass = float(po[grid <= post["today_day"] - 2].sum())
+    conc = max3(po / max(po.sum(), 1e-300))
+    day = post.get("detection_day", int(grid[np.argmax(po)]))
+    nights = int(temp_obs[day:].sum())
+    age = int(len(temp_obs) - 1 - np.flatnonzero(temp_obs)[-1]) if temp_obs.any() else None
+    valid = (mass >= th["detect_post_mass"] and conc >= th["detect_concentration"]
+             and nights >= th["detect_min_temp_nights_after"] and age is not None and age <= 5)
+    return valid, day, mass, conc, nights, age

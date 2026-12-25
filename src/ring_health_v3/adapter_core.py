@@ -32,7 +32,7 @@ def _payload(values, ctx, module, *, version):
          "lh_tests": values.get("lh_tests", []), "symptoms": values.get("symptoms", {}), "labs": values.get("labs", {})}
     if version != "3.0":
         p["cycle"].update({key: values[key] for key in ("infer_unlogged", "denied_starts") if key in values})
-    if version in ("3.2", "3.3") and "pending_starts" in values:
+    if version in ("3.2", "3.3", "3.4") and "pending_starts" in values:
         p["cycle"]["pending_starts"] = values["pending_starts"]
     if values.get("oura") is not None:
         p["oura"] = values["oura"]
@@ -44,7 +44,7 @@ def _payload(values, ctx, module, *, version):
 def _analyze(values, ctx, module, version):
     model = engine()
     analyze = {"3.0": model.analyze, "3.1": model.analyze_v31,
-               "3.2": model.analyze_v32, "3.3": model.analyze_v33}[version]
+               "3.2": model.analyze_v32, "3.3": model.analyze_v33, "3.4": model.analyze_v34}[version]
     return analyze(_payload(values, ctx, module, version=version))[module]
 
 
@@ -129,3 +129,13 @@ class RingFertilityComponent33(RingFertilityComponent):
 class RingMenopauseComponent33(RingMenopauseComponent):
     id = "ring.menopause.v3.3"
     version = "3.3"
+
+
+class RingFertilityComponent34(RingFertilityComponent):
+    id = "ring.fertility.v3.4"
+    version = "3.4"
+
+
+class RingMenopauseComponent34(RingMenopauseComponent):
+    id = "ring.menopause.v3.4"
+    version = "3.4"

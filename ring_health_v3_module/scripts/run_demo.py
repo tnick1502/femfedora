@@ -1,5 +1,5 @@
 """Run all demo users and examples through the engine and compare with the stored outputs.
-Usage (from the module root): python scripts/run_demo.py [--write | --v31 | --v32 | --v33]"""
+Usage (from the module root): python scripts/run_demo.py [--write | --v31 | --v32 | --v33 | --v34]"""
 from __future__ import annotations
 
 import json
@@ -32,9 +32,13 @@ def main():
     mode.add_argument("--v31", action="store_true", help="Check 3.1 safety gates, statuses and menopause equivalence")
     mode.add_argument("--v32", action="store_true", help="Check 3.2 missing answers, expected pauses and 3.1 equivalence")
     mode.add_argument("--v33", action="store_true", help="Check 3.3 against the 3.2 demo responses")
+    mode.add_argument("--v34", action="store_true", help="Check 3.4 against the 3.3 demo responses")
     args = parser.parse_args()
-    analyze = eng.analyze_v33 if args.v33 else eng.analyze_v32 if args.v32 else eng.analyze_v31 if args.v31 else eng.analyze
-    questions = PROFILE_QUESTIONS if args.v32 or args.v33 else ("hormonal_contraception",) if args.v31 else ()
+    versions = {"3.4": (args.v34, eng.analyze_v34), "3.3": (args.v33, eng.analyze_v33),
+                "3.2": (args.v32, eng.analyze_v32), "3.1": (args.v31, eng.analyze_v31)}
+    version, analyze = next(((v, fn) for v, (on, fn) in versions.items() if on), ("3.0", eng.analyze))
+    require_profile = args.v32 or args.v33 or args.v34
+    questions = PROFILE_QUESTIONS if require_profile else ("hormonal_contraception",) if args.v31 else ()
     ok = bad = 0
     gates = menopause = pauses = 0
     cases = [(p, p / "input.json", p / "output.json") for p in sorted((ROOT / "demo_users").iterdir()) if p.is_dir()]
@@ -50,15 +54,15 @@ def main():
             gates += 1
             # Only for these synthetic demos. Never rewrite a source file or a stored output.
             payload["profile"].update(dict.fromkeys(missing, False))
-        if args.v32 or args.v33:
+        if require_profile:
             payload.setdefault("cycle", {})["infer_unlogged"] = False
         res = analyze(payload)
         if args.write:
             fout.write_text(json.dumps(res, ensure_ascii=False, indent=1))
         baseline = json.loads(fout.read_text())
-        if args.v33:
-            reference = eng.analyze_v32(payload)
-            reference["model_version"] = "ring-health-v3.3.0"
+        if args.v33 or args.v34:
+            reference = eng.analyze_v33(payload) if args.v34 else eng.analyze_v32(payload)
+            reference["model_version"] = f"ring-health-v{version}.0"
             same = res == reference and res.get("menopause") == baseline.get("menopause")
             pauses += res.get("fertility", {}).get("status") == "period_confirmation_required"
             menopause += "menopause" in res and res["menopause"] == baseline.get("menopause")
@@ -88,8 +92,8 @@ def main():
             same = baseline == res
         ok += same; bad += (not same)
         print(("OK  " if same else "DIFF"), name.name, "->", short(res))
-    if args.v32 or args.v33:
-        print(f"\n{'3.3' if args.v33 else '3.2'}: {ok} checked, {bad} mismatches, {gates} profile gates, current-cycle pauses: {pauses}, "
+    if require_profile:
+        print(f"\n{version}: {ok} checked, {bad} mismatches, {gates} profile gates, current-cycle pauses: {pauses}, "
               f"{menopause} identical menopause blocks with explicit synthetic answers")
     elif args.v31:
         print(f"\n3.1: {ok} compatible statuses, {bad} mismatches, {gates} profile gates, "

@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 from scipy.special import ndtr
 
-from .cycle_engine import O_MIN, CycleModel, max3
+from .cycle_engine import O_MIN, CycleModel, detection_stats
 
 DEFAULT_THRESHOLDS = {
     "window_probability": 0.30,     # day shown as fertile window
@@ -90,7 +90,8 @@ def _open_questions(dates, inferred_now, pending_starts, denied_starts, last_sta
 
 def analyze_fertility(model: CycleModel, daily: pd.DataFrame, starts, as_of, *, age=None, lh=None, log_reliability=0.9,
                       menses_length=None, thresholds=None, ml=None, v31=False, infer_unlogged=True, denied_starts=(),
-                      require_confirmation=False, pending_starts=(), review_start=False, logs_complete=False):
+                      require_confirmation=False, pending_starts=(), review_start=False, logs_complete=False,
+                      review_detection=False):
     th = {**DEFAULT_THRESHOLDS, **(model.p.get("thresholds") or {}), **(thresholds or {})}
     as_of = pd.Timestamp(as_of)
     if not starts:
@@ -98,6 +99,8 @@ def analyze_fertility(model: CycleModel, daily: pd.DataFrame, starts, as_of, *, 
     options = dict(age=age, lh=lh, log_reliability=log_reliability, denied_starts=denied_starts, watch=v31)
     if review_start:
         options.update(review_start=True, logs_complete=logs_complete)
+        if review_detection:
+            options["detection_thresholds"] = th
     run = model.run(daily, starts, as_of, **options)
     proposals = run["inferred_starts"]
     if review_start and not infer_unlogged and any(x["where"] == "history" for x in proposals):
@@ -143,18 +146,13 @@ def analyze_fertility(model: CycleModel, daily: pd.DataFrame, starts, as_of, *, 
         return float(cs[hi] - cs[lo])
     p_today = p_fert(t)
     p_post = float(po[grid < t].sum())               # ovulation before today
-    p_post2 = float(po[grid <= t - 2].sum())
-    conc = max3(po / max(po.sum(), 1e-300))
     pov = 1 - pa
     temp_obs = frame["temperature_deviation"].iloc[post["start_index"]:].notna().to_numpy()
     cond = po / max(po.sum(), 1e-300)
-    ov_mode = int(grid[np.argmax(cond)])
+    eligible, ov_mode, p_post2, conc, nights_after, days_since_temp = detection_stats(post, temp_obs, th)
     q10, q50, q90 = (_quantile(grid, cond, q) for q in (0.1, 0.5, 0.9))
-    nights_after = int(temp_obs[ov_mode:].sum()) if ov_mode < len(temp_obs) else 0
-    days_since_temp = int(len(temp_obs) - 1 - np.flatnonzero(temp_obs)[-1]) if temp_obs.any() else None
     coverage14 = float(frame["temperature_deviation"].tail(14).notna().mean())
-    detected = (not run["illness_hold"] and p_post2 >= th["detect_post_mass"] and conc >= th["detect_concentration"] and nights_after >= th["detect_min_temp_nights_after"]
-                and (days_since_temp is not None and days_since_temp <= 5))
+    detected = not run["illness_hold"] and eligible
     if detected:
         ov_status = "detected"
     elif pa >= th["anovulatory_flag"] and t >= 25:
@@ -167,8 +165,7 @@ def analyze_fertility(model: CycleModel, daily: pd.DataFrame, starts, as_of, *, 
     horizon, pn, degenerate = next_period_distribution(post, per, t, log_reliability)
     n10, n50, n90 = (_quantile(horizon, pn, q) for q in (0.1, 0.5, 0.9))
     # overdue: compare with prior expectation not conditioned on "no period yet"
-    expected_len = per["foll"]["mean"] + per["luteal"]["mean"]
-    overdue = t > expected_len + 2.5 * np.sqrt(per["foll"]["sd"] ** 2 + per["luteal"]["sd"] ** 2) + 2
+    overdue = model.overdue(per, t)
     # window dates over the current cycle (calendar)
     days = np.arange(1, max(t + 7, int(q90) + 3) + 1)
     pf = np.array([p_fert(d) for d in days])
@@ -226,7 +223,9 @@ def analyze_fertility(model: CycleModel, daily: pd.DataFrame, starts, as_of, *, 
     if v31:
         ambiguous = ("continuity" in post and
                      (post["continuity"] < 0.8 or ov_status == "not_detected_possible_anovulatory_cycle"))
-        if conf == "high" and (insights["regularity"] != "regular" or run["illness_hold"] or ambiguous):
+        if conf == "high" and (insights["regularity"] != "regular" or run["illness_hold"] or ambiguous
+                               or (review_detection and overdue and not logs_complete)
+                               or post.get("shared_detection") or post.get("earlier_boundary")):
             conf = "medium"
         # Use the last six observed gaps, never an inferred split, for the uncertainty allowance.
         gaps = np.diff(np.asarray(starts[-7:], dtype="datetime64[D]")).astype(int)

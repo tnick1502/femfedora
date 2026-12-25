@@ -1,8 +1,8 @@
-# Ring Health 3.3 — анализ цикла и менопаузы по данным умного кольца
+# Ring Health 3.4 — анализ цикла и менопаузы по данным умного кольца
 
 Самодостаточный модуль: код, обученные модели, контракт входов и выходов, документация для агента-интегратора, примеры и 10 тестовых пользовательниц.
 
-Версия [3.3.0](V3_3.md) проверяет, можно ли ещё считать цикл от последней отметки. При сомнении она может приостановить прогноз без вопроса о дате. Перед переключением на `RingHealthV33()` или `POST /v3.3/analyze` обработайте статус `cycle_start_uncertain`. Версии [3.2](V3_2.md), [3.1 и 3.0](V3_1.md) доступны по прежним адресам. Все четыре версии используют один реестр и одни веса.
+Версия [3.4.0](V3_4.md) различает пропущенную отметку, спад перед месячными и позднюю овуляцию. Перед переключением на `RingHealthV34()` или `POST /v3.4/analyze` обработайте [тихую паузу и открытый вопрос](V3_3.md). Версии [3.3](V3_3.md), [3.2](V3_2.md), [3.1 и 3.0](V3_1.md) доступны по прежним адресам. Все пять версий используют один реестр и одни веса.
 
 ## Что внутри
 
@@ -13,7 +13,7 @@
 | `TECHNICAL_DESCRIPTION.md` | Как устроены модели, на чём обучены, качество, ограничения, переобучение |
 | `types/ring_health_v3.ts` | TypeScript-типы запроса и ответа |
 | `schemas/` | JSON Schema запроса и ответа, OpenAPI |
-| `src/ring_health_v3/` | Python-пакет (точка входа `engine.RingHealthV33`) |
+| `src/ring_health_v3/` | Python-пакет (точка входа `engine.RingHealthV34`) |
 | `models/` | Артефакты (параметры модели цикла, модели менопаузы) + реестр с SHA256 |
 | `examples/` | 16 пар `*_input.json` / `*_output.json`: все режимы и статусы |
 | `demo_users/` | 10 реалистичных тестовых женщин (24–53 года, разные цели, привычки и профили) + `README_AGENT.md` |
@@ -33,10 +33,12 @@ python scripts/run_demo.py           # 3.0, 26 identical, 0 different
 python scripts/run_demo.py --v31     # 3.1, проверка профиля, статусов и менопаузы
 python scripts/run_demo.py --v32     # сравнение с 3.1 при одинаковых явных ответах
 python scripts/run_demo.py --v33     # сверка 26 ответов с 3.2
+python scripts/run_demo.py --v34     # сверка 26 ответов с 3.3
 python scripts/replay_v32.py         # один и тот же пример до и после
 OMP_NUM_THREADS=1 python scripts/check_v31.py
 OMP_NUM_THREADS=1 python scripts/check_v32.py
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python scripts/check_v33.py --workers 4
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python scripts/check_v34.py --workers 4 --csv paired.csv
 uvicorn src.ring_health_v3.api:app --host 127.0.0.1 --port 8790 --no-access-log
 ```
 

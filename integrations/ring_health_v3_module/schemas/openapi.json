@@ -3,7 +3,7 @@
  "info": {
   "title": "Ring Health v3 (research/demo)",
   "description": "Cycle (fertile window, ovulation, next period) and menopausal-transition analysis from smart-ring nights. Synthetic-trained; clinical validity not established.",
-  "version": "3.3.0"
+  "version": "3.4.0"
  },
  "paths": {
   "/health/live": {
@@ -204,6 +204,60 @@
    "post": {
     "summary": "Analyze V33",
     "operationId": "analyze_v33_v3_3_analyze_post",
+    "parameters": [
+     {
+      "name": "authorization",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AnalyzeRequest32"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v3.4/analyze": {
+   "post": {
+    "summary": "Analyze V34",
+    "operationId": "analyze_v34_v3_4_analyze_post",
     "parameters": [
      {
       "name": "authorization",

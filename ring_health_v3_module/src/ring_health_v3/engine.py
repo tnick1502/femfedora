@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 from pydantic import ValidationError
 
-from . import VERSION, VERSION_31, VERSION_32, VERSION_33
+from . import VERSION, VERSION_31, VERSION_32, VERSION_33, VERSION_34
 from .cycle_engine import CycleModel
 from .fertility import analyze_fertility
 from .menopause import analyze_menopause
@@ -152,10 +152,13 @@ class RingHealthV3:
     def analyze_v33(self, payload):
         return self._analyze(AnalyzeRequest32.model_validate(payload), VERSION_33)
 
+    def analyze_v34(self, payload):
+        return self._analyze(AnalyzeRequest32.model_validate(payload), VERSION_34)
+
     def _analyze(self, req, version):
         if self.meno is None and req.modules != ["fertility"]:
             raise ValueError('cycle_only requires modules=["fertility"]')
-        v32 = version in (VERSION_32, VERSION_33)
+        v32 = version in (VERSION_32, VERSION_33, VERSION_34)
         v31 = version == VERSION_31 or v32
         prof = req.profile.model_dump()
         rows = [n.model_dump(mode="json") for n in req.nights or []]
@@ -195,8 +198,10 @@ class RingHealthV3:
                             "denied_starts": req.cycle.denied_starts} if v31 else {})
                 if v32:
                     options.update(require_confirmation=True, pending_starts=req.cycle.pending_starts)
-                if version == VERSION_33:
+                if version in (VERSION_33, VERSION_34):
                     options.update(review_start=True, logs_complete=req.cycle.period_logs_complete)
+                    if version == VERSION_34:
+                        options["review_detection"] = True
                 f = analyze_fertility(self.cycle, d, starts, req.as_of, age=prof["age"], lh=lh, log_reliability=rel,
                                       menses_length=req.cycle.menses_length, **options)
                 f.pop("_internal", None)
@@ -226,6 +231,12 @@ class RingHealthV33(RingHealthV3):
     """Review current-cycle continuity and corroborate new questions before showing a date."""
 
     analyze = RingHealthV3.analyze_v33
+
+
+class RingHealthV34(RingHealthV3):
+    """Recheck detections against a missed start and late ovulation."""
+
+    analyze = RingHealthV3.analyze_v34
 
 
 def _json(o):

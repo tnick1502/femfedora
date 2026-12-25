@@ -9,7 +9,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from . import VERSION, VERSION_31, VERSION_32, VERSION_33
+from . import VERSION, VERSION_31, VERSION_32, VERSION_33, VERSION_34
 from .engine import RingHealthV3
 from .schema import AnalyzeRequest, AnalyzeRequest31, AnalyzeRequest32
 
@@ -22,7 +22,7 @@ async def lifespan(app):
     yield
 
 
-app = FastAPI(title="Ring Health v3 (research/demo)", version="3.3.0", lifespan=lifespan,
+app = FastAPI(title="Ring Health v3 (research/demo)", version="3.4.0", lifespan=lifespan,
               description="Cycle (fertile window, ovulation, next period) and menopausal-transition analysis from smart-ring nights. Synthetic-trained; clinical validity not established.")
 
 
@@ -60,7 +60,7 @@ def ready():
     if e is None:
         raise HTTPException(503, "not ready")
     return {"status": "ready", "version": e.registry["version"], "registry_sha256": e.digest,
-            "supported_versions": [VERSION, VERSION_31, VERSION_32, VERSION_33]}
+            "supported_versions": [VERSION, VERSION_31, VERSION_32, VERSION_33, VERSION_34]}
 
 
 @app.post("/v3/analyze", dependencies=[Depends(_auth)])
@@ -91,5 +91,13 @@ def analyze_v32(payload: AnalyzeRequest32):
 def analyze_v33(payload: AnalyzeRequest32):
     try:
         return app.state.engine.analyze_v33(payload)
+    except ValueError as exc:
+        raise HTTPException(422, "invalid_input") from exc
+
+
+@app.post("/v3.4/analyze", dependencies=[Depends(_auth)])
+def analyze_v34(payload: AnalyzeRequest32):
+    try:
+        return app.state.engine.analyze_v34(payload)
     except ValueError as exc:
         raise HTTPException(422, "invalid_input") from exc
