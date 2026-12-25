@@ -13,11 +13,11 @@ import numpy as np
 import pandas as pd
 from pydantic import ValidationError
 
-from . import VERSION, VERSION_31
+from . import VERSION, VERSION_31, VERSION_32
 from .cycle_engine import CycleModel
 from .fertility import analyze_fertility
 from .menopause import analyze_menopause
-from .schema import AnalyzeRequest, AnalyzeRequest31, Night, Night31, _num
+from .schema import PROFILE_QUESTIONS, AnalyzeRequest, AnalyzeRequest31, AnalyzeRequest32, Night, Night31, _num
 
 import os
 # Module root (contains models/exported/ring_health/v3 and models/registry/ring_health_v3.json).
@@ -113,34 +113,46 @@ def coverage(d):
 
 
 class RingHealthV3:
-    def __init__(self, root: Path = ROOT, verify=True):
-        import joblib
-        import sklearn
+    def __init__(self, root: Path = ROOT, verify=True, *, cycle_only=False):
+        """In cycle_only mode verify the files, but never deserialize the menopause models."""
         self.root = Path(root)
         self.dir = self.root / "models/exported/ring_health/v3"
         reg = json.loads((self.root / "models/registry/ring_health_v3.json").read_text())
         if verify:
-            if reg["sklearn"] != sklearn.__version__:
-                raise RuntimeError(f"scikit-learn {sklearn.__version__} != artifact version {reg['sklearn']}")
             for name, sha in reg["artifacts"].items():
                 if hashlib.sha256((self.dir / name).read_bytes()).hexdigest() != sha:
                     raise RuntimeError("Artifact checksum mismatch: " + name)
         self.registry = reg
         self.cycle = CycleModel(json.loads((self.dir / "cycle_engine_params.json").read_text()))
-        vms = joblib.load(self.dir / "menopause_vms_night.joblib")
-        mm = joblib.load(self.dir / "menopause_models.joblib")
-        self.meno = {"models": mm, "vms": vms}
+        self.meno = None
+        if not cycle_only:
+            import joblib
+            import sklearn
+            if reg["sklearn"] != sklearn.__version__:
+                raise RuntimeError(f"scikit-learn {sklearn.__version__} != artifact version {reg['sklearn']}")
+            self.meno = {"models": joblib.load(self.dir / "menopause_models.joblib"),
+                         "vms": joblib.load(self.dir / "menopause_vms_night.joblib")}
         self.digest = hashlib.sha256((self.root / "models/registry/ring_health_v3.json").read_bytes()).hexdigest()
 
     def analyze(self, payload):
+        if isinstance(payload, AnalyzeRequest32):
+            raise ValueError("Use analyze_v32 for a v3.2 request")
         if isinstance(payload, AnalyzeRequest31):
             raise ValueError("Use analyze_v31 for a v3.1 request")
-        return self._analyze(AnalyzeRequest.model_validate(payload), v31=False)
+        return self._analyze(AnalyzeRequest.model_validate(payload), VERSION)
 
     def analyze_v31(self, payload):
-        return self._analyze(AnalyzeRequest31.model_validate(payload), v31=True)
+        if isinstance(payload, AnalyzeRequest32):
+            raise ValueError("Use analyze_v32 for a v3.2 request")
+        return self._analyze(AnalyzeRequest31.model_validate(payload), VERSION_31)
 
-    def _analyze(self, req, *, v31):
+    def analyze_v32(self, payload):
+        return self._analyze(AnalyzeRequest32.model_validate(payload), VERSION_32)
+
+    def _analyze(self, req, version):
+        if self.meno is None and req.modules != ["fertility"]:
+            raise ValueError('cycle_only requires modules=["fertility"]')
+        v31 = version in (VERSION_31, VERSION_32)
         prof = req.profile.model_dump()
         rows = [n.model_dump(mode="json") for n in req.nights or []]
         if req.oura:
@@ -156,15 +168,17 @@ class RingHealthV3:
         d = nights_frame(rows, req.as_of, first_date=starts_all[0] if starts_all else None)
         starts = [s for s in starts_all if s >= d["date"].iloc[0]]  # cycle model window (<=800 days); menopause gets all starts
         lh = [(pd.Timestamp(t.date), t.result == "positive") for t in req.lh_tests]
-        out = {"model_version": VERSION_31 if v31 else VERSION, "artifact_registry_sha256": self.digest, "as_of": req.as_of.isoformat(), "mode": "demonstration",
+        out = {"model_version": version, "artifact_registry_sha256": self.digest, "as_of": req.as_of.isoformat(), "mode": "demonstration",
                "clinical_validation": "not_established", "training_data": "synthetic (literature- and real-data-calibrated generator)",
                "recommendations": [], "data_quality": {"nights_supplied": len(rows), "coverage": coverage(d), **quality}}
-        if prof["hormonal_contraception"] is None:
+        questions = PROFILE_QUESTIONS if version == VERSION_32 else ("hormonal_contraception",)
+        missing = [f"profile.{name}" for name in questions if prof[name] is None]
+        if missing:
             for module in req.modules:
-                out[module] = {"status": "profile_required", "needed": ["profile.hormonal_contraception"]}
+                out[module] = {"status": "profile_required", "needed": missing.copy()}
             return out
         if "fertility" in req.modules:
-            excl = [k for k in ["pregnant", "breastfeeding", "hormonal_contraception", "menopausal_hormone_therapy", "hysterectomy", "bilateral_oophorectomy"] if prof.get(k)]
+            excl = [k for k in PROFILE_QUESTIONS if prof[k]]
             if excl:
                 out["fertility"] = {"status": "out_of_scope", "reason": "Cycle model not applicable: " + ", ".join(excl)}
             elif prof["age"] > 50 or prof["age"] < 18:
@@ -175,6 +189,8 @@ class RingHealthV3:
                 rel = 0.97 if req.cycle.period_logs_complete else 0.9
                 options = ({"v31": True, "infer_unlogged": req.cycle.infer_unlogged,
                             "denied_starts": req.cycle.denied_starts} if v31 else {})
+                if version == VERSION_32:
+                    options.update(require_confirmation=True, pending_starts=req.cycle.pending_starts)
                 f = analyze_fertility(self.cycle, d, starts, req.as_of, age=prof["age"], lh=lh, log_reliability=rel,
                                       menses_length=req.cycle.menses_length, **options)
                 f.pop("_internal", None)
@@ -192,6 +208,12 @@ class RingHealthV31(RingHealthV3):
     """Explicit v3.1 entry point. Uses the same four verified v3.0 fitted artifacts."""
 
     analyze = RingHealthV3.analyze_v31
+
+
+class RingHealthV32(RingHealthV3):
+    """Explicit questions and confirmation before current-cycle forecasts."""
+
+    analyze = RingHealthV3.analyze_v32
 
 
 def _json(o):

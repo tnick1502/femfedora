@@ -2,9 +2,13 @@
 
 Два модуля: **цикл/фертильность** (окно фертильности, овуляция, следующие месячные — по образцу Oura Cycle Insights / Fertile Window) и **менопаузальный переход** (стадия STRAW+10, вероятность последней менструации в горизонтах 6–60 мес, ночные приливы). Модели обучены на синтетике (генератор откалиброван по литературе и реальным данным FedCycleData и NHANES). Клиническая точность на пользователях кольца не установлена. Ответ всегда содержит `mode=demonstration`, `clinical_validation=not_established` и пустой массив `recommendations`.
 
+## Версия 3.2
+
+`RingHealthV32().analyze(payload)` или `POST /v3.2/analyze`. При неотвеченном вопросе профиля каждый запрошенный блок возвращает `profile_required` со списком всех недостающих путей. При открытом вопросе о текущем цикле блок `fertility` возвращает `period_confirmation_required`. При повторной синхронизации передавайте список ещё открытых дат в `cycle.pending_starts`. [Поля и переходы состояний](V3_2.md) · [Запрос](schemas/request-v3.2.schema.json) · [Ответ](schemas/response-v3.2.schema.json).
+
 ## Версия 3.1
 
-Новая точка входа — `RingHealthV31().analyze(payload)`, HTTP — `POST /v3.1/analyze`. До расчёта нужен явный ответ `profile.hormonal_contraception`. При пропуске или `null` в запрошенном блоке будет `profile_required` и список `needed`. Флаги `cycle.infer_unlogged` и `cycle.denied_starts` управляют предположениями о начале цикла. Диагностика исключённых измерений доступна в `data_quality.dropped` и `data_quality.unit_errors`. [Схемы и все отличия от 3.0](V3_1.md).
+Точка входа — `RingHealthV31().analyze(payload)`, HTTP — `POST /v3.1/analyze`. До расчёта нужен явный ответ `profile.hormonal_contraception`. При пропуске или `null` в запрошенном блоке будет `profile_required` и список `needed`. Флаги `cycle.infer_unlogged` и `cycle.denied_starts` управляют предположениями о начале цикла. Диагностика исключённых измерений доступна в `data_quality.dropped` и `data_quality.unit_errors`. [Схемы и все отличия от 3.0](V3_1.md).
 
 ## Базовый контракт 3.0
 

@@ -1,0 +1,833 @@
+{
+ "as_of": "2026-05-19",
+ "modules": [
+  "fertility"
+ ],
+ "profile": {
+  "age": 35,
+  "pregnant": false,
+  "breastfeeding": false,
+  "hormonal_contraception": false,
+  "menopausal_hormone_therapy": false,
+  "hysterectomy": false,
+  "bilateral_oophorectomy": false
+ },
+ "cycle": {
+  "infer_unlogged": false,
+  "period_starts": [
+   "2026-01-05",
+   "2026-02-04",
+   "2026-03-06",
+   "2026-04-04"
+  ],
+  "period_logs_complete": false,
+  "menses_length": 5
+ },
+ "nights": [
+  {
+   "date": "2026-01-05",
+   "temperature_deviation": -0.28,
+   "resting_hr": 60,
+   "hrv_ms": 31,
+   "respiratory_rate": 15.3
+  },
+  {
+   "date": "2026-01-07",
+   "temperature_deviation": -0.16,
+   "resting_hr": 59,
+   "hrv_ms": 39,
+   "respiratory_rate": 15.0
+  },
+  {
+   "date": "2026-01-08",
+   "temperature_deviation": -0.17,
+   "resting_hr": 59,
+   "hrv_ms": 31,
+   "respiratory_rate": 15.7
+  },
+  {
+   "date": "2026-01-09",
+   "temperature_deviation": -0.08,
+   "resting_hr": 59,
+   "hrv_ms": 27,
+   "respiratory_rate": 15.6
+  },
+  {
+   "date": "2026-01-10",
+   "temperature_deviation": -0.11,
+   "resting_hr": 57,
+   "hrv_ms": 25,
+   "respiratory_rate": 16.0
+  },
+  {
+   "date": "2026-01-11",
+   "temperature_deviation": -0.09,
+   "resting_hr": 55,
+   "hrv_ms": 34,
+   "respiratory_rate": 15.6
+  },
+  {
+   "date": "2026-01-12",
+   "temperature_deviation": -0.29,
+   "resting_hr": 58,
+   "hrv_ms": 32,
+   "respiratory_rate": 15.6
+  },
+  {
+   "date": "2026-01-13",
+   "temperature_deviation": -0.18,
+   "resting_hr": 58,
+   "hrv_ms": 35,
+   "respiratory_rate": 15.6
+  },
+  {
+   "date": "2026-01-14",
+   "temperature_deviation": -0.16,
+   "resting_hr": 55,
+   "hrv_ms": 34,
+   "respiratory_rate": 15.9
+  },
+  {
+   "date": "2026-01-15",
+   "temperature_deviation": -0.2,
+   "resting_hr": 58,
+   "hrv_ms": 35,
+   "respiratory_rate": 15.6
+  },
+  {
+   "date": "2026-01-16",
+   "temperature_deviation": -0.57,
+   "resting_hr": 59,
+   "hrv_ms": 32,
+   "respiratory_rate": 15.1
+  },
+  {
+   "date": "2026-01-18",
+   "temperature_deviation": -0.26,
+   "resting_hr": 57,
+   "hrv_ms": 29,
+   "respiratory_rate": 15.7
+  },
+  {
+   "date": "2026-01-19",
+   "temperature_deviation": -0.3,
+   "resting_hr": 61,
+   "hrv_ms": 38,
+   "respiratory_rate": 15.8
+  },
+  {
+   "date": "2026-01-20",
+   "temperature_deviation": -0.01,
+   "resting_hr": 54,
+   "hrv_ms": 25,
+   "respiratory_rate": 16.3
+  },
+  {
+   "date": "2026-01-21",
+   "temperature_deviation": 0.0,
+   "resting_hr": 59,
+   "hrv_ms": 30,
+   "respiratory_rate": 15.6
+  },
+  {
+   "date": "2026-01-22",
+   "temperature_deviation": -0.13,
+   "resting_hr": 57,
+   "hrv_ms": 38,
+   "respiratory_rate": 15.4
+  },
+  {
+   "date": "2026-01-23",
+   "temperature_deviation": -0.28,
+   "resting_hr": 59,
+   "hrv_ms": 37,
+   "respiratory_rate": 15.2
+  },
+  {
+   "date": "2026-01-24",
+   "temperature_deviation": 0.01,
+   "resting_hr": 59,
+   "hrv_ms": 27,
+   "respiratory_rate": 15.6
+  },
+  {
+   "date": "2026-01-26",
+   "temperature_deviation": 0.68,
+   "resting_hr": 56,
+   "hrv_ms": 36,
+   "respiratory_rate": 15.8
+  },
+  {
+   "date": "2026-01-27",
+   "temperature_deviation": 0.22,
+   "resting_hr": 60,
+   "hrv_ms": 34,
+   "respiratory_rate": 16.2
+  },
+  {
+   "date": "2026-01-28",
+   "temperature_deviation": 0.01,
+   "resting_hr": 63,
+   "hrv_ms": 23,
+   "respiratory_rate": 15.4
+  },
+  {
+   "date": "2026-01-29",
+   "temperature_deviation": 0.11,
+   "resting_hr": 59,
+   "hrv_ms": 21,
+   "respiratory_rate": 15.8
+  },
+  {
+   "date": "2026-01-31",
+   "temperature_deviation": -0.16,
+   "resting_hr": 57,
+   "hrv_ms": 33,
+   "respiratory_rate": 16.3
+  },
+  {
+   "date": "2026-02-01",
+   "temperature_deviation": 0.06,
+   "resting_hr": 55,
+   "hrv_ms": 34,
+   "respiratory_rate": 16.1
+  },
+  {
+   "date": "2026-02-03",
+   "temperature_deviation": -0.19,
+   "resting_hr": 62,
+   "hrv_ms": 26,
+   "respiratory_rate": 16.0
+  },
+  {
+   "date": "2026-02-04",
+   "temperature_deviation": -0.64,
+   "resting_hr": 59,
+   "hrv_ms": 33,
+   "respiratory_rate": 15.8
+  },
+  {
+   "date": "2026-02-05",
+   "temperature_deviation": -0.04,
+   "resting_hr": 53,
+   "hrv_ms": 33,
+   "respiratory_rate": 15.6
+  },
+  {
+   "date": "2026-02-06",
+   "temperature_deviation": -0.29,
+   "resting_hr": 56,
+   "hrv_ms": 30,
+   "respiratory_rate": 15.4
+  },
+  {
+   "date": "2026-02-07",
+   "temperature_deviation": -0.41,
+   "resting_hr": 60,
+   "hrv_ms": 34,
+   "respiratory_rate": 15.5
+  },
+  {
+   "date": "2026-02-08",
+   "temperature_deviation": -0.23,
+   "resting_hr": 52,
+   "hrv_ms": 32,
+   "respiratory_rate": 15.1
+  },
+  {
+   "date": "2026-02-09",
+   "temperature_deviation": -0.24,
+   "resting_hr": 53,
+   "hrv_ms": 29,
+   "respiratory_rate": 15.6
+  },
+  {
+   "date": "2026-02-10",
+   "temperature_deviation": 0.09,
+   "resting_hr": 53,
+   "hrv_ms": 36,
+   "respiratory_rate": 15.6
+  },
+  {
+   "date": "2026-02-11",
+   "temperature_deviation": -0.2,
+   "resting_hr": 54,
+   "hrv_ms": 39,
+   "respiratory_rate": 15.8
+  },
+  {
+   "date": "2026-02-12",
+   "temperature_deviation": -0.25,
+   "resting_hr": 54,
+   "hrv_ms": 49,
+   "respiratory_rate": 15.9
+  },
+  {
+   "date": "2026-02-13",
+   "temperature_deviation": -0.22,
+   "resting_hr": 54,
+   "hrv_ms": 28,
+   "respiratory_rate": 16.1
+  },
+  {
+   "date": "2026-02-14",
+   "temperature_deviation": 0.05,
+   "resting_hr": 53,
+   "hrv_ms": 29,
+   "respiratory_rate": 15.7
+  },
+  {
+   "date": "2026-02-15",
+   "temperature_deviation": -0.32,
+   "resting_hr": 60,
+   "hrv_ms": 32,
+   "respiratory_rate": 16.1
+  },
+  {
+   "date": "2026-02-16",
+   "temperature_deviation": 0.13,
+   "resting_hr": 60,
+   "hrv_ms": 34,
+   "respiratory_rate": 15.3
+  },
+  {
+   "date": "2026-02-17",
+   "temperature_deviation": -0.11,
+   "resting_hr": 59,
+   "hrv_ms": 35,
+   "respiratory_rate": 16.0
+  },
+  {
+   "date": "2026-02-18",
+   "temperature_deviation": -0.06,
+   "resting_hr": 62,
+   "hrv_ms": 31,
+   "respiratory_rate": 16.2
+  },
+  {
+   "date": "2026-02-19",
+   "temperature_deviation": -0.23,
+   "resting_hr": 59,
+   "hrv_ms": 34,
+   "respiratory_rate": 15.7
+  },
+  {
+   "date": "2026-02-20",
+   "temperature_deviation": -0.57,
+   "resting_hr": 57,
+   "hrv_ms": 29,
+   "respiratory_rate": 15.2
+  },
+  {
+   "date": "2026-02-21",
+   "temperature_deviation": -0.17,
+   "resting_hr": 61,
+   "hrv_ms": 42,
+   "respiratory_rate": 15.0
+  },
+  {
+   "date": "2026-02-22",
+   "temperature_deviation": -0.01,
+   "resting_hr": 55,
+   "hrv_ms": 37,
+   "respiratory_rate": 14.6
+  },
+  {
+   "date": "2026-02-23",
+   "temperature_deviation": -0.07,
+   "resting_hr": 54,
+   "hrv_ms": 34,
+   "respiratory_rate": 16.2
+  },
+  {
+   "date": "2026-02-24",
+   "temperature_deviation": -0.04,
+   "resting_hr": 62,
+   "hrv_ms": 36,
+   "respiratory_rate": 16.3
+  },
+  {
+   "date": "2026-02-25",
+   "temperature_deviation": -0.02,
+   "resting_hr": 60,
+   "hrv_ms": 36,
+   "respiratory_rate": 15.5
+  },
+  {
+   "date": "2026-02-27",
+   "temperature_deviation": 0.44,
+   "resting_hr": 59,
+   "hrv_ms": 35,
+   "respiratory_rate": 16.2
+  },
+  {
+   "date": "2026-02-28",
+   "temperature_deviation": 0.43,
+   "resting_hr": 56,
+   "hrv_ms": 30,
+   "respiratory_rate": 16.5
+  },
+  {
+   "date": "2026-03-01",
+   "temperature_deviation": 0.42,
+   "resting_hr": 55,
+   "hrv_ms": 34,
+   "respiratory_rate": 16.1
+  },
+  {
+   "date": "2026-03-02",
+   "temperature_deviation": 0.36,
+   "resting_hr": 57,
+   "hrv_ms": 34,
+   "respiratory_rate": 16.2
+  },
+  {
+   "date": "2026-03-03",
+   "temperature_deviation": 0.31,
+   "resting_hr": 64,
+   "hrv_ms": 28,
+   "respiratory_rate": 16.1
+  },
+  {
+   "date": "2026-03-04",
+   "temperature_deviation": 0.21,
+   "resting_hr": 64,
+   "hrv_ms": 28,
+   "respiratory_rate": 15.9
+  },
+  {
+   "date": "2026-03-05",
+   "temperature_deviation": -0.0,
+   "resting_hr": 62,
+   "hrv_ms": 30,
+   "respiratory_rate": 15.9
+  },
+  {
+   "date": "2026-03-06",
+   "temperature_deviation": -0.26,
+   "resting_hr": 53,
+   "hrv_ms": 40,
+   "respiratory_rate": 15.4
+  },
+  {
+   "date": "2026-03-07",
+   "temperature_deviation": -0.07,
+   "resting_hr": 56,
+   "hrv_ms": 29,
+   "respiratory_rate": 15.1
+  },
+  {
+   "date": "2026-03-09",
+   "temperature_deviation": -0.02,
+   "resting_hr": 58,
+   "hrv_ms": 37,
+   "respiratory_rate": 15.7
+  },
+  {
+   "date": "2026-03-10",
+   "temperature_deviation": -0.18,
+   "resting_hr": 57,
+   "hrv_ms": 33,
+   "respiratory_rate": 15.5
+  },
+  {
+   "date": "2026-03-12",
+   "temperature_deviation": -0.11,
+   "resting_hr": 56,
+   "hrv_ms": 41,
+   "respiratory_rate": 15.7
+  },
+  {
+   "date": "2026-03-13",
+   "temperature_deviation": -0.13,
+   "resting_hr": 55,
+   "hrv_ms": 26,
+   "respiratory_rate": 15.0
+  },
+  {
+   "date": "2026-03-14",
+   "temperature_deviation": -0.03,
+   "resting_hr": 57,
+   "hrv_ms": 31,
+   "respiratory_rate": 15.2
+  },
+  {
+   "date": "2026-03-15",
+   "temperature_deviation": -0.18,
+   "resting_hr": 56,
+   "hrv_ms": 27,
+   "respiratory_rate": 15.5
+  },
+  {
+   "date": "2026-03-16",
+   "temperature_deviation": -0.09,
+   "resting_hr": 59,
+   "hrv_ms": 40,
+   "respiratory_rate": 14.7
+  },
+  {
+   "date": "2026-03-17",
+   "temperature_deviation": -0.08,
+   "resting_hr": 64,
+   "hrv_ms": 32,
+   "respiratory_rate": 16.0
+  },
+  {
+   "date": "2026-03-18",
+   "temperature_deviation": -0.17,
+   "resting_hr": 54,
+   "hrv_ms": 45,
+   "respiratory_rate": 15.8
+  },
+  {
+   "date": "2026-03-19",
+   "temperature_deviation": -0.19,
+   "resting_hr": 55,
+   "hrv_ms": 27,
+   "respiratory_rate": 15.7
+  },
+  {
+   "date": "2026-03-20",
+   "temperature_deviation": -0.51,
+   "resting_hr": 60,
+   "hrv_ms": 30,
+   "respiratory_rate": 16.0
+  },
+  {
+   "date": "2026-03-21",
+   "temperature_deviation": -0.2,
+   "resting_hr": 58,
+   "hrv_ms": 36,
+   "respiratory_rate": 16.5
+  },
+  {
+   "date": "2026-03-22",
+   "temperature_deviation": -0.54,
+   "resting_hr": 59,
+   "hrv_ms": 30,
+   "respiratory_rate": 15.1
+  },
+  {
+   "date": "2026-03-24",
+   "temperature_deviation": 0.05,
+   "resting_hr": 56,
+   "hrv_ms": 34,
+   "respiratory_rate": 16.1
+  },
+  {
+   "date": "2026-03-25",
+   "temperature_deviation": 0.22,
+   "resting_hr": 58,
+   "hrv_ms": 35,
+   "respiratory_rate": 15.7
+  },
+  {
+   "date": "2026-03-26",
+   "temperature_deviation": 0.28,
+   "resting_hr": 57,
+   "hrv_ms": 36,
+   "respiratory_rate": 15.9
+  },
+  {
+   "date": "2026-03-27",
+   "temperature_deviation": 0.36,
+   "resting_hr": 60,
+   "hrv_ms": 41,
+   "respiratory_rate": 15.4
+  },
+  {
+   "date": "2026-03-28",
+   "temperature_deviation": 0.06,
+   "resting_hr": 60,
+   "hrv_ms": 32,
+   "respiratory_rate": 15.7
+  },
+  {
+   "date": "2026-03-29",
+   "temperature_deviation": 0.03,
+   "resting_hr": 57,
+   "hrv_ms": 38,
+   "respiratory_rate": 15.9
+  },
+  {
+   "date": "2026-03-30",
+   "temperature_deviation": 0.26,
+   "resting_hr": 64,
+   "hrv_ms": 44,
+   "respiratory_rate": 15.3
+  },
+  {
+   "date": "2026-03-31",
+   "temperature_deviation": 0.39,
+   "resting_hr": 57,
+   "hrv_ms": 28,
+   "respiratory_rate": 15.1
+  },
+  {
+   "date": "2026-04-01",
+   "temperature_deviation": 0.4,
+   "resting_hr": 67,
+   "hrv_ms": 25,
+   "respiratory_rate": 15.4
+  },
+  {
+   "date": "2026-04-03",
+   "temperature_deviation": 0.17,
+   "resting_hr": 62,
+   "hrv_ms": 44,
+   "respiratory_rate": 16.2
+  },
+  {
+   "date": "2026-04-04",
+   "temperature_deviation": -0.12,
+   "resting_hr": 57,
+   "hrv_ms": 33,
+   "respiratory_rate": 15.1
+  },
+  {
+   "date": "2026-04-05",
+   "temperature_deviation": -0.06,
+   "resting_hr": 57,
+   "hrv_ms": 32,
+   "respiratory_rate": 15.3
+  },
+  {
+   "date": "2026-04-07",
+   "temperature_deviation": 0.06,
+   "resting_hr": 55,
+   "hrv_ms": 39,
+   "respiratory_rate": 16.4
+  },
+  {
+   "date": "2026-04-08",
+   "temperature_deviation": -0.03,
+   "resting_hr": 57,
+   "hrv_ms": 25,
+   "respiratory_rate": 15.3
+  },
+  {
+   "date": "2026-04-09",
+   "temperature_deviation": -0.17,
+   "resting_hr": 56,
+   "hrv_ms": 34,
+   "respiratory_rate": 16.0
+  },
+  {
+   "date": "2026-04-10",
+   "temperature_deviation": 0.35,
+   "resting_hr": 58,
+   "hrv_ms": 30,
+   "respiratory_rate": 15.6
+  },
+  {
+   "date": "2026-04-11",
+   "temperature_deviation": 0.0,
+   "resting_hr": 60,
+   "hrv_ms": 33,
+   "respiratory_rate": 15.4
+  },
+  {
+   "date": "2026-04-12",
+   "temperature_deviation": 0.06,
+   "resting_hr": 57,
+   "hrv_ms": 25,
+   "respiratory_rate": 15.4
+  },
+  {
+   "date": "2026-04-14",
+   "temperature_deviation": -0.02,
+   "resting_hr": 57,
+   "hrv_ms": 33,
+   "respiratory_rate": 15.3
+  },
+  {
+   "date": "2026-04-15",
+   "temperature_deviation": -0.34,
+   "resting_hr": 55,
+   "hrv_ms": 35,
+   "respiratory_rate": 15.4
+  },
+  {
+   "date": "2026-04-16",
+   "temperature_deviation": -0.13,
+   "resting_hr": 56,
+   "hrv_ms": 38,
+   "respiratory_rate": 15.5
+  },
+  {
+   "date": "2026-04-17",
+   "temperature_deviation": -0.31,
+   "resting_hr": 56,
+   "hrv_ms": 32,
+   "respiratory_rate": 15.5
+  },
+  {
+   "date": "2026-04-18",
+   "temperature_deviation": -0.21,
+   "resting_hr": 54,
+   "hrv_ms": 30,
+   "respiratory_rate": 15.7
+  },
+  {
+   "date": "2026-04-19",
+   "temperature_deviation": 0.09,
+   "resting_hr": 54,
+   "hrv_ms": 39,
+   "respiratory_rate": 14.9
+  },
+  {
+   "date": "2026-04-21",
+   "temperature_deviation": -0.17,
+   "resting_hr": 56,
+   "hrv_ms": 36,
+   "respiratory_rate": 15.5
+  },
+  {
+   "date": "2026-04-22",
+   "temperature_deviation": 0.11,
+   "resting_hr": 56,
+   "hrv_ms": 53,
+   "respiratory_rate": 15.7
+  },
+  {
+   "date": "2026-04-23",
+   "temperature_deviation": 0.32,
+   "resting_hr": 59,
+   "hrv_ms": 42,
+   "respiratory_rate": 15.8
+  },
+  {
+   "date": "2026-04-25",
+   "temperature_deviation": 0.55,
+   "resting_hr": 60,
+   "hrv_ms": 36,
+   "respiratory_rate": 15.7
+  },
+  {
+   "date": "2026-04-26",
+   "temperature_deviation": 0.42,
+   "resting_hr": 61,
+   "hrv_ms": 41,
+   "respiratory_rate": 16.1
+  },
+  {
+   "date": "2026-04-27",
+   "temperature_deviation": 0.65,
+   "resting_hr": 65,
+   "hrv_ms": 34,
+   "respiratory_rate": 16.5
+  },
+  {
+   "date": "2026-04-28",
+   "temperature_deviation": 0.3,
+   "resting_hr": 61,
+   "hrv_ms": 27,
+   "respiratory_rate": 17.0
+  },
+  {
+   "date": "2026-04-29",
+   "temperature_deviation": 0.47,
+   "resting_hr": 59,
+   "hrv_ms": 30,
+   "respiratory_rate": 15.3
+  },
+  {
+   "date": "2026-04-30",
+   "temperature_deviation": 0.25,
+   "resting_hr": 59,
+   "hrv_ms": 32,
+   "respiratory_rate": 16.3
+  },
+  {
+   "date": "2026-05-01",
+   "temperature_deviation": 0.24,
+   "resting_hr": 59,
+   "hrv_ms": 36,
+   "respiratory_rate": 15.9
+  },
+  {
+   "date": "2026-05-02",
+   "temperature_deviation": 0.4,
+   "resting_hr": 60,
+   "hrv_ms": 30,
+   "respiratory_rate": 15.7
+  },
+  {
+   "date": "2026-05-03",
+   "temperature_deviation": -0.07,
+   "resting_hr": 56,
+   "hrv_ms": 28,
+   "respiratory_rate": 15.8
+  },
+  {
+   "date": "2026-05-07",
+   "temperature_deviation": -0.01,
+   "resting_hr": 58,
+   "hrv_ms": 31,
+   "respiratory_rate": 16.0
+  },
+  {
+   "date": "2026-05-08",
+   "temperature_deviation": -0.11,
+   "resting_hr": 55,
+   "hrv_ms": 33,
+   "respiratory_rate": 15.0
+  },
+  {
+   "date": "2026-05-09",
+   "temperature_deviation": 0.08,
+   "resting_hr": 59,
+   "hrv_ms": 37,
+   "respiratory_rate": 16.5
+  },
+  {
+   "date": "2026-05-11",
+   "temperature_deviation": -0.21,
+   "resting_hr": 52,
+   "hrv_ms": 33,
+   "respiratory_rate": 15.7
+  },
+  {
+   "date": "2026-05-12",
+   "temperature_deviation": -0.3,
+   "resting_hr": 58,
+   "hrv_ms": 52,
+   "respiratory_rate": 15.5
+  },
+  {
+   "date": "2026-05-13",
+   "temperature_deviation": -0.07,
+   "resting_hr": 54,
+   "hrv_ms": 33,
+   "respiratory_rate": 15.8
+  },
+  {
+   "date": "2026-05-14",
+   "temperature_deviation": 0.18,
+   "resting_hr": 57,
+   "hrv_ms": 32,
+   "respiratory_rate": 15.5
+  },
+  {
+   "date": "2026-05-16",
+   "temperature_deviation": 0.07,
+   "resting_hr": 54,
+   "hrv_ms": 33,
+   "respiratory_rate": 15.0
+  },
+  {
+   "date": "2026-05-17",
+   "temperature_deviation": -0.02,
+   "resting_hr": 54,
+   "hrv_ms": 33,
+   "respiratory_rate": 14.9
+  },
+  {
+   "date": "2026-05-19",
+   "temperature_deviation": -0.13,
+   "resting_hr": 55,
+   "hrv_ms": 42,
+   "respiratory_rate": 15.7
+  }
+ ]
+}

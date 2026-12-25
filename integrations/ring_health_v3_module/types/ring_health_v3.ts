@@ -130,3 +130,46 @@ export interface AnalyzeResponse31 extends Omit<AnalyzeResponse, "fertility" | "
   fertility?: Fertility | ProfileRequired;
   menopause?: Menopause | ProfileRequired;
 }
+
+// v3.2. Both omission and null mean that the question is unanswered.
+export type ProfileQuestion32 =
+  | "pregnant" | "breastfeeding" | "hormonal_contraception"
+  | "menopausal_hormone_therapy" | "hysterectomy" | "bilateral_oophorectomy";
+export type Profile32 = Omit<AnalyzeRequest31["profile"], ProfileQuestion32> & {
+  [K in ProfileQuestion32]?: boolean | null;
+};
+export interface Cycle32 extends Omit<NonNullable<AnalyzeRequest31["cycle"]>, "infer_unlogged"> {
+  infer_unlogged?: boolean;                       // defaults to false
+  pending_starts?: ISODate[];                     // unresolved suggestions carried forward by the client
+}
+export interface AnalyzeRequest32 extends Omit<AnalyzeRequest31, "profile" | "cycle"> {
+  profile: Profile32;
+  cycle?: Cycle32;
+}
+
+export type ProfileField32 = `profile.${ProfileQuestion32}`;
+export type ProfileRequired32 = {
+  status: "profile_required";
+  needed: [ProfileField32, ...ProfileField32[]]; // unique paths enforced by the response schema
+};
+type PendingSuggestion32 = Omit<FertilityOk["unlogged_period_suggestions"][number], "probability"> & {
+  probability: number | null; // null when a saved question has no current model estimate
+};
+export interface PeriodConfirmationRequired32 {
+  status: "period_confirmation_required";
+  ovulation: { status: "pending_confirmation"; date: null; interval_80: null };
+  data_quality: { confidence: "low"; possible_illness_nights_last14: number };
+  unlogged_period_suggestions: [PendingSuggestion32, ...PendingSuggestion32[]]; // current cycle only
+}
+export type Fertility32 =
+  | FertilityOk
+  | { status: "anchor_required" | "anchor_stale"; needed: string[]; message?: string }
+  | { status: "out_of_scope" | "not_applicable_age"; reason: string }
+  | ProfileRequired32
+  | PeriodConfirmationRequired32;
+export type Menopause32 = Menopause | ProfileRequired32;
+export interface AnalyzeResponse32 extends Omit<AnalyzeResponse31, "model_version" | "fertility" | "menopause"> {
+  model_version: "ring-health-v3.2.0";
+  fertility?: Fertility32;
+  menopause?: Menopause32;
+}

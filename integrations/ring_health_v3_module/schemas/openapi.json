@@ -3,7 +3,7 @@
  "info": {
   "title": "Ring Health v3 (research/demo)",
   "description": "Cycle (fertile window, ovulation, next period) and menopausal-transition analysis from smart-ring nights. Synthetic-trained; clinical validity not established.",
-  "version": "3.1.0"
+  "version": "3.2.0"
  },
  "paths": {
   "/health/live": {
@@ -120,6 +120,60 @@
       "application/json": {
        "schema": {
         "$ref": "#/components/schemas/AnalyzeRequest31"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v3.2/analyze": {
+   "post": {
+    "summary": "Analyze V32",
+    "operationId": "analyze_v32_v3_2_analyze_post",
+    "parameters": [
+     {
+      "name": "authorization",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AnalyzeRequest32"
        }
       }
      }
@@ -293,6 +347,78 @@
     ],
     "title": "AnalyzeRequest31"
    },
+   "AnalyzeRequest32": {
+    "properties": {
+     "as_of": {
+      "type": "string",
+      "format": "date",
+      "title": "As Of"
+     },
+     "modules": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "fertility",
+        "menopause"
+       ]
+      },
+      "type": "array",
+      "title": "Modules"
+     },
+     "profile": {
+      "$ref": "#/components/schemas/Profile32"
+     },
+     "cycle": {
+      "$ref": "#/components/schemas/Cycle32"
+     },
+     "lh_tests": {
+      "items": {
+       "$ref": "#/components/schemas/LHTest"
+      },
+      "type": "array",
+      "maxItems": 400,
+      "title": "Lh Tests"
+     },
+     "symptoms": {
+      "$ref": "#/components/schemas/Symptoms"
+     },
+     "labs": {
+      "$ref": "#/components/schemas/Labs"
+     },
+     "nights": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/Night31"
+        },
+        "type": "array",
+        "maxItems": 800
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nights"
+     },
+     "oura": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/OuraExport"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "as_of",
+     "profile"
+    ],
+    "title": "AnalyzeRequest32"
+   },
    "Cycle": {
     "properties": {
      "period_starts": {
@@ -429,6 +555,93 @@
     "additionalProperties": false,
     "type": "object",
     "title": "Cycle31"
+   },
+   "Cycle32": {
+    "properties": {
+     "period_starts": {
+      "items": {
+       "type": "string",
+       "format": "date"
+      },
+      "type": "array",
+      "maxItems": 60,
+      "title": "Period Starts"
+     },
+     "last_period_date": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Period Date",
+      "description": "Onboarding answer: first day of the most recent period (may be years ago)"
+     },
+     "period_logs_complete": {
+      "type": "boolean",
+      "title": "Period Logs Complete",
+      "description": "True only if every period start in the history is logged",
+      "default": false
+     },
+     "logging_since": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Logging Since",
+      "description": "Date from which periods are logged in the app"
+     },
+     "menses_length": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 12.0,
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Menses Length"
+     },
+     "infer_unlogged": {
+      "type": "boolean",
+      "title": "Infer Unlogged",
+      "description": "Allow inferred historical splits. Current-cycle proposals always require an explicit answer.",
+      "default": false
+     },
+     "denied_starts": {
+      "items": {
+       "type": "string",
+       "format": "date"
+      },
+      "type": "array",
+      "maxItems": 800,
+      "title": "Denied Starts"
+     },
+     "pending_starts": {
+      "items": {
+       "type": "string",
+       "format": "date"
+      },
+      "type": "array",
+      "maxItems": 800,
+      "uniqueItems": true,
+      "title": "Pending Starts",
+      "description": "Dates of open questions carried by the client across syncs, never period observations."
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "Cycle32"
    },
    "HTTPValidationError": {
     "properties": {
@@ -934,6 +1147,134 @@
      "age"
     ],
     "title": "Profile31"
+   },
+   "Profile32": {
+    "properties": {
+     "age": {
+      "type": "number",
+      "maximum": 70.0,
+      "minimum": 16.0,
+      "title": "Age"
+     },
+     "pregnant": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pregnant"
+     },
+     "breastfeeding": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Breastfeeding"
+     },
+     "hormonal_contraception": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hormonal Contraception"
+     },
+     "menopausal_hormone_therapy": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Menopausal Hormone Therapy"
+     },
+     "hysterectomy": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hysterectomy"
+     },
+     "bilateral_oophorectomy": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bilateral Oophorectomy"
+     },
+     "smoker": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Smoker"
+     },
+     "bmi": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 70.0,
+        "minimum": 12.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bmi"
+     },
+     "parous": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parous"
+     },
+     "college_education": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "College Education"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "age"
+    ],
+    "title": "Profile32"
    },
    "Symptoms": {
     "properties": {

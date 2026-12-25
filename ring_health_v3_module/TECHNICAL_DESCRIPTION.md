@@ -1,6 +1,6 @@
 # TECHNICAL_DESCRIPTION — модели Ring Health v3
 
-Ниже приведено описание базовой версии `ring-health-v3.0.0`. [Изменения правил и парная проверка версии 3.1](V3_1.md). Полный исследовательский отчёт с источниками и всеми таблицами: `reports/ring_health_v3_report_ru.md`. Метрики в JSON: `reports/experiments/`. Реестр всех 74 параметров генератора с источниками: `reports/experiments/parameter_registry.json`.
+[Правила ожидания ответа и проверка профиля в 3.2](V3_2.md). Ниже приведено описание базовой версии `ring-health-v3.0.0`. [Изменения правил и парная проверка версии 3.1](V3_1.md). Полный исследовательский отчёт с источниками и всеми таблицами: `reports/ring_health_v3_report_ru.md`. Метрики в JSON: `reports/experiments/`. Реестр всех 74 параметров генератора с источниками: `reports/experiments/parameter_registry.json`.
 
 ## 1. Архитектура
 

@@ -216,3 +216,46 @@ class AnalyzeRequest31(AnalyzeRequest):
         if denied.intersection(self.cycle.period_starts) or self.cycle.last_period_date in denied:
             raise ValueError("A confirmed period start cannot also be denied")
         return self
+
+
+# Keep questionnaire order stable across Python, HTTP and the SHADOW components.
+PROFILE_QUESTIONS = (
+    "pregnant", "breastfeeding", "hormonal_contraception", "menopausal_hormone_therapy",
+    "hysterectomy", "bilateral_oophorectomy",
+)
+
+
+class Profile32(Profile31):
+    pregnant: StrictBool | None = None
+    breastfeeding: StrictBool | None = None
+    menopausal_hormone_therapy: StrictBool | None = None
+    hysterectomy: StrictBool | None = None
+    bilateral_oophorectomy: StrictBool | None = None
+
+
+class Cycle32(Cycle31):
+    infer_unlogged: StrictBool = Field(
+        default=False,
+        description="Allow inferred historical splits. Current-cycle proposals always require an explicit answer.",
+    )
+    pending_starts: list[date] = Field(
+        default_factory=list, max_length=800, json_schema_extra={"uniqueItems": True},
+        description="Dates of open questions carried by the client across syncs, never period observations.",
+    )
+
+    @field_validator("pending_starts", mode="before")
+    @classmethod
+    def _pending(cls, v):
+        return cls._l(v)
+
+
+class AnalyzeRequest32(AnalyzeRequest31):
+    profile: Profile32
+    cycle: Cycle32 = Field(default_factory=Cycle32)
+
+    @model_validator(mode="after")
+    def _check_pending(self):
+        dates = self.cycle.pending_starts
+        if len(set(dates)) != len(dates) or any(d > self.as_of for d in dates):
+            raise ValueError("Duplicate or future pending start")
+        return self

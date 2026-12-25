@@ -71,8 +71,26 @@ def phase_of_day(cycle_day, menses_len, p_fertile, window_threshold, ovulation_s
     return "follicular"
 
 
+def _suggestions(dates, proposals):
+    return [{"date": _iso(dates[x["index"]]), "probability": round(x["probability"], 3),
+             "action": "ask_user_to_confirm_period_start"} for x in proposals]
+
+
+def _open_questions(dates, inferred_now, pending_starts, denied_starts, last_start):
+    proposed = _suggestions(dates, inferred_now)
+    # A model score may disappear or shift on the next sync. Keep the question
+    # the client actually showed until answered or superseded by a logged start.
+    pending = sorted(d for d in set(pending_starts) - set(denied_starts) if d > last_start)
+    if not pending:
+        return proposed
+    scores = {q["date"]: q["probability"] for q in proposed}
+    return [{"date": d.isoformat(), "probability": scores.get(d.isoformat()),
+             "action": "ask_user_to_confirm_period_start"} for d in pending]
+
+
 def analyze_fertility(model: CycleModel, daily: pd.DataFrame, starts, as_of, *, age=None, lh=None, log_reliability=0.9,
-                      menses_length=None, thresholds=None, ml=None, v31=False, infer_unlogged=True, denied_starts=()):
+                      menses_length=None, thresholds=None, ml=None, v31=False, infer_unlogged=True, denied_starts=(),
+                      require_confirmation=False, pending_starts=()):
     th = {**DEFAULT_THRESHOLDS, **(model.p.get("thresholds") or {}), **(thresholds or {})}
     as_of = pd.Timestamp(as_of)
     if not starts:
@@ -80,6 +98,18 @@ def analyze_fertility(model: CycleModel, daily: pd.DataFrame, starts, as_of, *, 
     options = dict(age=age, lh=lh, log_reliability=log_reliability, denied_starts=denied_starts, watch=v31)
     run = model.run(daily, starts, as_of, **options)
     proposals = run["inferred_starts"]
+    inferred_now = [x for x in proposals if x["where"] == "current"]
+    questions = (_open_questions(run["dates"], inferred_now, pending_starts, denied_starts, pd.Timestamp(starts[-1]).date())
+                 if require_confirmation else [])
+    if questions:
+        # Neither the old anchor nor the suggested split can support a current forecast.
+        # Do not expose a cycle day, phase, historical detection or seven-day forecast.
+        return {
+            "status": "period_confirmation_required",
+            "unlogged_period_suggestions": questions,
+            "ovulation": {"status": "pending_confirmation", "date": None, "interval_80": None},
+            "data_quality": {"confidence": "low", "possible_illness_nights_last14": run["illness_nights_recent"]},
+        }
     if proposals and not infer_unlogged:
         # Preserve the questions, but rebuild the posterior and personal priors on logged starts alone.
         run = model.run(daily, starts, as_of, infer_unlogged=False, **options)
@@ -191,13 +221,11 @@ def analyze_fertility(model: CycleModel, daily: pd.DataFrame, starts, as_of, *, 
                 n10, n90 = max(t + 1, n10 - pad), min(int(horizon[-1]), n90 + pad)
                 if conf == "high":
                     conf = "medium"
-    inferred_now = [x for x in proposals if x["where"] == "current"]
     inferred_hist = [x for x in proposals if x["where"] == "history"]
     res = {
         "status": "ok", "as_of": _iso(as_of), "cycle_start": _iso(start_date), "cycle_day": int(t), "phase": phase,
         "cycle_start_source": "inferred_from_physiology" if infer_unlogged and inferred_now else "logged",
-        "unlogged_period_suggestions": [{"date": _iso(run["dates"][x["index"]]), "probability": round(x["probability"], 3),
-                                          "action": "ask_user_to_confirm_period_start"} for x in inferred_now + inferred_hist],
+        "unlogged_period_suggestions": _suggestions(run["dates"], inferred_now + inferred_hist),
         "fertile_window": {"today_probability": round(p_today, 3), "in_window_today": bool(p_today >= th["window_probability"]), "window": window, "forecast_7d": forecast},
         "ovulation": {"status": ov_status, "date": _iso(start_date + pd.Timedelta(days=(ov_mode if detected else q50) - 1)) if ov_status != "not_detected_possible_anovulatory_cycle" else None,
                       "interval_80": [_iso(start_date + pd.Timedelta(days=q10 - 1)), _iso(start_date + pd.Timedelta(days=q90 - 1))],
