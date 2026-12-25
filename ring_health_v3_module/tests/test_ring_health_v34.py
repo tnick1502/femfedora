@@ -48,7 +48,9 @@ def test_overdue_intact_cycle_preserves_or_recovers_date(group, seed, previous_c
     assert r["gained"] == 1 - previous_correct
 
 
-@pytest.mark.parametrize("group,seed", [("normal", 37_020_307), ("normal", 37_020_423), ("sparse", 45_050_037)])
+@pytest.mark.parametrize("group,seed", [
+    ("normal", 37_020_307), ("normal", 37_020_423), ("sparse", 45_050_037), ("sparse", 48_050_391),
+])
 def test_preperiod_dip_or_single_noisy_channel_is_not_a_new_cycle(group, seed):
     r = evaluate((group, seed))
     assert r["v33_correct"] and r["v34_correct"]

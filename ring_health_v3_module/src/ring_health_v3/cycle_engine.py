@@ -521,7 +521,9 @@ class CycleModel:
         short = arr["n"] - n < 5
         # A few nights at the end of a plausible ongoing cycle cannot
         # distinguish an impending period from an unlogged one.
-        if short and post["continuity"] >= 0.5:
+        # Use the same 14-night coverage standard as a high-quality forecast,
+        # excluding illness and outliers from the usable temperature count.
+        if short and (post["continuity"] >= 0.5 or arr["_use_temperature_deviation"][-14:].mean() < 0.7):
             return post, None
         change = self._transition(arr, n, noise, min_after=2, drop_sd=1.,
                                   reference=(s, s + day - 1) if short else None)
